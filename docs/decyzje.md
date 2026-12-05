@@ -12,3 +12,12 @@
 - **Ocena:** opisowa w pięciu obszarach (proporcje, technika, smak, żywienie, czytelność), bez punktów.
 - *Założenie Claude:* skill uruchamiany tylko ręcznie; normy żywieniowe według WHO (cukry dodane < 10% energii, sól ≤ 5 g dziennie).
 - *Założenie Claude:* wiersz „Wartości odżywcze” w `SZABLON.md` jest opcjonalny – stare przepisy bez niego są poprawne.
+
+## 2026-12-05 – układ pliku przepisu
+
+- **Układ:** zdjęcie, opis, jedna linia metryczki, link do drugiej wersji, Plan (tabela godzin), Składniki, Przygotowanie, Wartości odżywcze, Wskazówki, Moje notatki, a na samym dole źródło i zmiany. Wybrany na makietach z trzech wariantów (klasyczny, etapami, ściąga). Odrzucone: składniki przy etapach, zwijane szczegóły kroków.
+- **Składniki:** suma na cały przepis jako lista do odhaczenia, z podziałem na etapy w nawiasie. Kroki pełnymi zdaniami z ilościami użytymi w danym kroku.
+- **Wersja lżejsza:** osobny plik `<nazwa>-lzejsze.md`, z linkami między wersjami. Odrzucone: obie wersje w jednym pliku – zwijane listy i dopiski w krokach okazały się za skomplikowane.
+- **Wartości odżywcze:** tabela na 100 g i na porcję, tylko dla danego przepisu, z wagą porcji. Odrzucone: tabela porównująca wersje.
+- **Zdjęcie:** na górze, własne zdjęcie użytkownika w `zdjecia/`. Odrzucone: zdjęcie z sieci (na wolnych licencjach znalazło się tylko jedno, stare i bez kruszonki).
+- *Założenie Claude:* wpis zdjęcia zostaje aktywny, choć pliku jeszcze nie ma – do czasu jego wrzucenia podgląd pokazuje pusty obrazek.

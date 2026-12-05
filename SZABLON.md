@@ -1,48 +1,59 @@
 # Nazwa przepisu
 
+<!-- Zdjęcie: wrzuć plik do zdjecia/ pod nazwą przepisu. Ścieżka względem tego pliku. -->
+![Nazwa przepisu](../zdjecia/nazwa-przepisu.jpg)
+
 Krótki opis: czym jest danie i co je wyróżnia.
 
-<!-- Zdjęcie (opcjonalnie). Ścieżka względem tego pliku: -->
-<!-- ![Nazwa przepisu](../zdjecia/nazwa-przepisu.jpg) -->
+**Liczba porcji · trudność łatwa / średnia / trudna · czas całkowity (w tym wyrastanie / chłodzenie) · kcal na porcję**
 
-| | |
+<!-- Jeśli jest druga wersja (np. lżejsza) w osobnym pliku: -->
+Wersja lżejsza (kcal na porcję): [Nazwa wersji lżejszej](nazwa-przepisu-lzejsze.md).
+
+## Plan
+
+| Od startu | Co robisz |
 |---|---|
-| **Liczba porcji** | |
-| **Przygotowanie** | |
-| **Wyrastanie / chłodzenie** | |
-| **Pieczenie / gotowanie** | |
-| **Trudność** | łatwa / średnia / trudna |
-| **Wartości odżywcze (porcja, szacunek)** | kcal · białko g · tłuszcz g · węglowodany g (cukry g) · błonnik g |
-
-Źródło: [nazwa strony](https://adres-przepisu). Zmiany: co zmieniłem w stosunku do oryginału.
-
----
+| 0:00 | Etap (ile trwa) |
+| 0:20 | Czekanie · co zrobić w tym czasie |
+| **ok. 1:00** | **Gotowe** |
 
 ## Składniki
 
-### Część pierwsza (np. ciasto)
+<!-- Suma na cały przepis; w nawiasie podział, gdy składnik idzie do kilku etapów. -->
 
-- 
-
-### Część druga (np. nadzienie)
-
-- 
-
----
+- [ ] 500 g składnika *(400 g do ciasta + 100 g do posypki)*
+- [ ] 
 
 ## Przygotowanie
 
+<!-- Pełne zdania, z ilościami składników użytych w danym kroku i oznaką, że krok jest skończony. -->
+
 1. **Krok.** Opis.
 2. **Krok.** Opis.
-3. **Krok.** Opis.
 
----
+## Wartości odżywcze
+
+| | Na 100 g | Na porcję |
+|---|---|---|
+| Energia | kcal | kcal |
+| Białko | g | g |
+| Tłuszcz | g | g |
+| Węglowodany | g | g |
+| w tym cukry | g | g |
+| Błonnik | g | g |
+
+*Wartości to szacunek. Jedna porcja waży ok. g.*
 
 ## Wskazówki
 
-- 
+- **Temat:** wskazówka.
 
 ## Moje notatki
 
 <!-- Data i wnioski z kolejnych prób, np.: -->
 <!-- - 2026-12-05: mniej mąki ziemniaczanej (70 g) przy świeżych jagodach, wyszło lepiej. -->
+
+---
+
+Na podstawie przepisu z [nazwa strony](https://adres-przepisu). Zmiany: co zmieniłem w stosunku do oryginału.

@@ -31,11 +31,11 @@ Przy każdym obszarze: co dobre, co poprawić i dlaczego.
 
 ## 4. Wartości odżywcze
 
-Policz z gramatur przybliżone wartości na porcję: kcal, białko, tłuszcz, węglowodany, w tym cukry, błonnik. Podaj dla wersji podstawowej i dla wariantu „lżejszego”. Zaokrąglaj (kcal do 10, gramy do 1) i zaznacz, że to szacunek.
+Policz z gramatur przybliżone wartości na 100 g i na porcję: kcal, białko, tłuszcz, węglowodany, w tym cukry, błonnik. Wagę po upieczeniu/ugotowaniu szacuj z ubytkiem (wypieki drożdżowe ok. 10%) i podaj wagę porcji. Policz dla wersji podstawowej i dla wariantu „lżejszego”. Zaokrąglaj (kcal do 10, gramy do 1) i zaznacz, że to szacunek.
 
 ## 5. Raport, potem plik
 
 1. W rozmowie: porównanie, ocena, ponumerowana lista proponowanych zmian, wartości odżywcze. Pliku jeszcze nie ruszasz.
 2. Użytkownik wybiera zmiany numerami.
-3. Zapisz przepis według `SZABLON.md` w folderze kategorii, w polu „Zmiany” wpisz przyjęte zmiany, w tabelce wartości odżywcze na porcję, wariant „lżejszy” w „Wskazówkach”. Dopisz link w spisie w `README.md`.
+3. Zapisz przepis według `SZABLON.md` w folderze kategorii (wzór: `wypieki/jagodzianki.md`): składniki jako suma do odhaczenia, kroki pełnymi zdaniami z ilościami, w akapicie „Zmiany” na dole przyjęte zmiany. Wariant „lżejszy” to osobny plik `<nazwa>-lzejsze.md` w tym samym układzie, z linkami między wersjami. Zdjęcia nie pobieraj – zostaw wpis do `zdjecia/<nazwa>.jpg`. Dopisz link w spisie w `README.md`.
 4. Istniejący przepis tylko poprawiasz; sekcji „Moje notatki” nie ruszasz.
