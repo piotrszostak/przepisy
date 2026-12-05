@@ -12,6 +12,7 @@ Krótki opis: czym jest danie i co je wyróżnia.
 | **Wyrastanie / chłodzenie** | |
 | **Pieczenie / gotowanie** | |
 | **Trudność** | łatwa / średnia / trudna |
+| **Wartości odżywcze (porcja, szacunek)** | kcal · białko g · tłuszcz g · węglowodany g (cukry g) · błonnik g |
 
 Źródło: [nazwa strony](https://adres-przepisu). Zmiany: co zmieniłem w stosunku do oryginału.
 
