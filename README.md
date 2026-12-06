@@ -6,7 +6,7 @@ Moja kolekcja sprawdzonych przepisów. Każdy przepis to osobny plik Markdown, p
 
 ### Wypieki
 
-- [Jagodzianki z kruszonką](wypieki/jagodzianki.md) · [wersja lżejsza](wypieki/jagodzianki-lzejsze.md)
+- [Jagodzianki z kruszonką](wypieki/jagodzianki.md) · [zdrowsza wersja](wypieki/jagodzianki-zdrowsze.md)
 
 ## Jak dodać nowy przepis
 

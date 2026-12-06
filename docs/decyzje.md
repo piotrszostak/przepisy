@@ -21,3 +21,7 @@
 - **Wartości odżywcze:** tabela na 100 g i na porcję, tylko dla danego przepisu, z wagą porcji. Odrzucone: tabela porównująca wersje.
 - **Zdjęcie:** na górze, własne zdjęcie użytkownika w `zdjecia/`. Odrzucone: zdjęcie z sieci (na wolnych licencjach znalazło się tylko jedno, stare i bez kruszonki).
 - *Założenie Claude:* wpis zdjęcia zostaje aktywny, choć pliku jeszcze nie ma – do czasu jego wrzucenia podgląd pokazuje pusty obrazek.
+
+## 2026-12-06 – nazwa drugiej wersji
+
+- **Nazwa:** „zdrowsza wersja” zamiast „wersja lżejsza”, plik `<nazwa>-zdrowsze.md`. Wybór użytkownika. Wpisy wyżej mówiące o wersji „lżejszej” dotyczą tej samej wersji.

@@ -8,7 +8,7 @@ Dostajesz gotowy przepis albo sam pomysł (np. „bułki z rabarbarem”).
 
 ## 1. Pomysł zamiast przepisu
 
-Znajdź w sieci kilka popularnych przepisów i pokaż 2–3 kierunki (np. klasyczny, z kruszonką, lżejszy) – każdy w 2–3 zdaniach, z linkiem. Po wyborze napisz pełny przepis i oceń go jak gotowy (krok 2).
+Znajdź w sieci kilka popularnych przepisów i pokaż 2–3 kierunki (np. klasyczny, z kruszonką, zdrowszy) – każdy w 2–3 zdaniach, z linkiem. Po wyborze napisz pełny przepis i oceń go jak gotowy (krok 2).
 
 ## 2. Porównanie
 
@@ -27,15 +27,15 @@ Przy każdym obszarze: co dobre, co poprawić i dlaczego.
 - **Żywienie** – zalecenia dla zdrowej osoby dorosłej: cukry dodane (WHO: poniżej 10% energii dziennie, ok. 50 g), sól (do 5 g dziennie), błonnik, rodzaj tłuszczu, białko. Szczególne diety tylko na prośbę.
 - **Czytelność** – czy da się to zrobić bez zgadywania (gramatury, oznaki gotowości).
 
-**Smak pierwszy.** Zmiany zdrowotne proponuj w przepisie tylko wtedy, gdy nie psują smaku i charakteru dania. Mocniejsze (np. o 30% mniej cukru, mąka pełnoziarnista) zbierz jako osobny wariant „lżejszy”.
+**Smak pierwszy.** Zmiany zdrowotne proponuj w przepisie tylko wtedy, gdy nie psują smaku i charakteru dania. Mocniejsze (np. o 30% mniej cukru, mąka pełnoziarnista) zbierz w osobnej „zdrowszej wersji”.
 
 ## 4. Wartości odżywcze
 
-Policz z gramatur przybliżone wartości na 100 g i na porcję: kcal, białko, tłuszcz, węglowodany, w tym cukry, błonnik. Wagę po upieczeniu/ugotowaniu szacuj z ubytkiem (wypieki drożdżowe ok. 10%) i podaj wagę porcji. Policz dla wersji podstawowej i dla wariantu „lżejszego”. Zaokrąglaj (kcal do 10, gramy do 1) i zaznacz, że to szacunek.
+Policz z gramatur przybliżone wartości na 100 g i na porcję: kcal, białko, tłuszcz, węglowodany, w tym cukry, błonnik. Wagę po upieczeniu/ugotowaniu szacuj z ubytkiem (wypieki drożdżowe ok. 10%) i podaj wagę porcji. Policz dla wersji podstawowej i dla zdrowszej wersji. Zaokrąglaj (kcal do 10, gramy do 1) i zaznacz, że to szacunek.
 
 ## 5. Raport, potem plik
 
 1. W rozmowie: porównanie, ocena, ponumerowana lista proponowanych zmian, wartości odżywcze. Pliku jeszcze nie ruszasz.
 2. Użytkownik wybiera zmiany numerami.
-3. Zapisz przepis według `SZABLON.md` w folderze kategorii (wzór: `wypieki/jagodzianki.md`): składniki jako suma do odhaczenia, kroki pełnymi zdaniami z ilościami, w akapicie „Zmiany” na dole przyjęte zmiany. Wariant „lżejszy” to osobny plik `<nazwa>-lzejsze.md` w tym samym układzie, z linkami między wersjami. Zdjęcia nie pobieraj – zostaw wpis do `zdjecia/<nazwa>.jpg`. Dopisz link w spisie w `README.md`.
+3. Zapisz przepis według `SZABLON.md` w folderze kategorii (wzór: `wypieki/jagodzianki.md`): składniki jako suma do odhaczenia, kroki pełnymi zdaniami z ilościami, w akapicie „Zmiany” na dole przyjęte zmiany. Zdrowsza wersja to osobny plik `<nazwa>-zdrowsze.md` w tym samym układzie, z linkami między wersjami. Zdjęcia nie pobieraj – zostaw wpis do `zdjecia/<nazwa>.jpg`. Dopisz link w spisie w `README.md`.
 4. Istniejący przepis tylko poprawiasz; sekcji „Moje notatki” nie ruszasz.

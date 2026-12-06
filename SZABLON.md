@@ -7,8 +7,8 @@ Krótki opis: czym jest danie i co je wyróżnia.
 
 **Liczba porcji · trudność łatwa / średnia / trudna · czas całkowity (w tym wyrastanie / chłodzenie) · kcal na porcję**
 
-<!-- Jeśli jest druga wersja (np. lżejsza) w osobnym pliku: -->
-Wersja lżejsza (kcal na porcję): [Nazwa wersji lżejszej](nazwa-przepisu-lzejsze.md).
+<!-- Jeśli jest druga wersja (np. zdrowsza) w osobnym pliku: -->
+Zdrowsza wersja (kcal na porcję): [Nazwa – zdrowsza wersja](nazwa-przepisu-zdrowsze.md).
 
 ## Plan
 

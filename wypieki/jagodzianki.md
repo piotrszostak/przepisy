@@ -6,7 +6,7 @@ Puszyste, maślane bułki drożdżowe z dużą ilością jagód i chrupiącą kr
 
 **16 sztuk · trudność średnia · ok. 4 h (w tym 3 h wyrastania) · 350 kcal/szt.**
 
-Wersja lżejsza (290 kcal/szt.): [Jagodzianki lżejsze](jagodzianki-lzejsze.md).
+Zdrowsza wersja (290 kcal/szt.): [Jagodzianki – zdrowsza wersja](jagodzianki-zdrowsze.md).
 
 ## Plan
 
