@@ -25,3 +25,10 @@
 ## 2026-12-06 – nazwa drugiej wersji
 
 - **Nazwa:** „zdrowsza wersja” zamiast „wersja lżejsza”, plik `<nazwa>-zdrowsze.md`. Wybór użytkownika. Wpisy wyżej mówiące o wersji „lżejszej” dotyczą tej samej wersji.
+
+## 2026-12-06 – zdjęcia i język
+
+- **Zdjęcia:** przy każdym nowym przepisie Claude sam pobiera pasującą ilustrację z darmowego źródła – najpierw domena publiczna/CC0 (może być obraz), potem wolne licencje z podpisem autora; nigdy płatne. Własne zdjęcie użytkownika (bez podpisu) ma pierwszeństwo. Zastępuje wcześniejsze „tylko własne zdjęcie”. Wybór użytkownika.
+- **Jagodzianki:** zdjęcie z Pierogi Festival w Krakowie (Kritzolina, CC BY-SA 4.0) – z kruszonką i przekrojoną bułką. Odrzucone: brioszka z kremem (CC0, ale inne danie).
+- **Sprawdzanie języka:** krok w skillu `/przepis` – Claude czyta tekst przed zapisem. Odrzucone: Hunspell z polskim słownikiem (tylko literówki, instalacja), LanguageTool (duży albo wysyła tekst na zewnątrz).
+- **Odhaczanie składników:** prywatna strona z przepisami, odhaczenia pamięta przeglądarka; najpierw `/wypytaj`. Przepisy edytowane na komputerze, używane przy gotowaniu na telefonie. Odrzucone: Obsidian (zmienia pliki), zgłoszenia na GitHubie.

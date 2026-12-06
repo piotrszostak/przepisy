@@ -37,5 +37,11 @@ Policz z gramatur przybliżone wartości na 100 g i na porcję: kcal, białko, t
 
 1. W rozmowie: porównanie, ocena, ponumerowana lista proponowanych zmian, wartości odżywcze. Pliku jeszcze nie ruszasz.
 2. Użytkownik wybiera zmiany numerami.
-3. Zapisz przepis według `SZABLON.md` w folderze kategorii (wzór: `wypieki/jagodzianki.md`): składniki jako suma do odhaczenia, kroki pełnymi zdaniami z ilościami, w akapicie „Zmiany” na dole przyjęte zmiany. Zdrowsza wersja to osobny plik `<nazwa>-zdrowsze.md` w tym samym układzie, z linkami między wersjami. Zdjęcia nie pobieraj – zostaw wpis do `zdjecia/<nazwa>.jpg`. Dopisz link w spisie w `README.md`.
-4. Istniejący przepis tylko poprawiasz; sekcji „Moje notatki” nie ruszasz.
+3. Zapisz przepis według `SZABLON.md` w folderze kategorii (wzór: `wypieki/jagodzianki.md`): składniki jako suma do odhaczenia, kroki pełnymi zdaniami z ilościami, w akapicie „Zmiany” na dole przyjęte zmiany. Zdrowsza wersja to osobny plik `<nazwa>-zdrowsze.md` w tym samym układzie, z linkami między wersjami. Dopisz link w spisie w `README.md`.
+4. Zdjęcie (zgoda użytkownika na pobieranie jest stała): znajdź ilustrację tego dania (np. Wikimedia Commons) i zapisz jako `zdjecia/<nazwa>.jpg`, ok. 960 px; obie wersje mają to samo zdjęcie.
+   - Najpierw domena publiczna albo CC0 (może być też obraz malowany), potem wolne licencje (CC BY, CC BY-SA). Nigdy płatne ani „tylko do użytku osobistego”. Licencję sprawdzaj na stronie pliku; zgodność z daniem ważniejsza niż brak praw autorskich.
+   - Pod zdjęciem podpis jak w `SZABLON.md`: autor, licencja, link do źródła.
+   - Zdjęcie bez podpisu to własne zdjęcie użytkownika – nie podmieniaj go.
+   - Nic nie pasuje: zostaw wpis do pliku i powiedz o tym.
+5. Język: przeczytaj gotowy tekst pod kątem pisowni, gramatyki i interpunkcji (polskie cudzysłowy „”, półpauza –) i popraw przed zapisem.
+6. Istniejący przepis tylko poprawiasz; sekcji „Moje notatki” nie ruszasz.

@@ -1,6 +1,7 @@
 # Jagodzianki – zdrowsza wersja
 
 ![Jagodzianki – zdrowsza wersja](../zdjecia/jagodzianki.jpg)
+*Zdjęcie: [Kritzolina](https://commons.wikimedia.org/wiki/File:Pierogi_Festival_in_Krak%C3%B3w_2024_04.jpg), licencja [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pl).*
 
 Mniej słodka wersja jagodzianek z kruszonką: mniej cukru i masła, część mąki razowej, kruszonka z płatkami owsianymi. Bułki są trochę bardziej zwarte, ale to nadal jagodzianki.
 

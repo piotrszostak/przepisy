@@ -1,6 +1,7 @@
 # Jagodzianki z kruszonką
 
 ![Jagodzianki z kruszonką](../zdjecia/jagodzianki.jpg)
+*Zdjęcie: [Kritzolina](https://commons.wikimedia.org/wiki/File:Pierogi_Festival_in_Krak%C3%B3w_2024_04.jpg), licencja [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pl).*
 
 Puszyste, maślane bułki drożdżowe z dużą ilością jagód i chrupiącą kruszonką.
 
