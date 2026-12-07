@@ -1,5 +1,7 @@
 # Decyzje
 
+Wpis: data, decyzja, powód, odrzucone opcje. Własne założenia agenta oznaczone „(założenie)”. Zamkniętych tematów nie otwieramy bez nowego powodu.
+
 ## 2026-12-05 – zasady oceniania przepisów
 
 - **Miejsce:** skill `/przepis` w projekcie, w `CLAUDE.md` tylko wzmianka. Odrzucone: całość w `CLAUDE.md` (zajmuje miejsce w każdej rozmowie), oba miejsca (więcej do utrzymania).
@@ -32,3 +34,12 @@
 - **Jagodzianki:** zdjęcie z Pierogi Festival w Krakowie (Kritzolina, CC BY-SA 4.0) – z kruszonką i przekrojoną bułką. Odrzucone: brioszka z kremem (CC0, ale inne danie).
 - **Sprawdzanie języka:** krok w skillu `/przepis` – Claude czyta tekst przed zapisem. Odrzucone: Hunspell z polskim słownikiem (tylko literówki, instalacja), LanguageTool (duży albo wysyła tekst na zewnątrz).
 - **Odhaczanie składników:** prywatna strona z przepisami, odhaczenia pamięta przeglądarka; najpierw `/wypytaj`. Przepisy edytowane na komputerze, używane przy gotowaniu na telefonie. Odrzucone: Obsidian (zmienia pliki), zgłoszenia na GitHubie.
+
+## 2026-12-07 – dopasowanie do startera (formularz, ścieżka pełna)
+
+- **Rozmowa:** po polsku, krótko, bez żargonu, kod na prośbę, agent commituje sam po przejściu bramki. Doświadczenie: brak; liczy się działająca aplikacja.
+- **Praktyki „zawsze”:** wszystkie z formularza (m.in. małe kroki, bramka, dziennik, sekrety, testy przed kodem, formatowanie, typy, oglądanie efektu, przegląd, podagenci). **„Proponuj”:** prototyp, słownik, brief do makiet, kopia w prywatnym repozytorium, testy w przeglądarce, symulowani użytkownicy, telefon, tryb nauki, przekazanie, przegląd zasad. **Pominięte:** nic.
+- **Kiedy pytać:** karta przy każdej decyzji o wyglądzie i działaniu, plan przed zmianą w kilku miejscach, `/wypytaj` przed większą funkcją – jak w ogólnych zasadach użytkownika. Odrzucone: wybór z formularza (karty tylko przy rzeczach nieodwracalnych, płatnych i nowych bibliotekach).
+- **Gdzie ogólne zasady i skille:** zapis w projekcie, a do tego gotowy fragment do wklejenia w `~/.claude/`. Odrzucone: tylko projekt z podpowiedzią o starterze; tylko `~/.claude/`.
+- **Ustawienia skilli z trybu „proponuj”:** użytkownik chciał, żeby agent wpisał je sam – Claude Code to blokuje (izolacja), więc fragment wkleja użytkownik. Propozycja do startera: `./zaloz-projekt` sam wpisuje `skillOverrides` według formularza; odrzucone: prawo zapisu ustawień dla agenta (mógłby zdjąć izolację).
+- *Założenie Claude:* kontener narzędzi, formatowanie i sprawdzenia w bramce dopiero przy pierwszym kodzie (strona z odhaczaniem); do tego czasu bramka pilnuje tylko sekretów.
