@@ -100,3 +100,10 @@ Wpis: data, decyzja, powód, odrzucone opcje. Własne założenia agenta oznaczo
 - **Node z systemu, bez kontenera** (Node 26 w `/usr/bin`, widoczny dla sandboxa bez wyjątków). Cache npm w projekcie, skrypty instalacyjne pakietów wyłączone. Wybór użytkownika po pytaniu, czy system to problem. Odrzucone: kontener Podmana (pobieranie obrazu, wklejanie ustawień, restart – za dużo jak na trzy biblioteki).
 - **Oxfmt 0.82.0 + Oxlint 1.97.0** (wersje przypięte). Odrzucone: Prettier + ESLint, Biome.
 - *Założenie Claude:* zwykły JavaScript (moduły ES) bez TypeScriptu i bez kroku budowania; testy wbudowanym `node --test`, bez biblioteki testowej.
+
+## 2026-12-11 – pierwszy kawałek strony
+
+- Ekran startowy „Duże karty” z filtrem kategorii i ekran przepisu z odhaczaniem składników (zapis w przeglądarce, czyszczenie po 12 h od ostatniej zmiany i przyciskiem „Wyczyść”).
+- *Założenie Claude:* odhaczenia zapisane po tekście linii składnika (`przepisy:odhaczone:<plik>`, wersja 1), żeby poprawka przepisu nie przesuwała odhaczeń; zmieniona linia traci odhaczenie.
+- *Założenie Claude:* linie składników z „+” („120 ml mleka + 1 łyżka”) są na razie nierozpoznane – na liście zakupów pójdą bez sumowania.
+- *Założenie Claude:* wybrany filtr kategorii pamiętany tylko do zamknięcia karty przeglądarki.

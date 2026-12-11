@@ -1,0 +1,361 @@
+:root {
+  --tlo: #f6efe3;
+  --tlo-karty-bez-obrazu: #e3d3b8;
+  --tekst: #2e261d;
+  --tekst-cichy: #6b5d4c;
+  --akcent: #8a4b2a;
+  --pastylka: #ebe0cd;
+  --obramowanie: #d8c8ad;
+  --promien: 18px;
+  --odstep: 16px;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--tlo);
+  color: var(--tekst);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+img {
+  display: block;
+  max-inline-size: 100%;
+}
+
+a {
+  color: var(--akcent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--akcent);
+  outline-offset: 3px;
+}
+
+.kolumna {
+  max-inline-size: 640px;
+  margin-inline: auto;
+  padding-block: max(var(--odstep), env(safe-area-inset-top)) calc(var(--odstep) * 2);
+  padding-inline: max(var(--odstep), env(safe-area-inset-left))
+    max(var(--odstep), env(safe-area-inset-right));
+}
+
+.komunikat {
+  color: var(--tekst-cichy);
+  text-align: center;
+  padding-block: 3rem;
+}
+
+.naglowek__tytul {
+  margin: 0 0 12px;
+  font-size: 2rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.filtr {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-end: var(--odstep);
+}
+
+.filtr__pastylka {
+  min-block-size: 44px;
+  padding-inline: 18px;
+  border: 1px solid var(--obramowanie);
+  border-radius: 999px;
+  background: var(--pastylka);
+  color: var(--tekst);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.filtr__pastylka[aria-pressed="true"] {
+  background: var(--tekst);
+  border-color: var(--tekst);
+  color: var(--tlo);
+}
+
+.karty {
+  display: grid;
+  gap: var(--odstep);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.karta {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--promien);
+  background: var(--tlo-karty-bez-obrazu);
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 2px 10px rgb(60 40 20 / 0.15);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.karta__obraz {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.karta__podpis {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  padding: 56px 18px 16px;
+  background: linear-gradient(to top, rgb(25 17 10 / 0.85), rgb(25 17 10 / 0.55) 55%, transparent);
+}
+
+.karta__tytul {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.5);
+}
+
+.karta__metryczka {
+  margin: 4px 0 0;
+  font-size: 0.95rem;
+  opacity: 0.92;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
+}
+
+.karta--bez-obrazu {
+  background: linear-gradient(135deg, #ead9bb, #d9bf97);
+  color: var(--tekst);
+}
+
+.karta--bez-obrazu .karta__podpis {
+  background: none;
+}
+
+.karta--bez-obrazu .karta__tytul,
+.karta--bez-obrazu .karta__metryczka {
+  text-shadow: none;
+}
+
+.karta:focus-visible {
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .karta__obraz {
+    transition: transform 0.25s ease;
+  }
+
+  .karta:hover .karta__obraz {
+    transform: scale(1.03);
+  }
+
+  .filtr__pastylka:hover {
+    border-color: var(--tekst-cichy);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .karta__obraz {
+    transition: none;
+  }
+
+  .karta:hover .karta__obraz {
+    transform: none;
+  }
+}
+
+.przepis__obraz {
+  margin: 0 0 var(--odstep);
+}
+
+.przepis__obraz img {
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--promien);
+}
+
+.przepis__podpis {
+  margin-block-start: 6px;
+  font-size: 0.8125rem;
+  color: var(--tekst-cichy);
+}
+
+.przepis__tytul {
+  margin: 0;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.przepis__metryczka {
+  margin-block: 8px 0;
+  font-weight: 600;
+  color: var(--tekst-cichy);
+}
+
+.przepis h2 {
+  margin-block: 2rem 0.75rem;
+  font-size: 1.375rem;
+}
+
+.przepis__tresc,
+.przepis__opis {
+  line-height: 1.55;
+}
+
+.przepis__tresc ol {
+  padding-inline-start: 1.5rem;
+}
+
+.przepis__tresc li + li {
+  margin-block-start: 0.6rem;
+}
+
+.przepis__tresc table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.przepis__tresc th,
+.przepis__tresc td {
+  padding: 6px 8px;
+  border-block-end: 1px solid var(--obramowanie);
+  text-align: start;
+  vertical-align: top;
+}
+
+.przepis__tresc td:first-child,
+.przepis__tresc th:first-child {
+  white-space: nowrap;
+}
+
+.przepis__zrodlo {
+  margin-block-start: 2rem;
+  padding-block-start: var(--odstep);
+  border-block-start: 1px solid var(--obramowanie);
+  font-size: 0.875rem;
+  color: var(--tekst-cichy);
+}
+
+.skladniki__naglowek {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-block-start: 2rem;
+}
+
+.skladniki__naglowek h2 {
+  margin: 0;
+}
+
+.skladniki__wyczysc {
+  min-block-size: 44px;
+  padding-inline: 18px;
+  border: 1px solid var(--obramowanie);
+  border-radius: 999px;
+  background: var(--pastylka);
+  color: var(--tekst);
+  font: inherit;
+}
+
+.skladniki__wyczysc:disabled {
+  opacity: 0.45;
+}
+
+.skladniki__lista {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  background: #fffaf2;
+  border: 1px solid var(--obramowanie);
+  border-radius: var(--promien);
+}
+
+.skladniki__grupa {
+  padding: 14px 16px 4px;
+  font-weight: 700;
+  color: var(--tekst-cichy);
+}
+
+.skladnik + .skladnik {
+  border-block-start: 1px solid var(--obramowanie);
+}
+
+.skladnik__etykieta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-block-size: 56px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.skladnik__tekst {
+  flex: 1;
+  line-height: 1.4;
+}
+
+.skladnik__pole {
+  flex: none;
+  appearance: none;
+  inline-size: 30px;
+  block-size: 30px;
+  margin: 0;
+  border: 2px solid var(--tekst-cichy);
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+}
+
+.skladnik__pole:checked {
+  border-color: var(--akcent);
+  background: var(--akcent);
+}
+
+.skladnik__pole:checked::after {
+  content: "✓";
+  color: #fffaf2;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.skladnik__etykieta:has(.skladnik__pole:checked) .skladnik__tekst {
+  color: var(--tekst-cichy);
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+.link-powrotu {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-size: 1.0625rem;
+  text-decoration: none;
+}
+
+.blad {
+  padding-block: 2rem;
+}
+
+.blad__tytul {
+  margin-block-start: 0;
+  font-size: 1.5rem;
+}

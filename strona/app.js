@@ -1,0 +1,174 @@
+import { czytajSpis, czytajPrzepis } from "./przepisy.js";
+import { pokazPrzepis } from "./ekran-przepisu.js";
+
+const WSZYSTKIE = "Wszystkie";
+const KLUCZ_KATEGORII = "przepisy.kategoria";
+
+const kontener = document.getElementById("aplikacja");
+let kolekcja = null;
+let ekranStartowy = null;
+let przewiniecieStartu = 0;
+
+async function pobierzTekst(adres) {
+  const odpowiedz = await fetch(adres);
+  if (!odpowiedz.ok) {
+    throw new Error(`Nie udało się pobrać „${adres}” (kod ${odpowiedz.status}).`);
+  }
+  return odpowiedz.text();
+}
+
+async function wczytajKolekcje() {
+  const spis = czytajSpis(await pobierzTekst("README.md"));
+  const wyniki = await Promise.allSettled(
+    spis.map(async (wpis) => czytajPrzepis(await pobierzTekst(wpis.plik), wpis.plik)),
+  );
+  return spis.map((wpis, numer) => ({
+    wpis,
+    przepis: wyniki[numer].status === "fulfilled" ? wyniki[numer].value : null,
+    blad: wyniki[numer].status === "rejected" ? wyniki[numer].reason : null,
+  }));
+}
+
+function adresPrzepisu(plik) {
+  return `#/przepis/${plik.replace(/\.md$/, "")}`;
+}
+
+function element(nazwa, klasa, tekst) {
+  const nowy = document.createElement(nazwa);
+  if (klasa) nowy.className = klasa;
+  if (tekst) nowy.textContent = tekst;
+  return nowy;
+}
+
+function zbudujKarte({ wpis, przepis }, numer) {
+  const pozycja = element("li", "pozycja");
+  pozycja.dataset.kategoria = wpis.kategoria;
+
+  const karta = element("a", "karta");
+  karta.href = adresPrzepisu(wpis.plik);
+
+  if (przepis?.obraz) {
+    const obraz = element("img", "karta__obraz");
+    obraz.src = przepis.obraz;
+    obraz.alt = "";
+    obraz.decoding = "async";
+    if (numer > 0) obraz.loading = "lazy";
+    karta.append(obraz);
+  } else {
+    karta.classList.add("karta--bez-obrazu");
+  }
+
+  const podpis = element("div", "karta__podpis");
+  podpis.append(element("h2", "karta__tytul", wpis.tytul));
+  if (przepis?.metryczka) {
+    podpis.append(element("p", "karta__metryczka", przepis.metryczka));
+  } else if (!przepis) {
+    podpis.append(element("p", "karta__metryczka", "Nie udało się wczytać przepisu"));
+  }
+  karta.append(podpis);
+
+  pozycja.append(karta);
+  return pozycja;
+}
+
+function wybranaKategoria(kategorie) {
+  const zapisana = sessionStorage.getItem(KLUCZ_KATEGORII);
+  return kategorie.includes(zapisana) ? zapisana : WSZYSTKIE;
+}
+
+function zastosujFiltr(ekran, kategoria) {
+  for (const przycisk of ekran.querySelectorAll(".filtr__pastylka")) {
+    przycisk.setAttribute("aria-pressed", String(przycisk.dataset.kategoria === kategoria));
+  }
+  for (const pozycja of ekran.querySelectorAll(".pozycja")) {
+    pozycja.hidden = kategoria !== WSZYSTKIE && pozycja.dataset.kategoria !== kategoria;
+  }
+}
+
+function zbudujEkranStartowy(pozycje) {
+  const ekran = element("div", "ekran-startowy");
+  const naglowek = element("header", "naglowek");
+  naglowek.append(element("h1", "naglowek__tytul", "Przepisy"));
+
+  const kategorie = [WSZYSTKIE, ...new Set(pozycje.map(({ wpis }) => wpis.kategoria))];
+  const filtr = element("nav", "filtr");
+  filtr.setAttribute("aria-label", "Kategorie");
+  for (const kategoria of kategorie) {
+    const przycisk = element("button", "filtr__pastylka", kategoria);
+    przycisk.type = "button";
+    przycisk.dataset.kategoria = kategoria;
+    przycisk.addEventListener("click", () => {
+      sessionStorage.setItem(KLUCZ_KATEGORII, kategoria);
+      zastosujFiltr(ekran, kategoria);
+    });
+    filtr.append(przycisk);
+  }
+
+  const lista = element("ul", "karty");
+  lista.setAttribute("aria-label", "Przepisy");
+  lista.append(...pozycje.map(zbudujKarte));
+
+  ekran.append(naglowek, filtr, lista);
+  zastosujFiltr(ekran, wybranaKategoria(kategorie));
+  return ekran;
+}
+
+function pokazBlad(tresc) {
+  const blad = element("div", "blad");
+  blad.setAttribute("role", "alert");
+  blad.append(
+    element("h1", "blad__tytul", "Coś poszło nie tak"),
+    element("p", null, tresc),
+    element("p", null, "Sprawdź połączenie z internetem i odśwież stronę."),
+  );
+  const powrot = element("a", "link-powrotu", "← Przepisy");
+  powrot.href = "#/";
+  blad.append(powrot);
+  kontener.replaceChildren(blad);
+}
+
+function pokazStart() {
+  ekranStartowy ??= zbudujEkranStartowy(kolekcja);
+  kontener.replaceChildren(ekranStartowy);
+  document.title = "Przepisy";
+  window.scrollTo(0, przewiniecieStartu);
+}
+
+function pokazEkranPrzepisu(sciezka) {
+  const plik = `${sciezka}.md`;
+  const pozycja = kolekcja.find(({ wpis }) => wpis.plik === plik);
+  if (!pozycja) {
+    pokazBlad("Nie ma takiego przepisu w spisie.");
+    return;
+  }
+  if (!pozycja.przepis) {
+    pokazBlad(pozycja.blad?.message ?? "Nie udało się wczytać przepisu.");
+    return;
+  }
+  pokazPrzepis(kontener, pozycja.przepis, pozycja.wpis);
+  document.title = `${pozycja.wpis.tytul} – Przepisy`;
+  window.scrollTo(0, 0);
+}
+
+function pokazEkran() {
+  const trasa = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+  if (trasa.startsWith("przepis/")) {
+    if (kontener.querySelector(".ekran-startowy")) przewiniecieStartu = window.scrollY;
+    pokazEkranPrzepisu(trasa.slice("przepis/".length));
+  } else {
+    pokazStart();
+  }
+}
+
+async function uruchom() {
+  try {
+    kolekcja = await wczytajKolekcje();
+  } catch (blad) {
+    pokazBlad(`Nie udało się wczytać spisu przepisów. ${blad.message}`);
+    return;
+  }
+  window.addEventListener("hashchange", pokazEkran);
+  pokazEkran();
+}
+
+uruchom();
