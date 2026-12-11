@@ -9,6 +9,10 @@ Moja kolekcja sprawdzonych przepisów. Każdy przepis to osobny plik Markdown, p
 - [Chleb ziołowy do odrywania](wypieki/chleb-ziolowy.md) · [zdrowsza wersja](wypieki/chleb-ziolowy-zdrowsze.md)
 - [Jagodzianki z kruszonką](wypieki/jagodzianki.md) · [zdrowsza wersja](wypieki/jagodzianki-zdrowsze.md)
 
+### Obiady
+
+- [Curry z batatów i kalafiora](obiady/curry-bataty-kalafior.md) · [zdrowsza wersja](obiady/curry-bataty-kalafior-zdrowsze.md)
+
 ## Jak dodać nowy przepis
 
 1. Skopiuj [`SZABLON.md`](SZABLON.md) do folderu odpowiedniej kategorii (np. `wypieki/`, `obiady/`, `zupy/`). Jeśli takiego folderu jeszcze nie ma, utwórz go.

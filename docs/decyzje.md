@@ -49,3 +49,8 @@ Wpis: data, decyzja, powód, odrzucone opcje. Własne założenia agenta oznaczo
 - **Przepis:** na podstawie „Chleba z ziołami” z Cookidoo. Przyjęte zmiany: dłuższe wyrastanie, więcej czosnku, 80 g masła (użytkownik: najwyżej 80 g), 190°C, kroki także bez Thermomixa, opis formowania, wariant w keksówce (prośba użytkownika). Odrzucone: zmiana soli w maśle – użytkownik używa tylko niesolonego.
 - **Zdjęcie:** chleb do odrywania z cynamonem w keksówce (Neil Conway, CC BY 2.0) – ten sam kształt, inny smak. Odrzucone: pieczywo czosnkowo-ziołowe płaskie (inne danie), grzanki czosnkowe na szpikulcu (inne danie, napis na zdjęciu).
 - *Założenie Claude:* zdrowsza wersja ma 60 g masła (jak oryginał), a nie 80 g.
+
+## 2026-12-11 – curry z batatów i kalafiora
+
+- **Przepis:** ze zrzutu ekranu, w nowej kategorii „Obiady” (folder `obiady/`). Przyjęte zmiany: bataty w kostkę 2 cm i krótsze gotowanie, limonka, sól i czas smażenia przypraw, więcej ryżu, garam masala. Odrzucone przez użytkownika: mniej kurkumy, więcej czosnku. Ciecierzyca tylko w zdrowszej wersji (wybór użytkownika).
+- **Zdjęcie:** curry z kalafiorem i ciecierzycą (Jim Reynolds, CC BY 2.0) – najbliższe danie na Commons. Odrzucone: curry z batatów bez kalafiora (dwa zdjęcia, inne warzywa i kolor), miski z batatem i awokado (inne danie).
