@@ -13,6 +13,7 @@ Kolekcja przepisów w Markdown; szablon w `SZABLON.md`, spis w `README.md`.
 ### Pułapki
 
 - Podgląd przepisu: panel nie otwiera plików spoza projektu. Renderuj Pythonem (`markdown`, rozszerzenie `tables`; pandoc brak) do `_prototyp/` (w `.gitignore`) i potem usuń. Panel pokazuje taki plik jako statyczną kopię, więc zdjęcia ze ścieżki względnej się nie wczytają – wstaw je do HTML jako base64.
+- Wikimedia Commons przez `curl`: bez nagłówka `User-Agent` (`-A "…"`) API szybko odpowiada 429 „too many requests”, a skrypt widzi wtedy pusty wynik zamiast błędu. Dawaj `-A` i krótkie przerwy między zapytaniami.
 
 # Jak ze mną pracować
 
