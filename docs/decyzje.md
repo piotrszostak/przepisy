@@ -94,3 +94,9 @@ Wpis: data, decyzja, powód, odrzucone opcje. Własne założenia agenta oznaczo
 - **Wybór: strona czyta pliki `.md` sama w przeglądarce**, bez kroku budowania; po dodaniu przepisu wystarczy wypchnąć. Markdown na HTML: biblioteka marked 18.4.1 (MIT, wydana 2026-12-08), kopia trzymana w projekcie, nie z cudzego serwera. Wybór użytkownika.
 - Odrzucone: własny skrypt w Pythonie budujący stronę (przebudowa po każdej zmianie, dwa języki); generator Eleventy (setki zależności, budowanie przez GitHub Actions).
 - *Założenie Claude:* listę przepisów strona bierze ze spisu w `README.md`.
+
+## 2026-12-11 – narzędzia strony
+
+- **Node z systemu, bez kontenera** (Node 26 w `/usr/bin`, widoczny dla sandboxa bez wyjątków). Cache npm w projekcie, skrypty instalacyjne pakietów wyłączone. Wybór użytkownika po pytaniu, czy system to problem. Odrzucone: kontener Podmana (pobieranie obrazu, wklejanie ustawień, restart – za dużo jak na trzy biblioteki).
+- **Oxfmt 0.82.0 + Oxlint 1.97.0** (wersje przypięte). Odrzucone: Prettier + ESLint, Biome.
+- *Założenie Claude:* zwykły JavaScript (moduły ES) bez TypeScriptu i bez kroku budowania; testy wbudowanym `node --test`, bez biblioteki testowej.

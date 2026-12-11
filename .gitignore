@@ -14,3 +14,7 @@ _prototyp/
 *.p12
 *.pem
 key.properties
+
+# Biblioteki i cache npm
+node_modules/
+.npm-cache/

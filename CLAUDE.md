@@ -8,7 +8,8 @@ Kolekcja przepisów w Markdown; szablon w `SZABLON.md`, spis w `README.md`.
 
 - Ocena, porównanie i dopracowanie przepisu albo pomysłu: skill `/przepis`.
 - Decyzje o kolekcji: `docs/decyzje.md`.
-- Komendy: brak – same pliki Markdown. Formatowanie, sprawdzenia i kontener narzędzi dochodzą z pierwszym kodem (strona z odhaczaniem składników).
+- Strona (GitHub Pages z głównego folderu): `index.html` + `strona/` czyta pliki `.md` w przeglądarce, bez budowania. Kopia biblioteki marked w `strona/lib/` (po aktualizacji marked skopiuj plik z `node_modules/marked/lib/marked.esm.js`; test pilnuje zgodności).
+- Komendy (Node z systemu, bez kontenera; `./zbuduj` zostaje zaślepką): `npm test` (jeden plik: `node --test testy/<plik>`), `npm run format`, `npm run verify` (formatowanie, Oxlint, testy – to samo co bramka). Pobieranie bibliotek: `npm install` (sieć: registry.npmjs.org; skrypty instalacyjne wyłączone w `.npmrc`).
 
 ### Pułapki
 
