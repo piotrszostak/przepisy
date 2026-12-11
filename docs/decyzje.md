@@ -88,3 +88,9 @@ Wpis: data, decyzja, powód, odrzucone opcje. Własne założenia agenta oznaczo
 - Powód: użytkownik nie chce cudzych zdjęć; obrazy z domeny publicznej nie wymagają licencji CC i wyglądają spójnie jak „malowane”.
 - Odrzucone: własne ilustracje rysowane przez Claude (prostsze, ale słabsze wizualnie); brak grafik do czasu własnych zdjęć.
 - Założenie (Claude): obraz pokazuje główny składnik, nie gotowe danie – dla curry czy jagodzianek obrazy samego dania nie istnieją. Pionowe ryciny kadrowane do poziomu.
+
+## 2026-12-11 – sposób budowania strony
+
+- **Wybór: strona czyta pliki `.md` sama w przeglądarce**, bez kroku budowania; po dodaniu przepisu wystarczy wypchnąć. Markdown na HTML: biblioteka marked 18.4.1 (MIT, wydana 2026-12-08), kopia trzymana w projekcie, nie z cudzego serwera. Wybór użytkownika.
+- Odrzucone: własny skrypt w Pythonie budujący stronę (przebudowa po każdej zmianie, dwa języki); generator Eleventy (setki zależności, budowanie przez GitHub Actions).
+- *Założenie Claude:* listę przepisów strona bierze ze spisu w `README.md`.
