@@ -81,3 +81,10 @@ Wpis: data, decyzja, powód, odrzucone opcje. Własne założenia agenta oznaczo
 - **Wybór: „Duże karty”.** Ekran startowy: jedna kolumna dużych zdjęć z nazwą i metryczką na zdjęciu, przycisk „+ do zakupów” na karcie, filtr kategorii (Wszystkie / Wypieki / Obiady) u góry, 🛒 z liczbą przepisów w nagłówku. Lista zakupów: przepisy na liście jako „pastylki” z −/+ porcji, pole „Dopisz”, każdy dział w osobnej białej karcie, duże emoji, ilość mała nad nazwą, kółko do odhaczenia po prawej (duże pola pod kciuk); „Sprawdź w domu” w kremowej karcie; „Nowa lista” na dole. Wybór użytkownika.
 - Odrzucone: „Siatka” (2 kolumny kwadratowych zdjęć, klasyczna lista), „Kompakt” (wiersze z miniaturą i wyszukiwarką, gęsta lista – polecany).
 - *Założenie Claude:* przepis bez zdjęcia dostaje na karcie neutralne tło zamiast zdjęcia.
+
+## 2026-12-11 – obrazy zamiast cudzych zdjęć
+
+- Wybór: rezygnujemy ze zdjęć z Wikimedia na wolnych licencjach; do czasu własnych zdjęć użytkownika przepisy mają stare obrazy i ryciny z domeny publicznej (jagodzianki – Thomé, borówka czarna 1885; chleb ziołowy – Floris van Schooten, martwa natura z chlebem; curry – Renoir, „Kalafior i granaty”). Podpis: autor, tytuł, rok, link „domena publiczna”.
+- Powód: użytkownik nie chce cudzych zdjęć; obrazy z domeny publicznej nie wymagają licencji CC i wyglądają spójnie jak „malowane”.
+- Odrzucone: własne ilustracje rysowane przez Claude (prostsze, ale słabsze wizualnie); brak grafik do czasu własnych zdjęć.
+- Założenie (Claude): obraz pokazuje główny składnik, nie gotowe danie – dla curry czy jagodzianek obrazy samego dania nie istnieją. Pionowe ryciny kadrowane do poziomu.

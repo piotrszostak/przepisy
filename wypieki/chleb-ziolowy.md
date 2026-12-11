@@ -1,7 +1,7 @@
 # Chleb ziołowy do odrywania
 
 ![Chleb ziołowy do odrywania](../zdjecia/chleb-ziolowy.jpg)
-*Zdjęcie: [Neil Conway](https://commons.wikimedia.org/wiki/File:Cinnamon_Pull-Apart_Bread_(5795920810).jpg), licencja [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/deed.pl). Na zdjęciu wersja z cynamonem, uformowana tak samo jak w keksówce.*
+*Obraz: Floris van Schooten, „Martwa natura z chlebem, serem i plackiem” (I poł. XVII w.), [domena publiczna](https://commons.wikimedia.org/wiki/File:Floris_van_Schooten_-_A_Still-life_with_Bread,_Cheese_and_a_cut_Pie.jpg).*
 
 Drożdżowy chleb z warstwami masła z cebulą, czosnkiem, natką i bazylią. Piecze się go w tortownicy albo w keksówce, a przy stole odrywa się po kawałku.
 

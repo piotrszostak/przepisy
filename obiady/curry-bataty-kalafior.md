@@ -1,7 +1,7 @@
 # Curry z batatów i kalafiora
 
 ![Curry z batatów i kalafiora](../zdjecia/curry-bataty-kalafior.jpg)
-*Zdjęcie: [Jim Reynolds](https://commons.wikimedia.org/wiki/File:Curried_cauliflower_and_chickpea_stew.jpg), licencja [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/deed.pl). Na zdjęciu podobne curry z kalafiorem i ciecierzycą.*
+*Obraz: Pierre-Auguste Renoir, „Kalafior i granaty” (ok. 1890), [domena publiczna](https://commons.wikimedia.org/wiki/File:Renoir_Cauliflower_and_pomegranates.jpg).*
 
 Pikantne, kremowe curry z batatami, kalafiorem, pomidorami i mlekiem kokosowym, podawane z ryżem, prażonymi orzechami nerkowca i kolendrą. Jeden garnek, bez mięsa.
 

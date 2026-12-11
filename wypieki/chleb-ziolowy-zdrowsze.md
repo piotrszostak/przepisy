@@ -1,7 +1,7 @@
 # Chleb ziołowy – zdrowsza wersja
 
 ![Chleb ziołowy – zdrowsza wersja](../zdjecia/chleb-ziolowy.jpg)
-*Zdjęcie: [Neil Conway](https://commons.wikimedia.org/wiki/File:Cinnamon_Pull-Apart_Bread_(5795920810).jpg), licencja [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/deed.pl). Na zdjęciu wersja z cynamonem, uformowana tak samo jak w keksówce.*
+*Obraz: Floris van Schooten, „Martwa natura z chlebem, serem i plackiem” (I poł. XVII w.), [domena publiczna](https://commons.wikimedia.org/wiki/File:Floris_van_Schooten_-_A_Still-life_with_Bread,_Cheese_and_a_cut_Pie.jpg).*
 
 Ten sam chleb do odrywania, ale z połową mąki razowej, mniejszą ilością soli i tłuszczu. Ma więcej błonnika, ciemniejszy miąższ i lekko orzechowy smak, jest trochę bardziej zwarty.
 
