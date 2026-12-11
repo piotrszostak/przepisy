@@ -60,3 +60,18 @@ Wpis: data, decyzja, powód, odrzucone opcje. Własne założenia agenta oznaczo
 - **Listy zakupów:** od razu jako część prywatnej strony z odhaczaniem – wybór przepisów (z liczbą porcji), lista składa się sama, odhaczanie na telefonie w sklepie. Wybór użytkownika. Odrzucone: skill `/zakupy` teraz i strona potem; tylko skill (bez odhaczania na telefonie).
 - **Ikonki przy składnikach:** życzenie użytkownika do strony, jak w Cookidoo. Sposób (emoji czy ikonki na wolnej licencji) do ustalenia w `/wypytaj`. Ikon z Cookidoo nie kopiujemy.
 - *Założenie Claude:* lista zakupów wymaga stałego zapisu składników (ilość, jednostka, nazwa); ewentualna zmiana formatu plików przepisów – kartą decyzji.
+
+## 2026-12-11 – prywatna strona z przepisami (`/wypytaj`)
+
+- **Hosting:** GitHub Pages z publicznego repozytorium (repo przełącza użytkownik). Odhaczenia i listy zostają w przeglądarce telefonu, więc nic prywatnego nie trafia do sieci. Odrzucone: hosting z hasłem (Cloudflare Pages), płatny plan GitHuba, tylko domowe Wi-Fi.
+- **Bez trybu offline:** zwykła strona, nie aplikacja na ekranie głównym. Odrzucone: działanie bez internetu (więcej pracy).
+- **Stan tylko na telefonie:** wybór przepisów, porcje i odhaczenia pamięta przeglądarka telefonu. Odrzucone: przekazanie listy linkiem/QR, pełna synchronizacja (baza w chmurze).
+- **Format plików bez zmian:** strona odczytuje ilość, jednostkę i nazwę z obecnych linii składników; nierozpoznane linie idą na listę bez sumowania, a sprawdzenie ostrzega o nich. Odrzucone: ścisły zapis w plikach, ukryty blok danych.
+- **Słownik składników:** jeden plik w projekcie – składnik → dział sklepu, emoji, „zwykle w domu”. Uzupełnia go `/przepis` przy nowym przepisie; nieznane składniki trafiają do „Inne”. Odrzucone: dział w pliku przepisu, bez działów.
+- **Ikonki:** emoji (dla braków ogólny znak, np. 🥄). Odrzucone: ikonki na wolnej licencji, bez ikonek.
+- **Ekran startowy:** kafelki ze zdjęciami przepisów, lista zakupów pod ikonką 🛒 z liczbą przepisów. Odrzucone: lista wg kategorii z zakładkami Przepisy/Zakupy (polecana).
+- **Zdrowsza wersja:** jedna pozycja, w przepisie przełącznik „Zwykła / Zdrowsza”. Odrzucone: dwie osobne pozycje.
+- **Przepis na telefonie:** odhaczanie składników, przycisk „Wyczyść” i samo czyszczenie po 12 h; porcje −/+ przeliczają tylko składniki (kroki z dopiskiem, że ilości są dla pełnego przepisu); przełącznik „Nie wygaszaj” ekranu, wyłączany po wyjściu z przepisu. Odrzucone: przeliczanie liczb w krokach, czyszczenie tylko przyciskiem albo przy każdym otwarciu, ekran zawsze włączony.
+- **Lista zakupów:** przepisy z wersją i porcjami; działy sklepu; sumowanie tych samych jednostek (g z kg, ml z l), inne obok („olej: 50 ml + 1 łyżka”); sekcja „Sprawdź w domu” na dole; pole „Dopisz” (do „Inne”); odhaczone spadają na dół działu, kliknięcie cofa; jedna lista naraz, „Nowa lista” z kilkusekundowym cofnięciem. Odrzucone: przeliczanie na gramy, przyprawy razem z resztą albo pominięte, odhaczone na miejscu, historia list.
+- *Założenie Claude:* przepis dodany do listy drugi raz zwiększa porcje zamiast dublować pozycję; porcje i wersję można zmienić na liście zakupów.
+- *Założenie Claude:* sposób budowania strony z plików `.md` (skrypt, biblioteki, kontener) rozstrzyga plan – nowa biblioteka kartą.
