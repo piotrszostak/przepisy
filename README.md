@@ -6,6 +6,7 @@ Moja kolekcja sprawdzonych przepisów. Każdy przepis to osobny plik Markdown, p
 
 ### Wypieki
 
+- [Chleb ziołowy do odrywania](wypieki/chleb-ziolowy.md) · [zdrowsza wersja](wypieki/chleb-ziolowy-zdrowsze.md)
 - [Jagodzianki z kruszonką](wypieki/jagodzianki.md) · [zdrowsza wersja](wypieki/jagodzianki-zdrowsze.md)
 
 ## Jak dodać nowy przepis

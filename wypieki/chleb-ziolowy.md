@@ -1,0 +1,80 @@
+# Chleb ziołowy do odrywania
+
+![Chleb ziołowy do odrywania](../zdjecia/chleb-ziolowy.jpg)
+*Zdjęcie: [Neil Conway](https://commons.wikimedia.org/wiki/File:Cinnamon_Pull-Apart_Bread_(5795920810).jpg), licencja [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/deed.pl). Na zdjęciu wersja z cynamonem, uformowana tak samo jak w keksówce.*
+
+Drożdżowy chleb z warstwami masła z cebulą, czosnkiem, natką i bazylią. Piecze się go w tortownicy albo w keksówce, a przy stole odrywa się po kawałku.
+
+**20 kawałków · trudność łatwa · ok. 2 h (w tym 30–40 min wyrastania i 15 min studzenia) · 170 kcal/kawałek**
+
+Zdrowsza wersja (150 kcal/kawałek): [Chleb ziołowy – zdrowsza wersja](chleb-ziolowy-zdrowsze.md).
+
+## Plan
+
+| Od startu | Co robisz |
+|---|---|
+| 0:00 | Masło ziołowe (ok. 10 min) |
+| 0:10 | Ciasto (ok. 15 min) |
+| 0:25 | Wałkowanie i formowanie (ok. 15 min) |
+| 0:40 | Wyrastanie 30–40 min · nagrzej piekarnik do 190°C |
+| 1:15 | Pieczenie 30–35 min (w keksówce 35–40 min) |
+| 1:50 | Studzenie ok. 15 min |
+| **ok. 2:05** | **Gotowe** |
+
+## Składniki
+
+- [ ] 600 g mąki pszennej typ 450–550 + trochę do podsypania blatu
+- [ ] 300 g letniej wody (ok. 37°C)
+- [ ] 40 g świeżych drożdży
+- [ ] ½ łyżeczki cukru
+- [ ] 2–2,5 łyżeczki soli *(1½–2 do ciasta + ½–1 do masła)*
+- [ ] 50 g oleju rzepakowego
+- [ ] 80 g miękkiego masła + trochę do natłuszczenia formy
+- [ ] 60–80 g cebuli
+- [ ] 2–3 ząbki czosnku
+- [ ] 10 g świeżej natki pietruszki (same listki)
+- [ ] 10 g świeżej bazylii (same listki)
+
+## Przygotowanie
+
+1. **Masło ziołowe.** Bardzo drobno posiekaj cebulę, 2–3 ząbki czosnku, natkę i bazylię (w Thermomixie: 8 s/obr. 5, zgarnij ze ścianek). Utrzyj z 80 g miękkiego masła i ½–1 łyżeczki soli na gładką, zieloną pastę (w Thermomixie: 15 s/obr. 6). Przełóż do miseczki.
+2. **Ciasto.** W dużej misce połącz 600 g mąki, 300 g letniej wody, pokruszone drożdże, cukier, 1½–2 łyżeczki soli i 50 g oleju. Wyrabiaj ręką lub mikserem z hakiem przez 8–10 minut (w Thermomixie: tryb ciasta, 2 min). Ciasto jest gotowe, gdy jest gładkie, elastyczne i nie klei się do rąk.
+3. **Forma.** Natłuść masłem tortownicę o średnicy 26 cm albo keksówkę ok. 30 × 11 cm (wariant poniżej).
+4. **Wałkowanie.** Na oprószonym mąką blacie rozwałkuj ciasto na prostokąt 30 × 40 cm. Rozsmaruj na nim równo całe masło ziołowe.
+5. **Formowanie.** Potnij ciasto wzdłuż dłuższego boku na 6 pasków o szerokości 5 cm. Ułóż paski jeden na drugim, masłem do góry, a stos przetnij w poprzek na 8 kawałków po ok. 5 cm. Kawałki postaw w tortownicy bokiem (warstwami pionowo), w okręgach od brzegu do środka, luźno, bo urosną.
+6. **Wyrastanie.** Przykryj formę ściereczką i zostaw w ciepłym miejscu na 30–40 minut, aż ciasto wyraźnie urośnie i wypełni luki. W tym czasie nagrzej piekarnik do 190°C (góra–dół).
+7. **Pieczenie.** Postaw formę na blasze, bo z tortownicy może wyciekać tłuszcz. Piecz 30–35 minut. Jeśli wierzch ciemnieje za szybko, przykryj go folią aluminiową. Chleb jest gotowy, gdy wierzch jest złoty, a wyjęty z formy stuka głucho od spodu. Studź ok. 15 minut, potem podawaj.
+
+### Wariant w keksówce
+
+W kroku 5 kawałki ustaw w keksówce w dwóch rzędach obok siebie, warstwami w poprzek formy, jak kartki w książce. W kroku 7 piecz dłużej, 35–40 minut, i po ok. 20 minutach przykryj wierzch folią, bo chleb jest wyższy niż w tortownicy. Gdy masz tylko mniejsze keksówki (ok. 25 cm), podziel kawałki na dwie formy i piecz 30–35 minut.
+
+## Wartości odżywcze
+
+| | Na 100 g | Na kawałek |
+|---|---|---|
+| Energia | 320 kcal | 170 kcal |
+| Białko | 6 g | 3 g |
+| Tłuszcz | 12 g | 7 g |
+| Węglowodany | 43 g | 23 g |
+| w tym cukry | 1 g | 1 g |
+| Błonnik | 2 g | 1 g |
+
+*Wartości to szacunek. Jeden kawałek waży ok. 54 g.*
+
+## Wskazówki
+
+- **Czosnek:** 2 ząbki to łagodny smak, 3 – wyraźny.
+- **Bez tortownicy i keksówki:** kawałki można ustawić ciasno na blasze wyłożonej papierem do pieczenia; piecz wtedy krócej, ok. 25 minut.
+- **Masło ze śmietany:** zamiast masła możesz ubić śmietanę 30–36% z ziołami, aż oddzieli się maślanka. Maślanką zastąp część wody w cieście.
+- **Odrywanie:** chleb najlepiej rwać palcami po warstwach; nożem też się da.
+- **Przechowywanie:** najlepszy w dniu pieczenia. Na drugi dzień podgrzej go 5–8 minut w 180°C.
+
+## Moje notatki
+
+<!-- Data i wnioski z kolejnych prób, np.: -->
+<!-- - 2026-12-12: pierwsza próba w keksówce. -->
+
+---
+
+Na podstawie przepisu „Chleb z ziołami” z Cookidoo (Thermomix). Zmiany: wyrastanie 30–40 minut zamiast 10; 2–3 ząbki czosnku zamiast jednego; 80 g masła zamiast 60 g; pieczenie w 190°C przez 30–35 minut zamiast 200°C przez 25–30; kroki także bez Thermomixa; dokładny opis formowania; wariant w keksówce; oznaki gotowości.

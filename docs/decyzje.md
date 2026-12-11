@@ -43,3 +43,9 @@ Wpis: data, decyzja, powód, odrzucone opcje. Własne założenia agenta oznaczo
 - **Gdzie ogólne zasady i skille:** zapis w projekcie, a do tego gotowy fragment do wklejenia w `~/.claude/`. Odrzucone: tylko projekt z podpowiedzią o starterze; tylko `~/.claude/`.
 - **Ustawienia skilli z trybu „proponuj”:** użytkownik chciał, żeby agent wpisał je sam – Claude Code to blokuje (izolacja), więc fragment wkleja użytkownik. Propozycja do startera: `./zaloz-projekt` sam wpisuje `skillOverrides` według formularza; odrzucone: prawo zapisu ustawień dla agenta (mógłby zdjąć izolację).
 - *Założenie Claude:* kontener narzędzi, formatowanie i sprawdzenia w bramce dopiero przy pierwszym kodzie (strona z odhaczaniem); do tego czasu bramka pilnuje tylko sekretów.
+
+## 2026-12-11 – chleb ziołowy do odrywania
+
+- **Przepis:** na podstawie „Chleba z ziołami” z Cookidoo. Przyjęte zmiany: dłuższe wyrastanie, więcej czosnku, 80 g masła (użytkownik: najwyżej 80 g), 190°C, kroki także bez Thermomixa, opis formowania, wariant w keksówce (prośba użytkownika). Odrzucone: zmiana soli w maśle – użytkownik używa tylko niesolonego.
+- **Zdjęcie:** chleb do odrywania z cynamonem w keksówce (Neil Conway, CC BY 2.0) – ten sam kształt, inny smak. Odrzucone: pieczywo czosnkowo-ziołowe płaskie (inne danie), grzanki czosnkowe na szpikulcu (inne danie, napis na zdjęciu).
+- *Założenie Claude:* zdrowsza wersja ma 60 g masła (jak oryginał), a nie 80 g.
