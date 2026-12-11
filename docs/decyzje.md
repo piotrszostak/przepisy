@@ -54,3 +54,9 @@ Wpis: data, decyzja, powód, odrzucone opcje. Własne założenia agenta oznaczo
 
 - **Przepis:** ze zrzutu ekranu, w nowej kategorii „Obiady” (folder `obiady/`). Przyjęte zmiany: bataty w kostkę 2 cm i krótsze gotowanie, limonka, sól i czas smażenia przypraw, więcej ryżu, garam masala. Odrzucone przez użytkownika: mniej kurkumy, więcej czosnku. Ciecierzyca tylko w zdrowszej wersji (wybór użytkownika).
 - **Zdjęcie:** curry z kalafiorem i ciecierzycą (Jim Reynolds, CC BY 2.0) – najbliższe danie na Commons. Odrzucone: curry z batatów bez kalafiora (dwa zdjęcia, inne warzywa i kolor), miski z batatem i awokado (inne danie).
+
+## 2026-12-11 – listy zakupów i ikonki składników
+
+- **Listy zakupów:** od razu jako część prywatnej strony z odhaczaniem – wybór przepisów (z liczbą porcji), lista składa się sama, odhaczanie na telefonie w sklepie. Wybór użytkownika. Odrzucone: skill `/zakupy` teraz i strona potem; tylko skill (bez odhaczania na telefonie).
+- **Ikonki przy składnikach:** życzenie użytkownika do strony, jak w Cookidoo. Sposób (emoji czy ikonki na wolnej licencji) do ustalenia w `/wypytaj`. Ikon z Cookidoo nie kopiujemy.
+- *Założenie Claude:* lista zakupów wymaga stałego zapisu składników (ilość, jednostka, nazwa); ewentualna zmiana formatu plików przepisów – kartą decyzji.
