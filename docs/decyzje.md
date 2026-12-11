@@ -75,3 +75,9 @@ Wpis: data, decyzja, powód, odrzucone opcje. Własne założenia agenta oznaczo
 - **Lista zakupów:** przepisy z wersją i porcjami; działy sklepu; sumowanie tych samych jednostek (g z kg, ml z l), inne obok („olej: 50 ml + 1 łyżka”); sekcja „Sprawdź w domu” na dole; pole „Dopisz” (do „Inne”); odhaczone spadają na dół działu, kliknięcie cofa; jedna lista naraz, „Nowa lista” z kilkusekundowym cofnięciem. Odrzucone: przeliczanie na gramy, przyprawy razem z resztą albo pominięte, odhaczone na miejscu, historia list.
 - *Założenie Claude:* przepis dodany do listy drugi raz zwiększa porcje zamiast dublować pozycję; porcje i wersję można zmienić na liście zakupów.
 - *Założenie Claude:* sposób budowania strony z plików `.md` (skrypt, biblioteki, kontener) rozstrzyga plan – nowa biblioteka kartą.
+
+## 2026-12-11 – wygląd ekranu startowego i listy zakupów (`/prototyp`)
+
+- **Wybór: „Duże karty”.** Ekran startowy: jedna kolumna dużych zdjęć z nazwą i metryczką na zdjęciu, przycisk „+ do zakupów” na karcie, filtr kategorii (Wszystkie / Wypieki / Obiady) u góry, 🛒 z liczbą przepisów w nagłówku. Lista zakupów: przepisy na liście jako „pastylki” z −/+ porcji, pole „Dopisz”, każdy dział w osobnej białej karcie, duże emoji, ilość mała nad nazwą, kółko do odhaczenia po prawej (duże pola pod kciuk); „Sprawdź w domu” w kremowej karcie; „Nowa lista” na dole. Wybór użytkownika.
+- Odrzucone: „Siatka” (2 kolumny kwadratowych zdjęć, klasyczna lista), „Kompakt” (wiersze z miniaturą i wyszukiwarką, gęsta lista – polecany).
+- *Założenie Claude:* przepis bez zdjęcia dostaje na karcie neutralne tło zamiast zdjęcia.
