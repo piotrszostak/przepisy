@@ -210,6 +210,32 @@ a {
   color: var(--tekst-cichy);
 }
 
+.wersje {
+  display: flex;
+  inline-size: fit-content;
+  margin-block-start: var(--odstep);
+  padding: 4px;
+  border: 1px solid var(--obramowanie);
+  border-radius: 999px;
+  background: var(--pastylka);
+}
+
+.wersje__pastylka {
+  display: flex;
+  align-items: center;
+  min-block-size: 40px;
+  padding-inline: 20px;
+  border-radius: 999px;
+  color: var(--tekst);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wersje__pastylka[aria-current="page"] {
+  background: var(--tekst);
+  color: var(--tlo);
+}
+
 .przepis h2 {
   margin-block: 2rem 0.75rem;
   font-size: 1.375rem;

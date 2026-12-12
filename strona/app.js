@@ -135,20 +135,51 @@ function pokazStart() {
   window.scrollTo(0, przewiniecieStartu);
 }
 
-function pokazEkranPrzepisu(sciezka) {
+async function wczytajZdrowsza(pozycja) {
+  pozycja.zdrowsza ??= pobierzTekst(pozycja.wpis.plikZdrowszy).then((md) =>
+    czytajPrzepis(md, pozycja.wpis.plikZdrowszy),
+  );
+  try {
+    return { przepis: await pozycja.zdrowsza, blad: null };
+  } catch (blad) {
+    pozycja.zdrowsza = null;
+    return { przepis: null, blad };
+  }
+}
+
+function wersjePrzepisu(wpis, plik) {
+  if (!wpis.plikZdrowszy) return [];
+  return [
+    { etykieta: "Zwykła", adres: adresPrzepisu(wpis.plik), wybrana: plik === wpis.plik },
+    {
+      etykieta: "Zdrowsza",
+      adres: adresPrzepisu(wpis.plikZdrowszy),
+      wybrana: plik === wpis.plikZdrowszy,
+    },
+  ];
+}
+
+async function pokazEkranPrzepisu(sciezka) {
   const plik = `${sciezka}.md`;
-  const pozycja = kolekcja.find(({ wpis }) => wpis.plik === plik);
+  const pozycja = kolekcja.find(({ wpis }) => wpis.plik === plik || wpis.plikZdrowszy === plik);
   if (!pozycja) {
     pokazBlad("Nie ma takiego przepisu w spisie.");
     return;
   }
-  if (!pozycja.przepis) {
-    pokazBlad(pozycja.blad?.message ?? "Nie udało się wczytać przepisu.");
+  const { przepis, blad } = plik === pozycja.wpis.plik ? pozycja : await wczytajZdrowsza(pozycja);
+  if (location.hash !== adresPrzepisu(plik)) return;
+  if (!przepis) {
+    pokazBlad(blad?.message ?? "Nie udało się wczytać przepisu.");
     return;
   }
-  pokazPrzepis(kontener, pozycja.przepis, pozycja.wpis);
+  const przewiniecie = kontener.querySelector(".przepis") ? window.scrollY : 0;
+  pokazPrzepis(kontener, przepis, {
+    plik,
+    tytul: pozycja.wpis.tytul,
+    wersje: wersjePrzepisu(pozycja.wpis, plik),
+  });
   document.title = `${pozycja.wpis.tytul} – Przepisy`;
-  window.scrollTo(0, 0);
+  window.scrollTo(0, przewiniecie);
 }
 
 function pokazEkran() {

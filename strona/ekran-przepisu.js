@@ -92,7 +92,23 @@ function zbudujSekcje({ tytul, md }) {
   return sekcja;
 }
 
-export function pokazPrzepis(kontener, przepis, wpisSpisu) {
+function zbudujWersje(wersje) {
+  const nawigacja = element("nav", "wersje");
+  nawigacja.setAttribute("aria-label", "Wersja przepisu");
+  for (const wersja of wersje) {
+    const link = element("a", "wersje__pastylka", wersja.etykieta);
+    link.href = wersja.adres;
+    if (wersja.wybrana) link.setAttribute("aria-current", "page");
+    link.addEventListener("click", (zdarzenie) => {
+      zdarzenie.preventDefault();
+      if (!wersja.wybrana) location.replace(wersja.adres);
+    });
+    nawigacja.append(link);
+  }
+  return nawigacja;
+}
+
+export function pokazPrzepis(kontener, przepis, ekran) {
   const naglowek = element("header", "naglowek-przepisu");
   const powrot = element("a", "link-powrotu", "← Przepisy");
   powrot.href = "#/";
@@ -101,18 +117,18 @@ export function pokazPrzepis(kontener, przepis, wpisSpisu) {
   const artykul = element("article", "przepis");
   const obraz = zbudujObraz(przepis);
   if (obraz) artykul.append(obraz);
-  artykul.append(element("h1", "przepis__tytul", przepis.tytul || wpisSpisu.tytul));
+  artykul.append(element("h1", "przepis__tytul", przepis.tytul || ekran.tytul));
   if (przepis.metryczka) artykul.append(element("p", "przepis__metryczka", przepis.metryczka));
+  if (ekran.wersje.length) artykul.append(zbudujWersje(ekran.wersje));
   if (przepis.opisMd) artykul.append(zMarkdownu("div", "przepis__opis", przepis.opisMd));
 
   for (const sekcja of przepis.sekcje) {
     if (sekcja.tytul === "Składniki") {
-      artykul.append(zbudujSkladniki(przepis, wpisSpisu.plik));
+      artykul.append(zbudujSkladniki(przepis, ekran.plik));
     } else if (maWidocznaTresc(sekcja.md)) {
       artykul.append(zbudujSekcje(sekcja));
     }
   }
 
   kontener.replaceChildren(naglowek, artykul);
-  window.scrollTo(0, 0);
 }
