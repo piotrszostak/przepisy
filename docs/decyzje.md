@@ -133,3 +133,14 @@ Wpis: data, decyzja, powód, odrzucone opcje. Własne założenia agenta oznaczo
 - `CLAUDE.md`, „Moje zasady i skille”: zamiast gotowego fragmentu do wklejenia w `~/.claude/` agent zapisuje propozycję do startera w `.claude/do-startera/<nazwa>.md` (`cel: ogólne` albo `wzór`); przejmuje ją edytor startera. *Założenie Claude:* linia zmieniona po obu stronach – wzięta wersja ze startera, bo jego propozycja `cel: ogólne` zastępuje dawny fragment dla `~/.claude/`; reszta linii jak w projekcie.
 - `.gitignore`: `.izolacja-wynik.md` (raport `/sprawdz-izolacje` poza gitem); wpisy npm projektu zostają.
 - Pominięte: nic. Ustawienia (`.claude/settings.json`) bez zmian w tej aktualizacji.
+
+## 2026-12-12 – porcje −/+ i przełącznik „Zwykła / Zdrowsza”
+
+- **Linie z „+”** („120 ml mleka + 1 łyżka”) na razie bez przeliczania. Wybór użytkownika. Odrzucone: rozkładanie na części.
+- **Sztuki zaokrąglane do całych** („1,5 jajka” → „2 jajka”). Wybór użytkownika. Odrzucone: ułamki.
+- **Dopiski w nawiasach przeliczane** razem z ilością („250 g do ciasta + 30 g do kruszonki”); temperatury i procenty bez zmian. Wybór użytkownika. Odrzucone: ukrywanie dopisków, zostawianie bez zmian.
+- **Odmiana nazw ze słownika** („1 jajko”, „2 średnie cebule”). Wybór użytkownika. Odrzucone: zapis „× 2”, brak odmiany. Test pilnuje, żeby każdy składnik liczony w sztukach miał wpis w słowniku.
+- *Założenie Claude:* ułamek z przepisu bez jednostki („½ limonki”) zaokrąglany do ½, a nie do całych, żeby mniejsza porcja nie dawała całej limonki.
+- *Założenie Claude:* zaokrąglanie według jednostki: g, ml, cm do całych; łyżki i łyżeczki do ¼; puszki, opakowania, szklanki, kostki, pęczki, garście do ½; kg i l do 0,1. Gramy nie zamieniają się na kilogramy („1000 g”).
+- *Założenie Claude:* wersja przepisu jest w adresie strony, przełączenie nie dodaje kroku „wstecz”, odhaczenia każda wersja ma osobno. Wybrana liczba porcji jest wspólna dla obu wersji i znika po odświeżeniu strony.
+- *Założenie Claude:* od 1 do 99 porcji, krok co 1; nad „Przygotowaniem” dopisek „Ilości w krokach są na 16 sztuk.”, gdy porcje różnią się od przepisu.
