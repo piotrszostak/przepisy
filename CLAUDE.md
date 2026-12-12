@@ -18,6 +18,7 @@ Kolekcja przepisów w Markdown; szablon w `SZABLON.md`, spis w `README.md`.
 - Podmiana obrazu pod tą samą nazwą: podgląd pokazuje stary z pamięci przeglądarki. Przed oglądaniem pobierz plik ponownie (`fetch(…, {cache: "reload"})` w podglądzie), potem przeładuj.
 - Oxfmt bez podanych ścieżek formatuje też pliki `.md` przepisów. Formatuj tylko przez `npm run format` (ścieżki są w `package.json`).
 - Wikimedia Commons przez `curl`: bez nagłówka `User-Agent` (`-A "…"`) API szybko odpowiada 429 „too many requests”, a skrypt widzi wtedy pusty wynik zamiast błędu. Dawaj `-A` i krótkie przerwy między zapytaniami.
+- Bramka przed commitem sprawdza cały folder: zmienione albo nowe pliki strony i testów spoza commita go blokują („te zmiany nie są w commicie”). Przy pracy równoległej (podagenci) commituj dopiero, gdy wszystkie części są gotowe, albo razem.
 
 # Jak ze mną pracować
 
