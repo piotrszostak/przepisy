@@ -216,7 +216,7 @@ const ZAOKRAGLENIE = {
   ząbek: 1,
   plaster: 1,
   gałązka: 1,
-  puszka: 0.5,
+  puszka: 1,
   opakowanie: 0.5,
   szklanka: 0.5,
   kostka: 0.5,
@@ -224,6 +224,8 @@ const ZAOKRAGLENIE = {
   garść: 0.5,
 };
 const ZAOKRAGLENIE_BEZ_JEDNOSTKI = 1;
+// Kupuje się całe puszki, więc dopisek w nawiasie („(400 g)”) liczy się od zaokrąglonej liczby puszek.
+const JEDNOSTKI_CALE = new Set(["puszka"]);
 const JEDNOSTKI_DZIESIETNE = new Set(["kg", "l"]);
 
 const ILOSC_Z_JEDNOSTKA = String.raw`(${LICZBA})(?:(\s*[–-]\s*)(${LICZBA}))?(?!\d|[.,]\d|[¼½¾⅓⅔]|\s*[°%])(?:(\s+)(\p{L}+))?`;
@@ -368,11 +370,14 @@ export function przeliczSkladnik(tekstLinii, mnoznik) {
   const [poczatek, ok = ""] = dopasowanie;
   const ilosc = przeliczIlosc(mnoznik, null, [poczatek, ...dopasowanie.slice(2)]);
   const nazwa = skladnik.tekst.slice(poczatek.length);
+  const mnoznikDopiskow = JEDNOSTKI_CALE.has(ilosc.jednostka)
+    ? ilosc.liczba / naLiczbe(dopasowanie[2])
+    : mnoznik;
   const reszta = (
     ilosc.odmienionaNazwa ? odmienNazwe(nazwa, ilosc.liczba, ilosc.jestZakres) : nazwa
   ).replace(
     DOPISEK_W_NAWIASIE,
-    (_, dopisek) => `(${przeliczDopisek(dopisek, mnoznik, ilosc.jednostka)})`,
+    (_, dopisek) => `(${przeliczDopisek(dopisek, mnoznikDopiskow, ilosc.jednostka)})`,
   );
   return ok + ilosc.tekst + reszta;
 }

@@ -90,6 +90,12 @@ test("opisIlosci: zaokrąglenie, odmiana i zamiana na kg i l", () => {
   assert.equal(opisIlosci(2.4, null), "3");
 });
 
+test("opisIlosci: puszki zawsze całe, do najbliższej", () => {
+  assert.equal(opisIlosci(1.25, "puszka"), "1 puszka");
+  assert.equal(opisIlosci(1.5, "puszka"), "2 puszki");
+  assert.equal(opisIlosci(0.25, "puszka"), "1 puszka");
+});
+
 test("lista: przepis z ekranu przepisu – drugi raz zastępuje porcje i wersję, miejsce zostaje", () => {
   let lista = ustawPrzepis(pustaLista(), "ciasto.md", 4);
   assert.deepEqual(lista.przepisy, [{ plik: "ciasto.md", porcje: 4, zdrowsza: false }]);

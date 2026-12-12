@@ -164,13 +164,21 @@ test("przeliczSkladnik: „ok.” zostaje, dopisek w gramach", () => {
   assert.equal(przeliczSkladnik("1 łyżeczka soli (ok. 6 g)", 2), "2 łyżeczki soli (ok. 12 g)");
 });
 
-test("przeliczSkladnik: puszka do połówek", () => {
+test("przeliczSkladnik: puszka zawsze cała, gramy w nawiasie za liczbą puszek", () => {
   sprawdzMnozniki("1 puszka krojonych pomidorów (400 g)", [
-    "½ puszki krojonych pomidorów (200 g)",
+    "1 puszka krojonych pomidorów (400 g)",
     "2 puszki krojonych pomidorów (800 g)",
-    "1 puszka krojonych pomidorów (375 g)",
-    "½ puszki krojonych pomidorów (100 g)",
+    "1 puszka krojonych pomidorów (400 g)",
+    "1 puszka krojonych pomidorów (400 g)",
   ]);
+  const pomidory = "1 puszka krojonych pomidorów (400 g)";
+  assert.equal(przeliczSkladnik(pomidory, 5 / 4), "1 puszka krojonych pomidorów (400 g)");
+  assert.equal(przeliczSkladnik(pomidory, 7 / 4), "2 puszki krojonych pomidorów (800 g)");
+  assert.equal(przeliczSkladnik(pomidory, 9 / 4), "2 puszki krojonych pomidorów (800 g)");
+  assert.equal(
+    przeliczSkladnik("1 puszka ciecierzycy (ok. 240 g po odsączeniu)", 7 / 4),
+    "2 puszki ciecierzycy (ok. 480 g po odsączeniu)",
+  );
 });
 
 test("przeliczSkladnik: zakresy łyżeczek w linii i dopisku bez jednostki", () => {

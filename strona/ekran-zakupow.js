@@ -177,7 +177,7 @@ export function pokazListeZakupow(kontener, { przepisy, slownik, dopasuj, doladu
         element(
           "p",
           "zakupy__pusto",
-          "Lista jest pusta. Dodaj przepis przyciskiem „+ do zakupów” na ekranie przepisu.",
+          `${lista.dopisane.length ? "" : "Lista jest pusta. "}Dodaj przepis przyciskiem „+ do zakupów” na ekranie przepisu.`,
         ),
       );
     }
