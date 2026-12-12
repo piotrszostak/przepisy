@@ -1,7 +1,7 @@
 # Chleb ziołowy – zdrowsza wersja
 
 ![Chleb ziołowy – zdrowsza wersja](../zdjecia/chleb-ziolowy.jpg)
-*Obraz: Floris van Schooten, „Martwa natura z chlebem, serem i plackiem” (I poł. XVII w.), [domena publiczna](https://commons.wikimedia.org/wiki/File:Floris_van_Schooten_-_A_Still-life_with_Bread,_Cheese_and_a_cut_Pie.jpg).*
+*Obraz: Floris van Schooten, „Martwa natura z chlebem, serem i plackiem” (I poł. XVII w.).*
 
 Ten sam chleb do odrywania, ale z połową mąki razowej, mniejszą ilością soli i tłuszczu. Ma więcej błonnika, ciemniejszy miąższ i lekko orzechowy smak, jest trochę bardziej zwarty.
 

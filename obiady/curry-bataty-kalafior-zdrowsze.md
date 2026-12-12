@@ -1,7 +1,7 @@
 # Curry z batatów i kalafiora – zdrowsza wersja
 
 ![Curry z batatów i kalafiora – zdrowsza wersja](../zdjecia/curry-bataty-kalafior.jpg)
-*Obraz: Pierre-Auguste Renoir, „Kalafior i granaty” (ok. 1890), [domena publiczna](https://commons.wikimedia.org/wiki/File:Renoir_Cauliflower_and_pomegranates.jpg).*
+*Obraz: Pierre-Auguste Renoir, „Kalafior i granaty” (ok. 1890).*
 
 To samo curry z ciecierzycą i szpinakiem, lżejszym mlekiem kokosowym, mniejszą ilością orzechów i soli, podawane z brązowym ryżem. Ma więcej białka i błonnika, a sos jest trochę mniej kremowy.
 

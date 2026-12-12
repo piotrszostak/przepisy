@@ -1,7 +1,7 @@
 # Curry z batatów i kalafiora
 
 ![Curry z batatów i kalafiora](../zdjecia/curry-bataty-kalafior.jpg)
-*Obraz: Pierre-Auguste Renoir, „Kalafior i granaty” (ok. 1890), [domena publiczna](https://commons.wikimedia.org/wiki/File:Renoir_Cauliflower_and_pomegranates.jpg).*
+*Obraz: Pierre-Auguste Renoir, „Kalafior i granaty” (ok. 1890).*
 
 Pikantne, kremowe curry z batatami, kalafiorem, pomidorami i mlekiem kokosowym, podawane z ryżem, prażonymi orzechami nerkowca i kolendrą. Jeden garnek, bez mięsa.
 

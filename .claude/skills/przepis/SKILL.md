@@ -40,7 +40,8 @@ Policz z gramatur przybliżone wartości na 100 g i na porcję: kcal, białko, t
 3. Zapisz przepis według `SZABLON.md` w folderze kategorii (wzór: `wypieki/jagodzianki.md`): składniki jako suma do odhaczenia, kroki pełnymi zdaniami z ilościami, w akapicie „Zmiany” na dole przyjęte zmiany. Zdrowsza wersja to osobny plik `<nazwa>-zdrowsze.md` w tym samym układzie, z linkami między wersjami. Dopisz link w spisie w `README.md`.
 4. Obraz (zgoda użytkownika na pobieranie jest stała): bez cudzych zdjęć. Znajdź stary obraz albo rycinę z domeny publicznej (np. martwa natura, ilustracja botaniczna z Wikimedia Commons), pasujące do dania lub głównego składnika, i zapisz jako `zdjecia/<nazwa>.jpg`, ok. 960 px w poziomie (kadruj pionowe); obie wersje mają ten sam obraz.
    - Tylko domena publiczna albo CC0 samego dzieła, sprawdzone na stronie pliku; zdjęcie obrazu w muzeum na licencji CC odpada.
-   - Pod obrazem podpis jak w `SZABLON.md`: autor, tytuł, rok, link „domena publiczna” do strony pliku.
+   - Pod obrazem podpis jak w `SZABLON.md`: autor, tytuł, rok, bez linku. Adres strony pliku zapisz w `docs/decyzje.md`.
+   - Daj użytkownikowi wybrać z 3–4 propozycji (strona próbna w `_prototyp/`). Rama obrazu widoczna w skanie: przytnij plik; numer tablicy ryciny może zostać.
    - Zdjęcie bez podpisu to własne zdjęcie użytkownika – nie podmieniaj go.
    - Nic nie pasuje: zostaw wpis do pliku i powiedz o tym.
 5. Język: przeczytaj gotowy tekst pod kątem pisowni, gramatyki i interpunkcji (polskie cudzysłowy „”, półpauza –) i popraw przed zapisem.

@@ -1,7 +1,7 @@
 # Chleb ziołowy do odrywania
 
 ![Chleb ziołowy do odrywania](../zdjecia/chleb-ziolowy.jpg)
-*Obraz: Floris van Schooten, „Martwa natura z chlebem, serem i plackiem” (I poł. XVII w.), [domena publiczna](https://commons.wikimedia.org/wiki/File:Floris_van_Schooten_-_A_Still-life_with_Bread,_Cheese_and_a_cut_Pie.jpg).*
+*Obraz: Floris van Schooten, „Martwa natura z chlebem, serem i plackiem” (I poł. XVII w.).*
 
 Drożdżowy chleb z warstwami masła z cebulą, czosnkiem, natką i bazylią. Piecze się go w tortownicy albo w keksówce, a przy stole odrywa się po kawałku.
 

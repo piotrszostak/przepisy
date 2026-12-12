@@ -2,8 +2,8 @@
 
 <!-- Zdjęcie: wrzuć plik do zdjecia/ pod nazwą przepisu. Ścieżka względem tego pliku. -->
 ![Nazwa przepisu](../zdjecia/nazwa-przepisu.jpg)
-*Obraz: Autor, „Tytuł” (rok), [domena publiczna](https://link-do-strony-pliku).*
-<!-- Podpis tylko przy obrazie z domeny publicznej; przy własnym zdjęciu usuń tę linię. -->
+*Obraz: Autor, „Tytuł” (rok).*
+<!-- Podpis tylko przy obrazie z domeny publicznej; przy własnym zdjęciu usuń tę linię. Adres strony pliku zapisz w docs/decyzje.md, nie w podpisie. -->
 
 Krótki opis: czym jest danie i co je wyróżnia.
 

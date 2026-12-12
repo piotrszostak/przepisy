@@ -107,3 +107,13 @@ Wpis: data, decyzja, powód, odrzucone opcje. Własne założenia agenta oznaczo
 - *Założenie Claude:* odhaczenia zapisane po tekście linii składnika (`przepisy:odhaczone:<plik>`, wersja 1), żeby poprawka przepisu nie przesuwała odhaczeń; zmieniona linia traci odhaczenie.
 - *Założenie Claude:* linie składników z „+” („120 ml mleka + 1 łyżka”) są na razie nierozpoznane – na liście zakupów pójdą bez sumowania.
 - *Założenie Claude:* wybrany filtr kategorii pamiętany tylko do zamknięcia karty przeglądarki.
+
+## 2026-12-12 – uwagi z nagrania strony
+
+- **Karta na ekranie startowym: tylko tytuł i „ok. 2 h · łatwa”** (czas bez dopisku w nawiasie i trudność). Liczba porcji, dopiski i kalorie tylko na ekranie przepisu. Powód: użytkownik – „za dużo szczegółów na głównej stronie”. Odrzucone: pełna metryczka na karcie.
+- **Podpis obrazu: autor, tytuł, rok, bez linku „domena publiczna”.** Zmienia podpis z wpisu 2026-12-11. Powód: użytkownik – bierzemy tylko rzeczy bezpłatne i bez licencji, więc link jest zbędny. *Założenie Claude:* adresy stron plików zapisane tutaj, żeby dało się sprawdzić pochodzenie:
+  - jagodzianki: https://commons.wikimedia.org/wiki/File:Illustration_Vaccinium_myrrtillus0.jpg
+  - chleb ziołowy: https://commons.wikimedia.org/wiki/File:Floris_van_Schooten_-_A_Still-life_with_Bread,_Cheese_and_a_cut_Pie.jpg
+  - curry: https://commons.wikimedia.org/wiki/File:Renoir_Cauliflower_and_pomegranates.jpg
+- **Obraz wybiera użytkownik z 3–4 propozycji**, także dla istniejących przepisów. Rama obrazu widoczna w skanie ma zniknąć (przycięcie pliku); numer tablicy ryciny może zostać.
+- Lista zakupów zostaje w planie na swoim miejscu (po porcjach i przełączniku wersji).

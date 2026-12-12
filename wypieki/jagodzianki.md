@@ -1,7 +1,7 @@
 # Jagodzianki z kruszonką
 
 ![Jagodzianki z kruszonką](../zdjecia/jagodzianki.jpg)
-*Ilustracja: Otto Wilhelm Thomé, borówka czarna z „Flora von Deutschland, Österreich und der Schweiz” (1885), [domena publiczna](https://commons.wikimedia.org/wiki/File:Illustration_Vaccinium_myrrtillus0.jpg).*
+*Ilustracja: Otto Wilhelm Thomé, borówka czarna z „Flora von Deutschland, Österreich und der Schweiz” (1885).*
 
 Puszyste, maślane bułki drożdżowe z dużą ilością jagód i chrupiącą kruszonką.
 

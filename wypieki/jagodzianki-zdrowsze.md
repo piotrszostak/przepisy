@@ -1,7 +1,7 @@
 # Jagodzianki – zdrowsza wersja
 
 ![Jagodzianki – zdrowsza wersja](../zdjecia/jagodzianki.jpg)
-*Ilustracja: Otto Wilhelm Thomé, borówka czarna z „Flora von Deutschland, Österreich und der Schweiz” (1885), [domena publiczna](https://commons.wikimedia.org/wiki/File:Illustration_Vaccinium_myrrtillus0.jpg).*
+*Ilustracja: Otto Wilhelm Thomé, borówka czarna z „Flora von Deutschland, Österreich und der Schweiz” (1885).*
 
 Mniej słodka wersja jagodzianek z kruszonką: mniej cukru i masła, część mąki razowej, kruszonka z płatkami owsianymi. Bułki są trochę bardziej zwarte, ale to nadal jagodzianki.
 
