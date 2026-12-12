@@ -1,0 +1,205 @@
+import { opisPorcji, porcjeZMetryczki } from "./przepisy.js";
+import {
+  dopisz,
+  pustaLista,
+  przelaczOdhaczenie,
+  usunPrzepis,
+  wczytajListe,
+  zapiszListe,
+  zlozListe,
+  zmienPorcje,
+  zmienWersje,
+} from "./lista.js";
+
+const CZAS_COFNIECIA_MS = 6000;
+
+function element(nazwa, klasa, tekst) {
+  const wezel = document.createElement(nazwa);
+  if (klasa) wezel.className = klasa;
+  if (tekst !== undefined) wezel.textContent = tekst;
+  return wezel;
+}
+
+function przycisk(klasa, tekst, etykieta) {
+  const wezel = element("button", klasa, tekst);
+  wezel.type = "button";
+  if (etykieta) wezel.setAttribute("aria-label", etykieta);
+  return wezel;
+}
+
+function zbudujPastylke(wpisListy, pozycja, zmien) {
+  const { plik, porcje, zdrowsza } = wpisListy;
+  const przepis = zdrowsza && pozycja.zdrowszy ? pozycja.zdrowszy : pozycja.przepis;
+  const slowa = porcjeZMetryczki(przepis.metryczka)?.slowa ?? ["porcja", "porcje", "porcji"];
+  const karta = element("li", "pastylka-przepisu");
+
+  const gora = element("div", "pastylka-przepisu__gora");
+  const tytul = element("a", "pastylka-przepisu__tytul", pozycja.tytul);
+  tytul.href = `#/przepis/${(zdrowsza && pozycja.plikZdrowszy ? pozycja.plikZdrowszy : plik).replace(/\.md$/, "")}`;
+  const usun = przycisk("pastylka-przepisu__usun", "✕", `Usuń z listy: ${pozycja.tytul}`);
+  usun.addEventListener("click", () => zmien((lista) => usunPrzepis(lista, plik)));
+  gora.append(tytul, usun);
+
+  const dol = element("div", "pastylka-przepisu__dol");
+  const ilosc = element("div", "porcje porcje--male");
+  const mniej = przycisk("porcje__przycisk", "−", "Mniej porcji");
+  const wiecej = przycisk("porcje__przycisk", "+", "Więcej porcji");
+  mniej.disabled = porcje <= 1;
+  mniej.addEventListener("click", () => zmien((lista) => zmienPorcje(lista, plik, porcje - 1)));
+  wiecej.addEventListener("click", () => zmien((lista) => zmienPorcje(lista, plik, porcje + 1)));
+  ilosc.append(mniej, element("span", "porcje__opis", opisPorcji(porcje, slowa)), wiecej);
+  dol.append(ilosc);
+
+  if (pozycja.plikZdrowszy) {
+    const wersje = element("div", "wersje wersje--male");
+    wersje.setAttribute("role", "group");
+    wersje.setAttribute("aria-label", "Wersja przepisu");
+    for (const [etykieta, wartosc] of [
+      ["Zwykła", false],
+      ["Zdrowsza", true],
+    ]) {
+      const wybor = przycisk("wersje__pastylka", etykieta);
+      wybor.setAttribute("aria-pressed", String(zdrowsza === wartosc));
+      wybor.addEventListener("click", () => {
+        if (zdrowsza !== wartosc) zmien((lista) => zmienWersje(lista, plik, wartosc));
+      });
+      wersje.append(wybor);
+    }
+    dol.append(wersje);
+  }
+
+  karta.append(gora, dol);
+  return karta;
+}
+
+function zbudujDzial(tytul, pozycje, klasa, zmien) {
+  const sekcja = element("section", `dzial ${klasa}`);
+  sekcja.append(element("h2", "dzial__tytul", tytul));
+  const lista = element("ul", "dzial__lista");
+  for (const pozycja of pozycje) {
+    const wiersz = element("li", "zakup");
+    const etykieta = element("label", "zakup__etykieta");
+    const tekst = element("span", "zakup__tekst");
+    if (pozycja.ilosc) tekst.append(element("span", "zakup__ilosc", pozycja.ilosc));
+    tekst.append(element("span", "zakup__nazwa", pozycja.nazwa));
+    const pole = element("input", "skladnik__pole");
+    pole.type = "checkbox";
+    pole.checked = pozycja.odhaczona;
+    pole.addEventListener("change", () =>
+      zmien((stara) => przelaczOdhaczenie(stara, pozycja.klucz)),
+    );
+    etykieta.append(element("span", "zakup__emoji", pozycja.emoji), tekst, pole);
+    wiersz.append(etykieta);
+    lista.append(wiersz);
+  }
+  sekcja.append(lista);
+  return sekcja;
+}
+
+function zbudujDopisz(zmien) {
+  const formularz = element("form", "dopisz");
+  const pole = element("input", "dopisz__pole");
+  pole.type = "text";
+  pole.placeholder = "Dopisz, np. papier do pieczenia";
+  pole.setAttribute("aria-label", "Dopisz do listy");
+  pole.enterKeyHint = "done";
+  const dodaj = element("button", "dopisz__przycisk", "Dodaj");
+  dodaj.type = "submit";
+  formularz.append(pole, dodaj);
+  formularz.addEventListener("submit", (zdarzenie) => {
+    zdarzenie.preventDefault();
+    if (!pole.value.trim()) return;
+    zmien((lista) => dopisz(lista, pole.value), { skupNaDopisz: true });
+  });
+  return formularz;
+}
+
+export function pokazListeZakupow(kontener, { przepisy, slownik, dopasuj, doladuj }) {
+  let lista = wczytajListe(localStorage);
+  let cofnij = null;
+
+  async function zmien(zmiana, { skupNaDopisz = false } = {}) {
+    lista = zmiana(lista);
+    zapiszListe(localStorage, lista);
+    await doladuj(lista);
+    rysuj();
+    if (skupNaDopisz) kontener.querySelector(".dopisz__pole")?.focus();
+  }
+
+  function nowaLista() {
+    const poprzednia = lista;
+    clearTimeout(cofnij?.licznik);
+    cofnij = {
+      poprzednia,
+      licznik: setTimeout(() => {
+        cofnij = null;
+        rysuj();
+      }, CZAS_COFNIECIA_MS),
+    };
+    zmien(() => pustaLista());
+  }
+
+  function zbudujCofnij() {
+    const pasek = element("div", "cofnij");
+    pasek.setAttribute("role", "status");
+    pasek.append(element("span", null, "Zaczęto nową listę."));
+    const wroc = przycisk("cofnij__przycisk", "Cofnij");
+    wroc.addEventListener("click", () => {
+      const { poprzednia, licznik } = cofnij;
+      clearTimeout(licznik);
+      cofnij = null;
+      zmien(() => poprzednia);
+    });
+    pasek.append(wroc);
+    return pasek;
+  }
+
+  function rysuj() {
+    const naglowek = element("header", "naglowek-przepisu");
+    const powrot = element("a", "link-powrotu", "← Przepisy");
+    powrot.href = "#/";
+    naglowek.append(powrot);
+
+    const ekran = element("div", "zakupy");
+    ekran.append(element("h1", "zakupy__tytul", "Lista zakupów"));
+
+    const naLiscie = lista.przepisy.filter(({ plik }) => przepisy.has(plik));
+    if (naLiscie.length) {
+      const pastylki = element("ul", "pastylki-przepisow");
+      pastylki.setAttribute("aria-label", "Przepisy na liście");
+      for (const wpis of naLiscie) {
+        pastylki.append(zbudujPastylke(wpis, przepisy.get(wpis.plik), zmien));
+      }
+      ekran.append(pastylki);
+    } else {
+      ekran.append(
+        element(
+          "p",
+          "zakupy__pusto",
+          "Lista jest pusta. Dodaj przepis przyciskiem „+ do zakupów” na ekranie przepisu.",
+        ),
+      );
+    }
+
+    const zlozona = zlozListe(lista, przepisy, dopasuj, slownik.dzialy);
+    for (const { nazwa, pozycje } of zlozona.dzialy) {
+      ekran.append(zbudujDzial(nazwa, pozycje, "dzial--sklep", zmien));
+    }
+    ekran.append(zbudujDopisz(zmien));
+    if (zlozona.wDomu.length) {
+      ekran.append(zbudujDzial("Sprawdź w domu", zlozona.wDomu, "dzial--dom", zmien));
+    }
+
+    const nowa = przycisk("zakupy__nowa", "Nowa lista");
+    nowa.disabled = !lista.przepisy.length && !lista.dopisane.length;
+    nowa.addEventListener("click", nowaLista);
+    ekran.append(nowa);
+    if (cofnij) ekran.append(zbudujCofnij());
+
+    const przewiniecie = window.scrollY;
+    kontener.replaceChildren(naglowek, ekran);
+    window.scrollTo(0, przewiniecie);
+  }
+
+  rysuj();
+}

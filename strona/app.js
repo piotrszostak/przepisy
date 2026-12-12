@@ -1,6 +1,8 @@
 import { czytajSpis, czytajPrzepis, krotkaMetryczka } from "./przepisy.js";
 import { pokazPrzepis } from "./ekran-przepisu.js";
-import { odswiezKoszyk, zbudujKoszyk } from "./koszyk.js";
+import { pokazListeZakupow } from "./ekran-zakupow.js";
+import { ADRES_ZAKUPOW, odswiezKoszyk, zbudujKoszyk } from "./koszyk.js";
+import { czytajSlownik, dopasujSkladnik } from "./slownik.js";
 import { wczytajListe } from "./lista.js";
 
 const WSZYSTKIE = "Wszystkie";
@@ -186,11 +188,53 @@ async function pokazEkranPrzepisu(sciezka) {
   window.scrollTo(0, przewiniecie);
 }
 
+let slownik = null;
+
+async function wczytajSlownik() {
+  slownik ??= pobierzTekst("SKLADNIKI.md")
+    .then(czytajSlownik)
+    .catch(() => ({ dzialy: [], wpisy: [] }));
+  return slownik;
+}
+
+async function przepisyDoListy(lista) {
+  const przepisy = new Map();
+  for (const pozycja of kolekcja.filter(({ przepis }) => przepis)) {
+    const naLiscie = lista.przepisy.find(({ plik }) => plik === pozycja.wpis.plik);
+    const zdrowszy = naLiscie?.zdrowsza ? (await wczytajZdrowsza(pozycja)).przepis : null;
+    przepisy.set(pozycja.wpis.plik, {
+      przepis: pozycja.przepis,
+      zdrowszy,
+      tytul: pozycja.wpis.tytul,
+      plikZdrowszy: pozycja.wpis.plikZdrowszy,
+    });
+  }
+  return przepisy;
+}
+
+async function pokazZakupy() {
+  const slownikZakupow = await wczytajSlownik();
+  const przepisy = await przepisyDoListy(wczytajListe(localStorage));
+  if (location.hash !== ADRES_ZAKUPOW) return;
+  pokazListeZakupow(kontener, {
+    przepisy,
+    slownik: slownikZakupow,
+    dopasuj: (nazwa) => dopasujSkladnik(slownikZakupow, nazwa),
+    async doladuj(lista) {
+      for (const [plik, wpis] of await przepisyDoListy(lista)) przepisy.set(plik, wpis);
+    },
+  });
+  document.title = "Lista zakupów – Przepisy";
+  window.scrollTo(0, 0);
+}
+
 function pokazEkran() {
   const trasa = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+  if (kontener.querySelector(".ekran-startowy")) przewiniecieStartu = window.scrollY;
   if (trasa.startsWith("przepis/")) {
-    if (kontener.querySelector(".ekran-startowy")) przewiniecieStartu = window.scrollY;
     pokazEkranPrzepisu(trasa.slice("przepis/".length));
+  } else if (trasa === "zakupy") {
+    pokazZakupy();
   } else {
     pokazStart();
   }

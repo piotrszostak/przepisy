@@ -503,3 +503,225 @@ a {
   margin-block-start: 0;
   font-size: 1.5rem;
 }
+
+.zakupy__tytul {
+  margin: 0 0 var(--odstep);
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.zakupy__pusto {
+  color: var(--tekst-cichy);
+}
+
+.pastylki-przepisow {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 var(--odstep);
+  padding: 0;
+  list-style: none;
+}
+
+.pastylka-przepisu {
+  padding: 10px 10px 10px 16px;
+  border: 1px solid var(--obramowanie);
+  border-radius: var(--promien);
+  background: var(--pastylka);
+}
+
+.pastylka-przepisu__gora {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pastylka-przepisu__tytul {
+  font-weight: 700;
+  color: var(--tekst);
+  text-decoration: none;
+}
+
+.pastylka-przepisu__usun {
+  flex: none;
+  inline-size: 44px;
+  block-size: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--tekst-cichy);
+  font: inherit;
+  cursor: pointer;
+}
+
+.pastylka-przepisu__dol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-block-start: 4px;
+}
+
+.porcje--male {
+  margin: 0;
+  background: #fffaf2;
+}
+
+.porcje--male .porcje__przycisk {
+  background: var(--pastylka);
+}
+
+.porcje--male .porcje__opis {
+  min-inline-size: 7.5em;
+}
+
+.wersje--male {
+  margin: 0;
+  background: #fffaf2;
+}
+
+.wersje--male .wersje__pastylka {
+  min-block-size: 44px;
+  padding-inline: 14px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.wersje--male .wersje__pastylka[aria-pressed="true"] {
+  background: var(--tekst);
+  color: var(--tlo);
+}
+
+.dzial {
+  margin-block-end: var(--odstep);
+  border: 1px solid var(--obramowanie);
+  border-radius: var(--promien);
+  background: #fffaf2;
+}
+
+.dzial--dom {
+  background: var(--pastylka);
+}
+
+.dzial__tytul {
+  margin: 0;
+  padding: 14px 16px 6px;
+  font-size: 1rem;
+  color: var(--tekst-cichy);
+}
+
+.dzial__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zakup + .zakup {
+  border-block-start: 1px solid var(--obramowanie);
+}
+
+.zakup__etykieta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-block-size: 60px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.zakup__emoji {
+  flex: none;
+  inline-size: 2rem;
+  font-size: 1.75rem;
+  text-align: center;
+}
+
+.zakup__tekst {
+  display: grid;
+  flex: 1;
+  line-height: 1.3;
+}
+
+.zakup__ilosc {
+  font-size: 0.8125rem;
+  color: var(--tekst-cichy);
+}
+
+.zakup__nazwa {
+  font-size: 1.0625rem;
+}
+
+.zakup__etykieta:has(.skladnik__pole:checked) .zakup__tekst,
+.zakup__etykieta:has(.skladnik__pole:checked) .zakup__emoji {
+  opacity: 0.45;
+}
+
+.zakup__etykieta:has(.skladnik__pole:checked) .zakup__nazwa {
+  text-decoration: line-through;
+}
+
+.dopisz {
+  display: flex;
+  gap: 8px;
+  margin-block-end: var(--odstep);
+}
+
+.dopisz__pole {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: 48px;
+  padding-inline: 16px;
+  border: 1px solid var(--obramowanie);
+  border-radius: 999px;
+  background: #fffaf2;
+  color: var(--tekst);
+  font: inherit;
+}
+
+.dopisz__przycisk,
+.zakupy__nowa,
+.cofnij__przycisk {
+  min-block-size: 48px;
+  padding-inline: 18px;
+  border: 1px solid var(--obramowanie);
+  border-radius: 999px;
+  background: var(--pastylka);
+  color: var(--tekst);
+  font: inherit;
+  cursor: pointer;
+}
+
+.zakupy__nowa {
+  display: block;
+  margin: 1.5rem auto 0;
+}
+
+.zakupy__nowa:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.cofnij {
+  position: fixed;
+  inset-inline: max(var(--odstep), env(safe-area-inset-left))
+    max(var(--odstep), env(safe-area-inset-right));
+  inset-block-end: max(var(--odstep), env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-inline-size: 560px;
+  margin-inline: auto;
+  padding: 8px 8px 8px 18px;
+  border-radius: var(--promien);
+  background: var(--tekst);
+  color: var(--tlo);
+}
+
+.cofnij__przycisk {
+  border-color: transparent;
+  background: var(--tlo);
+  font-weight: 700;
+}
