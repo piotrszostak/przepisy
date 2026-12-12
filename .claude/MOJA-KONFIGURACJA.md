@@ -23,3 +23,7 @@ Założony ze startera, dopasowany do wyborów z formularza 2026-12-07. Następn
 | Autor commitów | `.git/config` projektu, `user.name` i `user.email` | kopia z `~/.gitconfig`, bo sandbox go nie widzi; wpisują skrypty startera | `git config --unset user.name` (commit agenta przestanie działać) |
 | Wersja startera | `.claude/starter-wersja` | commit startera, z którego pochodzi wzór; od niego `./aktualizuj-projekt` liczy zmiany wzoru | usuń plik (aktualizacje ze startera przestaną działać) |
 | Dziennik decyzji | `docs/decyzje.md` | decyzje o kolekcji z powodem i odrzuconymi opcjami | — |
+
+## Zmiany z edytora
+
+- 2026-12-12: aktualizacja ze startera 18e1794 → 05c79ba, naniesione proste zmiany: 3 (dla agenta zostały: 2)
