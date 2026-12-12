@@ -305,6 +305,51 @@ a {
   opacity: 0.45;
 }
 
+.porcje {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  inline-size: fit-content;
+  margin-block-start: 0.75rem;
+  padding: 4px;
+  border: 1px solid var(--obramowanie);
+  border-radius: 999px;
+  background: var(--pastylka);
+}
+
+.porcje__przycisk {
+  inline-size: 44px;
+  block-size: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #fffaf2;
+  color: var(--tekst);
+  font: inherit;
+  font-size: 1.375rem;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.porcje__przycisk:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.porcje__opis {
+  min-inline-size: 8.5em;
+  font-weight: 600;
+  text-align: center;
+}
+
+.przepis__uwaga {
+  margin: 0 0 0.75rem;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--pastylka);
+  color: var(--tekst-cichy);
+}
+
 .skladniki__lista {
   margin: 0.75rem 0 0;
   padding: 0;

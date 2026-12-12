@@ -1,0 +1,244 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import {
+  czytajPrzepis,
+  maOdmiane,
+  opisPorcji,
+  porcjeZMetryczki,
+  przeliczSkladnik,
+} from "../strona/przepisy.js";
+
+const plikiPrzepisow = ["wypieki", "obiady"].flatMap((folder) =>
+  readdirSync(folder)
+    .filter((nazwa) => nazwa.endsWith(".md"))
+    .map((nazwa) => `${folder}/${nazwa}`),
+);
+
+const czytajPlik = (sciezka) => readFileSync(sciezka, "utf8");
+
+const SZTUKI = ["sztuka", "sztuki", "sztuk"];
+
+test("porcjeZMetryczki: metryczki z repozytorium", () => {
+  const metryczka = (sciezka) => czytajPrzepis(czytajPlik(sciezka), sciezka).metryczka;
+  assert.deepEqual(porcjeZMetryczki(metryczka("wypieki/jagodzianki.md")), {
+    liczba: 16,
+    slowa: SZTUKI,
+  });
+  assert.deepEqual(porcjeZMetryczki(metryczka("wypieki/chleb-ziolowy.md")), {
+    liczba: 20,
+    slowa: ["kawałek", "kawałki", "kawałków"],
+  });
+  assert.deepEqual(porcjeZMetryczki(metryczka("obiady/curry-bataty-kalafior.md")), {
+    liczba: 4,
+    slowa: ["porcja", "porcje", "porcji"],
+  });
+});
+
+test("porcjeZMetryczki: brak liczby porcji", () => {
+  assert.equal(porcjeZMetryczki(null), null);
+  assert.equal(porcjeZMetryczki("trudność łatwa · ok. 50 min"), null);
+  assert.equal(porcjeZMetryczki("2 blachy · trudność łatwa"), null);
+});
+
+test("porcjeZMetryczki: każdy przepis z repozytorium ma liczbę porcji", () => {
+  for (const sciezka of plikiPrzepisow) {
+    const { metryczka } = czytajPrzepis(czytajPlik(sciezka), sciezka);
+    assert.ok(porcjeZMetryczki(metryczka), sciezka);
+  }
+});
+
+test("opisPorcji: polska odmiana", () => {
+  assert.equal(opisPorcji(1, SZTUKI), "1 sztuka");
+  assert.equal(opisPorcji(3, SZTUKI), "3 sztuki");
+  assert.equal(opisPorcji(12, SZTUKI), "12 sztuk");
+  assert.equal(opisPorcji(16, SZTUKI), "16 sztuk");
+  assert.equal(opisPorcji(22, SZTUKI), "22 sztuki");
+  assert.equal(opisPorcji(5, ["porcja", "porcje", "porcji"]), "5 porcji");
+});
+
+const MNOZNIKI = [0.5, 2, 15 / 16, 1 / 4];
+
+function sprawdzMnozniki(linia, oczekiwane) {
+  MNOZNIKI.forEach((mnoznik, i) => {
+    assert.equal(przeliczSkladnik(linia, mnoznik), oczekiwane[i], `${linia} × ${mnoznik}`);
+  });
+}
+
+test("przeliczSkladnik: mnożnik 1 zwraca dokładnie oryginał w każdym przepisie", () => {
+  for (const sciezka of plikiPrzepisow) {
+    for (const { tekst } of czytajPrzepis(czytajPlik(sciezka), sciezka).skladniki) {
+      assert.equal(przeliczSkladnik(tekst, 1), tekst);
+    }
+  }
+});
+
+test("przeliczSkladnik: każda linia z repozytorium daje się przeliczyć", () => {
+  for (const sciezka of plikiPrzepisow) {
+    for (const { tekst } of czytajPrzepis(czytajPlik(sciezka), sciezka).skladniki) {
+      for (const mnoznik of MNOZNIKI) {
+        const wynik = przeliczSkladnik(tekst, mnoznik);
+        assert.equal(typeof wynik, "string");
+        assert.doesNotMatch(wynik, /NaN|undefined|\b0 /, `${tekst} × ${mnoznik}`);
+      }
+    }
+  }
+});
+
+test("przeliczSkladnik: gramy z dopiskiem bez liczb", () => {
+  sprawdzMnozniki("800 g jagód (mogą być mrożone, bez rozmrażania)", [
+    "400 g jagód (mogą być mrożone, bez rozmrażania)",
+    "1600 g jagód (mogą być mrożone, bez rozmrażania)",
+    "750 g jagód (mogą być mrożone, bez rozmrażania)",
+    "200 g jagód (mogą być mrożone, bez rozmrażania)",
+  ]);
+});
+
+test("przeliczSkladnik: kursywa z gramami, typ mąki w nazwie zostaje", () => {
+  sprawdzMnozniki("560 g mąki pszennej typ 450 *(500 g do ciasta + 60 g do kruszonki)*", [
+    "280 g mąki pszennej typ 450 *(250 g do ciasta + 30 g do kruszonki)*",
+    "1120 g mąki pszennej typ 450 *(1000 g do ciasta + 120 g do kruszonki)*",
+    "525 g mąki pszennej typ 450 *(469 g do ciasta + 56 g do kruszonki)*",
+    "140 g mąki pszennej typ 450 *(125 g do ciasta + 15 g do kruszonki)*",
+  ]);
+});
+
+test("przeliczSkladnik: jajka do całych, także w dopisku; nazwa odmieniona", () => {
+  sprawdzMnozniki("3 jajka w temperaturze pokojowej *(2 do ciasta + 1 do smarowania)*", [
+    "2 jajka w temperaturze pokojowej *(1 do ciasta + 1 do smarowania)*",
+    "6 jajek w temperaturze pokojowej *(4 do ciasta + 2 do smarowania)*",
+    "3 jajka w temperaturze pokojowej *(2 do ciasta + 1 do smarowania)*",
+    "1 jajko w temperaturze pokojowej *(1 do ciasta + 1 do smarowania)*",
+  ]);
+});
+
+test("przeliczSkladnik: przymiotnik i rzeczownik odmienione razem", () => {
+  assert.equal(przeliczSkladnik("1 średnia cebula", 0.5), "1 średnia cebula");
+  assert.equal(przeliczSkladnik("1 średnia cebula", 2), "2 średnie cebule");
+  assert.equal(przeliczSkladnik("1 średnia cebula", 5), "5 średnich cebul");
+  assert.equal(przeliczSkladnik("½ cytryny (skórka)", 2), "1 cytryna (skórka)");
+  assert.equal(przeliczSkladnik("½ cytryny (skórka)", 4), "2 cytryny (skórka)");
+  assert.equal(przeliczSkladnik("½ cytryny (skórka)", 3), "1½ cytryny (skórka)");
+});
+
+test("przeliczSkladnik: każdy składnik w sztukach z repozytorium ma odmianę w słowniku", () => {
+  for (const sciezka of plikiPrzepisow) {
+    for (const skladnik of czytajPrzepis(czytajPlik(sciezka), sciezka).skladniki) {
+      if (!skladnik.rozpoznana || skladnik.ilosc === null || skladnik.jednostka) continue;
+      const pierwszeSlowo = skladnik.nazwa.split(" ")[0];
+      assert.ok(maOdmiane(pierwszeSlowo), `${sciezka}: brak odmiany „${pierwszeSlowo}”`);
+    }
+  }
+});
+
+test("przeliczSkladnik: zakres ząbków z odmianą, równe końce scalone", () => {
+  sprawdzMnozniki("2–3 ząbki czosnku", [
+    "1–2 ząbki czosnku",
+    "4–6 ząbków czosnku",
+    "2–3 ząbki czosnku",
+    "1 ząbek czosnku",
+  ]);
+});
+
+test("przeliczSkladnik: odmiana jednostki dla 12 i 22", () => {
+  assert.equal(przeliczSkladnik("3 ząbki czosnku", 4), "12 ząbków czosnku");
+  assert.equal(przeliczSkladnik("2 ząbki czosnku", 11), "22 ząbki czosnku");
+});
+
+test("przeliczSkladnik: bez jednostki ułamek z przepisu zaokrąglany do ½, minimum ½", () => {
+  sprawdzMnozniki("½ limonki (sok)", [
+    "½ limonki (sok)",
+    "1 limonka (sok)",
+    "½ limonki (sok)",
+    "½ limonki (sok)",
+  ]);
+});
+
+test("przeliczSkladnik: „ok.” zostaje, dopisek w gramach", () => {
+  sprawdzMnozniki("ok. 1 łyżeczka soli (6 g) i pieprz", [
+    "ok. ½ łyżeczki soli (3 g) i pieprz",
+    "ok. 2 łyżeczki soli (12 g) i pieprz",
+    "ok. 1 łyżeczka soli (6 g) i pieprz",
+    "ok. ¼ łyżeczki soli (2 g) i pieprz",
+  ]);
+  assert.equal(przeliczSkladnik("1 łyżeczka soli (ok. 6 g)", 2), "2 łyżeczki soli (ok. 12 g)");
+});
+
+test("przeliczSkladnik: puszka do połówek", () => {
+  sprawdzMnozniki("1 puszka krojonych pomidorów (400 g)", [
+    "½ puszki krojonych pomidorów (200 g)",
+    "2 puszki krojonych pomidorów (800 g)",
+    "1 puszka krojonych pomidorów (375 g)",
+    "½ puszki krojonych pomidorów (100 g)",
+  ]);
+});
+
+test("przeliczSkladnik: zakresy łyżeczek w linii i dopisku bez jednostki", () => {
+  sprawdzMnozniki("2–2,5 łyżeczki soli *(1½–2 do ciasta + ½–1 do masła)*", [
+    "1–1¼ łyżeczki soli *(¾–1 do ciasta + ¼–½ do masła)*",
+    "4–5 łyżeczek soli *(3–4 do ciasta + 1–2 do masła)*",
+    "2–2¼ łyżeczki soli *(1½–2 do ciasta + ½–1 do masła)*",
+    "½–¾ łyżeczki soli *(½ do ciasta + ¼ do masła)*",
+  ]);
+});
+
+test("przeliczSkladnik: jednostka w dopisku z odmianą", () => {
+  sprawdzMnozniki("16 g cukru z wanilią (1 opakowanie)", [
+    "8 g cukru z wanilią (½ opakowania)",
+    "32 g cukru z wanilią (2 opakowania)",
+    "15 g cukru z wanilią (1 opakowanie)",
+    "4 g cukru z wanilią (½ opakowania)",
+  ]);
+  assert.equal(
+    przeliczSkladnik("100 g świeżego szpinaku (2 garście)", 0.5),
+    "50 g świeżego szpinaku (1 garść)",
+  );
+  assert.equal(
+    przeliczSkladnik("100 g świeżego szpinaku (2 garście)", 4),
+    "400 g świeżego szpinaku (8 garści)",
+  );
+});
+
+test("przeliczSkladnik: linie z „+” i bez ilości bez zmian", () => {
+  const bezZmian = [
+    "120 ml mleka + 1 łyżka *(letnie, ok. 37°C, do ciasta + łyżka do smarowania)*",
+    "600 g mąki pszennej typ 450–550 + trochę do podsypania blatu",
+    "1¼ łyżeczki soli + szczypta *(1¼ do ciasta + szczypta do masła)*",
+    "świeża kolendra",
+  ];
+  for (const linia of bezZmian)
+    sprawdzMnozniki(
+      linia,
+      MNOZNIKI.map(() => linia),
+    );
+});
+
+test("przeliczSkladnik: łyżeczki i łyżki do ćwiartek, minimum ¼", () => {
+  sprawdzMnozniki("¼ łyżeczki garam masali", [
+    "¼ łyżeczki garam masali",
+    "½ łyżeczki garam masali",
+    "¼ łyżeczki garam masali",
+    "¼ łyżeczki garam masali",
+  ]);
+  sprawdzMnozniki("1 łyżka oleju roślinnego", [
+    "½ łyżki oleju roślinnego",
+    "2 łyżki oleju roślinnego",
+    "1 łyżka oleju roślinnego",
+    "¼ łyżki oleju roślinnego",
+  ]);
+  assert.equal(przeliczSkladnik("1 łyżka oleju roślinnego", 1.5), "1½ łyżki oleju roślinnego");
+});
+
+test("przeliczSkladnik: temperatura i procenty nie są przeliczane", () => {
+  assert.equal(
+    przeliczSkladnik("300 g letniej wody (ok. 37°C)", 2),
+    "600 g letniej wody (ok. 37°C)",
+  );
+  assert.equal(przeliczSkladnik("65 g kwaśnej śmietany 18%", 2), "130 g kwaśnej śmietany 18%");
+});
+
+test("przeliczSkladnik: kilogramy do 0,1 z przecinkiem", () => {
+  assert.equal(przeliczSkladnik("1,5 kg ziemniaków", 0.5), "0,8 kg ziemniaków");
+  assert.equal(przeliczSkladnik("0,5 kg ziemniaków", 3), "1,5 kg ziemniaków");
+  assert.equal(przeliczSkladnik("1 kg ziemniaków", 2), "2 kg ziemniaków");
+});

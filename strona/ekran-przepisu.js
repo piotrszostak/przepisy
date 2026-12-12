@@ -1,4 +1,5 @@
 import { marked } from "./lib/marked.esm.js";
+import { opisPorcji, porcjeZMetryczki, przeliczSkladnik } from "./przepisy.js";
 import { wczytajOdhaczone, zapiszOdhaczone, wyczyscOdhaczone } from "./odhaczenia.js";
 
 function element(nazwa, klasa, tekst) {
@@ -32,7 +33,35 @@ function zbudujObraz(przepis) {
   return figura;
 }
 
-function zbudujSkladniki(przepis, plik) {
+const NAJWIECEJ_PORCJI = 99;
+const wybranePorcje = new Map();
+
+function zbudujPorcje(porcje, poZmianie) {
+  const pasek = element("div", "porcje");
+  const mniej = element("button", "porcje__przycisk", "−");
+  const wiecej = element("button", "porcje__przycisk", "+");
+  const opis = element("output", "porcje__opis");
+  mniej.type = wiecej.type = "button";
+  mniej.setAttribute("aria-label", "Mniej porcji");
+  wiecej.setAttribute("aria-label", "Więcej porcji");
+  opis.setAttribute("aria-live", "polite");
+
+  let liczba = porcje.wybrana;
+  function ustaw(nowa) {
+    liczba = Math.min(NAJWIECEJ_PORCJI, Math.max(1, nowa));
+    opis.textContent = opisPorcji(liczba, porcje.slowa);
+    mniej.disabled = liczba === 1;
+    wiecej.disabled = liczba === NAJWIECEJ_PORCJI;
+    poZmianie(liczba);
+  }
+  mniej.addEventListener("click", () => ustaw(liczba - 1));
+  wiecej.addEventListener("click", () => ustaw(liczba + 1));
+
+  pasek.append(mniej, opis, wiecej);
+  return { pasek, ustaw: () => ustaw(liczba) };
+}
+
+function zbudujSkladniki(przepis, plik, porcje) {
   const sekcja = element("section", "skladniki");
   const naglowek = element("div", "skladniki__naglowek");
   const tytul = element("h2", "", "Składniki");
@@ -42,6 +71,7 @@ function zbudujSkladniki(przepis, plik) {
 
   let odhaczone = wczytajOdhaczone(localStorage, plik, Date.now());
   const pola = [];
+  const teksty = [];
 
   function odswiezPrzycisk() {
     wyczysc.disabled = odhaczone.size === 0;
@@ -56,7 +86,8 @@ function zbudujSkladniki(przepis, plik) {
     }
     const pozycja = element("li", "skladnik");
     const etykieta = element("label", "skladnik__etykieta");
-    const tekst = zMarkdownu("span", "skladnik__tekst", skladnik.tekst, true);
+    const tekst = element("span", "skladnik__tekst");
+    teksty.push({ wezel: tekst, linia: skladnik.tekst });
     const pole = element("input", "skladnik__pole");
     pole.type = "checkbox";
     pole.checked = odhaczone.has(skladnik.tekst);
@@ -81,13 +112,31 @@ function zbudujSkladniki(przepis, plik) {
   });
   odswiezPrzycisk();
 
-  sekcja.append(naglowek, lista);
+  function przelicz(mnoznik) {
+    for (const { wezel, linia } of teksty) {
+      wezel.innerHTML = marked.parseInline(przeliczSkladnik(linia, mnoznik));
+    }
+  }
+
+  sekcja.append(naglowek);
+  if (porcje) {
+    const { pasek, ustaw } = zbudujPorcje(porcje, (liczba) => {
+      porcje.poZmianie(liczba);
+      przelicz(liczba / porcje.liczba);
+    });
+    sekcja.append(pasek, lista);
+    ustaw();
+  } else {
+    sekcja.append(lista);
+    przelicz(1);
+  }
   return sekcja;
 }
 
-function zbudujSekcje({ tytul, md }) {
+function zbudujSekcje({ tytul, md }, uwaga) {
   const sekcja = element("section", tytul === "Źródło" ? "przepis__zrodlo" : "przepis__sekcja");
   if (tytul !== "Źródło") sekcja.append(element("h2", "", tytul));
+  if (uwaga) sekcja.append(uwaga);
   sekcja.append(zMarkdownu("div", "przepis__tresc", md));
   return sekcja;
 }
@@ -122,11 +171,24 @@ export function pokazPrzepis(kontener, przepis, ekran) {
   if (ekran.wersje.length) artykul.append(zbudujWersje(ekran.wersje));
   if (przepis.opisMd) artykul.append(zMarkdownu("div", "przepis__opis", przepis.opisMd));
 
+  const zMetryczki = porcjeZMetryczki(przepis.metryczka);
+  const uwaga = element("p", "przepis__uwaga");
+  uwaga.hidden = true;
+  const porcje = zMetryczki && {
+    ...zMetryczki,
+    wybrana: wybranePorcje.get(ekran.plikGlowny) ?? zMetryczki.liczba,
+    poZmianie(liczba) {
+      wybranePorcje.set(ekran.plikGlowny, liczba);
+      uwaga.hidden = liczba === zMetryczki.liczba;
+      uwaga.textContent = `Ilości w krokach są na ${opisPorcji(zMetryczki.liczba, zMetryczki.slowa)}.`;
+    },
+  };
+
   for (const sekcja of przepis.sekcje) {
     if (sekcja.tytul === "Składniki") {
-      artykul.append(zbudujSkladniki(przepis, ekran.plik));
+      artykul.append(zbudujSkladniki(przepis, ekran.plik, porcje));
     } else if (maWidocznaTresc(sekcja.md)) {
-      artykul.append(zbudujSekcje(sekcja));
+      artykul.append(zbudujSekcje(sekcja, sekcja.tytul === "Przygotowanie" ? uwaga : null));
     }
   }
 

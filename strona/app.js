@@ -175,6 +175,7 @@ async function pokazEkranPrzepisu(sciezka) {
   const przewiniecie = kontener.querySelector(".przepis") ? window.scrollY : 0;
   pokazPrzepis(kontener, przepis, {
     plik,
+    plikGlowny: pozycja.wpis.plik,
     tytul: pozycja.wpis.tytul,
     wersje: wersjePrzepisu(pozycja.wpis, plik),
   });

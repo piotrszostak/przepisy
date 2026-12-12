@@ -195,3 +195,170 @@ export function czytajSpis(readmeMd) {
   }
   return spis;
 }
+
+const SLOWA_PORCJI = [
+  ["sztuka", "sztuki", "sztuk"],
+  ["kawałek", "kawałki", "kawałków"],
+  ["porcja", "porcje", "porcji"],
+];
+
+const ZNAK_ULAMKA = { 0.25: "¼", 0.5: "½", 0.75: "¾" };
+
+const ZAOKRAGLENIE = {
+  g: 1,
+  ml: 1,
+  cm: 1,
+  kg: 0.1,
+  l: 0.1,
+  łyżka: 0.25,
+  łyżeczka: 0.25,
+  szczypta: 1,
+  ząbek: 1,
+  plaster: 1,
+  gałązka: 1,
+  puszka: 0.5,
+  opakowanie: 0.5,
+  szklanka: 0.5,
+  kostka: 0.5,
+  pęczek: 0.5,
+  garść: 0.5,
+};
+const ZAOKRAGLENIE_BEZ_JEDNOSTKI = 1;
+const JEDNOSTKI_DZIESIETNE = new Set(["kg", "l"]);
+
+const ILOSC_Z_JEDNOSTKA = String.raw`(${LICZBA})(?:(\s*[–-]\s*)(${LICZBA}))?(?!\d|[.,]\d|[¼½¾⅓⅔]|\s*[°%])(?:(\s+)(\p{L}+))?`;
+const ILOSC_NA_POCZATKU = new RegExp(String.raw`^(ok\.\s+)?${ILOSC_Z_JEDNOSTKA}(?=\s|$)`, "u");
+const ILOSC_W_DOPISKU = new RegExp(String.raw`(?<![\p{L}\d])${ILOSC_Z_JEDNOSTKA}`, "gu");
+const DOPISEK_W_NAWIASIE = /(?<!\])\(([^)]*)\)/g;
+
+function indeksOdmiany(liczba) {
+  if (!Number.isInteger(liczba)) return 1;
+  if (liczba === 1) return 0;
+  const jednosci = liczba % 10;
+  const dziesiatki = liczba % 100;
+  return jednosci >= 2 && jednosci <= 4 && (dziesiatki < 12 || dziesiatki > 14) ? 1 : 2;
+}
+
+export function porcjeZMetryczki(metryczka) {
+  const dopasowanie = metryczka
+    ?.split("·")[0]
+    .trim()
+    .match(/^(\d+)\s+(\p{L}+)/u);
+  if (!dopasowanie) return null;
+  const slowa = SLOWA_PORCJI.find((odmiany) => odmiany.includes(dopasowanie[2]));
+  return slowa ? { liczba: Number(dopasowanie[1]), slowa } : null;
+}
+
+export function opisPorcji(liczba, slowa) {
+  return `${liczba} ${slowa[indeksOdmiany(liczba)]}`;
+}
+
+function zaokraglij(
+  wartosc,
+  jednostka,
+  krok = ZAOKRAGLENIE[jednostka] ?? ZAOKRAGLENIE_BEZ_JEDNOSTKI,
+) {
+  const zaokraglona = Math.max(krok, Math.round(wartosc / krok) * krok);
+  return Number(zaokraglona.toFixed(2));
+}
+
+function zapiszLiczbe(liczba, jednostka) {
+  if (Number.isInteger(liczba)) return String(liczba);
+  const calosc = Math.floor(liczba);
+  const znak = ZNAK_ULAMKA[liczba - calosc];
+  if (znak && !JEDNOSTKI_DZIESIETNE.has(jednostka)) return `${calosc || ""}${znak}`;
+  return String(liczba).replace(".", ",");
+}
+
+function odmienJednostke(slowo, jednostka, liczba, jestZakres) {
+  const odmiany = JEDNOSTKI[jednostka];
+  if (odmiany.length === 1) return slowo;
+  // „½–1 łyżeczki”: zakres kończący się na 1 odmieniamy jak ułamek.
+  return odmiany[jestZakres && liczba === 1 ? 1 : indeksOdmiany(liczba)];
+}
+
+// Słowa w nazwach składników liczonych w sztukach: [1, 2–4, 5+, ułamek].
+// Nowy składnik w sztukach wymaga wpisu – pilnuje tego test na przepisach z repozytorium.
+const ODMIANY_NAZW = [
+  ["jajko", "jajka", "jajek", "jajka"],
+  ["cebula", "cebule", "cebul", "cebuli"],
+  ["średnia", "średnie", "średnich", "średniej"],
+  ["cytryna", "cytryny", "cytryn", "cytryny"],
+  ["limonka", "limonki", "limonek", "limonki"],
+];
+
+const ODMIANA_SLOWA = new Map(
+  ODMIANY_NAZW.flatMap((odmiany) => odmiany.map((forma) => [forma, odmiany])),
+);
+
+export function maOdmiane(slowo) {
+  return ODMIANA_SLOWA.has(slowo);
+}
+
+function odmienNazwe(nazwa, liczba, jestZakres) {
+  const indeks = !Number.isInteger(liczba)
+    ? 3
+    : jestZakres && liczba === 1
+      ? 1
+      : indeksOdmiany(liczba);
+  const slowa = nazwa.split(" ");
+  for (let i = 0; i < slowa.length; i++) {
+    if (slowa[i] === "") continue;
+    const odmiany = ODMIANA_SLOWA.get(slowa[i]);
+    if (!odmiany) break;
+    slowa[i] = odmiany[indeks];
+  }
+  return slowa.join(" ");
+}
+
+function przeliczIlosc(mnoznik, jednostkaDomyslna, [, od, separator, do_, odstep, slowo]) {
+  const jednostkaSlowa = slowo ? (FORMA_PODSTAWOWA.get(slowo) ?? null) : null;
+  const jednostka = jednostkaSlowa ?? jednostkaDomyslna;
+  // Bez jednostki do całych, chyba że przepis podaje ułamek („½ limonki”) – wtedy do ½.
+  const krok = jednostka || Number.isInteger(naLiczbe(od)) ? undefined : 0.5;
+  const nowaOd = zaokraglij(naLiczbe(od) * mnoznik, jednostka, krok);
+  const nowaDo = do_ ? zaokraglij(naLiczbe(do_) * mnoznik, jednostka, krok) : null;
+  const jestZakres = nowaDo !== null && nowaDo !== nowaOd;
+  const liczby = jestZakres
+    ? `${zapiszLiczbe(nowaOd, jednostka)}${separator}${zapiszLiczbe(nowaDo, jednostka)}`
+    : zapiszLiczbe(nowaOd, jednostka);
+  const liczba = nowaDo ?? nowaOd;
+  const odmienionaNazwa = Boolean(slowo && !jednostkaSlowa && maOdmiane(slowo));
+  let poLiczbie = "";
+  if (jednostkaSlowa)
+    poLiczbie = odstep + odmienJednostke(slowo, jednostkaSlowa, liczba, jestZakres);
+  else if (odmienionaNazwa) poLiczbie = odstep + odmienNazwe(slowo, liczba, jestZakres);
+  else if (slowo) poLiczbie = odstep + slowo;
+  return {
+    tekst: liczby + poLiczbie,
+    jednostka: jednostkaSlowa,
+    liczba,
+    jestZakres,
+    odmienionaNazwa,
+  };
+}
+
+function przeliczDopisek(dopisek, mnoznik, jednostkaLinii) {
+  return dopisek.replace(
+    ILOSC_W_DOPISKU,
+    (...dopasowanie) => przeliczIlosc(mnoznik, jednostkaLinii, dopasowanie).tekst,
+  );
+}
+
+export function przeliczSkladnik(tekstLinii, mnoznik) {
+  if (mnoznik === 1) return tekstLinii;
+  const skladnik = czytajSkladnik(tekstLinii);
+  if (!skladnik.rozpoznana || skladnik.ilosc === null) return tekstLinii;
+  const dopasowanie = skladnik.tekst.match(ILOSC_NA_POCZATKU);
+  if (!dopasowanie) return tekstLinii;
+  const [poczatek, ok = ""] = dopasowanie;
+  const ilosc = przeliczIlosc(mnoznik, null, [poczatek, ...dopasowanie.slice(2)]);
+  const nazwa = skladnik.tekst.slice(poczatek.length);
+  const reszta = (
+    ilosc.odmienionaNazwa ? odmienNazwe(nazwa, ilosc.liczba, ilosc.jestZakres) : nazwa
+  ).replace(
+    DOPISEK_W_NAWIASIE,
+    (_, dopisek) => `(${przeliczDopisek(dopisek, mnoznik, ilosc.jednostka)})`,
+  );
+  return ok + ilosc.tekst + reszta;
+}
