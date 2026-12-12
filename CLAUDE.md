@@ -15,6 +15,7 @@ Kolekcja przepisów w Markdown; szablon w `SZABLON.md`, spis w `README.md`.
 
 - Podgląd przepisu: panel nie otwiera plików spoza projektu. Renderuj Pythonem (`markdown`, rozszerzenie `tables`; pandoc brak) do `_prototyp/` (w `.gitignore`) i potem usuń. Panel pokazuje taki plik jako statyczną kopię, więc zdjęcia ze ścieżki względnej się nie wczytają – wstaw je do HTML jako base64.
 - Podgląd strony: `preview_start` z konfiguracją „strona” (`.claude/launch.json`, port 8123). Serwer z Basha jest niewidoczny dla panelu (sandbox). W sandboxie `.claude/launch.json` wygląda jak urządzenie `/dev/null` – zmieniaj go narzędziem Write, nie Bashem.
+- Podmiana obrazu pod tą samą nazwą: podgląd pokazuje stary z pamięci przeglądarki. Przed oglądaniem pobierz plik ponownie (`fetch(…, {cache: "reload"})` w podglądzie), potem przeładuj.
 - Oxfmt bez podanych ścieżek formatuje też pliki `.md` przepisów. Formatuj tylko przez `npm run format` (ścieżki są w `package.json`).
 - Wikimedia Commons przez `curl`: bez nagłówka `User-Agent` (`-A "…"`) API szybko odpowiada 429 „too many requests”, a skrypt widzi wtedy pusty wynik zamiast błędu. Dawaj `-A` i krótkie przerwy między zapytaniami.
 
