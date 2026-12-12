@@ -1,3 +1,4 @@
+import { ADRES_ZAKUPOW } from "./koszyk.js";
 import { opisPorcji, porcjeZMetryczki } from "./przepisy.js";
 import {
   dopisz,
@@ -122,7 +123,7 @@ export function pokazListeZakupow(kontener, { przepisy, slownik, dopasuj, doladu
     lista = zmiana(lista);
     zapiszListe(localStorage, lista);
     await doladuj(lista);
-    rysuj();
+    rysujNaEkranie();
     if (skupNaDopisz) kontener.querySelector(".dopisz__pole")?.focus();
   }
 
@@ -133,7 +134,7 @@ export function pokazListeZakupow(kontener, { przepisy, slownik, dopasuj, doladu
       poprzednia,
       licznik: setTimeout(() => {
         cofnij = null;
-        rysuj();
+        rysujNaEkranie();
       }, CZAS_COFNIECIA_MS),
     };
     zmien(() => pustaLista());
@@ -199,6 +200,11 @@ export function pokazListeZakupow(kontener, { przepisy, slownik, dopasuj, doladu
     const przewiniecie = window.scrollY;
     kontener.replaceChildren(naglowek, ekran);
     window.scrollTo(0, przewiniecie);
+  }
+
+  // Po zmianie albo końcu odliczania rysujemy tylko, gdy użytkownik dalej jest na liście.
+  function rysujNaEkranie() {
+    if (location.hash === ADRES_ZAKUPOW) rysuj();
   }
 
   rysuj();
