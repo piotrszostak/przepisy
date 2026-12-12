@@ -55,6 +55,49 @@ a {
   padding-block: 3rem;
 }
 
+.naglowek,
+.naglowek-przepisu {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--odstep);
+}
+
+.koszyk {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 48px;
+  block-size: 48px;
+  border: 1px solid var(--obramowanie);
+  border-radius: 50%;
+  background: var(--pastylka);
+  font-size: 1.375rem;
+  text-decoration: none;
+}
+
+.koszyk::after {
+  content: attr(data-liczba);
+  position: absolute;
+  inset-block-start: -4px;
+  inset-inline-end: -4px;
+  min-inline-size: 22px;
+  block-size: 22px;
+  padding-inline: 6px;
+  border-radius: 999px;
+  background: var(--akcent);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+}
+
+.koszyk[data-liczba="0"]::after {
+  display: none;
+}
+
 .naglowek__tytul {
   margin: 0 0 12px;
   font-size: 2rem;
@@ -348,6 +391,36 @@ a {
   border-radius: 12px;
   background: var(--pastylka);
   color: var(--tekst-cichy);
+}
+
+.skladniki__narzedzia {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-block-start: 0.75rem;
+}
+
+.skladniki__narzedzia .porcje {
+  margin: 0;
+}
+
+.do-zakupow {
+  min-block-size: 44px;
+  padding-inline: 18px;
+  border: 1px solid var(--akcent);
+  border-radius: 999px;
+  background: var(--akcent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.do-zakupow[data-stan="na-liscie"] {
+  background: transparent;
+  color: var(--akcent);
 }
 
 .skladniki__lista {

@@ -1,5 +1,7 @@
 import { marked } from "./lib/marked.esm.js";
 import { opisPorcji, porcjeZMetryczki, przeliczSkladnik } from "./przepisy.js";
+import { ADRES_ZAKUPOW, odswiezKoszyk, zbudujKoszyk } from "./koszyk.js";
+import { ustawPrzepis, wczytajListe, wpisPrzepisu, zapiszListe } from "./lista.js";
 import { wczytajOdhaczone, zapiszOdhaczone, wyczyscOdhaczone } from "./odhaczenia.js";
 
 function element(nazwa, klasa, tekst) {
@@ -61,7 +63,49 @@ function zbudujPorcje(porcje, poZmianie) {
   return { pasek, ustaw: () => ustaw(liczba) };
 }
 
-function zbudujSkladniki(przepis, plik, porcje) {
+function zbudujDoZakupow(ekran, koszyk) {
+  const przycisk = element("button", "do-zakupow");
+  przycisk.type = "button";
+  const zdrowsza = ekran.plik !== ekran.plikGlowny;
+  let porcje = 1;
+
+  function stan() {
+    const wpis = wpisPrzepisu(wczytajListe(localStorage), ekran.plikGlowny);
+    if (!wpis) return "nowy";
+    return wpis.porcje === porcje && wpis.zdrowsza === zdrowsza ? "na-liscie" : "inny";
+  }
+
+  function odswiez() {
+    const obecny = stan();
+    przycisk.dataset.stan = obecny;
+    przycisk.textContent = {
+      nowy: "+ do zakupów",
+      "na-liscie": "✓ Na liście zakupów",
+      inny: "Zmień na liście zakupów",
+    }[obecny];
+  }
+
+  przycisk.addEventListener("click", () => {
+    if (stan() === "na-liscie") {
+      location.hash = ADRES_ZAKUPOW;
+      return;
+    }
+    const lista = ustawPrzepis(wczytajListe(localStorage), ekran.plikGlowny, porcje, zdrowsza);
+    zapiszListe(localStorage, lista);
+    odswiezKoszyk(koszyk, lista.przepisy.length);
+    odswiez();
+  });
+
+  return {
+    przycisk,
+    ustawPorcje(liczba) {
+      porcje = liczba;
+      odswiez();
+    },
+  };
+}
+
+function zbudujSkladniki(przepis, plik, porcje, doZakupow) {
   const sekcja = element("section", "skladniki");
   const naglowek = element("div", "skladniki__naglowek");
   const tytul = element("h2", "", "Składniki");
@@ -118,18 +162,21 @@ function zbudujSkladniki(przepis, plik, porcje) {
     }
   }
 
-  sekcja.append(naglowek);
+  const narzedzia = element("div", "skladniki__narzedzia");
+  sekcja.append(naglowek, narzedzia, lista);
   if (porcje) {
     const { pasek, ustaw } = zbudujPorcje(porcje, (liczba) => {
       porcje.poZmianie(liczba);
+      doZakupow.ustawPorcje(liczba);
       przelicz(liczba / porcje.liczba);
     });
-    sekcja.append(pasek, lista);
+    narzedzia.append(pasek);
     ustaw();
   } else {
-    sekcja.append(lista);
+    doZakupow.ustawPorcje(1);
     przelicz(1);
   }
+  narzedzia.append(doZakupow.przycisk);
   return sekcja;
 }
 
@@ -161,7 +208,8 @@ export function pokazPrzepis(kontener, przepis, ekran) {
   const naglowek = element("header", "naglowek-przepisu");
   const powrot = element("a", "link-powrotu", "← Przepisy");
   powrot.href = "#/";
-  naglowek.append(powrot);
+  const koszyk = zbudujKoszyk(wczytajListe(localStorage).przepisy.length);
+  naglowek.append(powrot, koszyk);
 
   const artykul = element("article", "przepis");
   const obraz = zbudujObraz(przepis);
@@ -186,7 +234,7 @@ export function pokazPrzepis(kontener, przepis, ekran) {
 
   for (const sekcja of przepis.sekcje) {
     if (sekcja.tytul === "Składniki") {
-      artykul.append(zbudujSkladniki(przepis, ekran.plik, porcje));
+      artykul.append(zbudujSkladniki(przepis, ekran.plik, porcje, zbudujDoZakupow(ekran, koszyk)));
     } else if (maWidocznaTresc(sekcja.md)) {
       artykul.append(zbudujSekcje(sekcja, sekcja.tytul === "Przygotowanie" ? uwaga : null));
     }

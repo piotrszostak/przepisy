@@ -53,11 +53,14 @@ function zmienPrzepis(lista, plik, zmiana) {
   };
 }
 
-export function dodajPrzepis(lista, plik, porcje) {
-  if (lista.przepisy.some((wpis) => wpis.plik === plik)) {
-    return zmienPrzepis(lista, plik, (wpis) => ({ porcje: wpis.porcje + porcje }));
-  }
-  return { ...lista, przepisy: [...lista.przepisy, { plik, porcje, zdrowsza: false }] };
+// Z ekranu przepisu: dodaje albo zastępuje porcje i wersję, przepis zostaje na swoim miejscu.
+export function ustawPrzepis(lista, plik, porcje, zdrowsza = false) {
+  if (wpisPrzepisu(lista, plik)) return zmienPrzepis(lista, plik, () => ({ porcje, zdrowsza }));
+  return { ...lista, przepisy: [...lista.przepisy, { plik, porcje, zdrowsza }] };
+}
+
+export function wpisPrzepisu(lista, plik) {
+  return lista.przepisy.find((wpis) => wpis.plik === plik) ?? null;
 }
 
 export function zmienPorcje(lista, plik, porcje) {

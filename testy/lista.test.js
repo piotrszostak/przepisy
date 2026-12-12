@@ -2,12 +2,13 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { czytajPrzepis, opisIlosci } from "../strona/przepisy.js";
 import {
-  dodajPrzepis,
+  ustawPrzepis,
   dopisz,
   pustaLista,
   przelaczOdhaczenie,
   usunPrzepis,
   wczytajListe,
+  wpisPrzepisu,
   zapiszListe,
   zlozListe,
   zmienPorcje,
@@ -89,11 +90,22 @@ test("opisIlosci: zaokrąglenie, odmiana i zamiana na kg i l", () => {
   assert.equal(opisIlosci(2.4, null), "3");
 });
 
-test("lista: dodanie przepisu z porcjami, drugi raz dokłada porcje", () => {
-  let lista = dodajPrzepis(pustaLista(), "ciasto.md", 4);
+test("lista: przepis z ekranu przepisu – drugi raz zastępuje porcje i wersję, miejsce zostaje", () => {
+  let lista = ustawPrzepis(pustaLista(), "ciasto.md", 4);
   assert.deepEqual(lista.przepisy, [{ plik: "ciasto.md", porcje: 4, zdrowsza: false }]);
-  lista = dodajPrzepis(lista, "ciasto.md", 4);
-  assert.equal(lista.przepisy[0].porcje, 8);
+  lista = ustawPrzepis(lista, "placek.md", 8, true);
+  lista = ustawPrzepis(lista, "ciasto.md", 6, true);
+  assert.deepEqual(lista.przepisy, [
+    { plik: "ciasto.md", porcje: 6, zdrowsza: true },
+    { plik: "placek.md", porcje: 8, zdrowsza: true },
+  ]);
+  assert.deepEqual(wpisPrzepisu(lista, "placek.md"), {
+    plik: "placek.md",
+    porcje: 8,
+    zdrowsza: true,
+  });
+  assert.equal(wpisPrzepisu(lista, "brak.md"), null);
+  lista = usunPrzepis(lista, "placek.md");
   lista = zmienPorcje(lista, "ciasto.md", 2);
   lista = zmienWersje(lista, "ciasto.md", true);
   assert.deepEqual(lista.przepisy, [{ plik: "ciasto.md", porcje: 2, zdrowsza: true }]);
@@ -101,12 +113,12 @@ test("lista: dodanie przepisu z porcjami, drugi raz dokłada porcje", () => {
 });
 
 test("lista: porcje co najmniej 1", () => {
-  const lista = zmienPorcje(dodajPrzepis(pustaLista(), "ciasto.md", 4), "ciasto.md", 0);
+  const lista = zmienPorcje(ustawPrzepis(pustaLista(), "ciasto.md", 4), "ciasto.md", 0);
   assert.equal(lista.przepisy[0].porcje, 1);
 });
 
 test("zlozListe: przeliczenie porcji, górna wartość zakresu, pierwsza ilość z linii z „+”", () => {
-  const lista = dodajPrzepis(pustaLista(), "ciasto.md", 8);
+  const lista = ustawPrzepis(pustaLista(), "ciasto.md", 8);
   const zlozona = zlozListe(lista, PRZEPISY, dopasuj);
   assert.deepEqual(pozycje(zlozona), {
     "Mąka pszenna": "1 kg",
@@ -118,8 +130,8 @@ test("zlozListe: przeliczenie porcji, górna wartość zakresu, pierwsza ilość
 });
 
 test("zlozListe: sumowanie g z kg i ml z l, różne jednostki obok siebie, nieznane do Inne", () => {
-  let lista = dodajPrzepis(pustaLista(), "ciasto.md", 4);
-  lista = dodajPrzepis(lista, "placek.md", 8);
+  let lista = ustawPrzepis(pustaLista(), "ciasto.md", 4);
+  lista = ustawPrzepis(lista, "placek.md", 8);
   const zlozona = zlozListe(lista, PRZEPISY, dopasuj);
   const wynik = pozycje(zlozona);
   assert.equal(wynik["Mąka pszenna"], "1,5 kg");
@@ -137,7 +149,7 @@ test("zlozListe: sumowanie g z kg i ml z l, różne jednostki obok siebie, niezn
 });
 
 test("zlozListe: kolejność działów według słownika, gdy podana", () => {
-  const lista = dodajPrzepis(pustaLista(), "ciasto.md", 4);
+  const lista = ustawPrzepis(pustaLista(), "ciasto.md", 4);
   const zlozona = zlozListe(lista, PRZEPISY, dopasuj, ["Warzywa", "Nabiał", "Suche"]);
   assert.deepEqual(
     zlozona.dzialy.map(({ nazwa }) => nazwa),
@@ -146,17 +158,17 @@ test("zlozListe: kolejność działów według słownika, gdy podana", () => {
 });
 
 test("zlozListe: zdrowsza wersja bierze składniki z drugiego pliku", () => {
-  const lista = zmienWersje(dodajPrzepis(pustaLista(), "placek.md", 4), "placek.md", true);
+  const lista = zmienWersje(ustawPrzepis(pustaLista(), "placek.md", 4), "placek.md", true);
   assert.deepEqual(pozycje(zlozListe(lista, PRZEPISY, dopasuj)), { "Mąka pszenna": "150 g" });
 });
 
 test("zlozListe: przepis spoza spisu pominięty", () => {
-  const lista = dodajPrzepis(pustaLista(), "usuniety.md", 4);
+  const lista = ustawPrzepis(pustaLista(), "usuniety.md", 4);
   assert.deepEqual(zlozListe(lista, PRZEPISY, dopasuj).dzialy, []);
 });
 
 test("zlozListe: odhaczone na dół działu, dopisane do Inne", () => {
-  let lista = dodajPrzepis(pustaLista(), "ciasto.md", 4);
+  let lista = ustawPrzepis(pustaLista(), "ciasto.md", 4);
   lista = dopisz(lista, "  papier do pieczenia ");
   lista = dopisz(lista, "");
   const przed = zlozListe(lista, PRZEPISY, dopasuj);
@@ -186,7 +198,7 @@ test("zlozListe: odhaczone na dół działu, dopisane do Inne", () => {
 
 test("zapis: lista przetrwa zapis i odczyt", () => {
   const pamiec = magazyn();
-  let lista = dodajPrzepis(pustaLista(), "ciasto.md", 4);
+  let lista = ustawPrzepis(pustaLista(), "ciasto.md", 4);
   lista = przelaczOdhaczenie(dopisz(lista, "folia"), "dopisane:folia");
   zapiszListe(pamiec, lista);
   assert.deepEqual(wczytajListe(pamiec), lista);

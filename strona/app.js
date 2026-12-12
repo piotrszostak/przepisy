@@ -1,5 +1,7 @@
 import { czytajSpis, czytajPrzepis, krotkaMetryczka } from "./przepisy.js";
 import { pokazPrzepis } from "./ekran-przepisu.js";
+import { odswiezKoszyk, zbudujKoszyk } from "./koszyk.js";
+import { wczytajListe } from "./lista.js";
 
 const WSZYSTKIE = "Wszystkie";
 const KLUCZ_KATEGORII = "przepisy.kategoria";
@@ -89,7 +91,7 @@ function zastosujFiltr(ekran, kategoria) {
 function zbudujEkranStartowy(pozycje) {
   const ekran = element("div", "ekran-startowy");
   const naglowek = element("header", "naglowek");
-  naglowek.append(element("h1", "naglowek__tytul", "Przepisy"));
+  naglowek.append(element("h1", "naglowek__tytul", "Przepisy"), zbudujKoszyk(0));
 
   const kategorie = [WSZYSTKIE, ...new Set(pozycje.map(({ wpis }) => wpis.kategoria))];
   const filtr = element("nav", "filtr");
@@ -130,6 +132,7 @@ function pokazBlad(tresc) {
 
 function pokazStart() {
   ekranStartowy ??= zbudujEkranStartowy(kolekcja);
+  odswiezKoszyk(ekranStartowy.querySelector(".koszyk"), wczytajListe(localStorage).przepisy.length);
   kontener.replaceChildren(ekranStartowy);
   document.title = "Przepisy";
   window.scrollTo(0, przewiniecieStartu);
