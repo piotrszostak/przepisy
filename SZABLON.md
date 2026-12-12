@@ -14,6 +14,8 @@ Zdrowsza wersja (kcal na porcję): [Nazwa – zdrowsza wersja](nazwa-przepisu-zd
 
 ## Plan
 
+<!-- Najdłuższe etapy (wyrastanie, gotowanie, ryż) startują jak najwcześniej; krótkie czynności idą „w tym czasie”, w tabeli i w krokach. -->
+
 | Od startu | Co robisz |
 |---|---|
 | 0:00 | Etap (ile trwa) |
@@ -58,4 +60,4 @@ Zdrowsza wersja (kcal na porcję): [Nazwa – zdrowsza wersja](nazwa-przepisu-zd
 
 ---
 
-Na podstawie przepisu z [nazwa strony](https://adres-przepisu). Zmiany: co zmieniłem w stosunku do oryginału.
+Na podstawie przepisu z [nazwa strony](https://adres-przepisu).

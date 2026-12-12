@@ -1,5 +1,5 @@
 import { marked } from "./lib/marked.esm.js";
-import { opisPorcji, porcjeZMetryczki, przeliczSkladnik } from "./przepisy.js";
+import { idNaglowkow, opisPorcji, porcjeZMetryczki, przeliczSkladnik } from "./przepisy.js";
 import { ADRES_ZAKUPOW, odswiezKoszyk, zbudujKoszyk } from "./koszyk.js";
 import { ustawPrzepis, wczytajListe, wpisPrzepisu, zapiszListe } from "./lista.js";
 import { wczytajOdhaczone, zapiszOdhaczone, wyczyscOdhaczone } from "./odhaczenia.js";
@@ -204,6 +204,36 @@ function zbudujWersje(wersje) {
   return nawigacja;
 }
 
+function nadajIdNaglowkom(artykul) {
+  const naglowki = [...artykul.querySelectorAll("h2, h3, h4")];
+  const zajete = [...document.querySelectorAll("[id]")].map((wezel) => wezel.id);
+  const id = idNaglowkow(
+    naglowki.map((naglowek) => naglowek.textContent.trim()),
+    zajete,
+  );
+  naglowki.forEach((naglowek, numer) => (naglowek.id = id[numer]));
+}
+
+// Odnośnik „#nagłówek” przewija do nagłówka bez zmiany adresu – hash należy do routingu („#/…”).
+function przewijajDoKotwic(artykul) {
+  artykul.addEventListener("click", (zdarzenie) => {
+    const link = zdarzenie.target.closest("a[href^='#']");
+    const adres = link?.getAttribute("href");
+    if (!adres || adres.startsWith("#/")) return;
+    zdarzenie.preventDefault();
+    let id;
+    try {
+      id = decodeURIComponent(adres.slice(1));
+    } catch {
+      return;
+    }
+    const cel = document.getElementById(id);
+    if (!cel) return;
+    const bezRuchu = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    cel.scrollIntoView({ behavior: bezRuchu ? "auto" : "smooth", block: "start" });
+  });
+}
+
 export function pokazPrzepis(kontener, przepis, ekran) {
   const naglowek = element("header", "naglowek-przepisu");
   const powrot = element("a", "link-powrotu", "← Przepisy");
@@ -241,4 +271,6 @@ export function pokazPrzepis(kontener, przepis, ekran) {
   }
 
   kontener.replaceChildren(naglowek, artykul);
+  nadajIdNaglowkom(artykul);
+  przewijajDoKotwic(artykul);
 }

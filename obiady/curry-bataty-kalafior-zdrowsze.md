@@ -5,7 +5,7 @@
 
 To samo curry z ciecierzycą i szpinakiem, lżejszym mlekiem kokosowym, mniejszą ilością orzechów i soli, podawane z brązowym ryżem. Ma więcej białka i błonnika, a sos jest trochę mniej kremowy.
 
-**4 porcje · trudność łatwa · ok. 50 min · 390 kcal/porcję (bez ryżu)**
+**4 porcje · trudność łatwa · ok. 45 min · 390 kcal/porcję (bez ryżu)**
 
 Wersja podstawowa (420 kcal/porcję bez ryżu): [Curry z batatów i kalafiora](curry-bataty-kalafior.md).
 
@@ -13,13 +13,15 @@ Wersja podstawowa (420 kcal/porcję bez ryżu): [Curry z batatów i kalafiora](c
 
 | Od startu | Co robisz |
 |---|---|
-| 0:00 | Nastaw brązowy ryż · krojenie warzyw (ok. 10 min) |
-| 0:10 | Cebula, czosnek, imbir, przyprawy (ok. 7 min) |
-| 0:17 | Pomidory, woda i bataty – zagotowanie (ok. 5 min) |
-| 0:22 | Gotowanie 15 min · w tym czasie kalafior w różyczki |
-| 0:37 | Kalafior, ciecierzyca i mleko kokosowe, gotowanie 10 min · w tym czasie prażenie orzechów |
-| 0:47 | Szpinak, doprawienie |
-| **ok. 0:50** | **Gotowe** |
+| 0:00 | Nastaw brązowy ryż, pokrój cebulę (ok. 3 min) |
+| 0:03 | Smażenie cebuli (ok. 6 min) · w tym czasie czosnek, imbir i bataty |
+| 0:09 | Czosnek, imbir, przyprawy (ok. 2 min) |
+| 0:11 | Pomidory, woda i bataty – zagotowanie (ok. 3 min) |
+| 0:14 | Gotowanie 15 min · w tym czasie kalafior w różyczki, ciecierzyca |
+| 0:29 | Kalafior, ciecierzyca i mleko kokosowe, gotowanie 10 min · w tym czasie prażenie orzechów |
+| 0:39 | Szpinak, doprawienie (ok. 3 min) |
+| 0:42 | Curry gotowe · jeśli ryż jeszcze się gotuje, curry czeka pod przykryciem |
+| **ok. 0:45** | **Gotowe** |
 
 ## Składniki
 
@@ -47,13 +49,13 @@ Wersja podstawowa (420 kcal/porcję bez ryżu): [Curry z batatów i kalafiora](c
 
 ## Przygotowanie
 
-1. **Ryż i warzywa.** Nastaw brązowy ryż według przepisu na opakowaniu (gotuje się 30–40 minut). Obierz cebulę, przekrój na pół i pokrój w cienkie półplasterki. Obierz i zetrzyj czosnek oraz imbir (bez włókien). Obierz bataty i pokrój w kostkę ok. 2 cm.
-2. **Cebula.** Rozgrzej olej w woku lub garnku, dodaj cebulę i smaż ok. 5 minut, od czasu do czasu mieszając, aż się zeszkli.
+1. **Ryż i cebula.** Nastaw brązowy ryż według przepisu na opakowaniu. Gotuje się 30–40 minut, a z zagotowaniem wody ok. 35–45 minut, więc może być gotowy kilka minut po curry. Obierz cebulę, przekrój na pół i pokrój w cienkie półplasterki.
+2. **Cebula.** Rozgrzej olej w woku lub garnku, dodaj cebulę i smaż ok. 5–6 minut, od czasu do czasu mieszając, aż się zeszkli. W tym czasie obierz i zetrzyj czosnek oraz imbir (bez włókien), a potem obierz bataty i pokrój w kostkę ok. 2 cm. Jeśli nie nadążasz z krojeniem, zmniejsz ogień pod cebulą.
 3. **Czosnek i przyprawy.** Dodaj czosnek i imbir, smaż 1 minutę, mieszając. Dodaj kmin, paprykę, kurkumę i kolendrę mieloną i smaż 30–60 sekund, aż zaczną mocno pachnieć. Nie dłużej, bo się przypalą.
 4. **Pomidory i bataty.** Dodaj pomidory, 250 ml wody i bataty, dopraw połową soli i pieprzem. Zagotuj.
 5. **Gotowanie.** Gotuj bez przykrycia 15 minut. W tym czasie podziel kalafior na małe różyczki, a ciecierzycę odsącz i przepłucz.
 6. **Kalafior.** Dodaj kalafior, ciecierzycę i mleko kokosowe, wymieszaj, przykryj i gotuj ok. 10 minut, aż widelec łatwo wchodzi w batata, a kalafior jest miękki, ale nie rozpada się. W tym czasie upraż 40 g orzechów na suchej patelni, aż się zezłocą.
-7. **Szpinak i doprawienie.** Wmieszaj szpinak i gotuj 1–2 minuty, aż zwiędnie. Dodaj garam masalę i sok z ½ limonki. Spróbuj i dopraw resztą soli.
+7. **Szpinak i doprawienie.** Wmieszaj szpinak i gotuj 1–2 minuty, aż zwiędnie. Dodaj garam masalę i sok z ½ limonki. Spróbuj i dopraw resztą soli. Jeśli ryż jeszcze się gotuje, zdejmij curry z ognia i trzymaj pod przykryciem.
 8. **Podanie.** Podawaj z brązowym ryżem, posypane orzechami i posiekaną kolendrą.
 
 ## Wartości odżywcze
@@ -84,4 +86,4 @@ Wersja podstawowa (420 kcal/porcję bez ryżu): [Curry z batatów i kalafiora](c
 
 ---
 
-Na podstawie przepisu na curry z batatami i kalafiorem z wklejonego zrzutu ekranu. Zmiany: ciecierzyca i szpinak; mleko kokosowe light; 40 g orzechów zamiast 70 g; mniej soli; brązowy ryż; bataty w kostkę 2 cm i gotowanie 15 minut zamiast 30; sok z limonki i garam masala na koniec; ilość soli i czas smażenia przypraw; 250–300 g ryżu zamiast 100 g; oznaki gotowości.
+Na podstawie przepisu na curry z batatami i kalafiorem z wklejonego zrzutu ekranu.

@@ -376,3 +376,22 @@ export function przeliczSkladnik(tekstLinii, mnoznik) {
   );
   return ok + ilosc.tekst + reszta;
 }
+
+// Id nagłówka jak na GitHubie (github-slugger): odnośniki „#…” w plikach .md działają tak samo na stronie.
+export function idNaglowka(tekst) {
+  return tekst
+    .toLowerCase()
+    .replace(/[^\p{L}\p{M}\p{N}\p{Pc} -]/gu, "")
+    .replace(/ /g, "-");
+}
+
+export function idNaglowkow(teksty, zajete = []) {
+  const uzyte = new Set(zajete);
+  return teksty.map((tekst) => {
+    const podstawa = idNaglowka(tekst);
+    let id = podstawa;
+    for (let numer = 1; uzyte.has(id); numer++) id = `${podstawa}-${numer}`;
+    uzyte.add(id);
+    return id;
+  });
+}

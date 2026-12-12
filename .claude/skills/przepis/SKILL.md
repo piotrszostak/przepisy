@@ -26,6 +26,7 @@ Przy każdym obszarze: co dobre, co poprawić i dlaczego.
 - **Smak** – balans słodycz/kwasowość/sól, tekstura.
 - **Żywienie** – zalecenia dla zdrowej osoby dorosłej: cukry dodane (WHO: poniżej 10% energii dziennie, ok. 50 g), sól (do 5 g dziennie), błonnik, rodzaj tłuszczu, białko. Szczególne diety tylko na prośbę.
 - **Czytelność** – czy da się to zrobić bez zgadywania (gramatury, oznaki gotowości).
+- **Kolejność** – najdłuższe etapy (wyrastanie, gotowanie, ryż) startują jak najwcześniej, krótkie czynności idą „w tym czasie” (w Planie i w krokach), żeby skrócić całkowity czas.
 
 **Smak pierwszy.** Zmiany zdrowotne proponuj w przepisie tylko wtedy, gdy nie psują smaku i charakteru dania. Mocniejsze (np. o 30% mniej cukru, mąka pełnoziarnista) zbierz w osobnej „zdrowszej wersji”.
 
@@ -37,8 +38,9 @@ Policz z gramatur przybliżone wartości na 100 g i na porcję: kcal, białko, t
 
 1. W rozmowie: porównanie, ocena, ponumerowana lista proponowanych zmian, wartości odżywcze. Pliku jeszcze nie ruszasz.
 2. Użytkownik wybiera zmiany numerami.
-3. Zapisz przepis według `SZABLON.md` w folderze kategorii (wzór: `wypieki/jagodzianki.md`): składniki jako suma do odhaczenia, kroki pełnymi zdaniami z ilościami, w akapicie „Zmiany” na dole przyjęte zmiany. Zdrowsza wersja to osobny plik `<nazwa>-zdrowsze.md` w tym samym układzie, z linkami między wersjami. Dopisz link w spisie w `README.md`.
+3. Zapisz przepis według `SZABLON.md` w folderze kategorii (wzór: `wypieki/jagodzianki.md`): składniki jako suma do odhaczenia, kroki pełnymi zdaniami z ilościami, na dole jedno zdanie o źródle, bez listy zmian (przyjęte zmiany idą do `docs/decyzje.md`). Zdrowsza wersja to osobny plik `<nazwa>-zdrowsze.md` w tym samym układzie, z linkami między wersjami. Dopisz link w spisie w `README.md`.
 4. Obraz (zgoda użytkownika na pobieranie jest stała): bez cudzych zdjęć. Znajdź stary obraz albo rycinę z domeny publicznej (np. martwa natura, ilustracja botaniczna z Wikimedia Commons), pasujące do dania lub głównego składnika, i zapisz jako `zdjecia/<nazwa>.jpg`, ok. 960 px w poziomie (kadruj pionowe); obie wersje mają ten sam obraz.
+   - Szukaj szeroko: synonimy i skojarzenia (jagodzianka → bułka, drożdżówka, brioszka, śniadanie; curry → potrawka, gulasz, kocioł) i główne składniki (borówki, bataty, kalafior), po polsku, angielsku, niemiecku i francusku.
    - Tylko domena publiczna albo CC0 samego dzieła, sprawdzone na stronie pliku; zdjęcie obrazu w muzeum na licencji CC odpada.
    - Pod obrazem podpis jak w `SZABLON.md`: autor, tytuł, rok, bez linku. Adres strony pliku zapisz w `docs/decyzje.md`.
    - Daj użytkownikowi wybrać z 3–4 propozycji (strona próbna w `_prototyp/`). Rama obrazu widoczna w skanie: przytnij plik; numer tablicy ryciny może zostać.

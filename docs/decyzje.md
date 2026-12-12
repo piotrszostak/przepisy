@@ -154,3 +154,12 @@ Wpis: data, decyzja, powód, odrzucone opcje. Własne założenia agenta oznaczo
 - *Założenie Claude:* sztuki na liście zaokrąglane w górę (kupujemy z zapasem); od 1000 g i 1000 ml ilość w kg i l; przy różnych jednostkach gramy i mililitry pierwsze („50 ml + 1 łyżka”).
 - *Założenie Claude:* zapis listy w przeglądarce `przepisy:lista`, wersja 1: przepisy (plik zwykłej wersji, porcje, zdrowsza), odhaczone (nazwy pozycji), dopisane. Lista bez terminu ważności – czyści ją „Nowa lista” (cofnięcie przez 6 s).
 - *Założenie Claude:* „soli i pieprz” trafia na listę jako sól (pieprz nie osobno); woda jest w „Sprawdź w domu”; cukier nie jest „zwykle w domu”.
+
+## 2026-12-12 – kolejność kroków, źródło, chleb po pierwszej próbie
+
+- **Najdłuższe etapy najpierw.** Wyrastanie, gotowanie i ryż startują jak najwcześniej, krótkie czynności idą „w tym czasie” (w Planie i w krokach). Dotyczy wszystkich przepisów, szablonu i skilla `/przepis`. Prośba użytkownika.
+- **Na dole przepisu tylko jedno zdanie o źródle**, bez listy „Zmiany”. Powód: lista służy porównaniu z oryginałem, nie gotowaniu; przyjęte zmiany są w tym dzienniku i w historii gita. Odrzucone: usunięcie także źródła (podanie źródła jest uczciwe wobec autora i nic nie kosztuje). Wybór użytkownika.
+- **Legalność (ocena Claude, nie porada prawna):** przepis jako lista składników i sposób przyrządzenia nie jest chroniony prawem autorskim – chroniony jest tekst, który piszemy własnymi słowami. Obrazy z domeny publicznej (autorzy zmarli ponad 70 lat temu); wierne reprodukcje takich obrazów nie są chronione (art. 14 dyrektywy UE 2019/790).
+- **Obrazy: szukanie po synonimach, skojarzeniach i składnikach** (jagodzianka → bułka, drożdżówka, brioszka; curry → potrawka, gulasz, kocioł). Prośba użytkownika, dopisane do skilla.
+- **Chleb ziołowy po pierwszej próbie:** 3 ząbki czosnku, natka i bazylia po 15 g (*założenie Claude* do „trochę więcej ziół”); zdrowsza wersja 400 g pszennej + 200 g razowej i 310 g wody; przy wyrabianiu najwyżej 2 łyżki mąki, w Thermomixie 5 minut przerwy i jeszcze 1–2 minuty trybu ciasta; do keksówki 30 × 11 najwyżej ⅔ kawałków; stosy po 3 paski jako alternatywa we wskazówkach; „wariant poniżej” to odnośnik. Wybór użytkownika. Odrzucone: ⅔ porcji przyciskiem − jako główny sposób na keksówkę.
+- *Założenie Claude:* nagłówki przepisu na stronie dostają identyfikatory jak na GitHubie (małe litery, polskie znaki zostają, spacje → „-”), więc ten sam odnośnik działa na stronie i w podglądzie GitHuba; kliknięcie przewija, nie zmienia adresu.

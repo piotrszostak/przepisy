@@ -5,7 +5,7 @@
 
 Pikantne, kremowe curry z batatami, kalafiorem, pomidorami i mlekiem kokosowym, podawane z ryżem, prażonymi orzechami nerkowca i kolendrą. Jeden garnek, bez mięsa.
 
-**4 porcje · trudność łatwa · ok. 50 min · 420 kcal/porcję (bez ryżu)**
+**4 porcje · trudność łatwa · ok. 40 min · 420 kcal/porcję (bez ryżu)**
 
 Zdrowsza wersja (390 kcal/porcję bez ryżu): [Curry z batatów i kalafiora – zdrowsza wersja](curry-bataty-kalafior-zdrowsze.md).
 
@@ -13,13 +13,14 @@ Zdrowsza wersja (390 kcal/porcję bez ryżu): [Curry z batatów i kalafiora – 
 
 | Od startu | Co robisz |
 |---|---|
-| 0:00 | Krojenie warzyw (ok. 10 min) |
-| 0:10 | Cebula, czosnek, imbir, przyprawy (ok. 7 min) |
-| 0:17 | Pomidory, woda i bataty – zagotowanie (ok. 5 min) · nastaw ryż |
-| 0:22 | Gotowanie 15 min · w tym czasie kalafior w różyczki |
-| 0:37 | Kalafior i mleko kokosowe, gotowanie 10 min · w tym czasie prażenie orzechów |
-| 0:47 | Doprawienie |
-| **ok. 0:50** | **Gotowe** |
+| 0:00 | Nastaw ryż, pokrój cebulę (ok. 3 min) |
+| 0:03 | Smażenie cebuli (ok. 6 min) · w tym czasie czosnek, imbir i bataty |
+| 0:09 | Czosnek, imbir, przyprawy (ok. 2 min) |
+| 0:11 | Pomidory, woda i bataty – zagotowanie (ok. 3 min) |
+| 0:14 | Gotowanie 15 min · w tym czasie kalafior w różyczki |
+| 0:29 | Kalafior i mleko kokosowe, gotowanie 10 min · w tym czasie prażenie orzechów |
+| 0:39 | Doprawienie |
+| **ok. 0:40** | **Gotowe** |
 
 ## Składniki
 
@@ -45,10 +46,10 @@ Zdrowsza wersja (390 kcal/porcję bez ryżu): [Curry z batatów i kalafiora – 
 
 ## Przygotowanie
 
-1. **Warzywa.** Obierz cebulę, przekrój na pół i pokrój w cienkie półplasterki. Obierz i zetrzyj czosnek oraz imbir (bez włókien). Obierz bataty i pokrój w kostkę ok. 2 cm.
-2. **Cebula.** Rozgrzej olej w woku lub garnku, dodaj cebulę i smaż ok. 5 minut, od czasu do czasu mieszając, aż się zeszkli.
+1. **Ryż i cebula.** Nastaw ryż według przepisu na opakowaniu. Biały ryż będzie gotowy wcześniej niż curry: zdejmij go z ognia i trzymaj pod przykryciem, wtedy zostanie ciepły. Obierz cebulę, przekrój na pół i pokrój w cienkie półplasterki.
+2. **Cebula.** Rozgrzej olej w woku lub garnku, dodaj cebulę i smaż ok. 5–6 minut, od czasu do czasu mieszając, aż się zeszkli. W tym czasie obierz i zetrzyj czosnek oraz imbir (bez włókien), a potem obierz bataty i pokrój w kostkę ok. 2 cm. Jeśli nie nadążasz z krojeniem, zmniejsz ogień pod cebulą.
 3. **Czosnek i przyprawy.** Dodaj czosnek i imbir, smaż 1 minutę, mieszając. Dodaj kmin, paprykę, kurkumę i kolendrę mieloną i smaż 30–60 sekund, aż zaczną mocno pachnieć. Nie dłużej, bo się przypalą.
-4. **Pomidory i bataty.** Dodaj pomidory, 250 ml wody i bataty, dopraw połową soli i pieprzem. Zagotuj. W tym czasie nastaw ryż według przepisu na opakowaniu.
+4. **Pomidory i bataty.** Dodaj pomidory, 250 ml wody i bataty, dopraw połową soli i pieprzem. Zagotuj.
 5. **Gotowanie.** Gotuj bez przykrycia 15 minut. W tym czasie podziel kalafior na małe różyczki.
 6. **Kalafior.** Dodaj kalafior i mleko kokosowe, wymieszaj, przykryj i gotuj ok. 10 minut, aż widelec łatwo wchodzi w batata, a kalafior jest miękki, ale nie rozpada się. W tym czasie upraż orzechy na suchej patelni, aż się zezłocą.
 7. **Doprawienie.** Dodaj garam masalę i sok z ½ limonki. Spróbuj i dopraw resztą soli.
@@ -82,4 +83,4 @@ Zdrowsza wersja (390 kcal/porcję bez ryżu): [Curry z batatów i kalafiora – 
 
 ---
 
-Na podstawie przepisu na curry z batatami i kalafiorem z wklejonego zrzutu ekranu. Zmiany: bataty w kostkę 2 cm i gotowanie 15 minut zamiast 30; sok z limonki i garam masala na koniec; ilość soli i czas smażenia przypraw; 250–300 g ryżu zamiast 100 g; oznaki gotowości.
+Na podstawie przepisu na curry z batatami i kalafiorem z wklejonego zrzutu ekranu.
