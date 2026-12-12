@@ -1,0 +1,166 @@
+// Lista zakupów: wybrane przepisy z porcjami i wersją, odhaczone pozycje i dopisane rzeczy.
+// Zapis w przeglądarce: { wersja: 1, przepisy: [{ plik, porcje, zdrowsza }], odhaczone: [klucz], dopisane: [tekst] }.
+// „plik” to zawsze plik zwykłej wersji ze spisu; klucz pozycji to jej nazwa na liście.
+
+import { czytajSkladnik, opisIlosci, porcjeZMetryczki } from "./przepisy.js";
+
+const KLUCZ = "przepisy:lista";
+const INNE = "Inne";
+const ZNAK_BRAKU = "🥄";
+// Gramy i mililitry pierwsze: „olej: 50 ml + 1 łyżka”.
+const JEDNOSTKI_WAGI = new Set(["g", "ml"]);
+const PRZELICZNIK = { kg: ["g", 1000], l: ["ml", 1000] };
+
+export function pustaLista() {
+  return { wersja: 1, przepisy: [], odhaczone: [], dopisane: [] };
+}
+
+const tylkoTeksty = (wartosc) =>
+  Array.isArray(wartosc) ? wartosc.filter((tekst) => typeof tekst === "string") : [];
+
+export function wczytajListe(magazyn) {
+  let zapis;
+  try {
+    zapis = JSON.parse(magazyn.getItem(KLUCZ));
+  } catch {
+    return pustaLista();
+  }
+  if (!zapis || !Array.isArray(zapis.przepisy)) return pustaLista();
+  return {
+    wersja: 1,
+    przepisy: zapis.przepisy
+      .filter((wpis) => typeof wpis?.plik === "string")
+      .map(({ plik, porcje, zdrowsza }) => ({
+        plik,
+        porcje: Number.isInteger(porcje) && porcje > 0 ? porcje : 1,
+        zdrowsza: zdrowsza === true,
+      })),
+    odhaczone: tylkoTeksty(zapis.odhaczone),
+    dopisane: tylkoTeksty(zapis.dopisane),
+  };
+}
+
+export function zapiszListe(magazyn, lista) {
+  magazyn.setItem(KLUCZ, JSON.stringify(lista));
+}
+
+function zmienPrzepis(lista, plik, zmiana) {
+  return {
+    ...lista,
+    przepisy: lista.przepisy.map((wpis) =>
+      wpis.plik === plik ? { ...wpis, ...zmiana(wpis) } : wpis,
+    ),
+  };
+}
+
+export function dodajPrzepis(lista, plik, porcje) {
+  if (lista.przepisy.some((wpis) => wpis.plik === plik)) {
+    return zmienPrzepis(lista, plik, (wpis) => ({ porcje: wpis.porcje + porcje }));
+  }
+  return { ...lista, przepisy: [...lista.przepisy, { plik, porcje, zdrowsza: false }] };
+}
+
+export function zmienPorcje(lista, plik, porcje) {
+  return zmienPrzepis(lista, plik, () => ({ porcje: Math.max(1, porcje) }));
+}
+
+export function zmienWersje(lista, plik, zdrowsza) {
+  return zmienPrzepis(lista, plik, () => ({ zdrowsza }));
+}
+
+export function usunPrzepis(lista, plik) {
+  return { ...lista, przepisy: lista.przepisy.filter((wpis) => wpis.plik !== plik) };
+}
+
+export function przelaczOdhaczenie(lista, klucz) {
+  const odhaczone = lista.odhaczone.includes(klucz)
+    ? lista.odhaczone.filter((inny) => inny !== klucz)
+    : [...lista.odhaczone, klucz];
+  return { ...lista, odhaczone };
+}
+
+export function dopisz(lista, tekst) {
+  const czysty = tekst.trim();
+  if (!czysty || lista.dopisane.includes(czysty)) return lista;
+  return { ...lista, dopisane: [...lista.dopisane, czysty] };
+}
+
+// Ilość do kupienia: górny koniec zakresu; z linii z „+” tylko pierwsza część („120 ml mleka”).
+function iloscDoKupienia(skladnik) {
+  const zrodlo = skladnik.rozpoznana ? skladnik : czytajSkladnik(skladnik.nazwa.split(" + ")[0]);
+  const ilosc = zrodlo.iloscDo ?? zrodlo.ilosc;
+  if (ilosc === null || ilosc === undefined) return null;
+  const [jednostka, mnoznik] = PRZELICZNIK[zrodlo.jednostka] ?? [zrodlo.jednostka, 1];
+  return { liczba: ilosc * mnoznik, jednostka };
+}
+
+function zbierzPozycje(lista, przepisy, dopasuj) {
+  const pozycje = new Map();
+  for (const { plik, porcje, zdrowsza } of lista.przepisy) {
+    const wpis = przepisy.get(plik);
+    const przepis = zdrowsza && wpis?.zdrowszy ? wpis.zdrowszy : wpis?.przepis;
+    if (!przepis) continue;
+    const mnoznik = porcje / (porcjeZMetryczki(przepis.metryczka)?.liczba ?? 1);
+    for (const skladnik of przepis.skladniki) {
+      const zeSlownika = dopasuj(skladnik.nazwa);
+      const nazwa = zeSlownika?.naLiscie ?? skladnik.nazwa;
+      if (!pozycje.has(nazwa)) {
+        pozycje.set(nazwa, {
+          nazwa,
+          emoji: zeSlownika?.emoji ?? ZNAK_BRAKU,
+          dzial: zeSlownika?.dzial ?? INNE,
+          wDomu: zeSlownika?.wDomu ?? false,
+          sumy: new Map(),
+        });
+      }
+      const ilosc = iloscDoKupienia(skladnik);
+      if (ilosc) {
+        const sumy = pozycje.get(nazwa).sumy;
+        sumy.set(ilosc.jednostka, (sumy.get(ilosc.jednostka) ?? 0) + ilosc.liczba * mnoznik);
+      }
+    }
+  }
+  return [...pozycje.values()];
+}
+
+function naPozycje({ nazwa, emoji, sumy }, odhaczone) {
+  const ilosc = [...sumy]
+    .toSorted(([a], [b]) => Number(!JEDNOSTKI_WAGI.has(a)) - Number(!JEDNOSTKI_WAGI.has(b)))
+    .map(([jednostka, liczba]) => opisIlosci(liczba, jednostka))
+    .join(" + ");
+  return { klucz: nazwa, nazwa, emoji, ilosc, odhaczona: odhaczone.has(nazwa) };
+}
+
+const odhaczoneNaDol = (pozycje) =>
+  pozycje.toSorted((a, b) => Number(a.odhaczona) - Number(b.odhaczona));
+
+export function zlozListe(lista, przepisy, dopasuj, kolejnoscDzialow = []) {
+  const odhaczone = new Set(lista.odhaczone);
+  const zebrane = zbierzPozycje(lista, przepisy, dopasuj);
+  const dzialy = new Map();
+  for (const pozycja of zebrane.filter(({ wDomu }) => !wDomu)) {
+    if (!dzialy.has(pozycja.dzial)) dzialy.set(pozycja.dzial, []);
+    dzialy.get(pozycja.dzial).push(naPozycje(pozycja, odhaczone));
+  }
+  if (lista.dopisane.length && !dzialy.has(INNE)) dzialy.set(INNE, []);
+  for (const tekst of lista.dopisane) {
+    const klucz = `dopisane:${tekst}`;
+    dzialy
+      .get(INNE)
+      .push({ klucz, nazwa: tekst, emoji: ZNAK_BRAKU, ilosc: "", odhaczona: odhaczone.has(klucz) });
+  }
+
+  const pozycjaDzialu = (nazwa) => {
+    if (nazwa === INNE) return Infinity;
+    const miejsce = kolejnoscDzialow.indexOf(nazwa);
+    return miejsce < 0 ? kolejnoscDzialow.length : miejsce;
+  };
+  const nazwyDzialow = [...dzialy.keys()].toSorted((a, b) => pozycjaDzialu(a) - pozycjaDzialu(b));
+
+  return {
+    dzialy: nazwyDzialow.map((nazwa) => ({ nazwa, pozycje: odhaczoneNaDol(dzialy.get(nazwa)) })),
+    wDomu: odhaczoneNaDol(
+      zebrane.filter(({ wDomu }) => wDomu).map((pozycja) => naPozycje(pozycja, odhaczone)),
+    ),
+  };
+}

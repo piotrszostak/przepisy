@@ -270,6 +270,20 @@ function zapiszLiczbe(liczba, jednostka) {
   return String(liczba).replace(".", ",");
 }
 
+const WIEKSZA_JEDNOSTKA = { g: "kg", ml: "l" };
+
+// Ilość na liście zakupów: sztuki w górę (kupujemy z zapasem), 1000 g i więcej w kg.
+export function opisIlosci(liczba, jednostka) {
+  if (!jednostka) return String(Math.max(1, Math.ceil(liczba - 1e-9)));
+  const wieksza = WIEKSZA_JEDNOSTKA[jednostka];
+  if (wieksza && liczba >= 1000) {
+    return `${zapiszLiczbe(Math.round(liczba / 100) / 10, wieksza)} ${wieksza}`;
+  }
+  const zaokraglona = zaokraglij(liczba, jednostka);
+  const odmiany = JEDNOSTKI[jednostka];
+  return `${zapiszLiczbe(zaokraglona, jednostka)} ${odmiany[odmiany.length === 1 ? 0 : indeksOdmiany(zaokraglona)]}`;
+}
+
 function odmienJednostke(slowo, jednostka, liczba, jestZakres) {
   const odmiany = JEDNOSTKI[jednostka];
   if (odmiany.length === 1) return slowo;

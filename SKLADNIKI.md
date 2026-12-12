@@ -1,0 +1,107 @@
+# Słownik składników
+
+Słownik dla listy zakupów: każdy składnik z przepisów ma tu nazwę na liście, emoji, dział sklepu i znacznik „zwykle w domu” (takie składniki trafiają do sekcji „Sprawdź w domu”).
+
+Jak dopisać składnik:
+
+1. Wybierz dział (nagłówek `##`). Działy idą w kolejności chodzenia po sklepie; nowy dział wstaw w odpowiednie miejsce. Składnik spoza słownika trafia na liście do działu „Inne”.
+2. Dopisz wiersz tabeli:
+   - **Na liście** – nazwa w mianowniku, tak jak ma się pokazać na liście, np. „Mąka pszenna typ 450”.
+   - **Emoji** – konkretne, gdy istnieje; gdy nie ma pasującego, 🥄.
+   - **W przepisach** – frazy tak, jak stoją w przepisach (zwykle w dopełniaczu), rozdzielone przecinkiem, np. „mąki pszennej typ 450, mąki pszennej typ 450–550”. Fraza pasuje, gdy nazwa składnika ją zawiera (od początku słowa, bez względu na wielkość liter); przy kilku pasujących wygrywa najdłuższa, więc „mleka kokosowego” wygrywa z „mleka”.
+   - **W domu** – „tak”, gdy zwykle jest w domu (sól, przyprawy, olej); inaczej puste.
+3. Jedna pozycja może łączyć warianty tego samego produktu (np. jagody świeże i mrożone).
+
+## Warzywa i owoce
+
+| Na liście        | Emoji | W przepisach                       | W domu |
+| ---------------- | ----- | ---------------------------------- | ------ |
+| Cebula           | 🧅    | cebuli, cebula, cebul              |        |
+| Czosnek          | 🧄    | czosnku, czosnek                   |        |
+| Imbir            | 🫚    | imbiru, imbir                      |        |
+| Bataty           | 🍠    | batatów, batata, bataty            |        |
+| Kalafior         | 🥦    | kalafiora, kalafior                |        |
+| Szpinak          | 🥬    | świeżego szpinaku, szpinaku        |        |
+| Natka pietruszki | 🌿    | natki pietruszki, natka pietruszki |        |
+| Bazylia          | 🌿    | świeżej bazylii, bazylii           |        |
+| Świeża kolendra  | 🌿    | świeża kolendra, świeżej kolendry  |        |
+| Cytryna          | 🍋    | cytryny, cytryna, cytryn           |        |
+| Limonka          | 🍋    | limonki, limonka, limonek          |        |
+| Jagody           | 🫐    | jagód, jagody, mrożonych jagód     |        |
+
+## Pieczywo
+
+| Na liście | Emoji | W przepisach | W domu |
+| --------- | ----- | ------------ | ------ |
+| Chleb     | 🍞    | chleba       |        |
+
+## Nabiał i jajka
+
+| Na liście      | Emoji | W przepisach                       | W domu |
+| -------------- | ----- | ---------------------------------- | ------ |
+| Masło          | 🧈    | masła                              |        |
+| Mleko          | 🥛    | mleka, mleko                       |        |
+| Śmietana 18%   | 🥛    | kwaśnej śmietany 18%, śmietany 18% |        |
+| Jajka          | 🥚    | jajka, jajek, jajko, jaj           |        |
+| Drożdże świeże | 🥄    | świeżych drożdży                   |        |
+
+## Mięso i ryby
+
+| Na liście        | Emoji | W przepisach                       | W domu |
+| ---------------- | ----- | ---------------------------------- | ------ |
+| Pierś z kurczaka | 🍗    | piersi z kurczaka, piersi kurczaka |        |
+| Boczek           | 🥓    | boczku                             |        |
+
+## Mąka, cukier, kasze i ryż
+
+| Na liście                    | Emoji | W przepisach                                          | W domu |
+| ---------------------------- | ----- | ----------------------------------------------------- | ------ |
+| Mąka pszenna typ 450         | 🌾    | mąki pszennej typ 450, mąki pszennej typ 450–550      |        |
+| Mąka pszenna razowa typ 2000 | 🌾    | mąki pszennej razowej typ 2000, mąki razowej typ 2000 |        |
+| Mąka ziemniaczana            | 🥔    | mąki ziemniaczanej                                    |        |
+| Płatki owsiane               | 🥣    | płatków owsianych                                     |        |
+| Cukier                       | 🥄    | cukru                                                 |        |
+| Cukier z wanilią             | 🥄    | cukru z wanilią, cukru wanilinowego                   | tak    |
+| Drożdże suszone instant      | 🥄    | drożdży suszonych                                     |        |
+| Ryż                          | 🍚    | ryżu                                                  |        |
+| Ryż brązowy                  | 🍚    | brązowego ryżu                                        |        |
+
+## Puszki i słoiki
+
+| Na liście            | Emoji | W przepisach           | W domu |
+| -------------------- | ----- | ---------------------- | ------ |
+| Pomidory krojone     | 🥫    | krojonych pomidorów    |        |
+| Ciecierzyca          | 🫘    | ciecierzycy            |        |
+| Mleko kokosowe       | 🥥    | mleka kokosowego       |        |
+| Mleko kokosowe light | 🥥    | mleka kokosowego light |        |
+
+## Bakalie i orzechy
+
+| Na liście        | Emoji | W przepisach                 | W domu |
+| ---------------- | ----- | ---------------------------- | ------ |
+| Orzechy nerkowca | 🥜    | orzechów nerkowca, nerkowców |        |
+
+## Przyprawy i oleje
+
+| Na liście            | Emoji | W przepisach                                 | W domu |
+| -------------------- | ----- | -------------------------------------------- | ------ |
+| Sól                  | 🧂    | soli, sól, soli i pieprz                     | tak    |
+| Pieprz               | 🥄    | pieprzu, pieprz                              | tak    |
+| Olej rzepakowy       | 🫗    | oleju rzepakowego, oleju roślinnego, oleju   | tak    |
+| Kmin rzymski mielony | 🥄    | mielonego kminu rzymskiego, kminu rzymskiego | tak    |
+| Papryka ostra        | 🌶️     | ostrej papryki                               | tak    |
+| Kurkuma              | 🥄    | kurkumy                                      | tak    |
+| Kolendra mielona     | 🥄    | mielonej kolendry                            | tak    |
+| Garam masala         | 🥄    | garam masali, garam masala                   | tak    |
+
+## Napoje
+
+| Na liście | Emoji | W przepisach | W domu |
+| --------- | ----- | ------------ | ------ |
+| Woda      | 💧    | wody         | tak    |
+
+## Mrożonki
+
+| Na liście       | Emoji | W przepisach      | W domu |
+| --------------- | ----- | ----------------- | ------ |
+| Groszek mrożony | 🫛    | mrożonego groszku |        |

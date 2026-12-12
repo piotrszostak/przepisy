@@ -1,0 +1,226 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { czytajPrzepis, opisIlosci } from "../strona/przepisy.js";
+import {
+  dodajPrzepis,
+  dopisz,
+  pustaLista,
+  przelaczOdhaczenie,
+  usunPrzepis,
+  wczytajListe,
+  zapiszListe,
+  zlozListe,
+  zmienPorcje,
+  zmienWersje,
+} from "../strona/lista.js";
+
+function magazyn(poczatek = {}) {
+  const dane = new Map(Object.entries(poczatek));
+  return {
+    getItem: (klucz) => dane.get(klucz) ?? null,
+    setItem: (klucz, wartosc) => dane.set(klucz, String(wartosc)),
+    removeItem: (klucz) => dane.delete(klucz),
+    dane,
+  };
+}
+
+function przepis(metryczka, ...linie) {
+  const md = `# Test\n\n**${metryczka}**\n\n## Składniki\n\n${linie
+    .map((linia) => `- [ ] ${linia}`)
+    .join("\n")}\n`;
+  return czytajPrzepis(md, "x.md");
+}
+
+const SLOWNIK = [
+  { frazy: ["mąki pszennej"], naLiscie: "Mąka pszenna", emoji: "🌾", dzial: "Suche", wDomu: false },
+  { frazy: ["mleka"], naLiscie: "Mleko", emoji: "🥛", dzial: "Nabiał", wDomu: false },
+  { frazy: ["oleju"], naLiscie: "Olej", emoji: "🫒", dzial: "Przyprawy", wDomu: true },
+  {
+    frazy: ["ząbki czosnku", "czosnku"],
+    naLiscie: "Czosnek",
+    emoji: "🧄",
+    dzial: "Warzywa",
+    wDomu: false,
+  },
+  { frazy: ["jajka"], naLiscie: "Jajka", emoji: "🥚", dzial: "Nabiał", wDomu: false },
+];
+
+function dopasuj(nazwa) {
+  return SLOWNIK.find((wpis) => wpis.frazy.some((fraza) => nazwa.includes(fraza))) ?? null;
+}
+
+const CIASTO = przepis(
+  "4 porcje · trudność łatwa",
+  "500 g mąki pszennej",
+  "120 ml mleka + 1 łyżka *(letnie)*",
+  "2–3 ząbki czosnku",
+  "2 jajka",
+  "1 łyżka oleju",
+);
+const PLACEK = przepis(
+  "8 kawałków · trudność łatwa",
+  "1 kg mąki pszennej typ 650",
+  "0,5 l mleka",
+  "50 ml oleju",
+  "garść rodzynek",
+);
+const PLACEK_ZDROWSZY = przepis("8 kawałków · trudność łatwa", "300 g mąki pszennej");
+
+const PRZEPISY = new Map([
+  ["ciasto.md", { przepis: CIASTO, zdrowszy: null }],
+  ["placek.md", { przepis: PLACEK, zdrowszy: PLACEK_ZDROWSZY }],
+]);
+
+function pozycje(zlozona) {
+  return Object.fromEntries(
+    [...zlozona.dzialy, { nazwa: "Sprawdź w domu", pozycje: zlozona.wDomu }].flatMap(
+      ({ pozycje: lista }) => lista.map((pozycja) => [pozycja.nazwa, pozycja.ilosc]),
+    ),
+  );
+}
+
+test("opisIlosci: zaokrąglenie, odmiana i zamiana na kg i l", () => {
+  assert.equal(opisIlosci(860, "g"), "860 g");
+  assert.equal(opisIlosci(1250, "g"), "1,3 kg");
+  assert.equal(opisIlosci(1000, "ml"), "1 l");
+  assert.equal(opisIlosci(2, "łyżeczka"), "2 łyżeczki");
+  assert.equal(opisIlosci(0.5, "łyżeczka"), "½ łyżeczki");
+  assert.equal(opisIlosci(5, "ząbek"), "5 ząbków");
+  assert.equal(opisIlosci(2.4, null), "3");
+});
+
+test("lista: dodanie przepisu z porcjami, drugi raz dokłada porcje", () => {
+  let lista = dodajPrzepis(pustaLista(), "ciasto.md", 4);
+  assert.deepEqual(lista.przepisy, [{ plik: "ciasto.md", porcje: 4, zdrowsza: false }]);
+  lista = dodajPrzepis(lista, "ciasto.md", 4);
+  assert.equal(lista.przepisy[0].porcje, 8);
+  lista = zmienPorcje(lista, "ciasto.md", 2);
+  lista = zmienWersje(lista, "ciasto.md", true);
+  assert.deepEqual(lista.przepisy, [{ plik: "ciasto.md", porcje: 2, zdrowsza: true }]);
+  assert.deepEqual(usunPrzepis(lista, "ciasto.md").przepisy, []);
+});
+
+test("lista: porcje co najmniej 1", () => {
+  const lista = zmienPorcje(dodajPrzepis(pustaLista(), "ciasto.md", 4), "ciasto.md", 0);
+  assert.equal(lista.przepisy[0].porcje, 1);
+});
+
+test("zlozListe: przeliczenie porcji, górna wartość zakresu, pierwsza ilość z linii z „+”", () => {
+  const lista = dodajPrzepis(pustaLista(), "ciasto.md", 8);
+  const zlozona = zlozListe(lista, PRZEPISY, dopasuj);
+  assert.deepEqual(pozycje(zlozona), {
+    "Mąka pszenna": "1 kg",
+    Mleko: "240 ml",
+    Czosnek: "6 ząbków",
+    Jajka: "4",
+    Olej: "2 łyżki",
+  });
+});
+
+test("zlozListe: sumowanie g z kg i ml z l, różne jednostki obok siebie, nieznane do Inne", () => {
+  let lista = dodajPrzepis(pustaLista(), "ciasto.md", 4);
+  lista = dodajPrzepis(lista, "placek.md", 8);
+  const zlozona = zlozListe(lista, PRZEPISY, dopasuj);
+  const wynik = pozycje(zlozona);
+  assert.equal(wynik["Mąka pszenna"], "1,5 kg");
+  assert.equal(wynik.Mleko, "620 ml");
+  assert.equal(wynik.Olej, "50 ml + 1 łyżka");
+  assert.equal(wynik["garść rodzynek"], "");
+  assert.deepEqual(
+    zlozona.dzialy.map(({ nazwa }) => nazwa),
+    ["Suche", "Nabiał", "Warzywa", "Inne"],
+  );
+  assert.deepEqual(
+    zlozona.wDomu.map(({ nazwa }) => nazwa),
+    ["Olej"],
+  );
+});
+
+test("zlozListe: kolejność działów według słownika, gdy podana", () => {
+  const lista = dodajPrzepis(pustaLista(), "ciasto.md", 4);
+  const zlozona = zlozListe(lista, PRZEPISY, dopasuj, ["Warzywa", "Nabiał", "Suche"]);
+  assert.deepEqual(
+    zlozona.dzialy.map(({ nazwa }) => nazwa),
+    ["Warzywa", "Nabiał", "Suche"],
+  );
+});
+
+test("zlozListe: zdrowsza wersja bierze składniki z drugiego pliku", () => {
+  const lista = zmienWersje(dodajPrzepis(pustaLista(), "placek.md", 4), "placek.md", true);
+  assert.deepEqual(pozycje(zlozListe(lista, PRZEPISY, dopasuj)), { "Mąka pszenna": "150 g" });
+});
+
+test("zlozListe: przepis spoza spisu pominięty", () => {
+  const lista = dodajPrzepis(pustaLista(), "usuniety.md", 4);
+  assert.deepEqual(zlozListe(lista, PRZEPISY, dopasuj).dzialy, []);
+});
+
+test("zlozListe: odhaczone na dół działu, dopisane do Inne", () => {
+  let lista = dodajPrzepis(pustaLista(), "ciasto.md", 4);
+  lista = dopisz(lista, "  papier do pieczenia ");
+  lista = dopisz(lista, "");
+  const przed = zlozListe(lista, PRZEPISY, dopasuj);
+  const nabial = przed.dzialy.find(({ nazwa }) => nazwa === "Nabiał");
+  assert.deepEqual(
+    nabial.pozycje.map(({ nazwa }) => nazwa),
+    ["Mleko", "Jajka"],
+  );
+  lista = przelaczOdhaczenie(lista, nabial.pozycje[0].klucz);
+  const po = zlozListe(lista, PRZEPISY, dopasuj);
+  const nabialPo = po.dzialy.find(({ nazwa }) => nazwa === "Nabiał").pozycje;
+  assert.deepEqual(
+    nabialPo.map(({ nazwa, odhaczona }) => [nazwa, odhaczona]),
+    [
+      ["Jajka", false],
+      ["Mleko", true],
+    ],
+  );
+  const inne = po.dzialy.find(({ nazwa }) => nazwa === "Inne").pozycje;
+  assert.deepEqual(
+    inne.map(({ nazwa }) => nazwa),
+    ["papier do pieczenia"],
+  );
+  lista = przelaczOdhaczenie(lista, nabial.pozycje[0].klucz);
+  assert.deepEqual(lista.odhaczone, []);
+});
+
+test("zapis: lista przetrwa zapis i odczyt", () => {
+  const pamiec = magazyn();
+  let lista = dodajPrzepis(pustaLista(), "ciasto.md", 4);
+  lista = przelaczOdhaczenie(dopisz(lista, "folia"), "dopisane:folia");
+  zapiszListe(pamiec, lista);
+  assert.deepEqual(wczytajListe(pamiec), lista);
+});
+
+test("zapis: stały przykład wersji 1 dalej się wczytuje", () => {
+  const pamiec = magazyn({
+    "przepisy:lista": JSON.stringify({
+      wersja: 1,
+      przepisy: [{ plik: "wypieki/jagodzianki.md", porcje: 8, zdrowsza: true }],
+      odhaczone: ["Mleko"],
+      dopisane: ["folia"],
+    }),
+  });
+  assert.deepEqual(wczytajListe(pamiec), {
+    wersja: 1,
+    przepisy: [{ plik: "wypieki/jagodzianki.md", porcje: 8, zdrowsza: true }],
+    odhaczone: ["Mleko"],
+    dopisane: ["folia"],
+  });
+});
+
+test("zapis: uszkodzone dane dają pustą listę", () => {
+  assert.deepEqual(wczytajListe(magazyn({ "przepisy:lista": "{zepsute" })), pustaLista());
+  assert.deepEqual(
+    wczytajListe(magazyn({ "przepisy:lista": JSON.stringify({ przepisy: "nie lista" }) })),
+    pustaLista(),
+  );
+  assert.deepEqual(
+    wczytajListe(
+      magazyn({
+        "przepisy:lista": JSON.stringify({ przepisy: [{ plik: 3 }, { plik: "a.md", porcje: 2 }] }),
+      }),
+    ).przepisy,
+    [{ plik: "a.md", porcje: 2, zdrowsza: false }],
+  );
+});
