@@ -144,3 +144,13 @@ Wpis: data, decyzja, powód, odrzucone opcje. Własne założenia agenta oznaczo
 - *Założenie Claude:* zaokrąglanie według jednostki: g, ml, cm do całych; łyżki i łyżeczki do ¼; puszki, opakowania, szklanki, kostki, pęczki, garście do ½; kg i l do 0,1. Gramy nie zamieniają się na kilogramy („1000 g”).
 - *Założenie Claude:* wersja przepisu jest w adresie strony, przełączenie nie dodaje kroku „wstecz”, odhaczenia każda wersja ma osobno. Wybrana liczba porcji jest wspólna dla obu wersji i znika po odświeżeniu strony.
 - *Założenie Claude:* od 1 do 99 porcji, krok co 1; nad „Przygotowaniem” dopisek „Ilości w krokach są na 16 sztuk.”, gdy porcje różnią się od przepisu.
+
+## 2026-12-12 – lista zakupów
+
+- **„+ do zakupów” tylko na ekranie przepisu**, z porcjami i wersją ustawionymi na tym ekranie; na kartach ekranu startowego przycisku nie ma. Zmienia wybór z 2026-12-11 (przycisk na karcie). Wybór użytkownika. Odrzucone: przycisk na karcie, przycisk w obu miejscach. 🛒 z liczbą przepisów jest w nagłówku ekranu startowego i przepisu.
+- **Zakresy i linie z „+” na liście:** zakres liczony górną wartością („2–3 ząbki” → 3), z linii z „+” brana pierwsza ilość („120 ml mleka + 1 łyżka” → 120 ml). Wszystko się sumuje. Wybór użytkownika. Odrzucone: zakres na liście i linie z „+” osobnym wierszem.
+- **Słownik składników w `SKLADNIKI.md`**: tabele według działów (kolejność działów = kolejność w sklepie), kolumny: nazwa na liście, emoji, frazy z przepisów, „w domu”. Dopasowanie: najdłuższa fraza od początku słowa. Test pilnuje, że każdy składnik z przepisów ma wpis.
+- *Założenie Claude:* przepis dodany drugi raz z ekranu przepisu zastępuje porcje i wersję na liście (przycisk pokazuje „✓ Na liście zakupów” albo „Zmień na liście zakupów”). Zastępuje wcześniejsze założenie o zwiększaniu porcji.
+- *Założenie Claude:* sztuki na liście zaokrąglane w górę (kupujemy z zapasem); od 1000 g i 1000 ml ilość w kg i l; przy różnych jednostkach gramy i mililitry pierwsze („50 ml + 1 łyżka”).
+- *Założenie Claude:* zapis listy w przeglądarce `przepisy:lista`, wersja 1: przepisy (plik zwykłej wersji, porcje, zdrowsza), odhaczone (nazwy pozycji), dopisane. Lista bez terminu ważności – czyści ją „Nowa lista” (cofnięcie przez 6 s).
+- *Założenie Claude:* „soli i pieprz” trafia na listę jako sól (pieprz nie osobno); woda jest w „Sprawdź w domu”; cukier nie jest „zwykle w domu”.
