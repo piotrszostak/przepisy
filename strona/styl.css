@@ -63,6 +63,10 @@ a {
   gap: var(--odstep);
 }
 
+.naglowek-przepisu {
+  margin-block-end: 12px;
+}
+
 .koszyk {
   position: relative;
   display: grid;
