@@ -5,7 +5,7 @@
 
 Pikantne, kremowe curry z batatami, kalafiorem, pomidorami i mlekiem kokosowym, podawane z ryżem, prażonymi orzechami nerkowca i kolendrą. Jeden garnek, bez mięsa.
 
-**4 porcje · trudność łatwa · ok. 40 min · 420 kcal/porcję (bez ryżu)**
+**4 porcje · trudność łatwa · ok. 45 min · 420 kcal/porcję (bez ryżu)**
 
 Zdrowsza wersja (390 kcal/porcję bez ryżu): [Curry z batatów i kalafiora – zdrowsza wersja](curry-bataty-kalafior-zdrowsze.md).
 
@@ -13,14 +13,15 @@ Zdrowsza wersja (390 kcal/porcję bez ryżu): [Curry z batatów i kalafiora – 
 
 | Od startu | Co robisz |
 |---|---|
-| 0:00 | Nastaw ryż, pokrój cebulę (ok. 3 min) |
-| 0:03 | Smażenie cebuli (ok. 6 min) · w tym czasie czosnek, imbir i bataty |
+| 0:00 | Pokrój cebulę (ok. 3 min) |
+| 0:03 | Smażenie cebuli (ok. 6 min) · w tym czasie czosnek, imbir, zacznij bataty |
 | 0:09 | Czosnek, imbir, przyprawy (ok. 2 min) |
-| 0:11 | Pomidory, woda i bataty – zagotowanie (ok. 3 min) |
-| 0:14 | Gotowanie 15 min · w tym czasie kalafior w różyczki |
-| 0:29 | Kalafior i mleko kokosowe, gotowanie 10 min · w tym czasie prażenie orzechów |
-| 0:39 | Doprawienie |
-| **ok. 0:40** | **Gotowe** |
+| 0:11 | Pomidory i woda – zagotowanie pod przykryciem (ok. 4 min) · w tym czasie dokończ bataty |
+| 0:15 | Bataty – ponowne zagotowanie (ok. 2 min) |
+| 0:17 | Gotowanie 15 min · w tym czasie nastaw ryż, kalafior w różyczki |
+| 0:32 | Kalafior i mleko kokosowe, gotowanie 10 min · w tym czasie prażenie orzechów |
+| 0:42 | Doprawienie |
+| **ok. 0:45** | **Gotowe** |
 
 ## Składniki
 
@@ -46,14 +47,15 @@ Zdrowsza wersja (390 kcal/porcję bez ryżu): [Curry z batatów i kalafiora – 
 
 ## Przygotowanie
 
-1. **Ryż i cebula.** Nastaw ryż według przepisu na opakowaniu. Biały ryż będzie gotowy wcześniej niż curry: zdejmij go z ognia i trzymaj pod przykryciem, wtedy zostanie ciepły. Obierz cebulę, przekrój na pół i pokrój w cienkie półplasterki.
-2. **Cebula.** Rozgrzej olej w woku lub garnku, dodaj cebulę i smaż ok. 5–6 minut, od czasu do czasu mieszając, aż się zeszkli. W tym czasie obierz i zetrzyj czosnek oraz imbir (bez włókien), a potem obierz bataty i pokrój w kostkę ok. 2 cm. Jeśli nie nadążasz z krojeniem, zmniejsz ogień pod cebulą.
+1. **Cebula.** Obierz cebulę, przekrój na pół i pokrój w cienkie półplasterki.
+2. **Smażenie cebuli.** Rozgrzej olej w woku lub garnku, dodaj cebulę i smaż ok. 5–6 minut, od czasu do czasu mieszając, aż się zeszkli. W tym czasie obierz i zetrzyj czosnek oraz imbir (bez włókien), a potem zacznij obierać bataty i kroić je w kostkę ok. 2 cm – nie musisz skończyć.
 3. **Czosnek i przyprawy.** Dodaj czosnek i imbir, smaż 1 minutę, mieszając. Dodaj kmin, paprykę, kurkumę i kolendrę mieloną i smaż 30–60 sekund, aż zaczną mocno pachnieć. Nie dłużej, bo się przypalą.
-4. **Pomidory i bataty.** Dodaj pomidory, 250 ml wody i bataty, dopraw połową soli i pieprzem. Zagotuj.
-5. **Gotowanie.** Gotuj bez przykrycia 15 minut. W tym czasie podziel kalafior na małe różyczki.
-6. **Kalafior.** Dodaj kalafior i mleko kokosowe, wymieszaj, przykryj i gotuj ok. 10 minut, aż widelec łatwo wchodzi w batata, a kalafior jest miękki, ale nie rozpada się. W tym czasie upraż orzechy na suchej patelni, aż się zezłocą.
-7. **Doprawienie.** Dodaj garam masalę i sok z ½ limonki. Spróbuj i dopraw resztą soli.
-8. **Podanie.** Podawaj z ryżem, posypane orzechami i posiekaną kolendrą.
+4. **Pomidory.** Dodaj pomidory i 250 ml wody, dopraw połową soli i pieprzem. Przykryj i zagotuj (ok. 4 minuty). W tym czasie dokończ krojenie batatów.
+5. **Bataty.** Wrzuć bataty i jeszcze raz zagotuj.
+6. **Gotowanie.** Gotuj bez przykrycia 15 minut. W tym czasie nastaw ryż według przepisu na opakowaniu (biały gotuje się 15–20 minut, więc będzie gotowy razem z curry) i podziel kalafior na małe różyczki.
+7. **Kalafior.** Dodaj kalafior i mleko kokosowe, wymieszaj, przykryj i gotuj ok. 10 minut, aż widelec łatwo wchodzi w batata, a kalafior jest miękki, ale nie rozpada się. W tym czasie upraż orzechy na suchej patelni, aż się zezłocą.
+8. **Doprawienie.** Dodaj garam masalę i sok z ½ limonki. Spróbuj i dopraw resztą soli.
+9. **Podanie.** Podawaj z ryżem, posypane orzechami i posiekaną kolendrą.
 
 ## Wartości odżywcze
 

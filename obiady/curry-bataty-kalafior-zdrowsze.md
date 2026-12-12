@@ -14,13 +14,13 @@ Wersja podstawowa (420 kcal/porcję bez ryżu): [Curry z batatów i kalafiora](c
 | Od startu | Co robisz |
 |---|---|
 | 0:00 | Nastaw brązowy ryż, pokrój cebulę (ok. 3 min) |
-| 0:03 | Smażenie cebuli (ok. 6 min) · w tym czasie czosnek, imbir i bataty |
+| 0:03 | Smażenie cebuli (ok. 6 min) · w tym czasie czosnek, imbir, zacznij bataty |
 | 0:09 | Czosnek, imbir, przyprawy (ok. 2 min) |
-| 0:11 | Pomidory, woda i bataty – zagotowanie (ok. 3 min) |
-| 0:14 | Gotowanie 15 min · w tym czasie kalafior w różyczki, ciecierzyca |
-| 0:29 | Kalafior, ciecierzyca i mleko kokosowe, gotowanie 10 min · w tym czasie prażenie orzechów |
-| 0:39 | Szpinak, doprawienie (ok. 3 min) |
-| 0:42 | Curry gotowe · jeśli ryż jeszcze się gotuje, curry czeka pod przykryciem |
+| 0:11 | Pomidory i woda – zagotowanie pod przykryciem (ok. 4 min) · w tym czasie dokończ bataty |
+| 0:15 | Bataty – ponowne zagotowanie (ok. 2 min) |
+| 0:17 | Gotowanie 15 min · w tym czasie kalafior w różyczki, ciecierzyca |
+| 0:32 | Kalafior, ciecierzyca i mleko kokosowe, gotowanie 10 min · w tym czasie prażenie orzechów |
+| 0:42 | Szpinak, doprawienie (ok. 3 min) |
 | **ok. 0:45** | **Gotowe** |
 
 ## Składniki
@@ -49,14 +49,15 @@ Wersja podstawowa (420 kcal/porcję bez ryżu): [Curry z batatów i kalafiora](c
 
 ## Przygotowanie
 
-1. **Ryż i cebula.** Nastaw brązowy ryż według przepisu na opakowaniu. Gotuje się 30–40 minut, a z zagotowaniem wody ok. 35–45 minut, więc może być gotowy kilka minut po curry. Obierz cebulę, przekrój na pół i pokrój w cienkie półplasterki.
-2. **Cebula.** Rozgrzej olej w woku lub garnku, dodaj cebulę i smaż ok. 5–6 minut, od czasu do czasu mieszając, aż się zeszkli. W tym czasie obierz i zetrzyj czosnek oraz imbir (bez włókien), a potem obierz bataty i pokrój w kostkę ok. 2 cm. Jeśli nie nadążasz z krojeniem, zmniejsz ogień pod cebulą.
+1. **Ryż i cebula.** Nastaw brązowy ryż według przepisu na opakowaniu. Gotuje się 30–40 minut, a z zagotowaniem wody ok. 35–45 minut, więc będzie gotowy razem z curry. Obierz cebulę, przekrój na pół i pokrój w cienkie półplasterki.
+2. **Cebula.** Rozgrzej olej w woku lub garnku, dodaj cebulę i smaż ok. 5–6 minut, od czasu do czasu mieszając, aż się zeszkli. W tym czasie obierz i zetrzyj czosnek oraz imbir (bez włókien), a potem zacznij obierać bataty i kroić je w kostkę ok. 2 cm – nie musisz skończyć.
 3. **Czosnek i przyprawy.** Dodaj czosnek i imbir, smaż 1 minutę, mieszając. Dodaj kmin, paprykę, kurkumę i kolendrę mieloną i smaż 30–60 sekund, aż zaczną mocno pachnieć. Nie dłużej, bo się przypalą.
-4. **Pomidory i bataty.** Dodaj pomidory, 250 ml wody i bataty, dopraw połową soli i pieprzem. Zagotuj.
-5. **Gotowanie.** Gotuj bez przykrycia 15 minut. W tym czasie podziel kalafior na małe różyczki, a ciecierzycę odsącz i przepłucz.
-6. **Kalafior.** Dodaj kalafior, ciecierzycę i mleko kokosowe, wymieszaj, przykryj i gotuj ok. 10 minut, aż widelec łatwo wchodzi w batata, a kalafior jest miękki, ale nie rozpada się. W tym czasie upraż 40 g orzechów na suchej patelni, aż się zezłocą.
-7. **Szpinak i doprawienie.** Wmieszaj szpinak i gotuj 1–2 minuty, aż zwiędnie. Dodaj garam masalę i sok z ½ limonki. Spróbuj i dopraw resztą soli. Jeśli ryż jeszcze się gotuje, zdejmij curry z ognia i trzymaj pod przykryciem.
-8. **Podanie.** Podawaj z brązowym ryżem, posypane orzechami i posiekaną kolendrą.
+4. **Pomidory.** Dodaj pomidory i 250 ml wody, dopraw połową soli i pieprzem. Przykryj i zagotuj (ok. 4 minuty). W tym czasie dokończ krojenie batatów.
+5. **Bataty.** Wrzuć bataty i jeszcze raz zagotuj.
+6. **Gotowanie.** Gotuj bez przykrycia 15 minut. W tym czasie podziel kalafior na małe różyczki, a ciecierzycę odsącz i przepłucz.
+7. **Kalafior.** Dodaj kalafior, ciecierzycę i mleko kokosowe, wymieszaj, przykryj i gotuj ok. 10 minut, aż widelec łatwo wchodzi w batata, a kalafior jest miękki, ale nie rozpada się. W tym czasie upraż 40 g orzechów na suchej patelni, aż się zezłocą.
+8. **Szpinak i doprawienie.** Wmieszaj szpinak i gotuj 1–2 minuty, aż zwiędnie. Dodaj garam masalę i sok z ½ limonki. Spróbuj i dopraw resztą soli.
+9. **Podanie.** Podawaj z brązowym ryżem, posypane orzechami i posiekaną kolendrą.
 
 ## Wartości odżywcze
 
