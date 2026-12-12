@@ -117,3 +117,11 @@ Wpis: data, decyzja, powód, odrzucone opcje. Własne założenia agenta oznaczo
   - curry: https://commons.wikimedia.org/wiki/File:Renoir_Cauliflower_and_pomegranates.jpg
 - **Obraz wybiera użytkownik z 3–4 propozycji**, także dla istniejących przepisów. Rama obrazu widoczna w skanie ma zniknąć (przycięcie pliku); numer tablicy ryciny może zostać.
 - Lista zakupów zostaje w planie na swoim miejscu (po porcjach i przełączniku wersji).
+
+## 2026-12-12 – wybrane obrazy
+
+- **Jagodzianki: Chardin, „Brioszka” (1763)** – https://commons.wikimedia.org/wiki/File:Jean_Siméon_Chardin_-_'La_Brioche'_(Cake)_-_WGA04779.jpg (domena publiczna). Zastępuje rycinę Thomégo.
+- **Chleb ziołowy: Albert Anker, martwa natura z dzbankiem, chlebem i ziemniakami (1902)** – https://commons.wikimedia.org/wiki/File:Albert_Anker_-_Stillleben_mit_Kaffeekanne,_Milchkrug,_Tasse,_Brot_und_Kartoffeln_(1902).jpg (domena publiczna). Zastępuje van Schootena (czarna rama w skanie).
+- **Curry: zostaje Renoir.**
+- Wybór użytkownika z 4 propozycji na przepis. Odrzucone m.in.: Curran „Blueberries”, van Gogh – pieczywo, Anker „Tee und Schmelzbrötchen”, rycina bazylii (Vilmorin), Galimberti – kalafior, rycina batatu (Denisse), rycina kurkumy (Köhler).
+- Nowe obrazy nie mają ramy w skanie, więc nie trzeba ich było przycinać.
