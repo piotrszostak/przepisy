@@ -1,4 +1,4 @@
-import { czytajSpis, czytajPrzepis } from "./przepisy.js";
+import { czytajSpis, czytajPrzepis, krotkaMetryczka } from "./przepisy.js";
 import { pokazPrzepis } from "./ekran-przepisu.js";
 
 const WSZYSTKIE = "Wszystkie";
@@ -60,8 +60,9 @@ function zbudujKarte({ wpis, przepis }, numer) {
 
   const podpis = element("div", "karta__podpis");
   podpis.append(element("h2", "karta__tytul", wpis.tytul));
-  if (przepis?.metryczka) {
-    podpis.append(element("p", "karta__metryczka", przepis.metryczka));
+  const metryczka = krotkaMetryczka(przepis?.metryczka);
+  if (metryczka) {
+    podpis.append(element("p", "karta__metryczka", metryczka));
   } else if (!przepis) {
     podpis.append(element("p", "karta__metryczka", "Nie udało się wczytać przepisu"));
   }

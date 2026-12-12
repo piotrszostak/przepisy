@@ -156,6 +156,15 @@ export function czytajPrzepis(md, plik) {
   };
 }
 
+export function krotkaMetryczka(metryczka) {
+  if (!metryczka) return null;
+  const czesci = metryczka.split("·").map((czesc) => czesc.trim());
+  const czas = czesci.find((czesc) => czesc.startsWith("ok. "))?.replace(/\s*\(.*\)$/, "");
+  const trudnosc = czesci.find((czesc) => czesc.startsWith("trudność "))?.slice("trudność ".length);
+  const krotka = [czas, trudnosc].filter(Boolean);
+  return krotka.length ? krotka.join(" · ") : null;
+}
+
 export function nierozpoznaneSkladniki(md) {
   return czytajPrzepis(md, "")
     .skladniki.filter((skladnik) => !skladnik.rozpoznana)

@@ -5,6 +5,7 @@ import {
   czytajSpis,
   czytajPrzepis,
   czytajSkladnik,
+  krotkaMetryczka,
   nierozpoznaneSkladniki,
 } from "../strona/przepisy.js";
 
@@ -222,6 +223,37 @@ test("czytajPrzepis: opis bez linku do drugiej wersji, metryczka bez gwiazdek", 
   const przepis = czytajPrzepis(przykladowyPrzepis, "wypieki/placek.md");
   assert.equal(przepis.opisMd, "Pierwszy akapit opisu.\n\nDrugi akapit opisu.");
   assert.equal(przepis.metryczka, "8 kawałków · trudność łatwa · ok. 1 h · 200 kcal/kawałek");
+});
+
+test("krotkaMetryczka: sam czas i trudność, bez dopisków w nawiasach", () => {
+  assert.equal(
+    krotkaMetryczka(
+      "20 kawałków · trudność łatwa · ok. 2 h (w tym 30–40 min wyrastania i 15 min studzenia) · 170 kcal/kawałek",
+    ),
+    "ok. 2 h · łatwa",
+  );
+  assert.equal(
+    krotkaMetryczka("4 porcje · trudność łatwa · ok. 50 min · 420 kcal/porcję (bez ryżu)"),
+    "ok. 50 min · łatwa",
+  );
+  assert.equal(
+    krotkaMetryczka("16 sztuk · trudność średnia · ok. 4 h (w tym 3 h wyrastania) · 290 kcal/szt."),
+    "ok. 4 h · średnia",
+  );
+});
+
+test("krotkaMetryczka: brakujące części pomija, bez niczego daje null", () => {
+  assert.equal(krotkaMetryczka("8 kawałków · ok. 1 h"), "ok. 1 h");
+  assert.equal(krotkaMetryczka("trudność łatwa · 200 kcal"), "łatwa");
+  assert.equal(krotkaMetryczka("8 kawałków · 200 kcal/kawałek"), null);
+  assert.equal(krotkaMetryczka(null), null);
+});
+
+test("krotkaMetryczka: każdy przepis kolekcji ma czas i trudność", () => {
+  for (const plik of plikiPrzepisow) {
+    const { metryczka } = czytajPrzepis(czytajPlik(plik), plik);
+    assert.match(krotkaMetryczka(metryczka), /^ok\. .+ · \S+$/, plik);
+  }
 });
 
 test("czytajPrzepis: sekcje w kolejności, źródło po kresce", () => {
