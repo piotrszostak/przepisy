@@ -125,3 +125,11 @@ Wpis: data, decyzja, powód, odrzucone opcje. Własne założenia agenta oznaczo
 - **Curry: zostaje Renoir.**
 - Wybór użytkownika z 4 propozycji na przepis. Odrzucone m.in.: Curran „Blueberries”, van Gogh – pieczywo, Anker „Tee und Schmelzbrötchen”, rycina bazylii (Vilmorin), Galimberti – kalafior, rycina batatu (Denisse), rycina kurkumy (Köhler).
 - Nowe obrazy nie mają ramy w skanie, więc nie trzeba ich było przycinać.
+
+## 2026-12-12 – aktualizacja ze startera 18e1794 → 05c79ba
+
+- Edytor startera naniósł skille `/aktualizuj-projekt`, `/nowy-projekt`, `/sprawdz-izolacje` (commit 4b0cc57); agent dokończył `CLAUDE.md` i `.gitignore`.
+- `CLAUDE.md`: nowa zasada „Gdy coś mam zrobić sam: numerowane kroki…” (z post-mortem startera).
+- `CLAUDE.md`, „Moje zasady i skille”: zamiast gotowego fragmentu do wklejenia w `~/.claude/` agent zapisuje propozycję do startera w `.claude/do-startera/<nazwa>.md` (`cel: ogólne` albo `wzór`); przejmuje ją edytor startera. *Założenie Claude:* linia zmieniona po obu stronach – wzięta wersja ze startera, bo jego propozycja `cel: ogólne` zastępuje dawny fragment dla `~/.claude/`; reszta linii jak w projekcie.
+- `.gitignore`: `.izolacja-wynik.md` (raport `/sprawdz-izolacje` poza gitem); wpisy npm projektu zostają.
+- Pominięte: nic. Ustawienia (`.claude/settings.json`) bez zmian w tej aktualizacji.

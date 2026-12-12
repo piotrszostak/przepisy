@@ -21,6 +21,7 @@ Założony ze startera, dopasowany do wyborów z formularza 2026-12-07. Następn
 | Bez podpisu Claude | `.claude/settings.json`, `attribution` | commity i PR bez `Co-Authored-By` | usuń klucz |
 | Bramka przed commitem | `.githooks/pre-commit`, włączona przez `./zaloz-projekt` | od początku zatrzymuje sekrety; sprawdzanie kodu ustawia `/nowy-projekt` | `git config --unset core.hooksPath` |
 | Autor commitów | `.git/config` projektu, `user.name` i `user.email` | kopia z `~/.gitconfig`, bo sandbox go nie widzi; wpisują skrypty startera | `git config --unset user.name` (commit agenta przestanie działać) |
+| Propozycje do startera | `.claude/do-startera/<nazwa>.md` (zasada w `CLAUDE.md`, „Moje zasady i skille”) | agent zapisuje tam zasadę, skill albo ustawienie przydatne innym projektom; przejmuje je edytor startera (od 2026-12-12) | usuń zdanie z zasady |
 | Wersja startera | `.claude/starter-wersja` | commit startera, z którego pochodzi wzór; od niego `./aktualizuj-projekt` liczy zmiany wzoru | usuń plik (aktualizacje ze startera przestaną działać) |
 | Dziennik decyzji | `docs/decyzje.md` | decyzje o kolekcji z powodem i odrzuconymi opcjami | — |
 
