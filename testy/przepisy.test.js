@@ -323,6 +323,12 @@ test("czytajSpis: kategorie, tytuły i wersje zdrowsze z README", () => {
       plik: "sniadania-i-desery/nalesniki.md",
       plikZdrowszy: "sniadania-i-desery/nalesniki-zdrowsze.md",
     },
+    {
+      kategoria: "Śniadania i desery",
+      tytul: "Placki owsiane",
+      plik: "sniadania-i-desery/placki-owsiane.md",
+      plikZdrowszy: null,
+    },
   ]);
 });
 
@@ -346,10 +352,9 @@ test("czytajSpis: bez wersji zdrowszej i koniec na następnej sekcji", () => {
 });
 
 test("prawdziwe przepisy: każdy plik ze spisu istnieje i daje pełny przepis", () => {
-  const zeSpisu = czytajSpis(czytajPlik("README.md")).flatMap((pozycja) => [
-    pozycja.plik,
-    pozycja.plikZdrowszy,
-  ]);
+  const zeSpisu = czytajSpis(czytajPlik("README.md"))
+    .flatMap((pozycja) => [pozycja.plik, pozycja.plikZdrowszy])
+    .filter(Boolean);
   assert.deepEqual([...zeSpisu].sort(), [...plikiPrzepisow].sort());
   for (const plik of plikiPrzepisow) {
     const przepis = czytajPrzepis(czytajPlik(plik), plik);

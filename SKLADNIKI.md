@@ -28,6 +28,7 @@ Jak dopisać składnik:
 | Cytryna          | 🍋    | cytryny, cytryna, cytryn           |        |
 | Limonka          | 🍋    | limonki, limonka, limonek          |        |
 | Jagody           | 🫐    | jagód, jagody, mrożonych jagód     |        |
+| Banany           | 🍌    | banana, banany, bananów            |        |
 
 ## Pieczywo
 
@@ -63,6 +64,7 @@ Jak dopisać składnik:
 | Cukier                       | 🥄    | cukru                                                 |        |
 | Cukier z wanilią             | 🥄    | cukru z wanilią, cukru wanilinowego                   | tak    |
 | Drożdże suszone instant      | 🥄    | drożdży suszonych                                     |        |
+| Proszek do pieczenia         | 🥄    | proszku do pieczenia                                  | tak    |
 | Ryż                          | 🍚    | ryżu                                                  |        |
 | Ryż brązowy                  | 🍚    | brązowego ryżu                                        |        |
 
@@ -94,6 +96,7 @@ Jak dopisać składnik:
 | Kurkuma              | 🥄    | kurkumy                                      | tak    |
 | Kolendra mielona     | 🥄    | mielonej kolendry                            | tak    |
 | Garam masala         | 🥄    | garam masali, garam masala                   | tak    |
+| Cynamon              | 🥄    | cynamonu                                     | tak    |
 
 ## Napoje
 

@@ -16,6 +16,7 @@ Moja kolekcja sprawdzonych przepisów. Każdy przepis to osobny plik Markdown, p
 ### Śniadania i desery
 
 - [Naleśniki](sniadania-i-desery/nalesniki.md) · [zdrowsza wersja](sniadania-i-desery/nalesniki-zdrowsze.md)
+- [Placki owsiane](sniadania-i-desery/placki-owsiane.md)
 
 ## Jak dodać nowy przepis
 
