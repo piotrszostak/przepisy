@@ -2,6 +2,8 @@
 // Przeglądarka sama puszcza blokadę, gdy przejdziesz do innej aplikacji, więc po powrocie
 // prosimy o nią znowu, jeśli przełącznik był włączony.
 
+import { pokazDymek } from "./pasek.js";
+
 export function utworzBlokadeEkranu(wakeLock) {
   let aktywna = null;
   let chce = false;
@@ -47,8 +49,6 @@ export function utworzBlokadeEkranu(wakeLock) {
     },
   };
 }
-
-import { pokazDymek } from "./pasek.js";
 
 export function zbudujPrzyciskBlokady(blokada) {
   if (!blokada.dostepna) return null;
