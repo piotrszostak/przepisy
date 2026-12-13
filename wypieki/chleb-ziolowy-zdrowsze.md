@@ -7,7 +7,7 @@ Ten sam chleb do odrywania, ale z jedną trzecią mąki razowej, mniejszą iloś
 
 **20 kawałków · trudność łatwa · ok. 2 h (w tym 10 min odpoczynku ciasta, 30–40 min wyrastania i 15 min studzenia) · 150 kcal/kawałek**
 
-Wersja podstawowa (170 kcal/kawałek): [Chleb ziołowy do odrywania](chleb-ziolowy.md).
+Wersja podstawowa (160 kcal/kawałek): [Chleb ziołowy do odrywania](chleb-ziolowy.md).
 
 ## Plan
 

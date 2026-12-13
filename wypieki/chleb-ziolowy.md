@@ -5,7 +5,7 @@
 
 Drożdżowy chleb z warstwami masła z cebulą, czosnkiem, natką i bazylią. Piecze się go w tortownicy albo w keksówce, a przy stole odrywa się po kawałku.
 
-**20 kawałków · trudność łatwa · ok. 2 h (w tym 10 min odpoczynku ciasta, 30–40 min wyrastania i 15 min studzenia) · 170 kcal/kawałek**
+**20 kawałków · trudność łatwa · ok. 2 h (w tym 10 min odpoczynku ciasta, 30–40 min wyrastania i 15 min studzenia) · 160 kcal/kawałek**
 
 Zdrowsza wersja (150 kcal/kawałek): [Chleb ziołowy – zdrowsza wersja](chleb-ziolowy-zdrowsze.md).
 
@@ -53,10 +53,10 @@ W kroku 5 kawałki ustaw w keksówce w dwóch rzędach obok siebie, warstwami w 
 
 | | Na 100 g | Na kawałek |
 |---|---|---|
-| Energia | 320 kcal | 170 kcal |
+| Energia | 300 kcal | 160 kcal |
 | Białko | 6 g | 3 g |
-| Tłuszcz | 12 g | 7 g |
-| Węglowodany | 43 g | 23 g |
+| Tłuszcz | 11 g | 6 g |
+| Węglowodany | 42 g | 23 g |
 | w tym cukry | 1 g | 1 g |
 | Błonnik | 2 g | 1 g |
 
