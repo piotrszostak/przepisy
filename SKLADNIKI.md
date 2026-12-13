@@ -42,6 +42,8 @@ Jak dopisać składnik:
 | Na liście      | Emoji | W przepisach                       | W domu |
 | -------------- | ----- | ---------------------------------- | ------ |
 | Masło          | 🧈    | masła                              |        |
+| Masło klarowane | 🧈 | masła klarowanego | |
+| Twaróg półtłusty | 🧀 | twarogu półtłustego, twarogu | |
 | Mleko          | 🥛    | mleka, mleko                       |        |
 | Śmietana 18%   | 🥛    | kwaśnej śmietany 18%, śmietany 18% |        |
 | Jajka          | 🥚    | jajka, jajek, jajko, jaj           |        |
@@ -63,9 +65,11 @@ Jak dopisać składnik:
 | Mąka pszenna razowa typ 2000 | 🌾    | mąki pszennej razowej typ 2000, mąki razowej typ 2000 |        |
 | Mąka orkiszowa pełnoziarnista | 🌾 | mąki orkiszowej pełnoziarnistej | |
 | Mąka ziemniaczana            | 🥔    | mąki ziemniaczanej                                    |        |
+| Mąka owsiana | 🌾 | mąki owsianej | |
 | Płatki owsiane               | 🥣    | płatków owsianych                                     |        |
 | Cukier                       | 🥄    | cukru                                                 |        |
 | Miód | 🍯 | miodu | |
+| Cukier puder | 🥄 | cukru pudru | tak |
 | Cukier z wanilią             | 🥄    | cukru z wanilią, cukru wanilinowego                   | tak    |
 | Drożdże suszone instant      | 🥄    | drożdży suszonych                                     |        |
 | Proszek do pieczenia         | 🥄    | proszku do pieczenia                                  | tak    |

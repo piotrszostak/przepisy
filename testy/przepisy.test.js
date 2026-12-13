@@ -335,6 +335,12 @@ test("czytajSpis: kategorie, tytuły i wersje zdrowsze z README", () => {
       plik: "sniadania-i-desery/omlet-jogurtowy.md",
       plikZdrowszy: "sniadania-i-desery/omlet-jogurtowy-zdrowsze.md",
     },
+    {
+      kategoria: "Śniadania i desery",
+      tytul: "Serniczki",
+      plik: "sniadania-i-desery/serniczki.md",
+      plikZdrowszy: "sniadania-i-desery/serniczki-zdrowsze.md",
+    },
   ]);
 });
 

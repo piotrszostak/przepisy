@@ -1,0 +1,65 @@
+# Serniczki
+
+![Serniczki](../zdjecia/serniczki.jpg)
+*Obraz: Antoine Vollon, „Martwa natura z serem” (koniec lat 70. XIX w.).*
+
+Placuszki z twarogu smażone na maśle klarowanym, z zewnątrz złote, w środku miękkie jak sernik. Są szybkie, mało słodkie i mają dużo białka.
+
+**2 porcje (8 placków) · trudność łatwa · ok. 25 min · 370 kcal/porcję**
+
+Zdrowsza wersja (330 kcal/porcję): [Serniczki – zdrowsza wersja](serniczki-zdrowsze.md).
+
+## Plan
+
+| Od startu | Co robisz |
+|---|---|
+| 0:00 | Masa serowa (ok. 10 min) |
+| 0:10 | Formowanie 8 placków (ok. 5 min) · w tym czasie rozgrzewa się patelnia |
+| 0:15 | Smażenie (ok. 10 min) |
+| **ok. 0:25** | **Gotowe** |
+
+## Składniki
+
+- [ ] 250 g twarogu półtłustego w kostce
+- [ ] 1 jajko
+- [ ] 15 g cukru z wanilią *(1 łyżka)*
+- [ ] szczypta soli
+- [ ] 50 g mąki pszennej typ 450 *(40 g, czyli 2 kopiaste łyżki, do masy + 10 g do obtaczania)*
+- [ ] 1 łyżka masła klarowanego *(ok. 15 g)*
+- [ ] 1 łyżeczka cukru pudru *(ok. 5 g)*
+
+## Przygotowanie
+
+1. **Twaróg.** Jeśli twaróg jest mokry, zawiń go w czystą ściereczkę i mocno odciśnij. Przetrzyj 250 g twarogu przez sito albo zmiksuj blenderem, aż będzie gładki, bez grudek.
+2. **Masa.** Do twarogu dodaj jajko, 15 g cukru z wanilią i szczyptę soli i wymieszaj. Wsyp 40 g mąki i wymieszaj tylko do połączenia. Masa jest miękka i lekko klejąca, ale nie spływa z łyżki.
+3. **Formowanie.** Rozsyp 10 g mąki na talerzu. Nabieraj łyżką porcje masy (wyjdzie 8), obtaczaj w mące, formuj kulki i spłaszczaj je na dłoni na placki o grubości ok. 1,5 cm i średnicy ok. 6 cm. W tym czasie rozgrzewaj patelnię (najlepiej o średnicy 26–28 cm) na średnio-małym ogniu.
+4. **Smażenie.** Roztop na patelni 1 łyżkę masła klarowanego i ułóż placki. Smaż 3–4 minuty, aż spód będzie złoty, przewróć łopatką i smaż jeszcze 3–4 minuty. Na koniec przykryj patelnię i smaż 2 minuty, żeby środek się dogrzał. Placki są gotowe, gdy oba boki są złote, a placek sprężynuje pod palcem. Jeśli nie mieszczą się naraz, smaż w dwóch turach.
+5. **Podanie.** Posyp 1 łyżeczką cukru pudru i podawaj na ciepło, z dżemem albo śmietaną.
+
+## Wartości odżywcze
+
+| | Na 100 g | Na porcję |
+|---|---|---|
+| Energia | 220 kcal | 370 kcal |
+| Białko | 17 g | 29 g |
+| Tłuszcz | 8 g | 14 g |
+| Węglowodany | 19 g | 33 g |
+| w tym cukry | 9 g | 15 g |
+| Błonnik | 0 g | 1 g |
+
+*Wartości to szacunek, bez dżemu i śmietany. Jedna porcja (4 placki) waży ok. 170 g.*
+
+## Wskazówki
+
+- **Twaróg:** najlepszy jest półtłusty z kostki. Chudy daje suche placki, a twaróg z wiaderka jest za mokry – wtedy masa się rozlewa i potrzeba więcej mąki, która zabija smak sera.
+- **Za rzadka masa:** dosyp łyżkę mąki. Lepiej jednak najpierw dobrze odcisnąć twaróg.
+- **Ogień:** na dużym placki szybko się przypalają, a środek zostaje surowy. Dlatego ogień jest średnio-mały, a na koniec placki dochodzą pod przykryciem.
+- **Dodatki:** dżem prawie podwaja cukier w porcji. Lżej wypadają jogurt naturalny ze świeżymi owocami.
+
+## Moje notatki
+
+<!-- Data i wnioski z kolejnych prób. -->
+
+---
+
+Na podstawie przepisu z PrzyslijPrzepis.pl.
