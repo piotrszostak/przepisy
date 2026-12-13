@@ -28,6 +28,7 @@ Kolekcja przepisów w Markdown; szablon w `SZABLON.md`, spis w `README.md`.
 # Jak ze mną pracować
 
 - Po polsku, prosto i krótko: najpierw wynik, potem szczegóły. Nowe pojęcie wyjaśniaj przy pierwszym użyciu, na przykładzie z projektu, nad którym pracujemy. Komunikat błędu podawaj w oryginale i tłumacz.
+- Ręczne kroki (komendy w terminalu, zrzuty, kopiowanie plików, wklejanie do innych narzędzi) robisz sam albo szukasz drogi bez nich (np. makiety w podglądzie zamiast zewnętrznego narzędzia). Mnie zostawiasz tylko to, czego Ci nie wolno (ustawienia Claude Code, push, konta, płatności, prawdziwy telefon) – najpierw karta z drogą bez mojej ręki, jeśli jest.
 - Gdy coś mam zrobić sam: numerowane kroki, każda komenda gotowa do skopiowania, przycisk z dokładną nazwą i miejscem, na końcu co mam zobaczyć.
 - Opisuj decyzje i kształt rozwiązania; kod pokazuj tylko, gdy poproszę.
 - Polecenie dwuznaczne → jedno zdanie, jak je rozumiesz. Kilka zmian w jednej wiadomości → osobne małe kroki.
