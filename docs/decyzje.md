@@ -196,3 +196,9 @@ Wpis: data, decyzja, powód, odrzucone opcje. Własne założenia agenta oznaczo
 - **Lista zakupów:** ☕ nie wygaszaj (przydatne w sklepie) i motyw.
 - **Minutnik:** przed budowaniem `/wypytaj`. **Pasek przyklejony u góry przepisu** (skrócony tytuł, skoki do sekcji): po minutniku.
 - Odrzucone: menu ⋯ na rzadkie rzeczy.
+- **Zmiana po rozmowie o pasku:** motyw 🌙/☀️ **tylko na ekranie startowym**; lista zakupów ma w pasku samo ☕. Odrzucone: motyw także na liście.
+- **Minutnik widoczny na każdym ekranie, gdy liczy** (pigułka „⏲️ 12:40” na lewo od pozostałych przycisków). Szczegóły minutnika – `/wypytaj`.
+- **Wąski telefon (poniżej ok. 360 px):** zamiast „← przepisy” sama strzałka „←”.
+- **Dymek po kliknięciu ☕** na ok. 2 s: „ekran nie zgaśnie” / „ekran może gasnąć”.
+- **Małe litery w napisach interfejsu:** tytuły ekranów, powrót, filtry, wersje, nagłówki sekcji przepisu, przyciski. Nazwy przepisów, składniki i zdania (komunikaty) bez zmian. *Założenie Claude* co do zakresu, do potwierdzenia na makiecie.
+- *Założenie Claude:* okrągłe przyciski w pasku 44 px zamiast 48 px, żeby przy liczącym minutniku ekran startowy mieścił się na telefonie 375 px.
