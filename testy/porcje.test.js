@@ -232,6 +232,18 @@ test("przeliczSkladnik: łyżeczki i łyżki do ćwiartek, minimum ¼", () => {
   assert.equal(przeliczSkladnik("1 łyżka oleju roślinnego", 1.5), "1½ łyżki oleju roślinnego");
 });
 
+test("przeliczSkladnik: szklanki do ćwiartek, zgodnie z ml w dopisku", () => {
+  assert.equal(
+    przeliczSkladnik("1½ szklanki wody gazowanej *(375 ml)*", 0.5),
+    "¾ szklanki wody gazowanej *(188 ml)*",
+  );
+  assert.equal(
+    przeliczSkladnik("2 szklanki mleka *(500 ml)*", 0.75),
+    "1½ szklanki mleka *(375 ml)*",
+  );
+  assert.equal(przeliczSkladnik("1 szklanka mleka", 0.25), "¼ szklanki mleka");
+});
+
 test("przeliczSkladnik: temperatura i procenty nie są przeliczane", () => {
   assert.equal(
     przeliczSkladnik("300 g letniej wody (ok. 37°C)", 2),

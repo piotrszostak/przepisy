@@ -224,7 +224,7 @@ const ZAOKRAGLENIE = {
   gałązka: 1,
   puszka: 1,
   opakowanie: 0.5,
-  szklanka: 0.5,
+  szklanka: 0.25,
   kostka: 0.5,
   pęczek: 0.5,
   garść: 0.5,
