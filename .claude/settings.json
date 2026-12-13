@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "attribution": { "commit": "", "pr": "", "sessionUrl": false },
-    "skillOverrides": {
+  "skillOverrides": {
     "prototyp": "user-invocable-only",
     "drawing-board": "user-invocable-only",
     "user-roleplay": "user-invocable-only",
@@ -93,7 +93,8 @@
         "github.com",
         "api.github.com",
         "codeload.github.com",
-        "*.githubusercontent.com"
+        "*.githubusercontent.com",
+        "commons.wikimedia.org"
       ]
     }
   },
@@ -101,7 +102,12 @@
     "PreToolUse": [
       {
         "matcher": "Bash",
-        "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/blokada-gita.js" }]
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/blokada-gita.js"
+          }
+        ]
       }
     ]
   }
