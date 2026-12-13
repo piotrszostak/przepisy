@@ -170,3 +170,10 @@ Wpis: data, decyzja, powód, odrzucone opcje. Własne założenia agenta oznaczo
 ## 2026-12-13 – centrala zamiast startera
 
 - **Propozycje zasad dla innych projektów idą do `.claude/do-centrali/`**, przejmuje je edytor centrali. „Starter” to stara nazwa. Wybór użytkownika. Skille obsługi wzoru (`/aktualizuj-projekt`, `/nowy-projekt`, `/sprawdz-izolacje`) i plik `.claude/starter-wersja` zostają bez zmian – przychodzą z centrali.
+
+## 2026-12-13 – aktualizacja z centrali 05c79ba → adbdfea
+
+- Skille `/aktualizuj-projekt`, `/nowy-projekt`, `/sprawdz-izolacje` podmienione w całości: nazwa „centrala” zamiast „starter”; aktualizacja czyta odtąd `.centrala-aktualizacja/`, wersja wzoru w `.claude/centrala-wersja` (dawny `.claude/starter-wersja` usunięty).
+- `CLAUDE.md`: karta nowej biblioteki podaje też kraj pochodzenia; nowa sekcja „Źródła i licencje” (open source, europejskie przy podobnych opcjach, bez płatnych usług, grafiki z domeny publicznej ze źródłem). Pokrywa się z ogólnymi zasadami użytkownika, nie kłóci się z nimi. Linia o `.claude/do-centrali/` była już naniesiona.
+- Mapa konfiguracji i komentarz w `.gitignore`: „centrala” zamiast „starter”; wpisy projektu zostają.
+- Pominięte: nic. Ustawienia (`.claude/settings.json`) bez zmian w tej aktualizacji.
