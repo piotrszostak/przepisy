@@ -412,6 +412,10 @@ a {
   font: inherit;
 }
 
+.skladniki__pod-lista {
+  margin-block-start: calc(var(--odstep) / 2);
+}
+
 .skladniki__wyczysc:disabled {
   opacity: 0.45;
 }
@@ -574,16 +578,12 @@ a {
   }
 }
 
-/* Napisy interfejsu małymi literami; nazwy przepisów, składniki i zdania bez zmian. */
-.naglowek__tytul,
+/* Przyciski, filtry i powrót małymi literami; nagłówki, nazwy przepisów, składniki i zdania bez zmian. */
 .link-powrotu,
 .filtr__pastylka,
 .wersje__pastylka,
-.przepis h2,
 .skladniki__wyczysc,
 .do-zakupow,
-.zakupy__tytul,
-.dzial__tytul,
 .dopisz__przycisk,
 .cofnij__przycisk,
 .zakupy__nowa {

@@ -156,11 +156,17 @@ export function czytajPrzepis(md, plik) {
   };
 }
 
+// Na kafelku trudność odnosi się do przepisu („przepis łatwy”), w metryczce – do trudności („trudność łatwa”).
+const TRUDNOSC_NA_KAFELKU = { łatwa: "łatwy", średnia: "średni", trudna: "trudny" };
+
 export function krotkaMetryczka(metryczka) {
   if (!metryczka) return null;
   const czesci = metryczka.split("·").map((czesc) => czesc.trim());
   const czas = czesci.find((czesc) => czesc.startsWith("ok. "))?.replace(/\s*\(.*\)$/, "");
-  const trudnosc = czesci.find((czesc) => czesc.startsWith("trudność "))?.slice("trudność ".length);
+  const trudnoscWMetryczce = czesci
+    .find((czesc) => czesc.startsWith("trudność "))
+    ?.slice("trudność ".length);
+  const trudnosc = TRUDNOSC_NA_KAFELKU[trudnoscWMetryczce] ?? trudnoscWMetryczce;
   const krotka = [czas, trudnosc].filter(Boolean);
   return krotka.length ? krotka.join(" · ") : null;
 }

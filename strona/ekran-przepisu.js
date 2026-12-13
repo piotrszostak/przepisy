@@ -113,7 +113,11 @@ function zbudujSkladniki(przepis, plik, porcje, doZakupow) {
   const tytul = element("h2", "", "Składniki");
   const wyczysc = element("button", "skladniki__wyczysc", "Wyczyść");
   wyczysc.type = "button";
-  naglowek.append(tytul, wyczysc);
+  wyczysc.setAttribute("aria-label", "Wyczyść zaznaczone składniki");
+  naglowek.append(tytul);
+  // Pod listą, żeby było widać, że czyści zaznaczenia składników.
+  const podLista = element("div", "skladniki__pod-lista");
+  podLista.append(wyczysc);
 
   let odhaczone = wczytajOdhaczone(localStorage, plik, Date.now());
   const pola = [];
@@ -165,7 +169,7 @@ function zbudujSkladniki(przepis, plik, porcje, doZakupow) {
   }
 
   const narzedzia = element("div", "skladniki__narzedzia");
-  sekcja.append(naglowek, narzedzia, lista);
+  sekcja.append(naglowek, narzedzia, lista, podLista);
   if (porcje) {
     const { pasek, ustaw } = zbudujPorcje(porcje, (liczba) => {
       porcje.poZmianie(liczba);

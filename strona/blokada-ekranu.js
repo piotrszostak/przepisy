@@ -63,10 +63,10 @@ export function zbudujPrzyciskBlokady(blokada) {
     const wlaczac = !blokada.wlaczona;
     await (wlaczac ? blokada.wlacz() : blokada.wylacz());
     odswiez();
-    if (!wlaczac) pokazDymek("ekran może gasnąć");
+    if (!wlaczac) pokazDymek("Ekran może gasnąć");
     else
       pokazDymek(
-        blokada.wlaczona ? "ekran nie zgaśnie" : "telefon nie pozwolił – ekran może gasnąć",
+        blokada.wlaczona ? "Ekran nie zgaśnie" : "Telefon nie pozwolił – ekran może gasnąć",
       );
   });
   odswiez();

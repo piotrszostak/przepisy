@@ -225,26 +225,28 @@ test("czytajPrzepis: opis bez linku do drugiej wersji, metryczka bez gwiazdek", 
   assert.equal(przepis.metryczka, "8 kawałków · trudność łatwa · ok. 1 h · 200 kcal/kawałek");
 });
 
-test("krotkaMetryczka: sam czas i trudność, bez dopisków w nawiasach", () => {
+test("krotkaMetryczka: sam czas i trudność (rodzaj męski – „przepis łatwy”), bez dopisków w nawiasach", () => {
   assert.equal(
     krotkaMetryczka(
       "20 kawałków · trudność łatwa · ok. 2 h (w tym 30–40 min wyrastania i 15 min studzenia) · 170 kcal/kawałek",
     ),
-    "ok. 2 h · łatwa",
+    "ok. 2 h · łatwy",
   );
   assert.equal(
     krotkaMetryczka("4 porcje · trudność łatwa · ok. 50 min · 420 kcal/porcję (bez ryżu)"),
-    "ok. 50 min · łatwa",
+    "ok. 50 min · łatwy",
   );
   assert.equal(
     krotkaMetryczka("16 sztuk · trudność średnia · ok. 4 h (w tym 3 h wyrastania) · 290 kcal/szt."),
-    "ok. 4 h · średnia",
+    "ok. 4 h · średni",
   );
+  assert.equal(krotkaMetryczka("4 porcje · trudność trudna · ok. 1 h"), "ok. 1 h · trudny");
 });
 
 test("krotkaMetryczka: brakujące części pomija, bez niczego daje null", () => {
   assert.equal(krotkaMetryczka("8 kawałków · ok. 1 h"), "ok. 1 h");
-  assert.equal(krotkaMetryczka("trudność łatwa · 200 kcal"), "łatwa");
+  assert.equal(krotkaMetryczka("trudność łatwa · 200 kcal"), "łatwy");
+  assert.equal(krotkaMetryczka("ok. 1 h · trudność dla cierpliwych"), "ok. 1 h · dla cierpliwych");
   assert.equal(krotkaMetryczka("8 kawałków · 200 kcal/kawałek"), null);
   assert.equal(krotkaMetryczka(null), null);
 });
