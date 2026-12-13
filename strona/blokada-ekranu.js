@@ -5,15 +5,24 @@
 export function utworzBlokadeEkranu(wakeLock) {
   let aktywna = null;
   let chce = false;
+  // Rośnie przy każdej prośbie i wyłączeniu: zgoda, która przyjdzie po wyłączeniu, jest od razu oddawana.
+  let proba = 0;
 
   async function popros() {
+    const moja = ++proba;
+    let nowa;
     try {
-      aktywna = await wakeLock.request("screen");
-      return true;
+      nowa = await wakeLock.request("screen");
     } catch {
-      aktywna = null;
+      if (moja === proba) aktywna = null;
       return false;
     }
+    if (moja !== proba) {
+      await nowa.release();
+      return false;
+    }
+    aktywna = nowa;
+    return true;
   }
 
   return {
@@ -27,6 +36,7 @@ export function utworzBlokadeEkranu(wakeLock) {
     },
     async wylacz() {
       chce = false;
+      proba++;
       const doZwolnienia = aktywna;
       aktywna = null;
       await doZwolnienia?.release();

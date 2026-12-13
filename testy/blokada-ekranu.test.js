@@ -80,3 +80,24 @@ test("nie wygaszaj: odmowa przeglądarki zostawia przełącznik wyłączony", as
   assert.equal(await blokada.wlacz(), false);
   assert.equal(blokada.wlaczona, false);
 });
+
+test("nie wygaszaj: wyjście z przepisu, zanim przeglądarka da zgodę, nie zostawia blokady", async () => {
+  let dajZgode;
+  const zwolnione = [];
+  const api = {
+    request: () =>
+      new Promise((gotowe) => {
+        dajZgode = () => {
+          const blokada = { released: false, release: async () => zwolnione.push(blokada) };
+          gotowe(blokada);
+        };
+      }),
+  };
+  const blokada = utworzBlokadeEkranu(api);
+  const wlaczanie = blokada.wlacz();
+  await blokada.wylacz();
+  dajZgode();
+  assert.equal(await wlaczanie, false);
+  assert.equal(blokada.wlaczona, false);
+  assert.equal(zwolnione.length, 1);
+});
