@@ -11,6 +11,8 @@ import {
 } from "./blokada-ekranu.js";
 import { zbudujPowrot } from "./pasek.js";
 import { pasuje, tekstDoSzukania } from "./szukanie.js";
+import { utworzMinutniki } from "./minutnik.js";
+import { utworzMinutnikEkran } from "./minutnik-ekran.js";
 import { odswiezPrzyciskMotywu, ustawMotywNaStart, zbudujPrzyciskMotywu } from "./motyw.js";
 
 const WSZYSTKIE = "Wszystkie";
@@ -20,6 +22,10 @@ const kontener = document.getElementById("aplikacja");
 let kolekcja = null;
 let ekranStartowy = null;
 const blokadaEkranu = utworzBlokadeEkranu(navigator.wakeLock);
+const minutnik = utworzMinutnikEkran({
+  minutniki: utworzMinutniki({ magazyn: localStorage }),
+  blokadaEkranu,
+});
 let przewiniecieStartu = 0;
 // Ekran sprzed wejścia na listę zakupów – tam wraca ✕.
 let poprzedniAdres = null;
@@ -113,6 +119,7 @@ function zbudujEkranStartowy(pozycje) {
   const ekran = element("div", "ekran-startowy");
   const naglowek = element("header", "naglowek");
   const przyciski = element("div", "naglowek__przyciski");
+  przyciski.append(minutnik.miejsceWPasku());
   const nieWygaszaj = zbudujPrzyciskBlokady(blokadaEkranu);
   if (nieWygaszaj) przyciski.append(nieWygaszaj);
   przyciski.append(zbudujKoszyk(0));
@@ -172,9 +179,10 @@ function pokazStart() {
   ekranStartowy ??= zbudujEkranStartowy(kolekcja);
   odswiezKoszyk(ekranStartowy.querySelector(".koszyk"), wczytajListe(localStorage).przepisy.length);
   odswiezPrzyciskMotywu(ekranStartowy.querySelector(".motyw"));
-  const nieWygaszaj = ekranStartowy.querySelector(".naglowek .przycisk-ikony");
+  const nieWygaszaj = ekranStartowy.querySelector(".przycisk-blokady");
   if (nieWygaszaj) odswiezPrzyciskBlokady(nieWygaszaj, blokadaEkranu);
   kontener.replaceChildren(ekranStartowy);
+  minutnik.odswiez();
   document.title = "Przepisy";
   window.scrollTo(0, przewiniecieStartu);
 }
@@ -223,6 +231,7 @@ async function pokazEkranPrzepisu(sciezka) {
     tytul: pozycja.wpis.tytul,
     wersje: wersjePrzepisu(pozycja.wpis, plik),
     blokadaEkranu,
+    minutnik,
   });
   document.title = `${pozycja.wpis.tytul} – Przepisy`;
   window.scrollTo(0, przewiniecie);
@@ -261,6 +270,7 @@ async function pokazZakupy() {
     slownik: slownikZakupow,
     dopasuj: (nazwa) => dopasujSkladnik(slownikZakupow, nazwa),
     blokadaEkranu,
+    minutnik,
     powrot: adresPowrotuZListy(poprzedniAdres),
     async doladuj(lista) {
       for (const [plik, wpis] of await przepisyDoListy(lista)) przepisy.set(plik, wpis);
@@ -300,6 +310,7 @@ async function uruchom() {
     if (document.visibilityState === "visible") blokadaEkranu.poPowrocie();
   });
   pokazEkran();
+  minutnik.odswiez();
 }
 
 ustawMotywNaStart();

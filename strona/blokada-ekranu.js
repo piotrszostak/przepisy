@@ -8,6 +8,7 @@ import { pokazDymek } from "./pasek.js";
 export function utworzBlokadeEkranu(wakeLock) {
   let aktywna = null;
   let chce = false;
+  let wymuszona = false;
   // Rośnie przy każdej prośbie i wyłączeniu: zgoda, która przyjdzie po wyłączeniu, jest od razu oddawana.
   let proba = 0;
 
@@ -28,25 +29,45 @@ export function utworzBlokadeEkranu(wakeLock) {
     return true;
   }
 
+  async function trzymaj() {
+    if (aktywna && !aktywna.released) return true;
+    return popros();
+  }
+
+  async function pusc() {
+    proba++;
+    const doZwolnienia = aktywna;
+    aktywna = null;
+    await doZwolnienia?.release();
+  }
+
   return {
     dostepna: Boolean(wakeLock),
+    // Włączona ręcznie albo przez liczący minutnik.
     get wlaczona() {
-      return chce;
+      return chce || wymuszona;
+    },
+    get wymuszona() {
+      return wymuszona;
     },
     async wlacz() {
-      chce = await popros();
+      chce = await trzymaj();
       return chce;
     },
     async wylacz() {
       chce = false;
-      proba++;
-      const doZwolnienia = aktywna;
-      aktywna = null;
-      await doZwolnienia?.release();
+      if (!wymuszona) await pusc();
+    },
+    // Minutnik liczy: ekran trzymany bez względu na przełącznik; po końcu wraca do wyboru użytkownika.
+    async ustawWymuszenie(tak) {
+      wymuszona = tak;
+      if (tak) await trzymaj();
+      else if (!chce) await pusc();
     },
     async poPowrocie() {
-      if (!chce || (aktywna && !aktywna.released)) return;
-      chce = await popros();
+      if (!(chce || wymuszona) || (aktywna && !aktywna.released)) return;
+      const udalo = await popros();
+      if (chce) chce = udalo;
     },
   };
 }
@@ -59,12 +80,16 @@ export function zbudujPrzyciskBlokady(blokada) {
   if (!blokada.dostepna) return null;
   const przycisk = document.createElement("button");
   przycisk.type = "button";
-  przycisk.className = "przycisk-ikony";
+  przycisk.className = "przycisk-ikony przycisk-blokady";
   przycisk.textContent = "☕";
   przycisk.title = "Nie wygaszaj ekranu";
   przycisk.setAttribute("aria-label", "Nie wygaszaj ekranu");
   const odswiez = () => odswiezPrzyciskBlokady(przycisk, blokada);
   przycisk.addEventListener("click", async () => {
+    if (blokada.wymuszona) {
+      pokazDymek("Ekran nie zgaśnie, dopóki minutnik liczy");
+      return;
+    }
     const wlaczac = !blokada.wlaczona;
     await (wlaczac ? blokada.wlacz() : blokada.wylacz());
     odswiez();

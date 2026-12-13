@@ -10,6 +10,8 @@
   --obramowanie: light-dark(#d8c8ad, #4a3d30);
   --promien: 18px;
   --odstep: 16px;
+  --promien-pigulki: 999px;
+  --przyciemnienie: rgb(0 0 0 / 0.5);
   color-scheme: light dark;
 }
 
@@ -847,4 +849,175 @@ a {
   border-color: transparent;
   background: var(--tlo);
   font-weight: 700;
+}
+
+/* Minutnik ⏲️: pigułka w pasku, czasy w krokach, okno nastawiania i alarm. */
+.minutnik-miejsce {
+  display: contents;
+}
+
+.pigulka-minutnika {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--odstep) / 4);
+  block-size: 44px;
+  padding-inline: calc(var(--odstep) * 0.75);
+  border: 1px solid var(--akcent);
+  border-radius: var(--promien-pigulki);
+  background: var(--pastylka);
+  color: var(--tekst);
+  font: inherit;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.pigulka-minutnika small {
+  color: var(--tekst-cichy);
+  font-weight: 400;
+}
+
+.czas-kroku {
+  padding-inline: calc(var(--odstep) / 2);
+  border: 1px solid var(--akcent);
+  border-radius: var(--promien-pigulki);
+  background: var(--pastylka);
+  color: var(--akcent);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.okno-minutnika {
+  inset-block: auto 0;
+  inline-size: min(640px, 100%);
+  max-inline-size: 100%;
+  margin: auto auto 0;
+  padding: var(--odstep) var(--odstep) calc(var(--odstep) * 2 + env(safe-area-inset-bottom));
+  border: 1px solid var(--obramowanie);
+  border-radius: var(--promien) var(--promien) 0 0;
+  background: var(--powierzchnia);
+  color: var(--tekst);
+}
+
+.okno-minutnika::backdrop,
+.alarm::backdrop {
+  background: var(--przyciemnienie);
+}
+
+.okno-minutnika__tytul {
+  margin: 0 0 calc(var(--odstep) * 0.75);
+  font-size: 1.25rem;
+}
+
+.okno-minutnika__szybkie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--odstep) / 2);
+  margin-block-end: calc(var(--odstep) * 0.75);
+}
+
+.okno-minutnika__reczny {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--odstep) / 2);
+  margin-block-end: var(--odstep);
+}
+
+.okno-minutnika__pole {
+  inline-size: 6em;
+  min-block-size: 44px;
+  padding-inline: calc(var(--odstep) * 0.75);
+  border: 1px solid var(--obramowanie);
+  border-radius: var(--promien-pigulki);
+  background: var(--tlo);
+  color: var(--tekst);
+  font: inherit;
+}
+
+.okno-minutnika__lista {
+  display: grid;
+  gap: calc(var(--odstep) / 2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.okno-minutnika__wiersz {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--odstep) / 2);
+  padding: calc(var(--odstep) / 4) calc(var(--odstep) / 4) calc(var(--odstep) / 4) var(--odstep);
+  border: 1px solid var(--obramowanie);
+  border-radius: var(--promien);
+  background: var(--pastylka);
+}
+
+.okno-minutnika__nazwa {
+  flex: 1;
+}
+
+.okno-minutnika__czas {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.okno-minutnika__pusto {
+  color: var(--tekst-cichy);
+}
+
+.okno-minutnika__dol {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-start: calc(var(--odstep) * 0.75);
+}
+
+.alarm {
+  inline-size: min(340px, calc(100% - var(--odstep) * 2));
+  padding: calc(var(--odstep) * 1.5) var(--odstep);
+  border: 2px solid var(--akcent);
+  border-radius: var(--promien);
+  background: var(--powierzchnia);
+  color: var(--tekst);
+  text-align: center;
+}
+
+.alarm__tytul {
+  margin: 0 0 var(--odstep);
+  font-size: 1.35rem;
+}
+
+.alarm__przyciski {
+  display: flex;
+  justify-content: center;
+  gap: calc(var(--odstep) / 2);
+}
+
+/* Wąski telefon, gdy minutnik liczy: tytuł ekranu głównego ustępuje pigułce (zostaje dla czytnika ekranu). */
+@media (width < 360px) {
+  .naglowek:has(.pigulka-minutnika) .naglowek__tytul {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .naglowek:has(.pigulka-minutnika) {
+    justify-content: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .alarm[open] {
+    animation: alarm-puls 1s infinite;
+  }
+}
+
+@keyframes alarm-puls {
+  50% {
+    border-color: var(--tekst);
+  }
 }

@@ -101,3 +101,47 @@ test("nie wygaszaj: wyjście z przepisu, zanim przeglądarka da zgodę, nie zost
   assert.equal(blokada.wlaczona, false);
   assert.equal(zwolnione.length, 1);
 });
+
+test("nie wygaszaj: gdy liczy minutnik, ekran trzymany sam, a po końcu wraca do wyboru (wyłączony)", async () => {
+  const api = wakeLockTestowy();
+  const blokada = utworzBlokadeEkranu(api);
+  await blokada.ustawWymuszenie(true);
+  assert.equal(blokada.wlaczona, true);
+  assert.equal(blokada.wymuszona, true);
+  assert.equal(api.aktywne.length, 1);
+
+  await blokada.ustawWymuszenie(false);
+  assert.equal(blokada.wlaczona, false);
+  assert.equal(api.aktywne.length, 0);
+});
+
+test("nie wygaszaj: włączona ręcznie zostaje włączona po końcu minutnika, bez drugiej prośby", async () => {
+  const api = wakeLockTestowy();
+  const blokada = utworzBlokadeEkranu(api);
+  await blokada.wlacz();
+  await blokada.ustawWymuszenie(true);
+  assert.equal(api.prosby, 1);
+  await blokada.ustawWymuszenie(false);
+  assert.equal(blokada.wlaczona, true);
+  assert.equal(api.aktywne.length, 1);
+});
+
+test("nie wygaszaj: wyłączenie w trakcie minutnika nie puszcza ekranu, a po końcu go puszcza", async () => {
+  const api = wakeLockTestowy();
+  const blokada = utworzBlokadeEkranu(api);
+  await blokada.wlacz();
+  await blokada.ustawWymuszenie(true);
+  await blokada.wylacz();
+  assert.equal(api.aktywne.length, 1);
+  await blokada.ustawWymuszenie(false);
+  assert.equal(api.aktywne.length, 0);
+});
+
+test("nie wygaszaj: po powrocie do strony minutnik znowu trzyma ekran", async () => {
+  const api = wakeLockTestowy();
+  const blokada = utworzBlokadeEkranu(api);
+  await blokada.ustawWymuszenie(true);
+  api.zwolnijJakPrzegladarka();
+  await blokada.poPowrocie();
+  assert.equal(api.aktywne.length, 1);
+});

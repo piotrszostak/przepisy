@@ -244,6 +244,7 @@ export function pokazPrzepis(kontener, przepis, ekran) {
   const naglowek = element("header", "naglowek-przepisu");
   const koszyk = zbudujKoszyk(wczytajListe(localStorage).przepisy.length);
   const przyciski = element("div", "naglowek__przyciski");
+  przyciski.append(ekran.minutnik.miejsceWPasku({ zegar: true }));
   const nieWygaszaj = zbudujPrzyciskBlokady(ekran.blokadaEkranu);
   if (nieWygaszaj) przyciski.append(nieWygaszaj);
   przyciski.append(koszyk);
@@ -274,7 +275,10 @@ export function pokazPrzepis(kontener, przepis, ekran) {
     if (sekcja.tytul === "Składniki") {
       artykul.append(zbudujSkladniki(przepis, ekran.plik, porcje, zbudujDoZakupow(ekran, koszyk)));
     } else if (maWidocznaTresc(sekcja.md)) {
-      artykul.append(zbudujSekcje(sekcja, sekcja.tytul === "Przygotowanie" ? uwaga : null));
+      const przygotowanie = sekcja.tytul === "Przygotowanie";
+      const zbudowana = zbudujSekcje(sekcja, przygotowanie ? uwaga : null);
+      if (przygotowanie) ekran.minutnik.oznaczCzasyWKrokach(zbudowana);
+      artykul.append(zbudowana);
     }
   }
 

@@ -119,7 +119,7 @@ function zbudujDopisz(zmien) {
 
 export function pokazListeZakupow(
   kontener,
-  { przepisy, slownik, dopasuj, doladuj, blokadaEkranu, powrot },
+  { przepisy, slownik, dopasuj, doladuj, blokadaEkranu, minutnik, powrot },
 ) {
   let lista = wczytajListe(localStorage);
   let cofnij = null;
@@ -163,6 +163,7 @@ export function pokazListeZakupow(
   function rysuj() {
     const naglowek = element("header", "naglowek-przepisu");
     const przyciski = element("div", "naglowek__przyciski");
+    przyciski.append(minutnik.miejsceWPasku());
     const nieWygaszaj = zbudujPrzyciskBlokady(blokadaEkranu);
     if (nieWygaszaj) przyciski.append(nieWygaszaj);
     przyciski.append(zbudujZamkniecieListy(powrot));
