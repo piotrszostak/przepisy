@@ -179,6 +179,16 @@ Wpis: data, decyzja, powód, odrzucone opcje. Własne założenia agenta oznaczo
 - Pominięte: nic. Ustawienia (`.claude/settings.json`) bez zmian w tej aktualizacji.
 - **Sekcja „Źródła i licencje” zostaje tylko w ogólnych zasadach użytkownika** (`~/.claude/CLAUDE.md`), z projektu usunięta: treść była identyczna. Wybór użytkownika. Następna aktualizacja z centrali jej nie przywróci (liczy od adbdfea); gdyby wzór ją kiedyś zmienił, przy aktualizacji porównać z ogólnymi zasadami.
 
+## 2026-12-13 – aktualizacja z centrali adbdfea → 7ce0c3c
+
+- Edytor centrali naniósł sam: skille `/aktualizuj-projekt` i `/sprawdz-izolacje`, `narzedzia/README.md` oraz nowe narzędzie stylów `narzedzia/style-zmienne.js` z listą starych miejsc `narzedzia/style-wyjatki.txt` (zgodna z obecnym stanem strony).
+- Bramka przed commitem: dopisane sprawdzanie stylów (kolory, odstępy, zaokrąglenia tylko ze zmiennych w `:root`; blokuje tylko nowe miejsca). Ustawienia projektu (`npm run verify`) bez zmian.
+- `CLAUDE.md`: po skończonym zadaniu agent sam pisze `HANDOVER.md`; nowy element wzoruje się na najbliższym podobnym; w „Zaproponuj w porę” `/przekazanie` tylko „w trakcie zadania” – połączone z dopiskami projektu (wybór użytkownika).
+- Mapa: skrypt centrali `./wgraj-ogolne` zamiast `./zainstaluj-globalne`.
+- *Założenie Claude:* narzędzie stylów padało w tym projekcie („require is not defined in ES module scope”), bo `package.json` ma `"type": "module"`. Dodany `narzedzia/package.json` z `"type": "commonjs"`; plik centrali bez zmian. Propozycja do centrali: `.claude/do-centrali/style-zmienne-w-module-es.md`.
+- *Założenie Claude:* `przekazanie` ma w ustawieniach `user-invocable-only`, więc agent nie wywołuje skilla, tylko pisze `HANDOVER.md` według jego pliku. Ustawienia bez zmian.
+- Pominięte: nic.
+
 ## 2026-12-13 – „Nie wygaszaj” i ciemny motyw (makiety)
 
 - **„Nie wygaszaj”: ikonka 🔆 w górnym pasku przepisu**, obok koszyka, podświetlona, gdy włączona; wyłącza się po wyjściu z przepisu (jak ustalono 2026-12-11). Wybór użytkownika z makiet. Odrzucone: wiersz z suwakiem i podpisem pod wersjami (polecany), suwak obok „Wyczyść”.
