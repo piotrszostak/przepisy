@@ -231,3 +231,11 @@ Wpis: data, decyzja, powód, odrzucone opcje. Własne założenia agenta oznaczo
 - **Kafelki ekranu głównego:** trudność w rodzaju męskim („łatwy”, „średni” – przepis); w przepisie bez zmian „trudność łatwa”.
 - **„Wyczyść” pod listą składników** (było przy nagłówku, daleko od listy). Odrzucone: tuż nad listą.
 - **Do rozstrzygnięcia makietami** (`docs/design/DESIGN-BRIEF.md`): górny pasek ekranu głównego, gdy liczy minutnik – tytuł, ☕, motyw, 🛒 i pigułka nie mieszczą się w rzędzie na 375 px. Użytkownik dopuszcza ekran bez tytułu i bez powrotu na główną.
+- **Makiety zamiast Claude Design:** zrobił je Claude w podglądzie (użytkownik nie chce ręcznych kroków). Brief zostaje jako opis wymagań.
+
+## 2026-12-13 – górny pasek: kierunek A „jeden pasek wszędzie”
+
+- **Na każdym ekranie po prawej ten sam porządek:** pigułka minutnika (gdy liczy; w przepisie bez liczenia ⏲️) · ☕ · 🛒. Po lewej: ekran główny – mniejszy tytuł „Przepisy”; przepis i lista – „← przepisy”; przepis po przewinięciu – przyklejony pasek ze strzałką i skróconą nazwą przepisu, pod nim skoki „plan / składniki / przygotowanie”.
+- **Motyw (☀️/🌙)** przeniesiony z paska na dół ekranu głównego (przycisk „jasny motyw” / „ciemny motyw”).
+- **Lista zakupów:** w miejscu 🛒 okrągły przycisk **✕ (zamknij listę)** – wraca tam, skąd przyszedłeś. Zastępuje ↩️. Odrzucone: ↩ kreska, ←, 🛒 z krzyżykiem.
+- Odrzucone kierunki: B „kuchnia na dole” (dok z minutnikiem i ☕ przy kciuku), C „pasek stanu” (osobny pasek ze wszystkimi czasami).
