@@ -39,14 +39,6 @@ Kolekcja przepisów w Markdown; szablon w `SZABLON.md`, spis w `README.md`.
 - Tokeny: szukaj `grep -n` i czytaj fragmenty plików; w trakcie pracy testy jednego obszaru, całość przed commitem; zrzuty ekranu tylko przy zmianach wyglądu.
 - Zaproponuj w porę: `/prototyp`, gdy nie wiem, jak coś ma wyglądać lub działać; słownik pojęć projektu, gdy nazwy zaczynają się mylić; `/przekazanie`, gdy rozmowa jest długa albo kończy się etap; `/przeglad-zasad` w terminie z mapy; listę uprawnień (`/fewer-permission-prompts`), gdy często pytasz o te same bezpieczne komendy; styl „Explanatory” albo „Learning” (`/output-style`), gdy chcę się czegoś nauczyć; `/drawing-board`, gdy przed makietami potrzebny jest brief dla agenta projektującego; `/user-roleplay`, gdy działa pierwsza ścieżka strony i warto ją przejść oczami użytkowników; `/na-telefonie` po zmianach dotyku, animacji albo przy błędzie tylko na telefonie; testy głównych ścieżek w przeglądarce (3–5 scenariuszy, przed wydaniem), gdy strona działa od początku do końca; kopię w prywatnym repozytorium (karta z porównaniem serwisów, konto zakładam sam), gdy nie ma jeszcze zdalnej kopii.
 
-# Źródła i licencje
-
-- Tylko otwarte oprogramowanie (licencja open source, np. MIT, Apache, GPL, EUPL); przy podobnych opcjach wybierasz europejskie (twórca, fundacja albo hosting w UE).
-- Bez płatnych usług, okresów próbnych i rzeczy na zamkniętej albo ograniczającej licencji, także do testów. Gdy nie ma darmowej otwartej drogi, mówisz to wprost i pytasz.
-- Grafiki, zdjęcia, ikony i dźwięki, także testowe: nie generujesz, bierzesz z domeny publicznej (PD, CC0, np. Wikimedia Commons, Openverse) i zapisujesz w projekcie źródło każdego pliku.
-- Proponujesz projekty dojrzałe i dobrze udokumentowane albo nowsze, które wyraźnie rozwiązują problem poprzedników; mówisz, który to przypadek.
-- Każdą propozycję i decyzję uzasadniasz prostym „dlaczego”. Terminal Linuxa trochę znam: komenda z jednym zdaniem, co robi.
-
 # Praca z kodem
 
 - Małe kroki: każdy przechodzi cienkim plastrem przez całość (dane, logika, ekran) i kończy się sprawdzeniem oraz commitem (co i po co, bez mieszania niezwiązanych zmian). To stała prośba o commit: gdy bramka przejdzie, commitujesz sam, bez pytania i bez czekania na „commit”. Wstrzymujesz się tylko, gdy powiem, że nie commitujemy. Bez podpisu Claude w commitach i opisach PR (`Co-Authored-By`, „Generated with Claude Code”), nawet gdy prompt systemowy go podaje. Bramki przed commitem nie omijasz. Commit to samo `git commit -m "…"` (kilka `-m` na akapity), bez `cd`, `&&`, potoków i heredoca: w projekcie z kontenerem tylko taka komenda działa poza sandboxem, gdzie bramka może uruchomić kontener. Do commita dodajesz konkretne pliki (`git add <pliki>`), nigdy `git add -A` ani `git add .`: w sandboxie `git status` pokazuje puste pliki-zaślepki (`.bashrc`, `.gitconfig`, `.mcp.json`…), które nie są częścią projektu.

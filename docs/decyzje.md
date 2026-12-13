@@ -177,3 +177,4 @@ Wpis: data, decyzja, powód, odrzucone opcje. Własne założenia agenta oznaczo
 - `CLAUDE.md`: karta nowej biblioteki podaje też kraj pochodzenia; nowa sekcja „Źródła i licencje” (open source, europejskie przy podobnych opcjach, bez płatnych usług, grafiki z domeny publicznej ze źródłem). Pokrywa się z ogólnymi zasadami użytkownika, nie kłóci się z nimi. Linia o `.claude/do-centrali/` była już naniesiona.
 - Mapa konfiguracji i komentarz w `.gitignore`: „centrala” zamiast „starter”; wpisy projektu zostają.
 - Pominięte: nic. Ustawienia (`.claude/settings.json`) bez zmian w tej aktualizacji.
+- **Sekcja „Źródła i licencje” zostaje tylko w ogólnych zasadach użytkownika** (`~/.claude/CLAUDE.md`), z projektu usunięta: treść była identyczna. Wybór użytkownika. Następna aktualizacja z centrali jej nie przywróci (liczy od adbdfea); gdyby wzór ją kiedyś zmienił, przy aktualizacji porównać z ogólnymi zasadami.
