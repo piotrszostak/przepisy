@@ -43,7 +43,7 @@ Jak dopisać składnik:
 | -------------- | ----- | ---------------------------------- | ------ |
 | Masło          | 🧈    | masła                              |        |
 | Masło klarowane | 🧈 | masła klarowanego | |
-| Twaróg półtłusty | 🧀 | twarogu półtłustego, twarogu | |
+| Twaróg półtłusty | 🥣 | twarogu półtłustego, twarogu | |
 | Mleko          | 🥛    | mleka, mleko                       |        |
 | Śmietana 18%   | 🥛    | kwaśnej śmietany 18%, śmietany 18% |        |
 | Jajka          | 🥚    | jajka, jajek, jajko, jaj           |        |
