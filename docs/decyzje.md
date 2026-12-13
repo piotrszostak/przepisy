@@ -186,3 +186,13 @@ Wpis: data, decyzja, powód, odrzucone opcje. Własne założenia agenta oznaczo
 - *Założenie Claude:* ciemna paleta w odcieniach ciepłego brązu (tło #1d1813, akcent #d38d5f), jak na makiecie.
 - **Ikonki w górnym pasku: motyw zawsze 🌓, „Nie wygaszaj” ☕** (zmiana 2026-12-13 po podglądzie). Powód: w ciemnym motywie 🔆 i ☀️ wyglądały prawie tak samo. Wybór użytkownika z makiety. Odrzucone: 🔆 z 🌙/☀️, żarówka 💡.
 - *Założenie Claude:* przeglądarka może odmówić „Nie wygaszaj” (np. w trybie oszczędzania baterii); wtedy ikonka zostaje niepodświetlona, bez komunikatu.
+
+## 2026-12-13 – górny pasek i szukanie
+
+- **Ekran startowy:** tytuł „przepisy” małą literą; pod nim zawsze widoczne pole „Szukaj przepisu albo składnika…” (bez 🔍); szuka w nazwie i składnikach, razem z filtrem kategorii. W pasku 🌙/☀️ i 🛒. Wybór użytkownika. Odrzucone: 🔍 rozwijające pole, szukanie tylko po nazwie.
+- **Kolejność w pasku:** 🛒 zawsze skrajnie po prawej.
+- **Motyw znowu 🌙/☀️** (zamiast 🌓): w przepisie nie ma już przycisku motywu, więc ☀️ nie stoi obok innej ikonki-słońca. Motyw na ekranie startowym i na liście zakupów.
+- **Przepis:** ⏲️ minutnik (pigułka z czasem, gdy liczy) · ☕ nie wygaszaj · 🛒. Bez przycisku motywu.
+- **Lista zakupów:** ☕ nie wygaszaj (przydatne w sklepie) i motyw.
+- **Minutnik:** przed budowaniem `/wypytaj`. **Pasek przyklejony u góry przepisu** (skrócony tytuł, skoki do sekcji): po minutniku.
+- Odrzucone: menu ⋯ na rzadkie rzeczy.
