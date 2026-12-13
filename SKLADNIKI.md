@@ -28,6 +28,7 @@ Jak dopisać składnik:
 | Cytryna          | 🍋    | cytryny, cytryna, cytryn           |        |
 | Limonka          | 🍋    | limonki, limonka, limonek          |        |
 | Jagody           | 🫐    | jagód, jagody, mrożonych jagód     |        |
+| Borówki amerykańskie | 🫐 | borówek amerykańskich, borówek | |
 | Banany           | 🍌    | banana, banany, bananów            |        |
 
 ## Pieczywo
@@ -44,6 +45,7 @@ Jak dopisać składnik:
 | Mleko          | 🥛    | mleka, mleko                       |        |
 | Śmietana 18%   | 🥛    | kwaśnej śmietany 18%, śmietany 18% |        |
 | Jajka          | 🥚    | jajka, jajek, jajko, jaj           |        |
+| Skyr naturalny | 🥛 | skyru naturalnego, skyru | |
 | Drożdże świeże | 🥄    | świeżych drożdży                   |        |
 
 ## Mięso i ryby
@@ -59,9 +61,11 @@ Jak dopisać składnik:
 | ---------------------------- | ----- | ----------------------------------------------------- | ------ |
 | Mąka pszenna typ 450         | 🌾    | mąki pszennej typ 450, mąki pszennej typ 450–550      |        |
 | Mąka pszenna razowa typ 2000 | 🌾    | mąki pszennej razowej typ 2000, mąki razowej typ 2000 |        |
+| Mąka orkiszowa pełnoziarnista | 🌾 | mąki orkiszowej pełnoziarnistej | |
 | Mąka ziemniaczana            | 🥔    | mąki ziemniaczanej                                    |        |
 | Płatki owsiane               | 🥣    | płatków owsianych                                     |        |
 | Cukier                       | 🥄    | cukru                                                 |        |
+| Miód | 🍯 | miodu | |
 | Cukier z wanilią             | 🥄    | cukru z wanilią, cukru wanilinowego                   | tak    |
 | Drożdże suszone instant      | 🥄    | drożdży suszonych                                     |        |
 | Proszek do pieczenia         | 🥄    | proszku do pieczenia                                  | tak    |

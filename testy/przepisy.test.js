@@ -329,6 +329,12 @@ test("czytajSpis: kategorie, tytuły i wersje zdrowsze z README", () => {
       plik: "sniadania-i-desery/placki-owsiane.md",
       plikZdrowszy: null,
     },
+    {
+      kategoria: "Śniadania i desery",
+      tytul: "Omlet jogurtowy z borówkami",
+      plik: "sniadania-i-desery/omlet-jogurtowy.md",
+      plikZdrowszy: "sniadania-i-desery/omlet-jogurtowy-zdrowsze.md",
+    },
   ]);
 });
 
