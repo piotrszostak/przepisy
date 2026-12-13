@@ -248,3 +248,9 @@ Wpis: data, decyzja, powód, odrzucone opcje. Własne założenia agenta oznaczo
 - *Założenie Claude:* alarm nie zamyka się klawiszem Escape – tylko „ok” albo „+5 min”. Okno nastawiania zamyka „zamknij”, Escape albo dotknięcie tła.
 - *Założenie Claude:* przyklejony pasek ma skoki tylko do „plan / składniki / przygotowanie” (istniejących w przepisie).
 - Nowy zapis w pamięci przeglądarki: klucz `przepisy:minutniki` (lista: id, nazwa, godzina końca). Nowe dane, stare formaty bez zmian.
+
+## 2026-12-13 – dźwięk alarmu minutnika
+
+- **Wybrany: „piknięcie interfejsu”** – `strona/dzwiek/alarm.mp3` (1,15 s, 20 kB), elektroniczne „bip”, gra co 2 s aż do „ok”. Wybór użytkownika z 9 kandydatów (3 rundy: dzwonki, dzwonki i sygnały, klimat sci-fi/retro jak Half-Life 2 i Fallout 3 – bez dźwięków z samych gier, bo chronione).
+- **Źródło:** Wikimedia Commons, `File:Simple Happy Beep.ogg` – https://commons.wikimedia.org/wiki/File:Simple_Happy_Beep.ogg (transkod MP3 z Commons). Autor: waveplaySFX (pierwotnie freesound.org/people/waveplaySFX/sounds/518147/). Licencja: CC0 (Creative Commons Zero, Public Domain Dedication) – sprawdzona w API Commons.
+- Odrzucone m.in.: dzwonki rowerowe i dzwoneczek (CC0), „ding” maszyny do pisania, ding-dong, sygnał „gotowe”, Morse „F”, sygnał Sputnika (NASA, PD).
