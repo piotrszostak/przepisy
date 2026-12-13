@@ -6,6 +6,7 @@ import { czytajSlownik, dopasujSkladnik } from "./slownik.js";
 import { wczytajListe } from "./lista.js";
 import { utworzBlokadeEkranu } from "./blokada-ekranu.js";
 import { zbudujPowrot } from "./pasek.js";
+import { pasuje, tekstDoSzukania } from "./szukanie.js";
 import { odswiezPrzyciskMotywu, ustawMotywNaStart, zbudujPrzyciskMotywu } from "./motyw.js";
 
 const WSZYSTKIE = "Wszystkie";
@@ -59,6 +60,7 @@ function element(nazwa, klasa, tekst) {
 function zbudujKarte({ wpis, przepis }, numer) {
   const pozycja = element("li", "pozycja");
   pozycja.dataset.kategoria = wpis.kategoria;
+  pozycja.dataset.szukanie = tekstDoSzukania(wpis.tytul, przepis);
 
   const karta = element("a", "karta");
   karta.href = adresPrzepisu(wpis.plik);
@@ -93,13 +95,19 @@ function wybranaKategoria(kategorie) {
   return kategorie.includes(zapisana) ? zapisana : WSZYSTKIE;
 }
 
-function zastosujFiltr(ekran, kategoria) {
+function zastosujFiltr(ekran, kategoria, zapytanie) {
   for (const przycisk of ekran.querySelectorAll(".filtr__pastylka")) {
     przycisk.setAttribute("aria-pressed", String(przycisk.dataset.kategoria === kategoria));
   }
+  let widoczne = 0;
   for (const pozycja of ekran.querySelectorAll(".pozycja")) {
-    pozycja.hidden = kategoria !== WSZYSTKIE && pozycja.dataset.kategoria !== kategoria;
+    const wKategorii = kategoria === WSZYSTKIE || pozycja.dataset.kategoria === kategoria;
+    pozycja.hidden = !wKategorii || !pasuje(pozycja.dataset.szukanie, zapytanie);
+    if (!pozycja.hidden) widoczne++;
   }
+  const brak = ekran.querySelector(".szukaj__brak");
+  brak.hidden = widoczne > 0 || !zapytanie.trim();
+  brak.textContent = `Nic nie pasuje do „${zapytanie.trim()}”.`;
 }
 
 function zbudujEkranStartowy(pozycje) {
@@ -109,7 +117,18 @@ function zbudujEkranStartowy(pozycje) {
   przyciski.append(zbudujPrzyciskMotywu(), zbudujKoszyk(0));
   naglowek.append(element("h1", "naglowek__tytul", "Przepisy"), przyciski);
 
+  const szukaj = element("input", "szukaj");
+  szukaj.type = "search";
+  szukaj.placeholder = "Szukaj przepisu albo składnika…";
+  szukaj.setAttribute("aria-label", "Szukaj przepisu albo składnika");
+  szukaj.enterKeyHint = "search";
+  szukaj.autocomplete = "off";
+  const brak = element("p", "szukaj__brak");
+  brak.setAttribute("role", "status");
+
   const kategorie = [WSZYSTKIE, ...new Set(pozycje.map(({ wpis }) => wpis.kategoria))];
+  let wybrana = wybranaKategoria(kategorie);
+  szukaj.addEventListener("input", () => zastosujFiltr(ekran, wybrana, szukaj.value));
   const filtr = element("nav", "filtr");
   filtr.setAttribute("aria-label", "Kategorie");
   for (const kategoria of kategorie) {
@@ -118,7 +137,8 @@ function zbudujEkranStartowy(pozycje) {
     przycisk.dataset.kategoria = kategoria;
     przycisk.addEventListener("click", () => {
       sessionStorage.setItem(KLUCZ_KATEGORII, kategoria);
-      zastosujFiltr(ekran, kategoria);
+      wybrana = kategoria;
+      zastosujFiltr(ekran, wybrana, szukaj.value);
     });
     filtr.append(przycisk);
   }
@@ -127,8 +147,8 @@ function zbudujEkranStartowy(pozycje) {
   lista.setAttribute("aria-label", "Przepisy");
   lista.append(...pozycje.map(zbudujKarte));
 
-  ekran.append(naglowek, filtr, lista);
-  zastosujFiltr(ekran, wybranaKategoria(kategorie));
+  ekran.append(naglowek, szukaj, filtr, brak, lista);
+  zastosujFiltr(ekran, wybrana, szukaj.value);
   return ekran;
 }
 

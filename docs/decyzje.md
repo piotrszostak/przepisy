@@ -202,3 +202,4 @@ Wpis: data, decyzja, powód, odrzucone opcje. Własne założenia agenta oznaczo
 - **Dymek po kliknięciu ☕** na ok. 2 s: „ekran nie zgaśnie” / „ekran może gasnąć”.
 - **Małe litery w napisach interfejsu:** tytuły ekranów, powrót, filtry, wersje, nagłówki sekcji przepisu, przyciski. Nazwy przepisów, składniki i zdania (komunikaty) bez zmian. *Założenie Claude* co do zakresu, do potwierdzenia na makiecie.
 - *Założenie Claude:* okrągłe przyciski w pasku 44 px zamiast 48 px, żeby przy liczącym minutniku ekran startowy mieścił się na telefonie 375 px.
+- *Założenie Claude (szukanie):* szuka w nazwie i składnikach wersji podstawowej (zdrowsza nie jest wczytywana na starcie); bez znaczenia wielkość liter i polskie znaki; słowo pasuje też bez końcówki („bataty” → „batatów”, „maka” → „mąki”); kilka słów – przepis musi mieć wszystkie. Wpisany tekst zostaje po powrocie z przepisu, znika po odświeżeniu strony.

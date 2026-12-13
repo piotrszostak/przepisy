@@ -146,6 +146,28 @@ a {
   letter-spacing: -0.01em;
 }
 
+.szukaj {
+  display: block;
+  inline-size: 100%;
+  min-block-size: 46px;
+  margin-block-end: 12px;
+  padding-inline: 18px;
+  border: 1px solid var(--obramowanie);
+  border-radius: 999px;
+  background: var(--powierzchnia);
+  color: var(--tekst);
+  font: inherit;
+}
+
+.szukaj::placeholder {
+  color: var(--tekst-cichy);
+}
+
+.szukaj__brak {
+  margin: 0 4px var(--odstep);
+  color: var(--tekst-cichy);
+}
+
 .filtr {
   display: flex;
   flex-wrap: wrap;
