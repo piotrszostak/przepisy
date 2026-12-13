@@ -213,3 +213,12 @@ Wpis: data, decyzja, powód, odrzucone opcje. Własne założenia agenta oznaczo
 - **Małe litery w napisach interfejsu:** tytuły ekranów, powrót, filtry, wersje, nagłówki sekcji przepisu, przyciski. Nazwy przepisów, składniki i zdania (komunikaty) bez zmian. *Założenie Claude* co do zakresu, do potwierdzenia na makiecie.
 - *Założenie Claude:* okrągłe przyciski w pasku 44 px zamiast 48 px, żeby przy liczącym minutniku ekran startowy mieścił się na telefonie 375 px.
 - *Założenie Claude (szukanie):* szuka w nazwie i składnikach wersji podstawowej (zdrowsza nie jest wczytywana na starcie); bez znaczenia wielkość liter i polskie znaki; słowo pasuje też bez końcówki („bataty” → „batatów”, „maka” → „mąki”); kilka słów – przepis musi mieć wszystkie. Wpisany tekst zostaje po powrocie z przepisu, znika po odświeżeniu strony.
+
+## 2026-12-13 – minutnik (wypytanie)
+
+- **Start:** klik w czas w krokach przygotowania (Plan i Wskazówki bez zmian) albo ⏲️ w pasku przepisu: szybkie 5/10/15/20/30 min i pole minut. Wybór użytkownika. Odrzucone: klik także w Planie, tylko w Planie, tylko ręcznie, tylko klik.
+- **Zakres** („30–35 min”): liczy krótszy czas; w alarmie „+5 min”. Odrzucone: wybór przy kliknięciu, dłuższy.
+- **Kilka naraz**, podpis z nazwy kroku (ręczny: „minutnik”). Pigułka z najbliższym i liczbą pozostałych („⏲️ 4:12 +1”); klik – lista z czasem, „+1” i ✕. Odrzucone: jeden naraz, pauza.
+- **Po upływie**, na każdym ekranie: okienko „<krok> – czas!”, dźwięk co 2 s i wibracja aż do „ok”, przycisk „+5 min”. Gdy coś liczy, ☕ trzyma ekran sam; po ostatnim wraca do wyboru użytkownika. Odrzucone: powiadomienia systemu (zgoda, na iPhonie tylko po dodaniu do ekranu głównego), samo okienko.
+- **Po odświeżeniu liczą dalej** (godzina końca w pamięci przeglądarki; minięty – alarm od razu). Odrzucone: znikają.
+- **Dźwięk:** plik PD/CC0 z Wikimedia Commons, użytkownik wybiera z 2–3 do odsłuchania; źródło w decyzjach. Odrzucone: pisk generowany w przeglądarce (wbrew zasadzie o dźwiękach).
