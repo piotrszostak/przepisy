@@ -592,9 +592,10 @@ a {
   }
 }
 
-/* Przyciski, filtry i powrót małymi literami; nagłówki, nazwy przepisów, składniki i zdania bez zmian. */
+/* Przyciski, filtry i powrót małymi literami; nagłówki, nazwy przepisów, składniki i zdania bez zmian.
+   Skoki w przyklejonym pasku powtarzają nagłówki sekcji, więc zostają z wielkiej litery. */
 .link-powrotu,
-.filtr__pastylka,
+.filtr__pastylka:not(.pasek-przyklejony__skoki > *),
 .wersje__pastylka,
 .skladniki__wyczysc,
 .do-zakupow,

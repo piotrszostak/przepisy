@@ -64,6 +64,7 @@ Wpis: data, decyzja, powód, odrzucone opcje. Własne założenia agenta oznaczo
 - **Słownik zakupów:** nowe „Olej kokosowy” i „Woda gazowana” (dotąd trafiałyby do oleju rzepakowego i wody z kranu „w domu”). Testy przepisów obejmują folder nowej kategorii.
 - **Obraz:** Pieter Aertsen, „Pieczenie naleśników” (1560), domena publiczna (sprawdzone w API Commons) – https://commons.wikimedia.org/wiki/File:Pieter_Aertsen_%E2%80%94_The_Pancake_Bakery.jpg. Wybór użytkownika z 4. Odrzucone: Jan Steen, „Dzieci smażące naleśniki” (CC0), Rembrandt, „Kobieta smażąca naleśniki” (CC0), Fragonard, „Naleśnikarka” (PD) – na nich naleśników prawie nie widać. Kadr szeroki (ok. 2:1), bez przycinania.
 - **Poprawki użytkownika (ten sam dzień):** nazwa „Naleśniki” (było „Naleśniki na wodzie gazowanej”); woda zwykła zamiast gazowanej, gdy jej nie ma (obie wersje); olej kokosowy rozgrzany na patelni i wlany do ciasta pod koniec odpoczynku (było: roztopiony osobno przed ciastem). *Założenie Claude:* na liście zakupów zostaje „Woda gazowana”.
+- **Skoki w przyklejonym pasku przepisu („Plan / Składniki / Przygotowanie”) z wielkiej litery**, jak nagłówki sekcji, które powtarzają (prośba użytkownika). Zmienia założenie z 2026-12-13 „przyciski i filtry małymi” tylko dla skoków; filtry kategorii i czasy minutnika zostają małymi.
 - **Szklanki zaokrąglane do ¼** (było do ½, wpis z 2026-12-11 niżej), zgoda użytkownika: przy 2 porcjach naleśników „1 szklanka wody (188 ml)” nie zgadzało się z mililitrami, teraz „¾ szklanki”.
 
 ## 2026-12-11 – listy zakupów i ikonki składników
