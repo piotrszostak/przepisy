@@ -324,7 +324,7 @@ test("czytajSpis: kategorie, tytuły i wersje zdrowsze z README", () => {
     },
     {
       kategoria: "Śniadania i desery",
-      tytul: "Naleśniki na wodzie gazowanej",
+      tytul: "Naleśniki",
       plik: "sniadania-i-desery/nalesniki.md",
       plikZdrowszy: "sniadania-i-desery/nalesniki-zdrowsze.md",
     },

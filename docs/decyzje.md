@@ -63,6 +63,7 @@ Wpis: data, decyzja, powód, odrzucone opcje. Własne założenia agenta oznaczo
 - *Założenie Claude:* mąka typ 450, szklanka mąki ok. 150 g; mleko i jajka w temperaturze pokojowej, olej na końcu, żeby kokosowy nie krzepł w grudki.
 - **Słownik zakupów:** nowe „Olej kokosowy” i „Woda gazowana” (dotąd trafiałyby do oleju rzepakowego i wody z kranu „w domu”). Testy przepisów obejmują folder nowej kategorii.
 - **Obraz:** Pieter Aertsen, „Pieczenie naleśników” (1560), domena publiczna (sprawdzone w API Commons) – https://commons.wikimedia.org/wiki/File:Pieter_Aertsen_%E2%80%94_The_Pancake_Bakery.jpg. Wybór użytkownika z 4. Odrzucone: Jan Steen, „Dzieci smażące naleśniki” (CC0), Rembrandt, „Kobieta smażąca naleśniki” (CC0), Fragonard, „Naleśnikarka” (PD) – na nich naleśników prawie nie widać. Kadr szeroki (ok. 2:1), bez przycinania.
+- **Poprawki użytkownika (ten sam dzień):** nazwa „Naleśniki” (było „Naleśniki na wodzie gazowanej”); woda zwykła zamiast gazowanej, gdy jej nie ma (obie wersje); olej kokosowy rozgrzany na patelni i wlany do ciasta pod koniec odpoczynku (było: roztopiony osobno przed ciastem). *Założenie Claude:* na liście zakupów zostaje „Woda gazowana”.
 
 ## 2026-12-11 – listy zakupów i ikonki składników
 

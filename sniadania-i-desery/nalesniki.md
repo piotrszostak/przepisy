@@ -1,9 +1,9 @@
-# Naleśniki na wodzie gazowanej
+# Naleśniki
 
-![Naleśniki na wodzie gazowanej](../zdjecia/nalesniki.jpg)
+![Naleśniki](../zdjecia/nalesniki.jpg)
 *Obraz: Pieter Aertsen, „Pieczenie naleśników” (1560).*
 
-Cienkie, delikatne naleśniki na mleku i wodzie gazowanej, z olejem kokosowym w cieście, więc patelni prawie nie trzeba smarować. Pasują do słodkich i wytrawnych nadzień.
+Cienkie, delikatne naleśniki na mleku i wodzie gazowanej, z olejem kokosowym rozgrzanym na patelni i wlanym do ciasta – patelnia jest od razu gorąca i natłuszczona, więc dalej nie trzeba jej smarować. Pasują do słodkich i wytrawnych nadzień.
 
 **4 porcje (16 naleśników) · trudność łatwa · ok. 50 min (w tym 15 min odpoczynku ciasta) · 530 kcal/porcję (bez nadzienia)**
 
@@ -14,8 +14,8 @@ Zdrowsza wersja (440 kcal/porcję bez nadzienia): [Naleśniki – zdrowsza wersj
 | Od startu | Co robisz |
 |---|---|
 | 0:00 | Ciasto (ok. 10 min) |
-| 0:10 | Odpoczynek ciasta 15 min · w tym czasie nadzienie i rozgrzewanie patelni |
-| 0:25 | Smażenie 16 naleśników (ok. 25 min) |
+| 0:10 | Odpoczynek ciasta 15 min · w tym czasie nadzienie, na koniec olej na patelni |
+| 0:25 | Olej do ciasta, smażenie 16 naleśników (ok. 25 min) |
 | **ok. 0:50** | **Gotowe** |
 
 ## Składniki
@@ -23,19 +23,18 @@ Zdrowsza wersja (440 kcal/porcję bez nadzienia): [Naleśniki – zdrowsza wersj
 - [ ] 2 szklanki mąki pszennej typ 450 *(300 g)*
 - [ ] 4 jajka w temperaturze pokojowej
 - [ ] 2 szklanki mleka w temperaturze pokojowej *(500 ml)*
-- [ ] 1½ szklanki wody gazowanej *(375 ml)*
+- [ ] 1½ szklanki wody gazowanej albo zwykłej *(375 ml)*
 - [ ] ½ łyżeczki soli *(ok. 3 g)*
 - [ ] 5 łyżek oleju kokosowego *(ok. 65 g)*
 
 ## Przygotowanie
 
-1. **Olej.** Roztop olej kokosowy w małym rondelku albo w mikrofalówce i odstaw, żeby lekko przestygł.
-2. **Jajka i płyny.** W dużej misce roztrzep 4 jajka z solą. Dodaj 2 szklanki mleka i wymieszaj trzepaczką.
-3. **Mąka.** Wsypuj 2 szklanki mąki partiami, cały czas mieszając, aż ciasto będzie gładkie i bez grudek. Na końcu wlej 1½ szklanki wody gazowanej i delikatnie wymieszaj.
-4. **Olej do ciasta.** Wlewaj roztopiony olej cienką strużką, cały czas mieszając. Ciasto ma konsystencję płynnej śmietanki i swobodnie spływa z łyżki.
-5. **Odpoczynek.** Odstaw ciasto na 15 minut. W tym czasie przygotuj nadzienie i rozgrzewaj patelnię (najlepiej o średnicy 22–24 cm) na średnim ogniu.
-6. **Smażenie.** Przed pierwszym naleśnikiem przetrzyj patelnię papierowym ręcznikiem z odrobiną oleju; dalej tłuszcz z ciasta wystarczy. Zamieszaj ciasto, wlej ok. ¼ szklanki na środek patelni i od razu nią obróć, żeby ciasto rozlało się cienko po całym dnie. Smaż ok. 1 minuty, aż brzegi zaczną odchodzić od patelni i się zezłocą, przewróć łopatką i smaż jeszcze ok. 30 sekund.
-7. **Układanie.** Gotowe naleśniki układaj jeden na drugim na talerzu i przykryj drugim talerzem, żeby nie wyschły. Przed każdym naleśnikiem zamieszaj ciasto.
+1. **Jajka i płyny.** W dużej misce roztrzep 4 jajka z solą. Dodaj 2 szklanki mleka i wymieszaj trzepaczką.
+2. **Mąka.** Wsypuj 2 szklanki mąki partiami, cały czas mieszając, aż ciasto będzie gładkie i bez grudek. Na końcu wlej 1½ szklanki wody gazowanej (albo zwykłej) i delikatnie wymieszaj.
+3. **Odpoczynek.** Odstaw ciasto na 15 minut. W tym czasie przygotuj nadzienie.
+4. **Olej z patelni.** Pod koniec odpoczynku rozgrzej 5 łyżek oleju kokosowego na patelni (najlepiej o średnicy 22–24 cm) na średnim ogniu, aż się roztopi i będzie gorący, ale nie zacznie dymić. Wlej go do ciasta cienką strużką, cały czas mieszając; na patelni zostanie cienka warstwa tłuszczu na pierwszy naleśnik. Ciasto ma konsystencję płynnej śmietanki i swobodnie spływa z łyżki.
+5. **Smażenie.** Postaw patelnię z powrotem na średnim ogniu; tłuszcz z ciasta wystarczy, więc dalej jej nie smaruj. Zamieszaj ciasto, wlej ok. ¼ szklanki na środek patelni i od razu nią obróć, żeby ciasto rozlało się cienko po całym dnie. Smaż ok. 1 minuty, aż brzegi zaczną odchodzić od patelni i się zezłocą, przewróć łopatką i smaż jeszcze ok. 30 sekund.
+6. **Układanie.** Gotowe naleśniki układaj jeden na drugim na talerzu i przykryj drugim talerzem, żeby nie wyschły. Przed każdym naleśnikiem zamieszaj ciasto.
 
 ## Wartości odżywcze
 
@@ -52,8 +51,8 @@ Zdrowsza wersja (440 kcal/porcję bez nadzienia): [Naleśniki – zdrowsza wersj
 
 ## Wskazówki
 
-- **Olej kokosowy:** krzepnie poniżej ok. 24°C, więc w zimnym mleku i jajkach zrobi grudki. Dlatego składniki są w temperaturze pokojowej, a olej trafia do ciasta na końcu. Pasuje do niego zwykły olej rzepakowy albo stopione masło, w tej samej ilości.
-- **Gęstość:** gdy ciasto nie chce się rozlać cienko, dolej 2–3 łyżki wody gazowanej. Gdy naleśniki się rwą, dosyp łyżkę mąki.
+- **Olej kokosowy:** krzepnie poniżej ok. 24°C, więc w zimnym mleku i jajkach zrobi grudki. Dlatego składniki są w temperaturze pokojowej, a gorący olej trafia do ciasta na końcu, cienką strużką. Pasuje do niego zwykły olej rzepakowy albo stopione masło, w tej samej ilości.
+- **Gęstość:** gdy ciasto nie chce się rozlać cienko, dolej 2–3 łyżki wody. Gdy naleśniki się rwą, dosyp łyżkę mąki.
 - **Pierwszy naleśnik:** często wychodzi gorzej, bo patelnia dopiero się nagrzewa.
 - **Za dużo naleśników:** przełożone papierem do pieczenia można zamrozić i odgrzać na suchej patelni.
 - **Tłuszcz nasycony:** olej kokosowy to w ok. 90% tłuszcz nasycony; porcja ma go ok. 20 g, mniej więcej tyle, ile zaleca się na cały dzień.
