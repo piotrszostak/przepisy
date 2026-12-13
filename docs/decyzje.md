@@ -184,3 +184,5 @@ Wpis: data, decyzja, powód, odrzucone opcje. Własne założenia agenta oznaczo
 - **„Nie wygaszaj”: ikonka 🔆 w górnym pasku przepisu**, obok koszyka, podświetlona, gdy włączona; wyłącza się po wyjściu z przepisu (jak ustalono 2026-12-11). Wybór użytkownika z makiet. Odrzucone: wiersz z suwakiem i podpisem pod wersjami (polecany), suwak obok „Wyczyść”.
 - **Ciemny motyw: przycisk 🌙/☀️ w górnym pasku na każdym ekranie.** Na start motyw jak w telefonie, przycisk przełącza, wybór zostaje zapamiętany. Odrzucone: zawsze jasna na start, trzy stany (auto/jasny/ciemny).
 - *Założenie Claude:* ciemna paleta w odcieniach ciepłego brązu (tło #1d1813, akcent #d38d5f), jak na makiecie.
+- **Ikonki w górnym pasku: motyw zawsze 🌓, „Nie wygaszaj” ☕** (zmiana 2026-12-13 po podglądzie). Powód: w ciemnym motywie 🔆 i ☀️ wyglądały prawie tak samo. Wybór użytkownika z makiety. Odrzucone: 🔆 z 🌙/☀️, żarówka 💡.
+- *Założenie Claude:* przeglądarka może odmówić „Nie wygaszaj” (np. w trybie oszczędzania baterii); wtedy ikonka zostaje niepodświetlona, bez komunikatu.

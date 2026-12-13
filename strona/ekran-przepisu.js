@@ -4,6 +4,7 @@ import { ADRES_ZAKUPOW, odswiezKoszyk, zbudujKoszyk } from "./koszyk.js";
 import { ustawPrzepis, wczytajListe, wpisPrzepisu, zapiszListe } from "./lista.js";
 import { wczytajOdhaczone, zapiszOdhaczone, wyczyscOdhaczone } from "./odhaczenia.js";
 import { zbudujPrzyciskMotywu } from "./motyw.js";
+import { zbudujPrzyciskBlokady } from "./blokada-ekranu.js";
 
 function element(nazwa, klasa, tekst) {
   const wezel = document.createElement(nazwa);
@@ -241,6 +242,8 @@ export function pokazPrzepis(kontener, przepis, ekran) {
   powrot.href = "#/";
   const koszyk = zbudujKoszyk(wczytajListe(localStorage).przepisy.length);
   const przyciski = element("div", "naglowek__przyciski");
+  const nieWygaszaj = zbudujPrzyciskBlokady(ekran.blokadaEkranu);
+  if (nieWygaszaj) przyciski.append(nieWygaszaj);
   przyciski.append(zbudujPrzyciskMotywu(), koszyk);
   naglowek.append(powrot, przyciski);
 

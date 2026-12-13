@@ -4,6 +4,7 @@ import { pokazListeZakupow } from "./ekran-zakupow.js";
 import { ADRES_ZAKUPOW, odswiezKoszyk, zbudujKoszyk } from "./koszyk.js";
 import { czytajSlownik, dopasujSkladnik } from "./slownik.js";
 import { wczytajListe } from "./lista.js";
+import { utworzBlokadeEkranu } from "./blokada-ekranu.js";
 import { odswiezPrzyciskMotywu, ustawMotywNaStart, zbudujPrzyciskMotywu } from "./motyw.js";
 
 const WSZYSTKIE = "Wszystkie";
@@ -12,6 +13,9 @@ const KLUCZ_KATEGORII = "przepisy.kategoria";
 const kontener = document.getElementById("aplikacja");
 let kolekcja = null;
 let ekranStartowy = null;
+const blokadaEkranu = utworzBlokadeEkranu(navigator.wakeLock);
+// Główny plik otwartego przepisu; „Nie wygaszaj” zostaje przy zmianie wersji, gaśnie po wyjściu.
+let otwartyPrzepis = null;
 let przewiniecieStartu = 0;
 
 async function pobierzTekst(adres) {
@@ -175,6 +179,8 @@ async function pokazEkranPrzepisu(sciezka) {
     pokazBlad("Nie ma takiego przepisu w spisie.");
     return;
   }
+  if (pozycja.wpis.plik !== otwartyPrzepis) blokadaEkranu.wylacz();
+  otwartyPrzepis = pozycja.wpis.plik;
   const { przepis, blad } = plik === pozycja.wpis.plik ? pozycja : await wczytajZdrowsza(pozycja);
   if (location.hash !== adresPrzepisu(plik)) return;
   if (!przepis) {
@@ -187,6 +193,7 @@ async function pokazEkranPrzepisu(sciezka) {
     plikGlowny: pozycja.wpis.plik,
     tytul: pozycja.wpis.tytul,
     wersje: wersjePrzepisu(pozycja.wpis, plik),
+    blokadaEkranu,
   });
   document.title = `${pozycja.wpis.tytul} – Przepisy`;
   window.scrollTo(0, przewiniecie);
@@ -237,7 +244,11 @@ function pokazEkran() {
   if (kontener.querySelector(".ekran-startowy")) przewiniecieStartu = window.scrollY;
   if (trasa.startsWith("przepis/")) {
     pokazEkranPrzepisu(trasa.slice("przepis/".length));
-  } else if (trasa === "zakupy") {
+    return;
+  }
+  otwartyPrzepis = null;
+  blokadaEkranu.wylacz();
+  if (trasa === "zakupy") {
     pokazZakupy();
   } else {
     pokazStart();
@@ -252,6 +263,9 @@ async function uruchom() {
     return;
   }
   window.addEventListener("hashchange", pokazEkran);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") blokadaEkranu.poPowrocie();
+  });
   pokazEkran();
 }
 
