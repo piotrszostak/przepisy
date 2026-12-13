@@ -1,4 +1,4 @@
-// „Nie wygaszaj” (ikonka ☕ w przepisie): ekran nie gaśnie podczas gotowania.
+// „Nie wygaszaj” (ikonka ☕ w przepisie i na liście zakupów): ekran nie gaśnie podczas gotowania.
 // Przeglądarka sama puszcza blokadę, gdy przejdziesz do innej aplikacji, więc po powrocie
 // prosimy o nią znowu, jeśli przełącznik był włączony.
 
@@ -48,6 +48,8 @@ export function utworzBlokadeEkranu(wakeLock) {
   };
 }
 
+import { pokazDymek } from "./pasek.js";
+
 export function zbudujPrzyciskBlokady(blokada) {
   if (!blokada.dostepna) return null;
   const przycisk = document.createElement("button");
@@ -58,8 +60,14 @@ export function zbudujPrzyciskBlokady(blokada) {
   przycisk.setAttribute("aria-label", "Nie wygaszaj ekranu");
   const odswiez = () => przycisk.setAttribute("aria-pressed", String(blokada.wlaczona));
   przycisk.addEventListener("click", async () => {
-    await (blokada.wlaczona ? blokada.wylacz() : blokada.wlacz());
+    const wlaczac = !blokada.wlaczona;
+    await (wlaczac ? blokada.wlacz() : blokada.wylacz());
     odswiez();
+    if (!wlaczac) pokazDymek("ekran może gasnąć");
+    else
+      pokazDymek(
+        blokada.wlaczona ? "ekran nie zgaśnie" : "telefon nie pozwolił – ekran może gasnąć",
+      );
   });
   odswiez();
   return przycisk;

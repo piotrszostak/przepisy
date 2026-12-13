@@ -1,5 +1,6 @@
 import { ADRES_ZAKUPOW } from "./koszyk.js";
-import { zbudujPrzyciskMotywu } from "./motyw.js";
+import { zbudujPrzyciskBlokady } from "./blokada-ekranu.js";
+import { zbudujPowrot } from "./pasek.js";
 import { opisPorcji, porcjeZMetryczki } from "./przepisy.js";
 import {
   dopisz,
@@ -116,7 +117,10 @@ function zbudujDopisz(zmien) {
   return formularz;
 }
 
-export function pokazListeZakupow(kontener, { przepisy, slownik, dopasuj, doladuj }) {
+export function pokazListeZakupow(
+  kontener,
+  { przepisy, slownik, dopasuj, doladuj, blokadaEkranu },
+) {
   let lista = wczytajListe(localStorage);
   let cofnij = null;
 
@@ -158,11 +162,10 @@ export function pokazListeZakupow(kontener, { przepisy, slownik, dopasuj, doladu
 
   function rysuj() {
     const naglowek = element("header", "naglowek-przepisu");
-    const powrot = element("a", "link-powrotu", "← Przepisy");
-    powrot.href = "#/";
     const przyciski = element("div", "naglowek__przyciski");
-    przyciski.append(zbudujPrzyciskMotywu());
-    naglowek.append(powrot, przyciski);
+    const nieWygaszaj = zbudujPrzyciskBlokady(blokadaEkranu);
+    if (nieWygaszaj) przyciski.append(nieWygaszaj);
+    naglowek.append(zbudujPowrot(), przyciski);
 
     const ekran = element("div", "zakupy");
     ekran.append(element("h1", "zakupy__tytul", "Lista zakupów"));

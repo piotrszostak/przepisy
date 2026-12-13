@@ -5,6 +5,7 @@ import { ADRES_ZAKUPOW, odswiezKoszyk, zbudujKoszyk } from "./koszyk.js";
 import { czytajSlownik, dopasujSkladnik } from "./slownik.js";
 import { wczytajListe } from "./lista.js";
 import { utworzBlokadeEkranu } from "./blokada-ekranu.js";
+import { zbudujPowrot } from "./pasek.js";
 import { odswiezPrzyciskMotywu, ustawMotywNaStart, zbudujPrzyciskMotywu } from "./motyw.js";
 
 const WSZYSTKIE = "Wszystkie";
@@ -14,8 +15,14 @@ const kontener = document.getElementById("aplikacja");
 let kolekcja = null;
 let ekranStartowy = null;
 const blokadaEkranu = utworzBlokadeEkranu(navigator.wakeLock);
-// Główny plik otwartego przepisu; „Nie wygaszaj” zostaje przy zmianie wersji, gaśnie po wyjściu.
-let otwartyPrzepis = null;
+// Ekran, na którym włączono „Nie wygaszaj”: główny plik przepisu (zostaje przy zmianie wersji)
+// albo lista zakupów. Blokada gaśnie po przejściu na inny ekran.
+let miejsceBlokady = null;
+
+function zmienMiejsceBlokady(miejsce) {
+  if (miejsce !== miejsceBlokady) blokadaEkranu.wylacz();
+  miejsceBlokady = miejsce;
+}
 let przewiniecieStartu = 0;
 
 async function pobierzTekst(adres) {
@@ -133,9 +140,7 @@ function pokazBlad(tresc) {
     element("p", null, tresc),
     element("p", null, "Sprawdź połączenie z internetem i odśwież stronę."),
   );
-  const powrot = element("a", "link-powrotu", "← Przepisy");
-  powrot.href = "#/";
-  blad.append(powrot);
+  blad.append(zbudujPowrot());
   kontener.replaceChildren(blad);
 }
 
@@ -179,8 +184,7 @@ async function pokazEkranPrzepisu(sciezka) {
     pokazBlad("Nie ma takiego przepisu w spisie.");
     return;
   }
-  if (pozycja.wpis.plik !== otwartyPrzepis) blokadaEkranu.wylacz();
-  otwartyPrzepis = pozycja.wpis.plik;
+  zmienMiejsceBlokady(pozycja.wpis.plik);
   const { przepis, blad } = plik === pozycja.wpis.plik ? pozycja : await wczytajZdrowsza(pozycja);
   if (location.hash !== adresPrzepisu(plik)) return;
   if (!przepis) {
@@ -231,6 +235,7 @@ async function pokazZakupy() {
     przepisy,
     slownik: slownikZakupow,
     dopasuj: (nazwa) => dopasujSkladnik(slownikZakupow, nazwa),
+    blokadaEkranu,
     async doladuj(lista) {
       for (const [plik, wpis] of await przepisyDoListy(lista)) przepisy.set(plik, wpis);
     },
@@ -246,8 +251,7 @@ function pokazEkran() {
     pokazEkranPrzepisu(trasa.slice("przepis/".length));
     return;
   }
-  otwartyPrzepis = null;
-  blokadaEkranu.wylacz();
+  zmienMiejsceBlokady(trasa === "zakupy" ? ADRES_ZAKUPOW : null);
   if (trasa === "zakupy") {
     pokazZakupy();
   } else {

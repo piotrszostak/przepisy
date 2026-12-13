@@ -1,5 +1,5 @@
 // Jasny albo ciemny motyw. Bez wyboru strona idzie za ustawieniem telefonu (CSS: color-scheme),
-// wybór z przycisku 🌓 zostaje w przeglądarce i wygrywa z telefonem.
+// wybór z przycisku 🌙/☀️ (tylko na ekranie startowym) zostaje w przeglądarce i wygrywa z telefonem.
 
 const KLUCZ = "przepisy:motyw";
 const MOTYWY = ["jasny", "ciemny"];
@@ -40,7 +40,7 @@ function ustawKolorPaska() {
 
 export function odswiezPrzyciskMotywu(przycisk) {
   const ciemny = motywStrony() === "ciemny";
-  przycisk.textContent = "🌓";
+  przycisk.textContent = ciemny ? "☀️" : "🌙";
   przycisk.setAttribute("aria-label", ciemny ? "Włącz jasny motyw" : "Włącz ciemny motyw");
 }
 

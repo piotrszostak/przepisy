@@ -3,7 +3,7 @@ import { idNaglowkow, opisPorcji, porcjeZMetryczki, przeliczSkladnik } from "./p
 import { ADRES_ZAKUPOW, odswiezKoszyk, zbudujKoszyk } from "./koszyk.js";
 import { ustawPrzepis, wczytajListe, wpisPrzepisu, zapiszListe } from "./lista.js";
 import { wczytajOdhaczone, zapiszOdhaczone, wyczyscOdhaczone } from "./odhaczenia.js";
-import { zbudujPrzyciskMotywu } from "./motyw.js";
+import { zbudujPowrot } from "./pasek.js";
 import { zbudujPrzyciskBlokady } from "./blokada-ekranu.js";
 
 function element(nazwa, klasa, tekst) {
@@ -238,14 +238,12 @@ function przewijajDoKotwic(artykul) {
 
 export function pokazPrzepis(kontener, przepis, ekran) {
   const naglowek = element("header", "naglowek-przepisu");
-  const powrot = element("a", "link-powrotu", "← Przepisy");
-  powrot.href = "#/";
   const koszyk = zbudujKoszyk(wczytajListe(localStorage).przepisy.length);
   const przyciski = element("div", "naglowek__przyciski");
   const nieWygaszaj = zbudujPrzyciskBlokady(ekran.blokadaEkranu);
   if (nieWygaszaj) przyciski.append(nieWygaszaj);
-  przyciski.append(zbudujPrzyciskMotywu(), koszyk);
-  naglowek.append(powrot, przyciski);
+  przyciski.append(koszyk);
+  naglowek.append(zbudujPowrot(), przyciski);
 
   const artykul = element("article", "przepis");
   const obraz = zbudujObraz(przepis);
