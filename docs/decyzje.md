@@ -178,3 +178,9 @@ Wpis: data, decyzja, powód, odrzucone opcje. Własne założenia agenta oznaczo
 - Mapa konfiguracji i komentarz w `.gitignore`: „centrala” zamiast „starter”; wpisy projektu zostają.
 - Pominięte: nic. Ustawienia (`.claude/settings.json`) bez zmian w tej aktualizacji.
 - **Sekcja „Źródła i licencje” zostaje tylko w ogólnych zasadach użytkownika** (`~/.claude/CLAUDE.md`), z projektu usunięta: treść była identyczna. Wybór użytkownika. Następna aktualizacja z centrali jej nie przywróci (liczy od adbdfea); gdyby wzór ją kiedyś zmienił, przy aktualizacji porównać z ogólnymi zasadami.
+
+## 2026-12-13 – „Nie wygaszaj” i ciemny motyw (makiety)
+
+- **„Nie wygaszaj”: ikonka 🔆 w górnym pasku przepisu**, obok koszyka, podświetlona, gdy włączona; wyłącza się po wyjściu z przepisu (jak ustalono 2026-12-11). Wybór użytkownika z makiet. Odrzucone: wiersz z suwakiem i podpisem pod wersjami (polecany), suwak obok „Wyczyść”.
+- **Ciemny motyw: przycisk 🌙/☀️ w górnym pasku na każdym ekranie.** Na start motyw jak w telefonie, przycisk przełącza, wybór zostaje zapamiętany. Odrzucone: zawsze jasna na start, trzy stany (auto/jasny/ciemny).
+- *Założenie Claude:* ciemna paleta w odcieniach ciepłego brązu (tło #1d1813, akcent #d38d5f), jak na makiecie.
