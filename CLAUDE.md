@@ -20,7 +20,10 @@ Kolekcja przepisów w Markdown; szablon w `SZABLON.md`, spis w `README.md`.
 - Podmiana obrazu pod tą samą nazwą: podgląd pokazuje stary z pamięci przeglądarki. Przed oglądaniem pobierz plik ponownie (`fetch(…, {cache: "reload"})` w podglądzie), potem przeładuj.
 - Oxfmt bez podanych ścieżek formatuje też pliki `.md` przepisów. Formatuj tylko przez `npm run format` (ścieżki są w `package.json`).
 - Wikimedia Commons przez `curl`: bez nagłówka `User-Agent` (`-A "…"`) API szybko odpowiada 429 „too many requests”, a skrypt widzi wtedy pusty wynik zamiast błędu. Dawaj `-A` i krótkie przerwy między zapytaniami.
-- Bramka przed commitem sprawdza cały folder: zmienione albo nowe pliki strony i testów spoza commita go blokują („te zmiany nie są w commicie”). Przy pracy równoległej (podagenci) commituj dopiero, gdy wszystkie części są gotowe, albo razem.
+- Bramka przed commitem sprawdza cały folder: zmienione albo nowe pliki strony i testów spoza commita go blokują („te zmiany nie są w commicie”). Przy pracy równoległej (podagenci) commituj dopiero, gdy wszystkie części są gotowe, albo razem. Lepiej: podagent pracuje w `_prototyp/<temat>/` (poza bramką), a gotowe pliki przenosisz do `strona/` i `testy/` osobnym commitem.
+- Bramka stylów liczy wystąpienia `właściwość: wartość`: nowe `border-radius: 999px` czy `padding-inline: 18px` ją zatrzymają, choć takie już są. Dołącz element do istniejącej reguły albo użyj zmiennej z `:root` (np. `--promien-pigulki`).
+- Zrzuty ekranu Chromium bez okna nie działają w sandboxie („socket() failed: Operation not permitted”). Oglądaj w panelu podglądu.
+- Wikimedia Commons, szukanie dźwięków: `filemime:audio` pomija pliki OGG (Commons opisuje je jako `application/ogg`) – używaj `filetype:audio`.
 - „Nie wygaszaj” (☕) w podglądzie: panel odmawia blokady ekranu („Wake Lock permission request denied”). Do sprawdzenia działania podmień w podglądzie `navigator.wakeLock.request` na udawaną zgodę; prawdziwe działanie tylko na telefonie.
 - Klikanie w podglądzie po współrzędnych przy zmienionym rozmiarze okna często chybia (zrzut jest zmniejszony). Klikaj po `ref` z `find`/`read_page`.
 - Motyw w podglądzie idzie za motywem aplikacji Claude (zwykle ciemny). Do oglądania jasnego ustaw `localStorage` `przepisy:motyw` = `jasny`, potem usuń.
