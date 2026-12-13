@@ -23,6 +23,7 @@ Założony ze startera, dopasowany do wyborów z formularza 2026-12-07. Następn
 | Autor commitów | `.git/config` projektu, `user.name` i `user.email` | kopia z `~/.gitconfig`, bo sandbox go nie widzi; wpisują skrypty centrali | `git config --unset user.name` (commit agenta przestanie działać) |
 | Propozycje do centrali | `.claude/do-centrali/<nazwa>.md` (zasada w `CLAUDE.md`, „Moje zasady i skille”) | agent zapisuje tam zasadę, skill albo ustawienie przydatne innym projektom; przejmuje je edytor centrali (od 2026-12-12; nazwa „centrala” od 2026-12-13) | usuń zdanie z zasady |
 | Wersja centrali | `.claude/centrala-wersja` | commit centrali, z którego pochodzi wzór; od niego `./aktualizuj-projekt` liczy zmiany wzoru | usuń plik (aktualizacje z centrali przestaną działać) |
+| Bez przypomnień o gotowaniu, zachęta do nowych przepisów | `CLAUDE.md`, „Ten projekt” | agent nie przypomina o niesprawdzonych w kuchni przepisach; gdy strona nie ma otwartej pracy, zachęca do `/przepis` (2026-12-13) | usuń linie |
 | Dziennik decyzji | `docs/decyzje.md` | decyzje o kolekcji z powodem i odrzuconymi opcjami | — |
 
 ## Zmiany z edytora
