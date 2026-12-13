@@ -26,6 +26,7 @@ Kolekcja przepisów w Markdown; szablon w `SZABLON.md`, spis w `README.md`.
 - Wikimedia Commons, szukanie dźwięków: `filemime:audio` pomija pliki OGG (Commons opisuje je jako `application/ogg`) – używaj `filetype:audio`.
 - „Nie wygaszaj” (☕) w podglądzie: panel odmawia blokady ekranu („Wake Lock permission request denied”). Do sprawdzenia działania podmień w podglądzie `navigator.wakeLock.request` na udawaną zgodę; prawdziwe działanie tylko na telefonie.
 - Klikanie w podglądzie po współrzędnych przy zmienionym rozmiarze okna często chybia (zrzut jest zmniejszony). Klikaj po `ref` z `find`/`read_page`.
+- Nie wchodź `cd` do folderu w `_prototyp/` (np. `mkdir -p … && cd …`): staje się katalogiem roboczym sesji i zabezpieczenie nie pozwoli go potem usunąć. Dawaj pełne ścieżki.
 - Motyw w podglądzie idzie za motywem aplikacji Claude (zwykle ciemny). Do oglądania jasnego ustaw `localStorage` `przepisy:motyw` = `jasny`, potem usuń.
 
 # Jak ze mną pracować
