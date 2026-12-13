@@ -1,14 +1,24 @@
 :root {
-  --tlo: #f6efe3;
-  --tlo-karty-bez-obrazu: #e3d3b8;
-  --tekst: #2e261d;
-  --tekst-cichy: #6b5d4c;
-  --akcent: #8a4b2a;
-  --pastylka: #ebe0cd;
-  --obramowanie: #d8c8ad;
+  --tlo: light-dark(#f6efe3, #1d1813);
+  --tlo-karty-bez-obrazu: light-dark(#e3d3b8, #3a2f24);
+  --tekst: light-dark(#2e261d, #efe5d6);
+  --tekst-cichy: light-dark(#6b5d4c, #b3a38d);
+  --akcent: light-dark(#8a4b2a, #d38d5f);
+  --na-akcencie: light-dark(#fff, #1d1813);
+  --pastylka: light-dark(#ebe0cd, #2e261e);
+  --powierzchnia: light-dark(#fffaf2, #27201a);
+  --obramowanie: light-dark(#d8c8ad, #4a3d30);
   --promien: 18px;
   --odstep: 16px;
+  color-scheme: light dark;
+}
+
+:root[data-motyw="jasny"] {
   color-scheme: light;
+}
+
+:root[data-motyw="ciemny"] {
+  color-scheme: dark;
 }
 
 *,
@@ -71,8 +81,18 @@ a {
   margin-block-end: 12px;
 }
 
+.naglowek__przyciski {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+
 .koszyk {
   position: relative;
+}
+
+.koszyk,
+.przycisk-ikony {
   display: grid;
   place-items: center;
   flex: none;
@@ -85,6 +105,19 @@ a {
   text-decoration: none;
 }
 
+.przycisk-ikony {
+  padding: 0;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.przycisk-ikony[aria-pressed="true"] {
+  border-color: var(--akcent);
+  background: var(--akcent);
+}
+
 .koszyk::after {
   content: attr(data-liczba);
   position: absolute;
@@ -95,7 +128,7 @@ a {
   padding-inline: 6px;
   border-radius: 999px;
   background: var(--akcent);
-  color: #fff;
+  color: var(--na-akcencie);
   font-size: 0.8125rem;
   font-weight: 700;
   line-height: 22px;
@@ -191,7 +224,7 @@ a {
 }
 
 .karta--bez-obrazu {
-  background: linear-gradient(135deg, #ead9bb, #d9bf97);
+  background: linear-gradient(135deg, light-dark(#ead9bb, #3a2f24), light-dark(#d9bf97, #2e261e));
   color: var(--tekst);
 }
 
@@ -373,7 +406,7 @@ a {
   block-size: 44px;
   border: 0;
   border-radius: 50%;
-  background: #fffaf2;
+  background: var(--powierzchnia);
   color: var(--tekst);
   font: inherit;
   font-size: 1.375rem;
@@ -419,7 +452,7 @@ a {
   border: 1px solid var(--akcent);
   border-radius: 999px;
   background: var(--akcent);
-  color: #fff;
+  color: var(--na-akcencie);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -435,7 +468,7 @@ a {
   margin: 0.75rem 0 0;
   padding: 0;
   list-style: none;
-  background: #fffaf2;
+  background: var(--powierzchnia);
   border: 1px solid var(--obramowanie);
   border-radius: var(--promien);
 }
@@ -484,7 +517,7 @@ a {
 
 .skladnik__pole:checked::after {
   content: "✓";
-  color: #fffaf2;
+  color: var(--na-akcencie);
   font-size: 1.1rem;
   font-weight: 700;
 }
@@ -572,7 +605,7 @@ a {
 
 .porcje--male {
   margin: 0;
-  background: #fffaf2;
+  background: var(--powierzchnia);
 }
 
 .porcje--male .porcje__przycisk {
@@ -585,7 +618,7 @@ a {
 
 .wersje--male {
   margin: 0;
-  background: #fffaf2;
+  background: var(--powierzchnia);
 }
 
 .wersje--male .wersje__pastylka {
@@ -606,7 +639,7 @@ a {
   margin-block-end: var(--odstep);
   border: 1px solid var(--obramowanie);
   border-radius: var(--promien);
-  background: #fffaf2;
+  background: var(--powierzchnia);
 }
 
 .dzial--dom {
@@ -683,7 +716,7 @@ a {
   padding-inline: 16px;
   border: 1px solid var(--obramowanie);
   border-radius: 999px;
-  background: #fffaf2;
+  background: var(--powierzchnia);
   color: var(--tekst);
   font: inherit;
 }

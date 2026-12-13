@@ -3,6 +3,7 @@ import { idNaglowkow, opisPorcji, porcjeZMetryczki, przeliczSkladnik } from "./p
 import { ADRES_ZAKUPOW, odswiezKoszyk, zbudujKoszyk } from "./koszyk.js";
 import { ustawPrzepis, wczytajListe, wpisPrzepisu, zapiszListe } from "./lista.js";
 import { wczytajOdhaczone, zapiszOdhaczone, wyczyscOdhaczone } from "./odhaczenia.js";
+import { zbudujPrzyciskMotywu } from "./motyw.js";
 
 function element(nazwa, klasa, tekst) {
   const wezel = document.createElement(nazwa);
@@ -239,7 +240,9 @@ export function pokazPrzepis(kontener, przepis, ekran) {
   const powrot = element("a", "link-powrotu", "← Przepisy");
   powrot.href = "#/";
   const koszyk = zbudujKoszyk(wczytajListe(localStorage).przepisy.length);
-  naglowek.append(powrot, koszyk);
+  const przyciski = element("div", "naglowek__przyciski");
+  przyciski.append(zbudujPrzyciskMotywu(), koszyk);
+  naglowek.append(powrot, przyciski);
 
   const artykul = element("article", "przepis");
   const obraz = zbudujObraz(przepis);

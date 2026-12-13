@@ -4,6 +4,7 @@ import { pokazListeZakupow } from "./ekran-zakupow.js";
 import { ADRES_ZAKUPOW, odswiezKoszyk, zbudujKoszyk } from "./koszyk.js";
 import { czytajSlownik, dopasujSkladnik } from "./slownik.js";
 import { wczytajListe } from "./lista.js";
+import { odswiezPrzyciskMotywu, ustawMotywNaStart, zbudujPrzyciskMotywu } from "./motyw.js";
 
 const WSZYSTKIE = "Wszystkie";
 const KLUCZ_KATEGORII = "przepisy.kategoria";
@@ -93,7 +94,9 @@ function zastosujFiltr(ekran, kategoria) {
 function zbudujEkranStartowy(pozycje) {
   const ekran = element("div", "ekran-startowy");
   const naglowek = element("header", "naglowek");
-  naglowek.append(element("h1", "naglowek__tytul", "Przepisy"), zbudujKoszyk(0));
+  const przyciski = element("div", "naglowek__przyciski");
+  przyciski.append(zbudujPrzyciskMotywu(), zbudujKoszyk(0));
+  naglowek.append(element("h1", "naglowek__tytul", "Przepisy"), przyciski);
 
   const kategorie = [WSZYSTKIE, ...new Set(pozycje.map(({ wpis }) => wpis.kategoria))];
   const filtr = element("nav", "filtr");
@@ -135,6 +138,7 @@ function pokazBlad(tresc) {
 function pokazStart() {
   ekranStartowy ??= zbudujEkranStartowy(kolekcja);
   odswiezKoszyk(ekranStartowy.querySelector(".koszyk"), wczytajListe(localStorage).przepisy.length);
+  odswiezPrzyciskMotywu(ekranStartowy.querySelector(".przycisk-ikony"));
   kontener.replaceChildren(ekranStartowy);
   document.title = "Przepisy";
   window.scrollTo(0, przewiniecieStartu);
@@ -251,4 +255,5 @@ async function uruchom() {
   pokazEkran();
 }
 
+ustawMotywNaStart();
 uruchom();

@@ -1,4 +1,5 @@
 import { ADRES_ZAKUPOW } from "./koszyk.js";
+import { zbudujPrzyciskMotywu } from "./motyw.js";
 import { opisPorcji, porcjeZMetryczki } from "./przepisy.js";
 import {
   dopisz,
@@ -159,7 +160,9 @@ export function pokazListeZakupow(kontener, { przepisy, slownik, dopasuj, doladu
     const naglowek = element("header", "naglowek-przepisu");
     const powrot = element("a", "link-powrotu", "← Przepisy");
     powrot.href = "#/";
-    naglowek.append(powrot);
+    const przyciski = element("div", "naglowek__przyciski");
+    przyciski.append(zbudujPrzyciskMotywu());
+    naglowek.append(powrot, przyciski);
 
     const ekran = element("div", "zakupy");
     ekran.append(element("h1", "zakupy__tytul", "Lista zakupów"));
