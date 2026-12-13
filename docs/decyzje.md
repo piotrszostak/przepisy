@@ -222,3 +222,12 @@ Wpis: data, decyzja, powód, odrzucone opcje. Własne założenia agenta oznaczo
 - **Po upływie**, na każdym ekranie: okienko „<krok> – czas!”, dźwięk co 2 s i wibracja aż do „ok”, przycisk „+5 min”. Gdy coś liczy, ☕ trzyma ekran sam; po ostatnim wraca do wyboru użytkownika. Odrzucone: powiadomienia systemu (zgoda, na iPhonie tylko po dodaniu do ekranu głównego), samo okienko.
 - **Po odświeżeniu liczą dalej** (godzina końca w pamięci przeglądarki; minięty – alarm od razu). Odrzucone: znikają.
 - **Dźwięk:** plik PD/CC0 z Wikimedia Commons, użytkownik wybiera z 2–3 do odsłuchania; źródło w decyzjach. Odrzucone: pisk generowany w przeglądarce (wbrew zasadzie o dźwiękach).
+
+## 2026-12-13 – uwagi do pasków i napisów (prototyp minutnika)
+
+- **☕ zawsze widoczna na każdym ekranie** (także startowym) i trzyma się do ponownego przełączenia, także przy przejściu między ekranami. Zmienia wcześniejsze „☕ tylko w przepisie i na liście”. Gdy liczy minutnik, ☕ włączona sama.
+- **Lista zakupów:** w miejscu 🛒 okrągła ikona ↩️ – wraca tam, skąd przyszedłeś (przepis albo ekran główny); ☕ na lewo od niej; po lewej zawsze „← przepisy” do ekranu głównego. Odrzucone: ikona 📖/🏠, pigułka z nazwą, wciśnięty 🛒.
+- **Wielkie litery:** pełne zdania („Ekran nie zgaśnie”) i nagłówki (tytuły ekranów, „Plan”, „Składniki”, „Przygotowanie”, działy listy). Zmienia wcześniejsze „małe litery w napisach interfejsu” dla nagłówków. *Założenie Claude:* przyciski i filtry („wszystkie”, „wyczyść”, „+ do zakupów”) zostają małymi.
+- **Kafelki ekranu głównego:** trudność w rodzaju męskim („łatwy”, „średni” – przepis); w przepisie bez zmian „trudność łatwa”.
+- **„Wyczyść” pod listą składników** (było przy nagłówku, daleko od listy). Odrzucone: tuż nad listą.
+- **Do rozstrzygnięcia makietami** (`docs/design/DESIGN-BRIEF.md`): górny pasek ekranu głównego, gdy liczy minutnik – tytuł, ☕, motyw, 🛒 i pigułka nie mieszczą się w rzędzie na 375 px. Użytkownik dopuszcza ekran bez tytułu i bez powrotu na główną.
