@@ -73,7 +73,7 @@ test("dopasujSkladnik: null dla nieznanego składnika", () => {
 
 const slownik = czytajSlownik(readFileSync("SKLADNIKI.md", "utf8"));
 
-const plikiPrzepisow = ["wypieki", "obiady"].flatMap((folder) =>
+const plikiPrzepisow = ["wypieki", "obiady", "sniadania-i-desery"].flatMap((folder) =>
   readdirSync(folder)
     .filter((nazwa) => nazwa.endsWith(".md"))
     .map((nazwa) => `${folder}/${nazwa}`),

@@ -55,6 +55,15 @@ Wpis: data, decyzja, powód, odrzucone opcje. Własne założenia agenta oznaczo
 - **Przepis:** ze zrzutu ekranu, w nowej kategorii „Obiady” (folder `obiady/`). Przyjęte zmiany: bataty w kostkę 2 cm i krótsze gotowanie, limonka, sól i czas smażenia przypraw, więcej ryżu, garam masala. Odrzucone przez użytkownika: mniej kurkumy, więcej czosnku. Ciecierzyca tylko w zdrowszej wersji (wybór użytkownika).
 - **Zdjęcie:** curry z kalafiorem i ciecierzycą (Jim Reynolds, CC BY 2.0) – najbliższe danie na Commons. Odrzucone: curry z batatów bez kalafiora (dwa zdjęcia, inne warzywa i kolor), miski z batatem i awokado (inne danie).
 
+## 2026-12-13 – naleśniki na wodzie gazowanej
+
+- **Przepis:** ze zrzutu Kwestii Smaku z dopisanym „2” przy mące, w nowej kategorii „Śniadania i desery” (folder `sniadania-i-desery/`; wybór użytkownika, odrzucone: „Obiady”). Przy 2 szklankach mąki i niezmienionym płynie ciasto miało ok. 180 g płynu na 100 g mąki zamiast ok. 350–385 g jak w porównanych przepisach, więc całość podwojona (wybór użytkownika, odrzucone: powrót do 1 szklanki mąki).
+- **Przyjęte zmiany:** 5 łyżek oleju kokosowego w cieście (wybór użytkownika zamiast proponowanych 4 łyżek oleju lub masła), ½ łyżeczki soli, kroki z temperaturą i oznakami gotowości, gramy w nawiasach przy szklankach, zdrowsza wersja (połowa mąki razowej typ 2000, 2 łyżki oleju rzepakowego, mleko 2%).
+- **Odpoczynek ciasta:** 30 minut za długo dla użytkownika. *Założenie Claude:* 15 minut.
+- *Założenie Claude:* mąka typ 450, szklanka mąki ok. 150 g; mleko i jajka w temperaturze pokojowej, olej na końcu, żeby kokosowy nie krzepł w grudki.
+- **Słownik zakupów:** nowe „Olej kokosowy” i „Woda gazowana” (dotąd trafiałyby do oleju rzepakowego i wody z kranu „w domu”). Testy przepisów obejmują folder nowej kategorii.
+- **Obraz:** Pieter Aertsen, „Pieczenie naleśników” (1560), domena publiczna (sprawdzone w API Commons) – https://commons.wikimedia.org/wiki/File:Pieter_Aertsen_%E2%80%94_The_Pancake_Bakery.jpg. Wybór użytkownika z 4. Odrzucone: Jan Steen, „Dzieci smażące naleśniki” (CC0), Rembrandt, „Kobieta smażąca naleśniki” (CC0), Fragonard, „Naleśnikarka” (PD) – na nich naleśników prawie nie widać. Kadr szeroki (ok. 2:1), bez przycinania.
+
 ## 2026-12-11 – listy zakupów i ikonki składników
 
 - **Listy zakupów:** od razu jako część prywatnej strony z odhaczaniem – wybór przepisów (z liczbą porcji), lista składa się sama, odhaczanie na telefonie w sklepie. Wybór użytkownika. Odrzucone: skill `/zakupy` teraz i strona potem; tylko skill (bez odhaczania na telefonie).

@@ -9,7 +9,7 @@ import {
   przeliczSkladnik,
 } from "../strona/przepisy.js";
 
-const plikiPrzepisow = ["wypieki", "obiady"].flatMap((folder) =>
+const plikiPrzepisow = ["wypieki", "obiady", "sniadania-i-desery"].flatMap((folder) =>
   readdirSync(folder)
     .filter((nazwa) => nazwa.endsWith(".md"))
     .map((nazwa) => `${folder}/${nazwa}`),

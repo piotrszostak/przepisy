@@ -88,6 +88,7 @@ Jak dopisać składnik:
 | Sól                  | 🧂    | soli, sól, soli i pieprz                     | tak    |
 | Pieprz               | 🥄    | pieprzu, pieprz                              | tak    |
 | Olej rzepakowy       | 🫗    | oleju rzepakowego, oleju roślinnego, oleju   | tak    |
+| Olej kokosowy        | 🥥    | oleju kokosowego                             |        |
 | Kmin rzymski mielony | 🥄    | mielonego kminu rzymskiego, kminu rzymskiego | tak    |
 | Papryka ostra        | 🌶️     | ostrej papryki                               | tak    |
 | Kurkuma              | 🥄    | kurkumy                                      | tak    |
@@ -96,9 +97,10 @@ Jak dopisać składnik:
 
 ## Napoje
 
-| Na liście | Emoji | W przepisach | W domu |
-| --------- | ----- | ------------ | ------ |
-| Woda      | 💧    | wody         | tak    |
+| Na liście     | Emoji | W przepisach   | W domu |
+| ------------- | ----- | -------------- | ------ |
+| Woda          | 💧    | wody           | tak    |
+| Woda gazowana | 🫧    | wody gazowanej |        |
 
 ## Mrożonki
 

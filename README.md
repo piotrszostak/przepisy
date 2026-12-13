@@ -13,6 +13,10 @@ Moja kolekcja sprawdzonych przepisów. Każdy przepis to osobny plik Markdown, p
 
 - [Curry z batatów i kalafiora](obiady/curry-bataty-kalafior.md) · [zdrowsza wersja](obiady/curry-bataty-kalafior-zdrowsze.md)
 
+### Śniadania i desery
+
+- [Naleśniki na wodzie gazowanej](sniadania-i-desery/nalesniki.md) · [zdrowsza wersja](sniadania-i-desery/nalesniki-zdrowsze.md)
+
 ## Jak dodać nowy przepis
 
 1. Skopiuj [`SZABLON.md`](SZABLON.md) do folderu odpowiedniej kategorii (np. `wypieki/`, `obiady/`, `zupy/`). Jeśli takiego folderu jeszcze nie ma, utwórz go.

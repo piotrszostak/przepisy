@@ -9,7 +9,7 @@ import {
   nierozpoznaneSkladniki,
 } from "../strona/przepisy.js";
 
-const plikiPrzepisow = ["wypieki", "obiady"].flatMap((folder) =>
+const plikiPrzepisow = ["wypieki", "obiady", "sniadania-i-desery"].flatMap((folder) =>
   readdirSync(folder)
     .filter((nazwa) => nazwa.endsWith(".md"))
     .map((nazwa) => `${folder}/${nazwa}`),
@@ -321,6 +321,12 @@ test("czytajSpis: kategorie, tytuły i wersje zdrowsze z README", () => {
       tytul: "Curry z batatów i kalafiora",
       plik: "obiady/curry-bataty-kalafior.md",
       plikZdrowszy: "obiady/curry-bataty-kalafior-zdrowsze.md",
+    },
+    {
+      kategoria: "Śniadania i desery",
+      tytul: "Naleśniki na wodzie gazowanej",
+      plik: "sniadania-i-desery/nalesniki.md",
+      plikZdrowszy: "sniadania-i-desery/nalesniki-zdrowsze.md",
     },
   ]);
 });
