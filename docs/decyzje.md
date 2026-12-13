@@ -166,3 +166,7 @@ Wpis: data, decyzja, powód, odrzucone opcje. Własne założenia agenta oznaczo
 - **Curry: cała puszka mleka kokosowego (400 ml) w obu wersjach**, żeby nic nie zostawało. Prośba użytkownika po pierwszym gotowaniu. *Założenie Claude:* wody 100 ml zamiast 250 ml, żeby sos miał tę samą gęstość; kcal: 490 (podstawowa) i 420 (zdrowsza) na porcję bez ryżu.
 - **Puszki zawsze całe** przy zmianie porcji, do najbliższej całej (5 porcji curry → 1 puszka, 7 → 2); ilość w nawiasie („(400 g)”) liczona od tej liczby puszek; na liście zakupów też całe. Zmienia zaokrąglanie puszek do ½. Wybór użytkownika (po nagraniu: „1½ puszki (500 g)”). Odrzucone: połówki z listą w górę, ćwiartki.
 - *Założenie Claude:* gdy na liście są tylko dopisane rzeczy, bez przepisów, napis nie mówi „Lista jest pusta”, tylko podpowiada „+ do zakupów”.
+
+## 2026-12-13 – centrala zamiast startera
+
+- **Propozycje zasad dla innych projektów idą do `.claude/do-centrali/`**, przejmuje je edytor centrali. „Starter” to stara nazwa. Wybór użytkownika. Skille obsługi wzoru (`/aktualizuj-projekt`, `/nowy-projekt`, `/sprawdz-izolacje`) i plik `.claude/starter-wersja` zostają bez zmian – przychodzą z centrali.
