@@ -140,13 +140,25 @@ a {
   text-align: center;
 }
 
-.koszyk[data-liczba="0"]::after {
+.koszyk[data-liczba="0"]::after,
+.koszyk--zamknij::after {
   display: none;
+}
+
+.koszyk--zamknij {
+  color: var(--akcent);
+  font-weight: 700;
+}
+
+.stopka {
+  display: flex;
+  justify-content: center;
+  margin-block-start: calc(var(--odstep) * 2);
 }
 
 .naglowek__tytul {
   margin: 0;
-  font-size: 2rem;
+  font-size: 1.5rem;
   line-height: 1.2;
   letter-spacing: -0.01em;
 }
@@ -792,7 +804,8 @@ a {
 
 .dopisz__przycisk,
 .zakupy__nowa,
-.cofnij__przycisk {
+.cofnij__przycisk,
+.motyw {
   min-block-size: 48px;
   padding-inline: 18px;
   border: 1px solid var(--obramowanie);

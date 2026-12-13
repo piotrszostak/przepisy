@@ -1,10 +1,14 @@
 import { czytajSpis, czytajPrzepis, krotkaMetryczka } from "./przepisy.js";
 import { pokazPrzepis } from "./ekran-przepisu.js";
 import { pokazListeZakupow } from "./ekran-zakupow.js";
-import { ADRES_ZAKUPOW, odswiezKoszyk, zbudujKoszyk } from "./koszyk.js";
+import { ADRES_ZAKUPOW, adresPowrotuZListy, odswiezKoszyk, zbudujKoszyk } from "./koszyk.js";
 import { czytajSlownik, dopasujSkladnik } from "./slownik.js";
 import { wczytajListe } from "./lista.js";
-import { utworzBlokadeEkranu } from "./blokada-ekranu.js";
+import {
+  odswiezPrzyciskBlokady,
+  utworzBlokadeEkranu,
+  zbudujPrzyciskBlokady,
+} from "./blokada-ekranu.js";
 import { zbudujPowrot } from "./pasek.js";
 import { pasuje, tekstDoSzukania } from "./szukanie.js";
 import { odswiezPrzyciskMotywu, ustawMotywNaStart, zbudujPrzyciskMotywu } from "./motyw.js";
@@ -16,15 +20,10 @@ const kontener = document.getElementById("aplikacja");
 let kolekcja = null;
 let ekranStartowy = null;
 const blokadaEkranu = utworzBlokadeEkranu(navigator.wakeLock);
-// Ekran, na którym włączono „Nie wygaszaj”: główny plik przepisu (zostaje przy zmianie wersji)
-// albo lista zakupów. Blokada gaśnie po przejściu na inny ekran.
-let miejsceBlokady = null;
-
-function zmienMiejsceBlokady(miejsce) {
-  if (miejsce !== miejsceBlokady) blokadaEkranu.wylacz();
-  miejsceBlokady = miejsce;
-}
 let przewiniecieStartu = 0;
+// Ekran sprzed wejścia na listę zakupów – tam wraca ✕.
+let poprzedniAdres = null;
+let obecnyAdres = location.hash;
 
 async function pobierzTekst(adres) {
   const odpowiedz = await fetch(adres);
@@ -114,7 +113,9 @@ function zbudujEkranStartowy(pozycje) {
   const ekran = element("div", "ekran-startowy");
   const naglowek = element("header", "naglowek");
   const przyciski = element("div", "naglowek__przyciski");
-  przyciski.append(zbudujPrzyciskMotywu(), zbudujKoszyk(0));
+  const nieWygaszaj = zbudujPrzyciskBlokady(blokadaEkranu);
+  if (nieWygaszaj) przyciski.append(nieWygaszaj);
+  przyciski.append(zbudujKoszyk(0));
   naglowek.append(element("h1", "naglowek__tytul", "Przepisy"), przyciski);
 
   const szukaj = element("input", "szukaj");
@@ -147,7 +148,10 @@ function zbudujEkranStartowy(pozycje) {
   lista.setAttribute("aria-label", "Przepisy");
   lista.append(...pozycje.map(zbudujKarte));
 
-  ekran.append(naglowek, szukaj, filtr, brak, lista);
+  const stopka = element("div", "stopka");
+  stopka.append(zbudujPrzyciskMotywu());
+
+  ekran.append(naglowek, szukaj, filtr, brak, lista, stopka);
   zastosujFiltr(ekran, wybrana, szukaj.value);
   return ekran;
 }
@@ -167,7 +171,9 @@ function pokazBlad(tresc) {
 function pokazStart() {
   ekranStartowy ??= zbudujEkranStartowy(kolekcja);
   odswiezKoszyk(ekranStartowy.querySelector(".koszyk"), wczytajListe(localStorage).przepisy.length);
-  odswiezPrzyciskMotywu(ekranStartowy.querySelector(".przycisk-ikony"));
+  odswiezPrzyciskMotywu(ekranStartowy.querySelector(".motyw"));
+  const nieWygaszaj = ekranStartowy.querySelector(".naglowek .przycisk-ikony");
+  if (nieWygaszaj) odswiezPrzyciskBlokady(nieWygaszaj, blokadaEkranu);
   kontener.replaceChildren(ekranStartowy);
   document.title = "Przepisy";
   window.scrollTo(0, przewiniecieStartu);
@@ -204,7 +210,6 @@ async function pokazEkranPrzepisu(sciezka) {
     pokazBlad("Nie ma takiego przepisu w spisie.");
     return;
   }
-  zmienMiejsceBlokady(pozycja.wpis.plik);
   const { przepis, blad } = plik === pozycja.wpis.plik ? pozycja : await wczytajZdrowsza(pozycja);
   if (location.hash !== adresPrzepisu(plik)) return;
   if (!przepis) {
@@ -256,6 +261,7 @@ async function pokazZakupy() {
     slownik: slownikZakupow,
     dopasuj: (nazwa) => dopasujSkladnik(slownikZakupow, nazwa),
     blokadaEkranu,
+    powrot: adresPowrotuZListy(poprzedniAdres),
     async doladuj(lista) {
       for (const [plik, wpis] of await przepisyDoListy(lista)) przepisy.set(plik, wpis);
     },
@@ -265,13 +271,16 @@ async function pokazZakupy() {
 }
 
 function pokazEkran() {
+  if (location.hash !== obecnyAdres) {
+    poprzedniAdres = obecnyAdres;
+    obecnyAdres = location.hash;
+  }
   const trasa = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
   if (kontener.querySelector(".ekran-startowy")) przewiniecieStartu = window.scrollY;
   if (trasa.startsWith("przepis/")) {
     pokazEkranPrzepisu(trasa.slice("przepis/".length));
     return;
   }
-  zmienMiejsceBlokady(trasa === "zakupy" ? ADRES_ZAKUPOW : null);
   if (trasa === "zakupy") {
     pokazZakupy();
   } else {

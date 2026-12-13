@@ -1,4 +1,5 @@
-// „Nie wygaszaj” (ikonka ☕ w przepisie i na liście zakupów): ekran nie gaśnie podczas gotowania.
+// „Nie wygaszaj” (ikonka ☕ na każdym ekranie): ekran nie gaśnie podczas gotowania i w sklepie.
+// Wybór trzyma się przy przechodzeniu między ekranami, aż do ponownego przełączenia.
 // Przeglądarka sama puszcza blokadę, gdy przejdziesz do innej aplikacji, więc po powrocie
 // prosimy o nią znowu, jeśli przełącznik był włączony.
 
@@ -50,6 +51,10 @@ export function utworzBlokadeEkranu(wakeLock) {
   };
 }
 
+export function odswiezPrzyciskBlokady(przycisk, blokada) {
+  przycisk.setAttribute("aria-pressed", String(blokada.wlaczona));
+}
+
 export function zbudujPrzyciskBlokady(blokada) {
   if (!blokada.dostepna) return null;
   const przycisk = document.createElement("button");
@@ -58,7 +63,7 @@ export function zbudujPrzyciskBlokady(blokada) {
   przycisk.textContent = "☕";
   przycisk.title = "Nie wygaszaj ekranu";
   przycisk.setAttribute("aria-label", "Nie wygaszaj ekranu");
-  const odswiez = () => przycisk.setAttribute("aria-pressed", String(blokada.wlaczona));
+  const odswiez = () => odswiezPrzyciskBlokady(przycisk, blokada);
   przycisk.addEventListener("click", async () => {
     const wlaczac = !blokada.wlaczona;
     await (wlaczac ? blokada.wlacz() : blokada.wylacz());

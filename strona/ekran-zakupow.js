@@ -1,4 +1,4 @@
-import { ADRES_ZAKUPOW } from "./koszyk.js";
+import { ADRES_ZAKUPOW, zbudujZamkniecieListy } from "./koszyk.js";
 import { zbudujPrzyciskBlokady } from "./blokada-ekranu.js";
 import { zbudujPowrot } from "./pasek.js";
 import { opisPorcji, porcjeZMetryczki } from "./przepisy.js";
@@ -119,7 +119,7 @@ function zbudujDopisz(zmien) {
 
 export function pokazListeZakupow(
   kontener,
-  { przepisy, slownik, dopasuj, doladuj, blokadaEkranu },
+  { przepisy, slownik, dopasuj, doladuj, blokadaEkranu, powrot },
 ) {
   let lista = wczytajListe(localStorage);
   let cofnij = null;
@@ -165,6 +165,7 @@ export function pokazListeZakupow(
     const przyciski = element("div", "naglowek__przyciski");
     const nieWygaszaj = zbudujPrzyciskBlokady(blokadaEkranu);
     if (nieWygaszaj) przyciski.append(nieWygaszaj);
+    przyciski.append(zbudujZamkniecieListy(powrot));
     naglowek.append(zbudujPowrot(), przyciski);
 
     const ekran = element("div", "zakupy");
