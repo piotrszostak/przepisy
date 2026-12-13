@@ -28,4 +28,6 @@ Założony ze startera, dopasowany do wyborów z formularza 2026-12-07. Następn
 
 ## Zmiany z edytora
 
+- 2026-12-13: aktualizacja z centrali adbdfea → 7ce0c3c, naniesione proste zmiany: 5 (dla agenta zostały: 3)
+
 - 2026-12-12: aktualizacja ze startera 18e1794 → 05c79ba, naniesione proste zmiany: 3 (dla agenta zostały: 2)
