@@ -239,3 +239,12 @@ Wpis: data, decyzja, powód, odrzucone opcje. Własne założenia agenta oznaczo
 - **Motyw (☀️/🌙)** przeniesiony z paska na dół ekranu głównego (przycisk „jasny motyw” / „ciemny motyw”).
 - **Lista zakupów:** w miejscu 🛒 okrągły przycisk **✕ (zamknij listę)** – wraca tam, skąd przyszedłeś. Zastępuje ↩️. Odrzucone: ↩ kreska, ←, 🛒 z krzyżykiem.
 - Odrzucone kierunki: B „kuchnia na dole” (dok z minutnikiem i ☕ przy kciuku), C „pasek stanu” (osobny pasek ze wszystkimi czasami).
+
+## 2026-12-13 – minutnik i pasek A: wykonanie (założenia Claude)
+
+- *Założenie Claude:* przyciski czasu tylko w krokach przygotowania (lista numerowana); nazwa minutnika z pogrubionego początku kroku („Pieczenie.” → „pieczenie”), więc „Studź ok. 15 minut” w kroku „Pieczenie” liczy jako „pieczenie”. Łapane jednostki: minuty i godziny (też „pół”, „półtorej”, „1,5”), bez sekund i temperatur; „po 20 minutach” też jest przyciskiem.
+- *Założenie Claude:* klik w ☕, gdy minutnik liczy, nie przełącza – pokazuje dymek „Ekran nie zgaśnie, dopóki minutnik liczy”.
+- *Założenie Claude:* na telefonie węższym niż 360 px, gdy minutnik liczy, tytuł „Przepisy” chowa się wizualnie (zostaje dla czytnika ekranu), żeby 🛒 mieścił się w pasku.
+- *Założenie Claude:* alarm nie zamyka się klawiszem Escape – tylko „ok” albo „+5 min”. Okno nastawiania zamyka „zamknij”, Escape albo dotknięcie tła.
+- *Założenie Claude:* przyklejony pasek ma skoki tylko do „plan / składniki / przygotowanie” (istniejących w przepisie).
+- Nowy zapis w pamięci przeglądarki: klucz `przepisy:minutniki` (lista: id, nazwa, godzina końca). Nowe dane, stare formaty bez zmian.
