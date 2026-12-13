@@ -92,7 +92,10 @@ export function zbudujPrzyciskBlokady(blokada) {
     }
     const wlaczac = !blokada.wlaczona;
     await (wlaczac ? blokada.wlacz() : blokada.wylacz());
-    odswiez();
+    // Na ekranie przepisu są dwa ☕ (nagłówek i przyklejony pasek) – oba w tym samym stanie.
+    for (const kawa of document.querySelectorAll(".przycisk-blokady")) {
+      odswiezPrzyciskBlokady(kawa, blokada);
+    }
     if (!wlaczac) pokazDymek("Ekran może gasnąć");
     else
       pokazDymek(

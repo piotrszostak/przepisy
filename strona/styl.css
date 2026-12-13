@@ -1021,3 +1021,55 @@ a {
     border-color: var(--tekst);
   }
 }
+
+/* Przyklejony pasek przepisu po przewinięciu. */
+.pasek-przyklejony {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 5;
+  padding: calc(var(--odstep) / 2 + env(safe-area-inset-top))
+    max(var(--odstep), env(safe-area-inset-right)) calc(var(--odstep) / 2)
+    max(var(--odstep), env(safe-area-inset-left));
+  border-block-end: 1px solid var(--obramowanie);
+  background: var(--tlo);
+}
+
+.pasek-przyklejony[hidden] {
+  display: none;
+}
+
+.pasek-przyklejony__gora,
+.pasek-przyklejony__skoki {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--odstep) / 2);
+  max-inline-size: 640px;
+  margin-inline: auto;
+}
+
+.pasek-przyklejony__skoki {
+  margin-block-start: calc(var(--odstep) / 2);
+  overflow-x: auto;
+}
+
+.pasek-przyklejony__tytul {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pasek-przyklejony .link-powrotu__slowo {
+  display: none;
+}
+
+.pasek-przyklejony .link-powrotu {
+  font-size: 1.4rem;
+}
+
+.przepis h2 {
+  scroll-margin-block-start: calc(var(--odstep) * 8);
+}

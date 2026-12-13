@@ -65,7 +65,7 @@ function zbudujPorcje(porcje, poZmianie) {
   return { pasek, ustaw: () => ustaw(liczba) };
 }
 
-function zbudujDoZakupow(ekran, koszyk) {
+function zbudujDoZakupow(ekran, koszyki) {
   const przycisk = element("button", "do-zakupow");
   przycisk.type = "button";
   const zdrowsza = ekran.plik !== ekran.plikGlowny;
@@ -94,7 +94,7 @@ function zbudujDoZakupow(ekran, koszyk) {
     }
     const lista = ustawPrzepis(wczytajListe(localStorage), ekran.plikGlowny, porcje, zdrowsza);
     zapiszListe(localStorage, lista);
-    odswiezKoszyk(koszyk, lista.przepisy.length);
+    for (const koszyk of koszyki) odswiezKoszyk(koszyk, lista.przepisy.length);
     odswiez();
   });
 
@@ -240,9 +240,45 @@ function przewijajDoKotwic(artykul) {
   });
 }
 
+const SKOKI = ["Plan", "Składniki", "Przygotowanie"];
+
+// Po przewinięciu: strzałka, skrócona nazwa, ⏲️ ☕ 🛒 i skoki do najważniejszych sekcji.
+function zbudujPasekPrzyklejony(tytul, ekran, koszyk) {
+  const pasek = element("div", "pasek-przyklejony");
+  pasek.hidden = true;
+  const gora = element("div", "pasek-przyklejony__gora");
+  const przyciski = element("div", "naglowek__przyciski");
+  przyciski.append(ekran.minutnik.miejsceWPasku({ zegar: true }));
+  const nieWygaszaj = zbudujPrzyciskBlokady(ekran.blokadaEkranu);
+  if (nieWygaszaj) przyciski.append(nieWygaszaj);
+  przyciski.append(koszyk);
+  gora.append(zbudujPowrot(), element("span", "pasek-przyklejony__tytul", tytul), przyciski);
+  const skoki = element("nav", "pasek-przyklejony__skoki");
+  skoki.setAttribute("aria-label", "Sekcje przepisu");
+  pasek.append(gora, skoki);
+  return {
+    pasek,
+    dodajSkoki(artykul) {
+      for (const naglowek of artykul.querySelectorAll("h2")) {
+        const nazwa = naglowek.textContent.trim();
+        if (!SKOKI.includes(nazwa)) continue;
+        const skok = element("button", "filtr__pastylka", nazwa);
+        skok.type = "button";
+        skok.addEventListener("click", () => {
+          const bezRuchu = matchMedia("(prefers-reduced-motion: reduce)").matches;
+          naglowek.scrollIntoView({ behavior: bezRuchu ? "auto" : "smooth", block: "start" });
+        });
+        skoki.append(skok);
+      }
+    },
+  };
+}
+
 export function pokazPrzepis(kontener, przepis, ekran) {
   const naglowek = element("header", "naglowek-przepisu");
-  const koszyk = zbudujKoszyk(wczytajListe(localStorage).przepisy.length);
+  const naLiscie = wczytajListe(localStorage).przepisy.length;
+  const koszyk = zbudujKoszyk(naLiscie);
+  const koszykPaska = zbudujKoszyk(naLiscie);
   const przyciski = element("div", "naglowek__przyciski");
   przyciski.append(ekran.minutnik.miejsceWPasku({ zegar: true }));
   const nieWygaszaj = zbudujPrzyciskBlokady(ekran.blokadaEkranu);
@@ -273,7 +309,8 @@ export function pokazPrzepis(kontener, przepis, ekran) {
 
   for (const sekcja of przepis.sekcje) {
     if (sekcja.tytul === "Składniki") {
-      artykul.append(zbudujSkladniki(przepis, ekran.plik, porcje, zbudujDoZakupow(ekran, koszyk)));
+      const doZakupow = zbudujDoZakupow(ekran, [koszyk, koszykPaska]);
+      artykul.append(zbudujSkladniki(przepis, ekran.plik, porcje, doZakupow));
     } else if (maWidocznaTresc(sekcja.md)) {
       const przygotowanie = sekcja.tytul === "Przygotowanie";
       const zbudowana = zbudujSekcje(sekcja, przygotowanie ? uwaga : null);
@@ -282,7 +319,13 @@ export function pokazPrzepis(kontener, przepis, ekran) {
     }
   }
 
-  kontener.replaceChildren(naglowek, artykul);
+  const przyklejony = zbudujPasekPrzyklejony(przepis.tytul || ekran.tytul, ekran, koszykPaska);
+  kontener.replaceChildren(naglowek, przyklejony.pasek, artykul);
   nadajIdNaglowkom(artykul);
+  przyklejony.dodajSkoki(artykul);
+  // Pasek pokazuje się, gdy zwykły nagłówek zniknie za górną krawędzią.
+  new IntersectionObserver(([wpis]) => (przyklejony.pasek.hidden = wpis.isIntersecting)).observe(
+    naglowek,
+  );
   przewijajDoKotwic(artykul);
 }
