@@ -81,6 +81,11 @@ a {
   margin-block-end: 12px;
 }
 
+.naglowek {
+  align-items: center;
+  margin-block-end: var(--odstep);
+}
+
 .naglowek__przyciski {
   display: flex;
   flex: none;
@@ -140,7 +145,7 @@ a {
 }
 
 .naglowek__tytul {
-  margin: 0 0 12px;
+  margin: 0;
   font-size: 2rem;
   line-height: 1.2;
   letter-spacing: -0.01em;
