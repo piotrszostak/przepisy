@@ -62,4 +62,4 @@ Wersja podstawowa (530 kcal/porcję bez nadzienia): [Naleśniki](nalesniki.md).
 
 ---
 
-Na podstawie przepisu z Kwestii Smaku (zrzut ekranu od użytkownika), z podwojoną ilością.
+Na podstawie przepisu z Kwestii Smaku.

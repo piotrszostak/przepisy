@@ -87,4 +87,4 @@ Wersja podstawowa (490 kcal/porcję bez ryżu): [Curry z batatów i kalafiora](c
 
 ---
 
-Na podstawie przepisu na curry z batatami i kalafiorem z wklejonego zrzutu ekranu.
+Na podstawie przepisu z Kwestii Smaku.

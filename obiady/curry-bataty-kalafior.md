@@ -85,4 +85,4 @@ Zdrowsza wersja (420 kcal/porcję bez ryżu): [Curry z batatów i kalafiora – 
 
 ---
 
-Na podstawie przepisu na curry z batatami i kalafiorem z wklejonego zrzutu ekranu.
+Na podstawie przepisu z Kwestii Smaku.

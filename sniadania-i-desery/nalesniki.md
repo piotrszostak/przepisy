@@ -64,4 +64,4 @@ Zdrowsza wersja (440 kcal/porcję bez nadzienia): [Naleśniki – zdrowsza wersj
 
 ---
 
-Na podstawie przepisu z Kwestii Smaku (zrzut ekranu od użytkownika), z podwojoną ilością.
+Na podstawie przepisu z Kwestii Smaku.
