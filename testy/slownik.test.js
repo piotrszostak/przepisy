@@ -1,8 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { czytajPrzepis } from "../strona/przepisy.js";
 import { czytajSlownik, dopasujSkladnik } from "../strona/slownik.js";
+import { plikiPrzepisow } from "./pliki-przepisow.js";
 
 const PRZYKLAD = `# Słownik
 
@@ -72,12 +73,6 @@ test("dopasujSkladnik: null dla nieznanego składnika", () => {
 });
 
 const slownik = czytajSlownik(readFileSync("SKLADNIKI.md", "utf8"));
-
-const plikiPrzepisow = ["wypieki", "obiady", "sniadania-i-desery"].flatMap((folder) =>
-  readdirSync(folder)
-    .filter((nazwa) => nazwa.endsWith(".md"))
-    .map((nazwa) => `${folder}/${nazwa}`),
-);
 
 test("SKLADNIKI.md: każdy wpis ma nazwę, emoji, dział i frazy", () => {
   assert.ok(slownik.wpisy.length > 0);

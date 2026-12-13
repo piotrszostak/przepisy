@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import {
   czytajSpis,
   czytajPrzepis,
@@ -8,12 +8,7 @@ import {
   krotkaMetryczka,
   nierozpoznaneSkladniki,
 } from "../strona/przepisy.js";
-
-const plikiPrzepisow = ["wypieki", "obiady", "sniadania-i-desery"].flatMap((folder) =>
-  readdirSync(folder)
-    .filter((nazwa) => nazwa.endsWith(".md"))
-    .map((nazwa) => `${folder}/${nazwa}`),
-);
+import { plikiPrzepisow } from "./pliki-przepisow.js";
 
 const czytajPlik = (sciezka) => readFileSync(sciezka, "utf8");
 
