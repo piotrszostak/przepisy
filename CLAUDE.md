@@ -28,6 +28,7 @@ Kolekcja przepisów w Markdown; szablon w `SZABLON.md`, spis w `README.md`.
 - Klikanie w podglądzie po współrzędnych przy zmienionym rozmiarze okna często chybia (zrzut jest zmniejszony). Klikaj po `ref` z `find`/`read_page`.
 - Nie wchodź `cd` do folderu w `_prototyp/` (np. `mkdir -p … && cd …`): staje się katalogiem roboczym sesji i zabezpieczenie nie pozwoli go potem usunąć. Dawaj pełne ścieżki.
 - Motyw w podglądzie idzie za motywem aplikacji Claude (zwykle ciemny). Do oglądania jasnego ustaw `localStorage` `przepisy:motyw` = `jasny`, potem usuń.
+- Testy ścieżek (happy-dom, `testy/strona-w-tescie.js`): nie używaj `waitUntilComplete` po starcie strony – czeka na wszystkie liczniki, a minutnik liczy co sekundę, więc test wisi bez końca. Czekaj na stan strony (`czekajNa`). Pamięć przeglądarki ginie przy `goto`: ustawiaj ją po wczytaniu.
 - Wikimedia Commons potrafi odpowiadać 429 nawet z `-A` po serii zapytań; pomaga przerwa ok. 90 s (komenda w tle).
 - Skill `przekazanie` jest wyłączony dla modelu (`skillOverrides`): `HANDOVER.md` pisz ręcznie w tym samym układzie, według pliku skilla.
 

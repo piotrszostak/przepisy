@@ -1,0 +1,99 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { otworzStrone } from "./strona-w-tescie.js";
+
+// Główne ścieżki użytkownika na prawdziwej stronie i prawdziwych przepisach (udawana przeglądarka).
+
+function tytulyNaStarcie(strona) {
+  return [...strona.dokument.querySelectorAll(".pozycja:not([hidden]) h2")].map((h) =>
+    h.textContent.trim(),
+  );
+}
+
+test("start: spis z README, filtr kategorii i szukanie po składniku", async () => {
+  const strona = await otworzStrone();
+  try {
+    const wszystkie = tytulyNaStarcie(strona);
+    assert.ok(wszystkie.includes("Chleb ziołowy do odrywania"));
+    assert.ok(wszystkie.includes("Curry z batatów i kalafiora"));
+
+    strona.przycisk("Obiady").click();
+    await strona.czekajNa(() => tytulyNaStarcie(strona).length < wszystkie.length, "filtr");
+    assert.deepEqual(tytulyNaStarcie(strona), ["Curry z batatów i kalafiora"]);
+
+    strona.przycisk("Wszystkie").click();
+    const szukaj = strona.element('input[type="search"]');
+    szukaj.value = "twaróg";
+    szukaj.dispatchEvent(new strona.okno.Event("input", { bubbles: true }));
+    await strona.czekajNa(() => tytulyNaStarcie(strona).length < wszystkie.length, "szukanie");
+    assert.deepEqual(tytulyNaStarcie(strona), ["Serniczki"]);
+  } finally {
+    await strona.zamknij();
+  }
+});
+
+test("przepis: więcej porcji przelicza składniki, także linię z „+ trochę”", async () => {
+  const strona = await otworzStrone({ adres: "#/przepis/wypieki/chleb-ziolowy" });
+  try {
+    await strona.czekajNa(() => strona.przycisk("Więcej porcji"), "przycisk porcji");
+    assert.match(strona.tekst(), /600 g mąki pszennej typ 450–550 \+ trochę/);
+    strona.przycisk("Więcej porcji").click();
+    await strona.czekajNa(() => strona.tekst().includes("21 kawałków"), "21 kawałków");
+    assert.match(strona.tekst(), /630 g mąki pszennej typ 450–550 \+ trochę/);
+    assert.match(strona.tekst(), /Ilości w krokach są na 20 kawałków/);
+  } finally {
+    await strona.zamknij();
+  }
+});
+
+test("lista zakupów: przepis dodany z ekranu przepisu daje składniki do kupienia", async () => {
+  const strona = await otworzStrone({ adres: "#/przepis/sniadania-i-desery/placki-owsiane" });
+  try {
+    await strona.czekajNa(() => strona.przycisk("+ do zakupów"), "przycisk do zakupów");
+    strona.przycisk("+ do zakupów").click();
+    await strona.czekajNa(() => strona.przycisk("✓ Na liście zakupów"), "potwierdzenie");
+
+    await strona.przejdz("#/zakupy");
+    await strona.czekajNa(() => strona.tekst().includes("Lista zakupów"), "lista zakupów");
+    const tekst = strona.tekst();
+    assert.match(tekst, /Płatki owsiane/);
+    assert.match(tekst, /Sprawdź w domu[\s\S]*Olej rzepakowy/);
+    assert.doesNotMatch(tekst, /Masło klarowane/);
+    const zapis = JSON.parse(strona.okno.localStorage.getItem("przepisy:lista"));
+    assert.deepEqual(
+      zapis.przepisy.map((p) => p.plik),
+      ["sniadania-i-desery/placki-owsiane.md"],
+    );
+  } finally {
+    await strona.zamknij();
+  }
+});
+
+test("minutnik: po upływie czasu alarm, „ok” go kończy i usuwa minutnik", async () => {
+  const minutnik = { id: 1, nazwa: "pieczenie", koniec: Date.now() - 1000 };
+  const strona = await otworzStrone();
+  try {
+    // Jak minutnik nastawiony wcześniej: wpis w pamięci, a minutnik czyta ją przy powrocie na start.
+    strona.okno.localStorage.setItem("przepisy:minutniki", JSON.stringify([minutnik]));
+    await strona.przejdz("#/");
+    const alarm = await strona.czekajNa(() => strona.element("dialog.alarm[open]"), "alarm");
+    assert.match(alarm.textContent, /Pieczenie – czas!/);
+    [...alarm.querySelectorAll("button")].find((b) => b.textContent === "ok").click();
+    assert.equal(strona.element("dialog.alarm").open, false);
+    assert.deepEqual(JSON.parse(strona.okno.localStorage.getItem("przepisy:minutniki")), []);
+  } finally {
+    await strona.zamknij();
+  }
+});
+
+test("złe adresy: zepsuty prowadzi na start, nieznany przepis – komunikat bez internetu", async () => {
+  const strona = await otworzStrone({ adres: "#/%" });
+  try {
+    assert.ok(tytulyNaStarcie(strona).length > 0);
+    await strona.przejdz("#/przepis/nie/ma");
+    await strona.czekajNa(() => strona.tekst().includes("Nie ma takiego przepisu"), "komunikat");
+    assert.doesNotMatch(strona.tekst(), /połączenie z internetem/);
+  } finally {
+    await strona.zamknij();
+  }
+});

@@ -308,3 +308,9 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 - **Słownik zakupów:** nieużywane wpisy (Chleb, Pierś z kurczaka, Boczek, Groszek mrożony) zostają na przyszłe przepisy.
 - Test spisu README na stałym przykładzie – nowy przepis nie wymaga zmian w testach (zgodność spisu z plikami sprawdza test prawdziwych przepisów).
 - *Założenie Claude:* placki – „2 łyżeczki oleju rzepakowego *(do smażenia; może być masło klarowane)*”; ilości w krokach pisane wprost w zdaniu (strona ich nie przelicza, pokazuje „Ilości w krokach są na N porcji”).
+
+## 2026-12-14 – testy głównych ścieżek na udawanej przeglądarce
+
+- **happy-dom 21.0.4** (MIT, autor ze Szwecji, 7 zależności na licencjach MIT i BSD) jako narzędzie testów. Wybór użytkownika. Odrzucone: jsdom (nie obsługuje okien `dialog` minutnika), same scenariusze w panelu podglądu (ręczne, poza bramką). Prawdziwa przeglądarka bez okna (np. Playwright) nie działa w sandboxie.
+- Testy wczytują prawdziwe `index.html`, skrypty i przepisy z dysku przez „wirtualny serwer” happy-dom – bez podmieniania kodu strony. 5 ścieżek: start (filtr, szukanie), porcje w przepisie, lista zakupów, alarm minutnika, złe adresy. Wygląd, dotyk i dźwięk zostają do podglądu i telefonu.
+- *Założenie Claude:* włączone wykonywanie skryptów w happy-dom z wyciszonym ostrzeżeniem – wykonywany jest tylko kod strony z folderu projektu.

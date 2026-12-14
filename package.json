@@ -13,6 +13,7 @@
     "marked": "18.4.1"
   },
   "devDependencies": {
+    "happy-dom": "21.0.4",
     "oxfmt": "0.82.0",
     "oxlint": "1.97.0"
   }
