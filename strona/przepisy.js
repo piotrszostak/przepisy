@@ -369,6 +369,12 @@ function przeliczDopisek(dopisek, mnoznik, jednostkaLinii) {
 
 export function przeliczSkladnik(tekstLinii, mnoznik) {
   if (mnoznik === 1) return tekstLinii;
+  // „600 g mąki + trochę do podsypania”: przeliczana część przed „+”, jak na liście zakupów.
+  const plus = tekstLinii.indexOf(" + ");
+  const nawias = tekstLinii.search(/\(/);
+  if (plus > 0 && (nawias < 0 || plus < nawias)) {
+    return przeliczSkladnik(tekstLinii.slice(0, plus), mnoznik) + tekstLinii.slice(plus);
+  }
   const skladnik = czytajSkladnik(tekstLinii);
   if (!skladnik.rozpoznana || skladnik.ilosc === null) return tekstLinii;
   const dopasowanie = skladnik.tekst.match(ILOSC_NA_POCZATKU);

@@ -202,18 +202,32 @@ test("przeliczSkladnik: jednostka w dopisku z odmianą", () => {
   );
 });
 
-test("przeliczSkladnik: linie z „+” i bez ilości bez zmian", () => {
-  const bezZmian = [
-    "120 ml mleka + 1 łyżka *(letnie, ok. 37°C, do ciasta + łyżka do smarowania)*",
-    "600 g mąki pszennej typ 450–550 + trochę do podsypania blatu",
-    "1¼ łyżeczki soli + szczypta *(1¼ do ciasta + szczypta do masła)*",
+// Jak na liście zakupów: przeliczana tylko część przed „+”, dodatek („trochę”, „1 łyżka”) zostaje.
+test("przeliczSkladnik: linie z „+” – przeliczona część przed plusem", () => {
+  sprawdzMnozniki("600 g mąki pszennej typ 450–550 + trochę do podsypania blatu", [
+    "300 g mąki pszennej typ 450–550 + trochę do podsypania blatu",
+    "1200 g mąki pszennej typ 450–550 + trochę do podsypania blatu",
+    "563 g mąki pszennej typ 450–550 + trochę do podsypania blatu",
+    "150 g mąki pszennej typ 450–550 + trochę do podsypania blatu",
+  ]);
+  assert.equal(
+    przeliczSkladnik(
+      "120 ml mleka + 1 łyżka *(letnie, ok. 37°C, do ciasta + łyżka do smarowania)*",
+      2,
+    ),
+    "240 ml mleka + 1 łyżka *(letnie, ok. 37°C, do ciasta + łyżka do smarowania)*",
+  );
+  assert.equal(
+    przeliczSkladnik("1¼ łyżeczki soli + szczypta *(1¼ do ciasta + szczypta do masła)*", 2),
+    "2½ łyżeczki soli + szczypta *(1¼ do ciasta + szczypta do masła)*",
+  );
+});
+
+test("przeliczSkladnik: linia bez ilości bez zmian", () => {
+  sprawdzMnozniki(
     "świeża kolendra",
-  ];
-  for (const linia of bezZmian)
-    sprawdzMnozniki(
-      linia,
-      MNOZNIKI.map(() => linia),
-    );
+    MNOZNIKI.map(() => "świeża kolendra"),
+  );
 });
 
 test("przeliczSkladnik: łyżeczki i łyżki do ćwiartek, minimum ¼", () => {
