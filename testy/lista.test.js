@@ -227,6 +227,19 @@ test("zapis: stały przykład wersji 1 dalej się wczytuje", () => {
   });
 });
 
+test("zapis: pełna albo zablokowana pamięć nie psuje strony", () => {
+  const zablokowany = {
+    getItem() {
+      throw new Error("SecurityError");
+    },
+    setItem() {
+      throw new Error("QuotaExceededError");
+    },
+  };
+  assert.doesNotThrow(() => zapiszListe(zablokowany, ustawPrzepis(pustaLista(), "ciasto.md", 4)));
+  assert.deepEqual(wczytajListe(zablokowany), pustaLista());
+});
+
 test("zapis: uszkodzone dane dają pustą listę", () => {
   assert.deepEqual(wczytajListe(magazyn({ "przepisy:lista": "{zepsute" })), pustaLista());
   assert.deepEqual(

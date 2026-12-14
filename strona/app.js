@@ -163,14 +163,14 @@ function zbudujEkranStartowy(pozycje) {
   return ekran;
 }
 
-function pokazBlad(tresc) {
+// zPobierania: błąd sieci albo serwera – wtedy podpowiedź o połączeniu.
+function pokazBlad(tresc, { zPobierania = true } = {}) {
   const blad = element("div", "blad");
   blad.setAttribute("role", "alert");
-  blad.append(
-    element("h1", "blad__tytul", "Coś poszło nie tak"),
-    element("p", null, tresc),
-    element("p", null, "Sprawdź połączenie z internetem i odśwież stronę."),
-  );
+  blad.append(element("h1", "blad__tytul", "Coś poszło nie tak"), element("p", null, tresc));
+  if (zPobierania) {
+    blad.append(element("p", null, "Sprawdź połączenie z internetem i odśwież stronę."));
+  }
   blad.append(zbudujPowrot());
   kontener.replaceChildren(blad);
 }
@@ -215,7 +215,7 @@ async function pokazEkranPrzepisu(sciezka) {
   const plik = `${sciezka}.md`;
   const pozycja = kolekcja.find(({ wpis }) => wpis.plik === plik || wpis.plikZdrowszy === plik);
   if (!pozycja) {
-    pokazBlad("Nie ma takiego przepisu w spisie.");
+    pokazBlad("Nie ma takiego przepisu w spisie.", { zPobierania: false });
     return;
   }
   const { przepis, blad } = plik === pozycja.wpis.plik ? pozycja : await wczytajZdrowsza(pozycja);
@@ -285,7 +285,13 @@ function pokazEkran() {
     poprzedniAdres = obecnyAdres;
     obecnyAdres = location.hash;
   }
-  const trasa = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+  let trasa;
+  try {
+    trasa = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+  } catch {
+    // Zepsuty adres („#/%”) jak nieznana trasa: strona główna.
+    trasa = "";
+  }
   if (kontener.querySelector(".ekran-startowy")) przewiniecieStartu = window.scrollY;
   if (trasa.startsWith("przepis/")) {
     pokazEkranPrzepisu(trasa.slice("przepis/".length));

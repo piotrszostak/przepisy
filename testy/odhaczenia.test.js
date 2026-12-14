@@ -67,6 +67,52 @@ test("uszkodzony zapis nie psuje strony", () => {
   assert.deepEqual(wczytajOdhaczone(magazyn, plik, 0), new Set());
 });
 
+test("pełna albo zablokowana pamięć nie psuje strony", () => {
+  const zablokowany = {
+    getItem() {
+      throw new Error("SecurityError");
+    },
+    setItem() {
+      throw new Error("QuotaExceededError");
+    },
+    removeItem() {
+      throw new Error("SecurityError");
+    },
+  };
+  assert.doesNotThrow(() => zapiszOdhaczone(zablokowany, plik, new Set(["800 g jagód"]), 0));
+  assert.doesNotThrow(() => zapiszOdhaczone(zablokowany, plik, new Set(), 0));
+  assert.doesNotThrow(() => wyczyscOdhaczone(zablokowany, plik));
+  assert.deepEqual(wczytajOdhaczone(zablokowany, plik, 0), new Set());
+});
+
+test("przeterminowany zapis przy zablokowanym usuwaniu nie psuje strony", () => {
+  const magazyn = magazynTestowy({
+    "przepisy:odhaczone:wypieki/jagodzianki.md": JSON.stringify({
+      wersja: 1,
+      zmienione: 0,
+      odhaczone: ["800 g jagód"],
+    }),
+  });
+  magazyn.removeItem = () => {
+    throw new Error("SecurityError");
+  };
+  assert.deepEqual(wczytajOdhaczone(magazyn, plik, 13 * GODZINA), new Set());
+});
+
+test("stary zapis bez daty dostaje datę wczytania i wygasa po 12 godzinach od niej", () => {
+  const staryZapis = JSON.stringify({ wersja: 1, odhaczone: ["800 g jagód"] });
+  const magazyn = magazynTestowy({ "przepisy:odhaczone:wypieki/jagodzianki.md": staryZapis });
+  assert.deepEqual(wczytajOdhaczone(magazyn, plik, 5 * GODZINA), new Set(["800 g jagód"]));
+  assert.deepEqual(JSON.parse(magazyn.dane.get("przepisy:odhaczone:wypieki/jagodzianki.md")), {
+    wersja: 1,
+    zmienione: 5 * GODZINA,
+    odhaczone: ["800 g jagód"],
+  });
+  assert.equal(wczytajOdhaczone(magazyn, plik, 17 * GODZINA).size, 1);
+  assert.deepEqual(wczytajOdhaczone(magazyn, plik, 17 * GODZINA + 1), new Set());
+  assert.equal(magazyn.dane.size, 0, "przeterminowany zapis jest usuwany");
+});
+
 test("stały przykład zapisu w wersji 1 dalej się wczytuje", () => {
   const magazyn = magazynTestowy({
     "przepisy:odhaczone:wypieki/jagodzianki.md": JSON.stringify({

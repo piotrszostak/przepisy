@@ -41,7 +41,11 @@ export function wczytajListe(magazyn) {
 }
 
 export function zapiszListe(magazyn, lista) {
-  magazyn.setItem(KLUCZ, JSON.stringify(lista));
+  try {
+    magazyn.setItem(KLUCZ, JSON.stringify(lista));
+  } catch {
+    // Pełna albo zablokowana pamięć: lista działa do odświeżenia strony.
+  }
 }
 
 function zmienPrzepis(lista, plik, zmiana) {
