@@ -24,7 +24,7 @@ Miękkie placuszki z płatków owsianych zmielonych na mąkę, jajek i dojrzałe
 - [ ] 1 łyżeczka cynamonu
 - [ ] szczypta soli
 - [ ] ½ łyżeczki proszku do pieczenia *(opcjonalnie, dla puszystości)*
-- [ ] 2 łyżeczki oleju rzepakowego albo masła klarowanego *(do smażenia)*
+- [ ] 2 łyżeczki oleju rzepakowego *(do smażenia; może być masło klarowane)*
 
 ## Przygotowanie
 

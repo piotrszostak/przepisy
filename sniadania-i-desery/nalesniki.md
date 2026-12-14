@@ -5,7 +5,7 @@
 
 Cienkie, delikatne naleśniki na mleku i wodzie gazowanej, z olejem kokosowym rozgrzanym na patelni i wlanym do ciasta – patelnia jest od razu gorąca i natłuszczona, więc dalej nie trzeba jej smarować. Pasują do słodkich i wytrawnych nadzień.
 
-**4 porcje (16 naleśników) · trudność łatwa · ok. 50 min (w tym 15 min odpoczynku ciasta) · 530 kcal/porcję (bez nadzienia)**
+**4 porcje (ok. 20 naleśników) · trudność łatwa · ok. 55 min (w tym 15 min odpoczynku ciasta) · 530 kcal/porcję (bez nadzienia)**
 
 Zdrowsza wersja (440 kcal/porcję bez nadzienia): [Naleśniki – zdrowsza wersja](nalesniki-zdrowsze.md).
 
@@ -15,8 +15,8 @@ Zdrowsza wersja (440 kcal/porcję bez nadzienia): [Naleśniki – zdrowsza wersj
 |---|---|
 | 0:00 | Ciasto (ok. 10 min) |
 | 0:10 | Odpoczynek ciasta 15 min · w tym czasie nadzienie, na koniec olej na patelni |
-| 0:25 | Olej do ciasta, smażenie 16 naleśników (ok. 25 min) |
-| **ok. 0:50** | **Gotowe** |
+| 0:25 | Olej do ciasta, smażenie ok. 20 naleśników (ok. 30 min) |
+| **ok. 0:55** | **Gotowe** |
 
 ## Składniki
 
@@ -29,7 +29,7 @@ Zdrowsza wersja (440 kcal/porcję bez nadzienia): [Naleśniki – zdrowsza wersj
 
 ## Przygotowanie
 
-1. **Jajka i płyny.** W dużej misce roztrzep 4 jajka z solą. Dodaj 2 szklanki mleka i wymieszaj trzepaczką.
+1. **Jajka i płyny.** W dużej misce roztrzep 4 jajka z ½ łyżeczki soli. Dodaj 2 szklanki mleka i wymieszaj trzepaczką.
 2. **Mąka.** Wsypuj 2 szklanki mąki partiami, cały czas mieszając, aż ciasto będzie gładkie i bez grudek. Na końcu wlej 1½ szklanki wody gazowanej (albo zwykłej) i delikatnie wymieszaj.
 3. **Odpoczynek.** Odstaw ciasto na 15 minut. W tym czasie przygotuj nadzienie.
 4. **Olej z patelni.** Pod koniec odpoczynku rozgrzej 5 łyżek oleju kokosowego na patelni (najlepiej o średnicy 22–24 cm) na średnim ogniu, aż się roztopi i będzie gorący, ale nie zacznie dymić. Wlej go do ciasta cienką strużką, cały czas mieszając; na patelni zostanie cienka warstwa tłuszczu na pierwszy naleśnik. Ciasto ma konsystencję płynnej śmietanki i swobodnie spływa z łyżki.
@@ -47,7 +47,7 @@ Zdrowsza wersja (440 kcal/porcję bez nadzienia): [Naleśniki – zdrowsza wersj
 | w tym cukry | 2 g | 6 g |
 | Błonnik | 1 g | 2 g |
 
-*Wartości to szacunek, bez nadzienia. Jedna porcja (4 naleśniki) waży ok. 310 g.*
+*Wartości to szacunek, bez nadzienia. Jedna porcja (ok. 5 naleśników) waży ok. 310 g.*
 
 ## Wskazówki
 

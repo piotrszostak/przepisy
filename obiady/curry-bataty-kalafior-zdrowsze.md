@@ -49,14 +49,14 @@ Wersja podstawowa (490 kcal/porcję bez ryżu): [Curry z batatów i kalafiora](c
 
 ## Przygotowanie
 
-1. **Ryż i cebula.** Nastaw brązowy ryż według przepisu na opakowaniu. Gotuje się 30–40 minut, a z zagotowaniem wody ok. 35–45 minut, więc będzie gotowy razem z curry. Obierz cebulę, przekrój na pół i pokrój w cienkie półplasterki.
-2. **Cebula.** Rozgrzej olej w woku lub garnku, dodaj cebulę i smaż ok. 5–6 minut, od czasu do czasu mieszając, aż się zeszkli. W tym czasie obierz i zetrzyj czosnek oraz imbir (bez włókien), a potem zacznij obierać bataty i kroić je w kostkę ok. 2 cm – nie musisz skończyć.
-3. **Czosnek i przyprawy.** Dodaj czosnek i imbir, smaż 1 minutę, mieszając. Dodaj kmin, paprykę, kurkumę i kolendrę mieloną i smaż 30–60 sekund, aż zaczną mocno pachnieć. Nie dłużej, bo się przypalą.
-4. **Pomidory.** Dodaj pomidory i 100 ml wody, dopraw połową soli i pieprzem. Przykryj i zagotuj (ok. 4 minuty). W tym czasie dokończ krojenie batatów.
+1. **Ryż i cebula.** Nastaw 250–300 g brązowego ryżu według przepisu na opakowaniu. Gotuje się 30–40 minut, a z zagotowaniem wody ok. 35–45 minut, więc będzie gotowy razem z curry. Obierz 1 średnią cebulę, przekrój na pół i pokrój w cienkie półplasterki.
+2. **Cebula.** Rozgrzej 1 łyżkę oleju w woku lub garnku, dodaj cebulę i smaż ok. 5–6 minut, od czasu do czasu mieszając, aż się zeszkli. W tym czasie obierz i zetrzyj 2 ząbki czosnku oraz 3 cm imbiru (bez włókien), a potem zacznij obierać 500 g batatów i kroić je w kostkę ok. 2 cm – nie musisz skończyć.
+3. **Czosnek i przyprawy.** Dodaj czosnek i imbir, smaż 1 minutę, mieszając. Dodaj 2 łyżeczki kminu, 1 łyżeczkę ostrej papryki, 2 łyżeczki kurkumy i 1 łyżeczkę mielonej kolendry i smaż 30–60 sekund, aż zaczną mocno pachnieć. Nie dłużej, bo się przypalą.
+4. **Pomidory.** Dodaj puszkę pomidorów i 100 ml wody, dopraw połową soli (ok. ¼ łyżeczki) i pieprzem. Przykryj i zagotuj (ok. 4 minuty). W tym czasie dokończ krojenie batatów.
 5. **Bataty.** Wrzuć bataty i jeszcze raz zagotuj.
-6. **Gotowanie.** Gotuj bez przykrycia 15 minut. W tym czasie podziel kalafior na małe różyczki, a ciecierzycę odsącz i przepłucz.
+6. **Gotowanie.** Gotuj bez przykrycia 15 minut. W tym czasie podziel 300 g kalafiora na małe różyczki, a puszkę ciecierzycy odsącz i przepłucz.
 7. **Kalafior.** Dodaj kalafior, ciecierzycę i całą puszkę mleka kokosowego, wymieszaj, przykryj i gotuj ok. 10 minut, aż widelec łatwo wchodzi w batata, a kalafior jest miękki, ale nie rozpada się. W tym czasie upraż 40 g orzechów na suchej patelni, aż się zezłocą.
-8. **Szpinak i doprawienie.** Wmieszaj szpinak i gotuj 1–2 minuty, aż zwiędnie. Dodaj garam masalę i sok z ½ limonki. Spróbuj i dopraw resztą soli.
+8. **Szpinak i doprawienie.** Wmieszaj 100 g szpinaku i gotuj 1–2 minuty, aż zwiędnie. Dodaj ¼ łyżeczki garam masali i sok z ½ limonki. Spróbuj i dopraw resztą soli.
 9. **Podanie.** Podawaj z brązowym ryżem, posypane orzechami i posiekaną kolendrą.
 
 ## Wartości odżywcze
@@ -87,4 +87,4 @@ Wersja podstawowa (490 kcal/porcję bez ryżu): [Curry z batatów i kalafiora](c
 
 ---
 
-Na podstawie przepisu z Kwestii Smaku.
+Na podstawie przepisu z [Kwestii Smaku](https://www.kwestiasmaku.com/przepis/curry-warzywne-z-batatami-kalafiorem-i-orzechami-nerkowca).

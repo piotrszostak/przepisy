@@ -5,7 +5,7 @@
 
 Te same cienkie naleśniki, z połową mąki razowej i z olejem rzepakowym zamiast kokosowego: więcej błonnika, mniej tłuszczu nasyconego, lekko orzechowy smak.
 
-**4 porcje (16 naleśników) · trudność łatwa · ok. 50 min (w tym 15 min odpoczynku ciasta) · 440 kcal/porcję (bez nadzienia)**
+**4 porcje (ok. 20 naleśników) · trudność łatwa · ok. 55 min (w tym 15 min odpoczynku ciasta) · 440 kcal/porcję (bez nadzienia)**
 
 Wersja podstawowa (530 kcal/porcję bez nadzienia): [Naleśniki](nalesniki.md).
 
@@ -14,9 +14,9 @@ Wersja podstawowa (530 kcal/porcję bez nadzienia): [Naleśniki](nalesniki.md).
 | Od startu | Co robisz |
 |---|---|
 | 0:00 | Ciasto (ok. 10 min) |
-| 0:10 | Odpoczynek ciasta 15 min · w tym czasie nadzienie i rozgrzewanie patelni |
-| 0:25 | Smażenie 16 naleśników (ok. 25 min) |
-| **ok. 0:50** | **Gotowe** |
+| 0:10 | Odpoczynek ciasta 15 min · w tym czasie nadzienie, na koniec patelnia |
+| 0:25 | Smażenie ok. 20 naleśników (ok. 30 min) |
+| **ok. 0:55** | **Gotowe** |
 
 ## Składniki
 
@@ -30,9 +30,9 @@ Wersja podstawowa (530 kcal/porcję bez nadzienia): [Naleśniki](nalesniki.md).
 
 ## Przygotowanie
 
-1. **Jajka i płyny.** W dużej misce roztrzep 4 jajka z solą. Dodaj 2 szklanki mleka i wymieszaj trzepaczką.
-2. **Mąka.** Wymieszaj obie mąki i wsypuj je partiami, cały czas mieszając, aż ciasto będzie gładkie i bez grudek. Na końcu wlej 1½ szklanki wody gazowanej (albo zwykłej) i 2 łyżki oleju i delikatnie wymieszaj. Ciasto ma konsystencję płynnej śmietanki i swobodnie spływa z łyżki.
-3. **Odpoczynek.** Odstaw ciasto na 15 minut – mąka razowa wchłonie w tym czasie część płynu. W tym czasie przygotuj nadzienie i rozgrzewaj patelnię (najlepiej o średnicy 22–24 cm) na średnim ogniu.
+1. **Jajka i płyny.** W dużej misce roztrzep 4 jajka z ½ łyżeczki soli. Dodaj 2 szklanki mleka i wymieszaj trzepaczką.
+2. **Mąka.** Wymieszaj 1 szklankę mąki pszennej z 1 szklanką mąki razowej i wsypuj je partiami, cały czas mieszając, aż ciasto będzie gładkie i bez grudek. Na końcu wlej 1½ szklanki wody gazowanej (albo zwykłej) i 2 łyżki oleju i delikatnie wymieszaj. Ciasto ma konsystencję płynnej śmietanki i swobodnie spływa z łyżki.
+3. **Odpoczynek.** Odstaw ciasto na 15 minut – mąka razowa wchłonie w tym czasie część płynu. W tym czasie przygotuj nadzienie, a pod koniec odpoczynku rozgrzej patelnię (najlepiej o średnicy 22–24 cm) na średnim ogniu.
 4. **Smażenie.** Przed pierwszym naleśnikiem przetrzyj patelnię papierowym ręcznikiem z odrobiną oleju; dalej tłuszcz z ciasta wystarczy. Zamieszaj ciasto, wlej ok. ¼ szklanki na środek patelni i od razu nią obróć, żeby ciasto rozlało się cienko po całym dnie. Smaż ok. 1 minuty, aż brzegi zaczną odchodzić od patelni i się zezłocą, przewróć łopatką i smaż jeszcze ok. 30 sekund.
 5. **Układanie.** Gotowe naleśniki układaj jeden na drugim na talerzu i przykryj drugim talerzem, żeby nie wyschły. Przed każdym naleśnikiem zamieszaj ciasto.
 
@@ -47,7 +47,7 @@ Wersja podstawowa (530 kcal/porcję bez nadzienia): [Naleśniki](nalesniki.md).
 | w tym cukry | 2 g | 6 g |
 | Błonnik | 2 g | 5 g |
 
-*Wartości to szacunek, bez nadzienia. Jedna porcja (4 naleśniki) waży ok. 300 g.*
+*Wartości to szacunek, bez nadzienia. Jedna porcja (ok. 5 naleśników) waży ok. 300 g.*
 
 ## Wskazówki
 

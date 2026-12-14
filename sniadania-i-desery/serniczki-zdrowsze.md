@@ -15,7 +15,7 @@ Wersja podstawowa (360 kcal/porcję): [Serniczki](serniczki.md).
 |---|---|
 | 0:00 | Masa serowa (ok. 10 min) |
 | 0:10 | Formowanie 8 placków (ok. 5 min) · w tym czasie rozgrzewa się patelnia |
-| 0:15 | Smażenie (ok. 10 min) |
+| 0:15 | Smażenie (ok. 10 min; z piekarnika pieczenie 20 min w 180 °C, gotowe ok. 0:35) |
 | **ok. 0:25** | **Gotowe** |
 
 ## Składniki
@@ -30,14 +30,14 @@ Wersja podstawowa (360 kcal/porcję): [Serniczki](serniczki.md).
 ## Przygotowanie
 
 1. **Twaróg.** Jeśli twaróg jest mokry, zawiń go w czystą ściereczkę i mocno odciśnij. Przetrzyj 250 g twarogu przez sito albo zmiksuj blenderem, aż będzie gładki, bez grudek.
-2. **Masa.** Do twarogu dodaj jajko, 8 g cukru z wanilią i szczyptę soli i wymieszaj. Wsyp 30 g mąki owsianej, wymieszaj i odstaw na 5 minut, żeby mąka wchłonęła wilgoć. Masa jest miękka i lekko klejąca, ale daje się uformować w kulkę. Jeśli lepi się do dłoni i rozpływa, dosyp do 10 g mąki owsianej.
+2. **Masa.** Do twarogu dodaj 1 jajko, 8 g cukru z wanilią i szczyptę soli i wymieszaj. Wsyp 30 g mąki owsianej, wymieszaj i odstaw na 5 minut, żeby mąka wchłonęła wilgoć. Masa jest miękka i lekko klejąca, ale daje się uformować w kulkę. Jeśli lepi się do dłoni i rozpływa, dosyp do 10 g mąki owsianej.
 3. **Formowanie.** Rozsyp 10 g mąki owsianej na talerzu. Nabieraj łyżką porcje masy (wyjdzie 8), obtaczaj w mące, formuj kulki i spłaszczaj je na dłoni na placki o grubości ok. 1,5 cm i średnicy ok. 6 cm. W tym czasie rozgrzewaj patelnię z powłoką nieprzywierającą (najlepiej o średnicy 26–28 cm) na średnio-małym ogniu.
 4. **Smażenie.** Rozprowadź po patelni 1 łyżeczkę oleju rzepakowego papierowym ręcznikiem i ułóż placki. Smaż 3–4 minuty, aż spód będzie złoty, przewróć łopatką i smaż jeszcze 3–4 minuty. Na koniec przykryj patelnię i smaż 2 minuty, żeby środek się dogrzał. Placki są gotowe, gdy oba boki są złote, a placek sprężynuje pod palcem. Jeśli nie mieszczą się naraz, smaż w dwóch turach.
 5. **Podanie.** Podawaj na ciepło, z jogurtem naturalnym i świeżymi owocami.
 
 ### Wersja z piekarnika, bez tłuszczu
 
-Na początku nagrzej piekarnik do 180 °C (góra–dół). Uformowane placki ułóż na blasze wyłożonej papierem do pieczenia, w odstępach ok. 2 cm, i piecz 20 minut, bez przewracania, aż spody się zezłocą, a placki sprężynują pod palcem. Bez oleju porcja ma ok. 20 kcal mniej; placki są bledsze i mniej chrupiące z wierzchu.
+Na początku nagrzej piekarnik do 180 °C (góra–dół). Uformowane placki ułóż na blasze wyłożonej papierem do pieczenia, w odstępach ok. 2 cm, i piecz 20 minut, bez przewracania, aż spody się zezłocą, a placki sprężynują pod palcem. Bez oleju porcja ma ok. 20 kcal mniej; placki są bledsze i mniej chrupiące z wierzchu. Całość trwa wtedy ok. 35 minut.
 
 ## Wartości odżywcze
 
@@ -67,4 +67,4 @@ Na początku nagrzej piekarnik do 180 °C (góra–dół). Uformowane placki uł
 
 ---
 
-Na podstawie przepisu z PrzyslijPrzepis.pl.
+Na podstawie przepisu z [PrzyslijPrzepis.pl](https://www.przyslijprzepis.pl/przepis/serniczki-73).

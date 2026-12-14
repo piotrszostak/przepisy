@@ -38,11 +38,11 @@ Wersja podstawowa (160 kcal/kawałek): [Chleb ziołowy do odrywania](chleb-ziolo
 
 ## Przygotowanie
 
-1. **Ciasto.** Najpierw wyjmij masło z lodówki, żeby zmiękło. W dużej misce połącz 400 g mąki pszennej, 200 g mąki razowej, 310 g letniej wody, pokruszone drożdże, cukier, 1¼ łyżeczki soli i 40 g oleju. Wyrabiaj naoliwionymi dłońmi lub mikserem z hakiem przez pełne 8–10 minut. Drożdżowe ciasto na początku się klei, więc mąki dosyp najwyżej 2 łyżki. W Thermomixie: tryb ciasta, 2 min. Jeśli ciasto jest potem jeszcze lepkie, zostaw je na 5 minut pod przykryciem, żeby mąka wchłonęła wodę, i włącz tryb ciasta jeszcze na 1–2 minuty. Dopiero potem ewentualnie dosyp te 2 łyżki mąki. Ciasto jest gotowe, gdy jest gładkie i elastyczne; z mąką razową zostaje lekko lepkie i tak ma być. Przykryj miskę i zostaw ciasto na ok. 10 minut, wtedy łatwiej się wałkuje.
-2. **Masło ziołowe.** Gdy ciasto odpoczywa, bardzo drobno posiekaj cebulę, 3 ząbki czosnku, natkę i bazylię (w Thermomixie: najpierw przełóż ciasto do miski, potem 8 s/obr. 5, zgarnij ze ścianek). Utrzyj z 60 g miękkiego masła i szczyptą soli na gładką, zieloną pastę (w Thermomixie: 15 s/obr. 6). Przełóż do miseczki.
+1. **Ciasto.** Najpierw wyjmij masło z lodówki, żeby zmiękło. W dużej misce połącz 400 g mąki pszennej, 200 g mąki razowej, 310 g letniej wody, 40 g pokruszonych drożdży, ½ łyżeczki cukru, 1¼ łyżeczki soli i 40 g oleju. Wyrabiaj naoliwionymi dłońmi lub mikserem z hakiem przez pełne 8–10 minut. Drożdżowe ciasto na początku się klei, więc mąki dosyp najwyżej 2 łyżki. W Thermomixie: tryb ciasta, 2 min. Jeśli ciasto jest potem jeszcze lepkie, zostaw je na 5 minut pod przykryciem, żeby mąka wchłonęła wodę, i włącz tryb ciasta jeszcze na 1–2 minuty. Dopiero potem ewentualnie dosyp te 2 łyżki mąki. Ciasto jest gotowe, gdy jest gładkie i elastyczne; z mąką razową zostaje lekko lepkie i tak ma być. Przykryj miskę i zostaw ciasto na ok. 10 minut, wtedy łatwiej się wałkuje.
+2. **Masło ziołowe.** Gdy ciasto odpoczywa, bardzo drobno posiekaj 60–80 g cebuli, 3 ząbki czosnku, 15 g natki i 15 g bazylii (w Thermomixie: najpierw przełóż ciasto do miski, potem 8 s/obr. 5, zgarnij ze ścianek). Utrzyj z 60 g miękkiego masła i szczyptą soli na gładką, zieloną pastę (w Thermomixie: 15 s/obr. 6). Przełóż do miseczki.
 3. **Forma.** Natłuść masłem tortownicę o średnicy 26 cm albo keksówkę ok. 30 × 11 cm ([wariant poniżej](#wariant-w-keksówce)).
 4. **Wałkowanie.** Na oprószonym mąką blacie rozwałkuj ciasto na prostokąt 30 × 40 cm. Rozsmaruj na nim równo całe masło ziołowe.
-5. **Formowanie.** Potnij ciasto wzdłuż dłuższego boku na 6 pasków o szerokości 5 cm. Ułóż paski jeden na drugim, masłem do góry, a stos przetnij w poprzek na 8 kawałków po ok. 5 cm. Kawałki postaw w tortownicy bokiem (warstwami pionowo), w okręgach od brzegu do środka, luźno, bo urosną.
+5. **Formowanie.** Potnij ciasto wzdłuż dłuższego boku na 6 pasków o szerokości 5 cm. Ułóż paski w dwa stosy po 3, masłem do góry, i każdy stos przetnij w poprzek co ok. 4 cm na 10 kawałków – razem 20. Kawałki postaw w tortownicy bokiem (warstwami pionowo), w okręgach od brzegu do środka, luźno, bo urosną.
 6. **Wyrastanie.** Przykryj formę ściereczką i zostaw w ciepłym miejscu na 30–40 minut, aż ciasto wyraźnie urośnie i wypełni luki. W tym czasie nagrzej piekarnik do 190°C (góra–dół).
 7. **Pieczenie.** Postaw formę na blasze, bo z tortownicy może wyciekać tłuszcz. Piecz 30–35 minut. Jeśli wierzch ciemnieje za szybko, przykryj go folią aluminiową. Chleb jest gotowy, gdy wierzch jest złoty, a wyjęty z formy stuka głucho od spodu. Studź ok. 15 minut, potem podawaj.
 
@@ -67,7 +67,7 @@ W kroku 5 kawałki ustaw w keksówce w dwóch rzędach obok siebie, warstwami w 
 
 - **Mąka razowa:** chłonie więcej wody i rośnie wolniej. Więcej niż jedna trzecia razowej daje ciężki, zbity chleb. Jeśli po 40 minutach ciasto słabo urosło, daj mu jeszcze 10–15 minut.
 - **Czosnek:** 3 ząbki dają wyraźny smak; jeśli wolisz łagodniej, daj 2.
-- **Gdy stos się rozjeżdża albo kawałki wychodzą za grube:** ułóż paski w dwa stosy po 3 zamiast jednego z 6, krój je co ok. 4 cm i stawiaj kawałki luźniej. Masło smaruj cienko aż do brzegów, wtedy warstwy dają się odrywać.
+- **Gdy stos się rozjeżdża:** krój go ostrym nożem jednym ruchem, bez dociskania, i stawiaj kawałki luźniej. Masło smaruj cienko aż do brzegów, wtedy warstwy dają się odrywać.
 - **Bez tortownicy i keksówki:** kawałki można ustawić ciasno na blasze wyłożonej papierem do pieczenia; piecz wtedy krócej, ok. 25 minut.
 - **Masło ze śmietany:** zamiast masła możesz ubić śmietanę 30–36% z ziołami, aż oddzieli się maślanka. Maślanką zastąp część wody w cieście.
 - **Odrywanie:** chleb najlepiej rwać palcami po warstwach; nożem też się da.
