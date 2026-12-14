@@ -296,9 +296,30 @@ test("nierozpoznaneSkladniki: zwraca teksty linii z plusem", () => {
   assert.deepEqual(nierozpoznaneSkladniki(przykladowyPrzepis), ["100 ml mleka + 1 łyżka"]);
 });
 
-test("czytajSpis: kategorie, tytuły i wersje zdrowsze z README", () => {
-  const spis = czytajSpis(czytajPlik("README.md"));
-  assert.deepEqual(spis, [
+// Stały przykład w układzie README: nowy przepis w README nie wymaga zmian w tym teście.
+test("czytajSpis: kategorie, tytuły i wersje zdrowsze", () => {
+  const readme = [
+    "# Przepisy",
+    "",
+    "Opis kolekcji.",
+    "",
+    "## Spis przepisów",
+    "",
+    "### Wypieki",
+    "",
+    "- [Chleb ziołowy do odrywania](wypieki/chleb-ziolowy.md) · [zdrowsza wersja](wypieki/chleb-ziolowy-zdrowsze.md)",
+    "- [Jagodzianki z kruszonką](wypieki/jagodzianki.md) · [zdrowsza wersja](wypieki/jagodzianki-zdrowsze.md)",
+    "",
+    "### Śniadania i desery",
+    "",
+    "- [Placki owsiane](sniadania-i-desery/placki-owsiane.md)",
+    "- [Serniczki](sniadania-i-desery/serniczki.md) · [zdrowsza wersja](sniadania-i-desery/serniczki-zdrowsze.md)",
+    "",
+    "## Jak dodać nowy przepis",
+    "",
+    "1. Skopiuj [`SZABLON.md`](SZABLON.md) do folderu kategorii.",
+  ].join("\n");
+  assert.deepEqual(czytajSpis(readme), [
     {
       kategoria: "Wypieki",
       tytul: "Chleb ziołowy do odrywania",
@@ -312,28 +333,10 @@ test("czytajSpis: kategorie, tytuły i wersje zdrowsze z README", () => {
       plikZdrowszy: "wypieki/jagodzianki-zdrowsze.md",
     },
     {
-      kategoria: "Obiady",
-      tytul: "Curry z batatów i kalafiora",
-      plik: "obiady/curry-bataty-kalafior.md",
-      plikZdrowszy: "obiady/curry-bataty-kalafior-zdrowsze.md",
-    },
-    {
-      kategoria: "Śniadania i desery",
-      tytul: "Naleśniki",
-      plik: "sniadania-i-desery/nalesniki.md",
-      plikZdrowszy: "sniadania-i-desery/nalesniki-zdrowsze.md",
-    },
-    {
       kategoria: "Śniadania i desery",
       tytul: "Placki owsiane",
       plik: "sniadania-i-desery/placki-owsiane.md",
       plikZdrowszy: null,
-    },
-    {
-      kategoria: "Śniadania i desery",
-      tytul: "Omlet jogurtowy z borówkami",
-      plik: "sniadania-i-desery/omlet-jogurtowy.md",
-      plikZdrowszy: "sniadania-i-desery/omlet-jogurtowy-zdrowsze.md",
     },
     {
       kategoria: "Śniadania i desery",
@@ -342,6 +345,15 @@ test("czytajSpis: kategorie, tytuły i wersje zdrowsze z README", () => {
       plikZdrowszy: "sniadania-i-desery/serniczki-zdrowsze.md",
     },
   ]);
+});
+
+test("prawdziwy README: każda pozycja spisu ma kategorię i tytuł", () => {
+  const spis = czytajSpis(czytajPlik("README.md"));
+  assert.ok(spis.length > 0);
+  for (const pozycja of spis) {
+    assert.ok(pozycja.kategoria, pozycja.plik);
+    assert.ok(pozycja.tytul, pozycja.plik);
+  }
 });
 
 test("czytajSpis: bez wersji zdrowszej i koniec na następnej sekcji", () => {
