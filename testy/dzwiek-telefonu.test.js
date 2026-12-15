@@ -1,0 +1,84 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { otworzStrone } from "./strona-w-tescie.js";
+
+// Dźwięk alarmu w udawanych przeglądarkach telefonów. Sprawdza, co strona robi z dźwiękiem
+// (ile razy i jak go włącza); jak Android ścisza przy tym muzykę, widać tylko na telefonie.
+const BRAVE = {
+  userAgent:
+    "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
+  maxTouchPoints: 5,
+};
+const FIREFOX = {
+  userAgent: "Mozilla/5.0 (Android 14; Mobile; rv:133.0) Gecko/133.0 Firefox/133.0",
+  maxTouchPoints: 5,
+};
+const PRZEPIS = "#/przepis/wypieki/chleb-ziolowy";
+const START = "Uruchom minutnik 30 min: wyrastanie";
+
+// Zapisuje każde włączenie dźwięku i wibrację zamiast je wykonywać.
+function podsluchajDzwiek(okno) {
+  const odtworzenia = [];
+  const wibracje = [];
+  okno.HTMLMediaElement.prototype.play = function () {
+    odtworzenia.push({ wyciszony: this.muted, petla: this.loop });
+    return Promise.resolve();
+  };
+  okno.HTMLMediaElement.prototype.pause = function () {};
+  Object.defineProperty(okno.navigator, "vibrate", {
+    configurable: true,
+    value: (wzor) => wibracje.push(wzor),
+  });
+  return { odtworzenia, wibracje };
+}
+
+async function uruchomMinutnik(telefon) {
+  const strona = await otworzStrone({ adres: PRZEPIS, telefon });
+  const dzwiek = podsluchajDzwiek(strona.okno);
+  await strona.czekajNa(() => strona.przycisk(START), "czas w kroku");
+  strona.przycisk(START).click();
+  return { strona, dzwiek };
+}
+
+test("Brave: start minutnika nie włącza dźwięku (Android ściszałby muzykę)", async () => {
+  const { strona, dzwiek } = await uruchomMinutnik(BRAVE);
+  try {
+    await new Promise((gotowe) => setTimeout(gotowe, 50));
+    assert.deepEqual(dzwiek.odtworzenia, []);
+    assert.match(strona.element(".dymek").textContent, /^Liczy 30 min: wyrastanie$/);
+  } finally {
+    await strona.zamknij();
+  }
+});
+
+test("Brave: alarm włącza dźwięk raz, w pętli; co 2 s tylko wibracja", async () => {
+  const strona = await otworzStrone({ telefon: BRAVE });
+  const dzwiek = podsluchajDzwiek(strona.okno);
+  try {
+    const koniec = Date.now() - 1000;
+    strona.okno.localStorage.setItem(
+      "przepisy:minutniki",
+      JSON.stringify([{ id: 1, nazwa: "pieczenie", koniec, calosc: 60_000 }]),
+    );
+    await strona.przejdz("#/");
+    await strona.czekajNa(() => strona.element("dialog.alarm[open]"), "alarm");
+    await new Promise((gotowe) => setTimeout(gotowe, 2300));
+    assert.deepEqual(dzwiek.odtworzenia, [{ wyciszony: false, petla: true }]);
+    assert.equal(dzwiek.wibracje.length, 2);
+  } finally {
+    await strona.zamknij();
+  }
+});
+
+test("Firefox na Androidzie: przy starcie napis, że zadzwoni tylko przy otwartej stronie", async () => {
+  const { strona, dzwiek } = await uruchomMinutnik(FIREFOX);
+  try {
+    assert.match(
+      strona.element(".dymek").textContent,
+      /Firefox zadzwoni tylko przy otwartej stronie/,
+    );
+    assert.deepEqual(dzwiek.odtworzenia, []);
+  } finally {
+    await strona.zamknij();
+  }
+});

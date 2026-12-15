@@ -74,14 +74,6 @@ export function dzwoniWTle(userAgent) {
   return !(/Android/.test(userAgent) && /Firefox\//.test(userAgent));
 }
 
-// Safari na iPhonie i iPadzie gra dźwięk elementu dopiero, gdy ten raz zagrał po dotknięciu:
-// tam ciche odtworzenie przy starcie minutnika. Gdzie indziej go nie ma, bo Android (np. Brave)
-// ścisza wtedy muzykę; dźwięk alarmu i tak zagra po wcześniejszym dotknięciu strony.
-// iPad podaje się za komputer Mac – rozpoznaje go ekran dotykowy.
-export function trzebaOdblokowacDzwiek(userAgent, punktyDotyku) {
-  return /iPhone|iPad|iPod/.test(userAgent) || (/Macintosh/.test(userAgent) && punktyDotyku > 1);
-}
-
 function poprawnyWpis(wpis) {
   return (
     wpis !== null &&

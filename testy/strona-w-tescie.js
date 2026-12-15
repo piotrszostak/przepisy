@@ -4,7 +4,8 @@ import { Browser } from "happy-dom";
 // podawane pod adresem jak z serwera podglądu. Bez sieci i bez okna, więc działa w sandboxie i bramce.
 const ADRES = "http://localhost:8123/";
 
-export async function otworzStrone({ adres = "" } = {}) {
+// telefon: udawana przeglądarka telefonu (userAgent, maxTouchPoints), np. Brave na Androidzie.
+export async function otworzStrone({ adres = "", telefon } = {}) {
   const przegladarka = new Browser({
     settings: {
       // Wykonujemy tylko własne skrypty strony z folderu projektu, nie obcy kod.
@@ -13,6 +14,7 @@ export async function otworzStrone({ adres = "" } = {}) {
       // Styl nie jest potrzebny do sprawdzania działania.
       handleDisabledFileLoadingAsSuccess: true,
       fetch: { virtualServers: [{ url: ADRES, directory: process.cwd() }] },
+      ...(telefon && { navigator: telefon }),
     },
   });
   const karta = przegladarka.newPage();

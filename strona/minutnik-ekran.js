@@ -4,7 +4,6 @@
 
 import {
   dzwoniWTle,
-  trzebaOdblokowacDzwiek,
   formatujPoCzasie,
   formatujPozostaly,
   nazwaZKroku,
@@ -213,20 +212,7 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
     odswiez();
   }
 
-  // Safari na iPhonie gra dźwięk dopiero po geście: ciche odtworzenie przy starcie minutnika
-  // pozwala alarmowi zagrać później bez dotknięcia.
-  function odblokujDzwiek() {
-    if (!trzebaOdblokowacDzwiek(navigator.userAgent, navigator.maxTouchPoints)) return;
-    dzwiek.muted = true;
-    dzwiek
-      .play()
-      .then(() => dzwiek.pause())
-      .catch(() => {})
-      .finally(() => (dzwiek.muted = false));
-  }
-
   function uruchom(nazwa, minuty) {
-    odblokujDzwiek();
     minutniki.dodaj(nazwa, minuty);
     if (dzwoniWTle(navigator.userAgent)) {
       pokazDymek(`Liczy ${minuty} min: ${nazwa}`);

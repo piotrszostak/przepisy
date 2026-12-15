@@ -6,7 +6,6 @@ import {
   formatujPozostaly,
   formatujPoCzasie,
   dzwoniWTle,
-  trzebaOdblokowacDzwiek,
   utworzMinutniki,
   KLUCZ_MINUTNIKOW,
 } from "../strona/minutnik.js";
@@ -486,17 +485,4 @@ test("minutniki: zmiana nazwy – bez spacji na brzegach; pusta zostawia starą"
   minutniki.zmienNazwe(ryz.id, "   ");
   assert.equal(minutniki.lista()[0].nazwa, "ryż");
   assert.equal(minutniki.lista()[0].pozostalo, 5 * MINUTA);
-});
-
-test("odblokowanie dźwięku przy starcie: tylko iPhone i iPad (Android i komputer grają po wcześniejszym dotknięciu)", () => {
-  const iphone =
-    "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148";
-  const ipad =
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/18.1 Safari/605.1.15";
-  const brave =
-    "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 Chrome/131.0.0.0 Mobile Safari/537.36";
-  assert.equal(trzebaOdblokowacDzwiek(iphone, 5), true);
-  assert.equal(trzebaOdblokowacDzwiek(ipad, 5), true);
-  assert.equal(trzebaOdblokowacDzwiek(ipad, 0), false);
-  assert.equal(trzebaOdblokowacDzwiek(brave, 5), false);
 });
