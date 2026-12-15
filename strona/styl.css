@@ -907,23 +907,204 @@ a {
   background: var(--przyciemnienie);
 }
 
+.okno-minutnika__glowa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--odstep) / 2);
+  margin-block-end: calc(var(--odstep) * 0.75);
+}
+
 .okno-minutnika__tytul {
-  margin: 0 0 calc(var(--odstep) * 0.75);
+  margin: 0;
   font-size: 1.25rem;
 }
 
-.okno-minutnika__szybkie {
+.okno-minutnika__tytul small {
+  color: var(--tekst-cichy);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.okno-minutnika__tresc,
+.okno-minutnika__lewa,
+.okno-minutnika__prawa,
+.okno-minutnika__nowy {
+  display: grid;
+  gap: calc(var(--odstep) * 0.75);
+  align-content: start;
+}
+
+.okno-minutnika__etykieta {
+  margin: 0;
+  color: var(--tekst-cichy);
+  font-size: 0.9375rem;
+}
+
+/* Duże kółko: najbliższy koniec (albo wybrany z „dalej”), cyfry w środku. */
+.okno-minutnika__tarcza {
+  position: relative;
+  inline-size: min(232px, 70vw);
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+
+.okno-minutnika__tarcza--pusta {
+  inline-size: 168px;
+}
+
+.okno-minutnika__tarcza .kolo-minutnika {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.okno-minutnika__srodek {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+}
+
+.okno-minutnika__nazwa,
+.okno-minutnika__z {
+  color: var(--tekst-cichy);
+}
+
+.okno-minutnika__nazwa {
+  font-size: 1.125rem;
+}
+
+.okno-minutnika__cyfry {
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.okno-minutnika__z {
+  font-size: 0.9375rem;
+}
+
+.okno-minutnika__akcje {
   display: flex;
-  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+/* Kółko postępu: tor i łuk tego, co zostało. */
+.kolo-minutnika__tor,
+.kolo-minutnika__postep {
+  fill: none;
+  stroke-width: 7;
+}
+
+.kolo-minutnika__tor {
+  stroke: var(--obramowanie);
+}
+
+.kolo-minutnika__postep {
+  stroke: var(--akcent);
+  stroke-linecap: round;
+}
+
+/* Pozostałe minutniki: dotknięcie przenosi do dużego kółka. */
+.okno-minutnika__dalej {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: calc(var(--odstep) / 2);
-  margin-block-end: calc(var(--odstep) * 0.75);
+}
+
+.okno-minutnika__pozycja,
+.alarm__kafel {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--odstep) * 0.625);
+  padding: calc(var(--odstep) / 2) calc(var(--odstep) * 0.75);
+  border-radius: var(--promien);
+  text-align: start;
+  font-variant-numeric: tabular-nums;
+}
+
+.okno-minutnika__pozycja {
+  min-block-size: 56px;
+  border: 1px solid var(--obramowanie);
+  background: var(--pastylka);
+  color: var(--tekst);
+  font: inherit;
+  cursor: pointer;
+}
+
+.okno-minutnika__pozycja .kolo-minutnika,
+.alarm__kafel .kolo-minutnika {
+  flex: none;
+  inline-size: 32px;
+  block-size: 32px;
+}
+
+.okno-minutnika__pozycja .kolo-minutnika circle,
+.alarm__kafel .kolo-minutnika circle {
+  stroke-width: 14;
+}
+
+.okno-minutnika__pozycja-nazwa {
+  display: block;
+  color: var(--tekst-cichy);
+  font-size: 0.9375rem;
+  line-height: 1.2;
+}
+
+.okno-minutnika__pozycja-czas,
+.alarm__czas {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.okno-minutnika__nowy {
+  padding-block-start: calc(var(--odstep) * 0.75);
+  border-block-start: 1px solid var(--obramowanie);
+}
+
+/* Gotowe czasy: jeden rząd pod „nowy”, duże przyciski, gdy nic nie liczy. */
+.okno-minutnika__gotowe {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: calc(var(--odstep) * 0.375);
+}
+
+.okno-minutnika__gotowe .filtr__pastylka {
+  padding-inline: 0;
+}
+
+.okno-minutnika__gotowe small {
+  font-size: inherit;
+}
+
+.okno-minutnika__gotowe--duze {
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(var(--odstep) / 2);
+}
+
+.okno-minutnika__gotowe--duze .filtr__pastylka {
+  min-block-size: 64px;
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+
+.okno-minutnika__gotowe--duze small {
+  color: var(--tekst-cichy);
+  font-size: 0.9375rem;
+  font-weight: 400;
 }
 
 .okno-minutnika__reczny {
   display: flex;
   align-items: center;
   gap: calc(var(--odstep) / 2);
-  margin-block-end: var(--odstep);
 }
 
 .okno-minutnika__pole {
@@ -937,62 +1118,136 @@ a {
   font: inherit;
 }
 
-.okno-minutnika__lista {
-  display: grid;
-  gap: calc(var(--odstep) / 2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+/* Komputer: okno na środku, duże kółko po lewej, „dalej” i „nowy” po prawej. */
+@media (width >= 900px) {
+  .okno-minutnika {
+    inset-block: 0;
+    inline-size: min(820px, 100%);
+    margin: auto;
+    padding: calc(var(--odstep) * 1.5);
+    border-radius: var(--promien);
+  }
+
+  .okno-minutnika__tresc--dwie {
+    grid-template-columns: 340px 1fr;
+    gap: var(--odstep) calc(var(--odstep) * 2);
+  }
+
+  .okno-minutnika__tresc--dwie .okno-minutnika__tarcza {
+    inline-size: 300px;
+  }
+
+  .okno-minutnika__tresc--dwie .okno-minutnika__cyfry {
+    font-size: 4.5rem;
+  }
+
+  .okno-minutnika__tresc--dwie .okno-minutnika__dalej {
+    grid-template-columns: 1fr;
+  }
 }
 
-.okno-minutnika__wiersz {
-  display: flex;
-  align-items: center;
-  gap: calc(var(--odstep) / 2);
-  padding: calc(var(--odstep) / 4) calc(var(--odstep) / 4) calc(var(--odstep) / 4) var(--odstep);
-  border: 1px solid var(--obramowanie);
-  border-radius: var(--promien);
-  background: var(--pastylka);
-}
-
-.okno-minutnika__nazwa {
-  flex: 1;
-}
-
-.okno-minutnika__czas {
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.okno-minutnika__pusto {
-  color: var(--tekst-cichy);
-}
-
-.okno-minutnika__dol {
-  display: flex;
-  justify-content: flex-end;
-  margin-block-start: calc(var(--odstep) * 0.75);
-}
-
+/* Alarm na cały ekran w kolorze akcentu, z pulsującym obrzeżem; na dole minutniki, które liczą dalej. */
 .alarm {
-  inline-size: min(340px, calc(100% - var(--odstep) * 2));
-  padding: calc(var(--odstep) * 1.5) var(--odstep);
-  border: 2px solid var(--akcent);
-  border-radius: var(--promien);
-  background: var(--powierzchnia);
-  color: var(--tekst);
+  inset: 0;
+  inline-size: 100%;
+  max-inline-size: none;
+  block-size: 100%;
+  max-block-size: none;
+  margin: 0;
+  padding: calc(var(--odstep) * 2) calc(var(--odstep) * 1.25)
+    calc(var(--odstep) + env(safe-area-inset-bottom));
+  border: 0;
+  background: var(--akcent);
+  color: var(--na-akcencie);
   text-align: center;
 }
 
+.alarm[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.alarm__srodek,
+.alarm__dalej {
+  inline-size: min(420px, 100%);
+  margin-inline: auto;
+}
+
+.alarm__srodek {
+  display: grid;
+  gap: calc(var(--odstep) * 1.5);
+  margin-block: auto;
+}
+
+.alarm__ikona {
+  font-size: 4.5rem;
+  line-height: 1;
+}
+
 .alarm__tytul {
-  margin: 0 0 var(--odstep);
-  font-size: 1.35rem;
+  margin: 0;
+  font-size: 2.5rem;
+  line-height: 1.1;
+}
+
+.alarm__opis {
+  margin: 0;
 }
 
 .alarm__przyciski {
-  display: flex;
-  justify-content: center;
+  display: grid;
+  gap: calc(var(--odstep) * 0.75);
+}
+
+.alarm__przyciski button {
+  min-block-size: 88px;
+  border-radius: var(--promien);
+  font: inherit;
+  font-size: 1.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.alarm__ok {
+  border: 0;
+  background: var(--na-akcencie);
+  color: var(--akcent);
+}
+
+.alarm__wiecej {
+  border: 3px solid var(--na-akcencie);
+  background: transparent;
+  color: var(--na-akcencie);
+}
+
+.alarm__dalej:not(:empty) {
+  display: grid;
   gap: calc(var(--odstep) / 2);
+  padding-block-start: calc(var(--odstep) * 0.75);
+  border-block-start: 1px solid color-mix(in srgb, var(--na-akcencie) 35%, transparent);
+}
+
+.alarm__dalej p {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.alarm__kafle {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: calc(var(--odstep) / 2);
+}
+
+.alarm__kafel {
+  background: color-mix(in srgb, var(--na-akcencie) 14%, transparent);
+}
+
+.alarm__kafel .kolo-minutnika__tor {
+  stroke: color-mix(in srgb, var(--na-akcencie) 25%, transparent);
+}
+
+.alarm__kafel .kolo-minutnika__postep {
+  stroke: var(--na-akcencie);
 }
 
 /* Wąski telefon, gdy minutnik liczy: tytuł ekranu głównego ustępuje pigułce (zostaje dla czytnika ekranu). */
@@ -1015,11 +1270,15 @@ a {
   .alarm[open] {
     animation: alarm-puls 1s infinite;
   }
+
+  .kolo-minutnika__postep {
+    transition: stroke-dasharray 1s linear;
+  }
 }
 
 @keyframes alarm-puls {
   50% {
-    border-color: var(--tekst);
+    box-shadow: inset 0 0 0 14px var(--na-akcencie);
   }
 }
 

@@ -86,6 +86,61 @@ test("minutnik: po upływie czasu alarm, „ok” go kończy i usuwa minutnik", 
   }
 });
 
+test("okno minutnika: najbliższy w dużym kółku, „dalej” przenosi do kółka, „+1 min” wydłuża", async () => {
+  const strona = await otworzStrone({ adres: "#/przepis/wypieki/chleb-ziolowy" });
+  try {
+    const wyrastanie = "Uruchom minutnik 30 min: wyrastanie";
+    await strona.czekajNa(() => strona.przycisk(wyrastanie), "czas w kroku");
+    strona.przycisk(wyrastanie).click();
+    strona.przycisk("Uruchom minutnik 15 min: pieczenie").click();
+    strona.przycisk("Minutniki").click();
+
+    const okno = strona.element("dialog.okno-minutnika[open]");
+    const wKolku = () => okno.querySelector(".okno-minutnika__nazwa").textContent;
+    assert.equal(wKolku(), "pieczenie");
+    assert.match(okno.querySelector(".okno-minutnika__z").textContent, /z 15 min/);
+    assert.ok(strona.przycisk("Pokaż w kółku: wyrastanie"));
+
+    strona.przycisk("Pokaż w kółku: wyrastanie").click();
+    assert.equal(wKolku(), "wyrastanie");
+    assert.ok(strona.przycisk("Pokaż w kółku: pieczenie"));
+
+    strona.przycisk("Dodaj minutę: wyrastanie").click();
+    assert.equal(wKolku(), "wyrastanie");
+    assert.match(okno.querySelector(".okno-minutnika__z").textContent, /z 31 min/);
+  } finally {
+    await strona.zamknij();
+  }
+});
+
+test("alarm: na dole minutniki, które liczą dalej", async () => {
+  const teraz = Date.now();
+  const strona = await otworzStrone();
+  try {
+    strona.okno.localStorage.setItem(
+      "przepisy:minutniki",
+      JSON.stringify([
+        { id: 1, nazwa: "pieczenie", koniec: teraz - 1000, calosc: 15 * 60_000 },
+        { id: 2, nazwa: "wyrastanie", koniec: teraz + 10 * 60_000, calosc: 30 * 60_000 },
+      ]),
+    );
+    await strona.przejdz("#/");
+    const alarm = await strona.czekajNa(() => strona.element("dialog.alarm[open]"), "alarm");
+    assert.match(alarm.textContent, /minęło 15 min/);
+    assert.match(
+      alarm.querySelector(".alarm__dalej").textContent,
+      /dalej liczą\s*wyrastanie\s*\d+:\d\d/,
+    );
+    assert.doesNotMatch(alarm.querySelector(".alarm__dalej").textContent, /pieczenie/);
+    // Pigułka: liczące „wyrastanie”, a nie minięte „pieczenie” („⏲️ 0:00 +1”).
+    const pigulka = strona.element(".pigulka-minutnika").textContent;
+    assert.match(pigulka, /^⏲️ \d+:\d\d$/);
+    assert.doesNotMatch(pigulka, /⏲️ 0:00/);
+  } finally {
+    await strona.zamknij();
+  }
+});
+
 test("złe adresy: zepsuty prowadzi na start, nieznany przepis – komunikat bez internetu", async () => {
   const strona = await otworzStrone({ adres: "#/%" });
   try {

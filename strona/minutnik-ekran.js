@@ -1,5 +1,6 @@
-// Minutnik ⏲️ na ekranie: miejsce w górnym pasku (⏲️ albo pigułka „⏲️ 4:12 +1”), okno nastawiania,
-// alarm po upływie czasu i klikalne czasy w krokach przygotowania. Logika i zapis: minutnik.js.
+// Minutnik ⏲️ na ekranie: miejsce w górnym pasku (⏲️ albo pigułka „⏲️ 4:12 +1”), okno minutnika
+// (najbliższy w dużym kółku, pozostałe w „dalej”, gotowe czasy w „nowy”), alarm na cały ekran
+// i klikalne czasy w krokach przygotowania. Logika i zapis: minutnik.js.
 
 import { formatujPozostaly, nazwaZKroku, znajdzCzasy } from "./minutnik.js";
 import { odswiezPrzyciskBlokady } from "./blokada-ekranu.js";
@@ -9,6 +10,8 @@ import { utworzDzwonek } from "./dzwonek.js";
 const SZYBKIE_MINUTY = [5, 10, 15, 20, 30];
 const DZWIEK = "strona/dzwiek/alarm.mp3";
 const CO_ILE_ALARM = 2000;
+const MINUTA = 60_000;
+const SVG = "http://www.w3.org/2000/svg";
 
 function element(nazwa, klasa, tekst) {
   const nowy = document.createElement(nazwa);
@@ -24,10 +27,56 @@ function przycisk(klasa, tekst, etykieta) {
   return nowy;
 }
 
+function minutyCalosci(minutnik) {
+  return Math.max(1, Math.round(minutnik.calosc / MINUTA));
+}
+
+// Łuk kółka: ile z pełnej długości jeszcze zostało (kółko opróżnia się z upływem czasu).
+function ustawPostep(luk, minutnik) {
+  const ulamek = minutnik.calosc > 0 ? Math.min(1, minutnik.pozostalo / minutnik.calosc) : 0;
+  luk.setAttribute("stroke-dasharray", `${(ulamek * 100).toFixed(2)} 100`);
+}
+
+function okrag(klasa) {
+  const nowy = document.createElementNS(SVG, "circle");
+  nowy.setAttribute("class", klasa);
+  nowy.setAttribute("cx", "50");
+  nowy.setAttribute("cy", "50");
+  nowy.setAttribute("r", "44");
+  return nowy;
+}
+
+// Kółko postępu; bez minutnika – sam pusty tor.
+function kolo(minutnik) {
+  const svg = document.createElementNS(SVG, "svg");
+  svg.setAttribute("class", "kolo-minutnika");
+  svg.setAttribute("viewBox", "0 0 100 100");
+  svg.setAttribute("aria-hidden", "true");
+  svg.append(okrag("kolo-minutnika__tor"));
+  if (minutnik) {
+    const luk = okrag("kolo-minutnika__postep");
+    luk.setAttribute("pathLength", "100");
+    luk.setAttribute("transform", "rotate(-90 50 50)");
+    luk.setAttribute("data-minutnik", String(minutnik.id));
+    ustawPostep(luk, minutnik);
+    svg.append(luk);
+  }
+  return svg;
+}
+
+// Cyfry odświeżane co sekundę przez tik().
+function czasMinutnika(klasa, minutnik) {
+  const czas = element("span", `${klasa} minutnik-czas`, formatujPozostaly(minutnik.pozostalo));
+  czas.dataset.minutnik = String(minutnik.id);
+  return czas;
+}
+
 export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
   let licznik = null;
   let alarmDla = null;
   let powtarzanie = null;
+  // Minutnik wybrany z „dalej” do dużego kółka; po zamknięciu okna wraca najbliższy.
+  let bohaterId = null;
   const dzwiek = new Audio(DZWIEK);
   dzwiek.preload = "none";
   // Dzwonki zaplanowane z góry grają też przy uśpionej stronie (zgaszony ekran w Firefoksie).
@@ -43,26 +92,23 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
     );
   }
 
-  // --- okno nastawiania ---
+  // --- okno minutnika ---
   const okno = element("dialog", "okno-minutnika");
   okno.setAttribute("aria-label", "Minutnik");
-  const lista = element("ul", "okno-minutnika__lista");
+  const tytul = element("h2", "okno-minutnika__tytul");
+  const tresc = element("div", "okno-minutnika__tresc");
   const pole = element("input", "okno-minutnika__pole");
   pole.type = "number";
   pole.inputMode = "numeric";
   pole.min = "1";
   pole.placeholder = "min";
   pole.setAttribute("aria-label", "Minuty");
+  // Pole z przyciskiem żyje przez całe życie okna, żeby przerysowanie nie gubiło wpisanej liczby.
+  const reczny = element("form", "okno-minutnika__reczny");
   {
-    const szybkie = element("div", "okno-minutnika__szybkie");
-    for (const minuty of SZYBKIE_MINUTY) {
-      const szybki = przycisk("filtr__pastylka", `${minuty} min`);
-      szybki.addEventListener("click", () => uruchom("minutnik", minuty));
-      szybkie.append(szybki);
-    }
-    const reczny = element("form", "okno-minutnika__reczny");
     const start = element("button", "do-zakupow", "start");
     start.type = "submit";
+    start.setAttribute("aria-label", "Uruchom minutnik na wpisaną liczbę minut");
     reczny.append(pole, start);
     reczny.addEventListener("submit", (zdarzenie) => {
       zdarzenie.preventDefault();
@@ -74,9 +120,9 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
     });
     const zamknij = przycisk("skladniki__wyczysc", "zamknij");
     zamknij.addEventListener("click", () => okno.close());
-    const dol = element("div", "okno-minutnika__dol");
-    dol.append(zamknij);
-    okno.append(element("h2", "okno-minutnika__tytul", "⏲️ Minutnik"), szybkie, reczny, lista, dol);
+    const glowa = element("div", "okno-minutnika__glowa");
+    glowa.append(tytul, zamknij);
+    okno.append(glowa, tresc);
     // Dotknięcie tła poza oknem zamyka je.
     okno.addEventListener("click", (zdarzenie) => {
       if (zdarzenie.target === okno) okno.close();
@@ -89,10 +135,11 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
   const alarmTytul = element("h2", "alarm__tytul");
   alarm.setAttribute("aria-labelledby", "alarm-tytul");
   alarmTytul.id = "alarm-tytul";
+  const alarmOpis = element("p", "alarm__opis");
+  const alarmDalej = element("div", "alarm__dalej");
   {
-    const ok = element("button", "do-zakupow", "ok");
-    ok.type = "button";
-    const odloz = przycisk("skladniki__wyczysc", "+5 min");
+    const ok = przycisk("alarm__ok", "ok");
+    const odloz = przycisk("alarm__wiecej", "+5 min");
     ok.addEventListener("click", () => zakonczAlarm((id) => minutniki.usun(id)));
     odloz.addEventListener("click", () => {
       dzwonek.odblokuj();
@@ -100,7 +147,11 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
     });
     const przyciski = element("div", "alarm__przyciski");
     przyciski.append(ok, odloz);
-    alarm.append(alarmTytul, przyciski);
+    const ikona = element("span", "alarm__ikona", "⏲️");
+    ikona.setAttribute("aria-hidden", "true");
+    const srodek = element("div", "alarm__srodek");
+    srodek.append(ikona, alarmTytul, alarmOpis, przyciski);
+    alarm.append(srodek, alarmDalej);
     // Escape nie zamyka alarmu bez decyzji: ok albo +5 min.
     alarm.addEventListener("cancel", (zdarzenie) => zdarzenie.preventDefault());
   }
@@ -112,12 +163,33 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
     navigator.vibrate?.([300, 150, 300]);
   }
 
+  function rysujDalejWAlarmie() {
+    const liczace = minutniki.lista().filter((m) => m.id !== alarmDla && m.pozostalo > 0);
+    if (!liczace.length) {
+      alarmDalej.replaceChildren();
+      return;
+    }
+    const kafle = element("div", "alarm__kafle");
+    for (const minutnik of liczace) {
+      const kafel = element("div", "alarm__kafel");
+      const opis = element("span", "", minutnik.nazwa);
+      opis.append(czasMinutnika("alarm__czas", minutnik));
+      kafel.append(kolo(minutnik), opis);
+      kafle.append(kafel);
+    }
+    alarmDalej.replaceChildren(element("p", "", "dalej liczą"), kafle);
+  }
+
   function pokazAlarm(minutnik) {
     alarmDla = minutnik.id;
     const nazwa = minutnik.nazwa.charAt(0).toUpperCase() + minutnik.nazwa.slice(1);
-    alarmTytul.textContent = `⏲️ ${nazwa} – czas!`;
+    alarmTytul.textContent = `${nazwa} – czas!`;
+    alarmOpis.textContent = `minęło ${minutyCalosci(minutnik)} min`;
+    rysujDalejWAlarmie();
     if (okno.open) okno.close();
     alarm.showModal();
+    // Pigułka przechodzi na najbliższy, który jeszcze liczy.
+    rysujMiejsca(minutniki.najblizszy());
     // Strona znów działa: dzwonki z planu dla tego minutnika ustępują dzwonieniu okienka.
     zaplanujDzwonki();
     zadzwon();
@@ -153,32 +225,104 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
     odswiez();
   }
 
-  function rysujListe() {
-    const wszystkie = minutniki.lista();
-    if (!wszystkie.length) {
-      lista.replaceChildren(element("li", "okno-minutnika__pusto", "Nic nie liczy."));
-      return;
-    }
-    lista.replaceChildren(
-      ...wszystkie.map((minutnik) => {
-        const wiersz = element("li", "okno-minutnika__wiersz");
-        const plus = przycisk("przycisk-ikony", "+1", `Dodaj minutę: ${minutnik.nazwa}`);
-        plus.addEventListener("click", () => {
-          dzwonek.odblokuj();
-          minutniki.dodajMinute(minutnik.id);
-          odswiez();
-        });
-        const usun = przycisk("przycisk-ikony", "✕", `Usuń minutnik: ${minutnik.nazwa}`);
-        usun.addEventListener("click", () => {
-          minutniki.usun(minutnik.id);
-          odswiez();
-        });
-        const czas = element("span", "okno-minutnika__czas", formatujPozostaly(minutnik.pozostalo));
-        czas.dataset.minutnik = String(minutnik.id);
-        wiersz.append(element("span", "okno-minutnika__nazwa", minutnik.nazwa), czas, plus, usun);
-        return wiersz;
-      }),
+  function gotoweCzasy(duze) {
+    const gotowe = element(
+      "div",
+      duze ? "okno-minutnika__gotowe okno-minutnika__gotowe--duze" : "okno-minutnika__gotowe",
     );
+    for (const minuty of SZYBKIE_MINUTY) {
+      const szybki = przycisk("filtr__pastylka", `${minuty} `, `Uruchom minutnik ${minuty} min`);
+      szybki.append(element("small", "", "min"));
+      szybki.dataset.klucz = `gotowe-${minuty}`;
+      szybki.addEventListener("click", () => uruchom("minutnik", minuty));
+      gotowe.append(szybki);
+    }
+    return gotowe;
+  }
+
+  function tarcza(minutnik) {
+    const srodek = element("div", "okno-minutnika__srodek");
+    srodek.append(
+      element("span", "okno-minutnika__nazwa", minutnik.nazwa),
+      czasMinutnika("okno-minutnika__cyfry", minutnik),
+      element("span", "okno-minutnika__z", `z ${minutyCalosci(minutnik)} min`),
+    );
+    const kolko = element("div", "okno-minutnika__tarcza");
+    kolko.append(kolo(minutnik), srodek);
+
+    const plus = przycisk("skladniki__wyczysc", "+1 min", `Dodaj minutę: ${minutnik.nazwa}`);
+    plus.dataset.klucz = `plus-${minutnik.id}`;
+    plus.addEventListener("click", () => {
+      dzwonek.odblokuj();
+      minutniki.dodajMinute(minutnik.id);
+      odswiez();
+    });
+    const usun = przycisk("skladniki__wyczysc", "✕ usuń", `Usuń minutnik: ${minutnik.nazwa}`);
+    usun.addEventListener("click", () => {
+      minutniki.usun(minutnik.id);
+      odswiez();
+    });
+    const akcje = element("div", "okno-minutnika__akcje");
+    akcje.append(plus, usun);
+
+    const lewa = element("div", "okno-minutnika__lewa");
+    lewa.append(kolko, akcje);
+    return lewa;
+  }
+
+  function dalej(pozostale) {
+    const lista = element("div", "okno-minutnika__dalej");
+    for (const minutnik of pozostale) {
+      const pozycja = przycisk("okno-minutnika__pozycja", "", `Pokaż w kółku: ${minutnik.nazwa}`);
+      pozycja.dataset.klucz = `dalej-${minutnik.id}`;
+      const opis = element("span", "");
+      opis.append(
+        element("span", "okno-minutnika__pozycja-nazwa", minutnik.nazwa),
+        czasMinutnika("okno-minutnika__pozycja-czas", minutnik),
+      );
+      pozycja.append(kolo(minutnik), opis);
+      pozycja.addEventListener("click", () => {
+        bohaterId = minutnik.id;
+        rysujOkno();
+        // Dotknięta pozycja znika z „dalej”: fokus idzie do „+1 min” minutnika w kółku.
+        tresc.querySelector(`[data-klucz="plus-${minutnik.id}"]`)?.focus();
+      });
+      lista.append(pozycja);
+    }
+    return lista;
+  }
+
+  function rysujOkno() {
+    const wszystkie = minutniki.lista();
+    // Przerysowanie podmienia przyciski: fokus wraca na odpowiednik (np. „+1 min” tego samego minutnika).
+    const klucz = document.activeElement?.dataset?.klucz;
+    if (!wszystkie.length) {
+      tytul.textContent = "⏲️ Minutnik";
+      const srodek = element("div", "okno-minutnika__srodek");
+      srodek.append(element("span", "", "Nic nie liczy."));
+      const pusta = element("div", "okno-minutnika__tarcza okno-minutnika__tarcza--pusta");
+      pusta.append(kolo(null), srodek);
+      tresc.classList.remove("okno-minutnika__tresc--dwie");
+      tresc.replaceChildren(pusta, gotoweCzasy(true), reczny);
+    } else {
+      if (wszystkie.length === 1) {
+        tytul.textContent = "⏲️ Minutnik";
+      } else {
+        tytul.replaceChildren("⏲️ Minutniki ", element("small", "", `· liczą ${wszystkie.length}`));
+      }
+      const bohater = wszystkie.find((m) => m.id === bohaterId) ?? wszystkie[0];
+      const pozostale = wszystkie.filter((m) => m !== bohater);
+      const prawa = element("div", "okno-minutnika__prawa");
+      if (pozostale.length) {
+        prawa.append(element("p", "okno-minutnika__etykieta", "dalej"), dalej(pozostale));
+      }
+      const nowy = element("div", "okno-minutnika__nowy");
+      nowy.append(element("p", "okno-minutnika__etykieta", "nowy"), gotoweCzasy(false), reczny);
+      prawa.append(nowy);
+      tresc.classList.add("okno-minutnika__tresc--dwie");
+      tresc.replaceChildren(tarcza(bohater), prawa);
+    }
+    if (klucz) tresc.querySelector(`[data-klucz="${klucz}"]`)?.focus();
   }
 
   function rysujMiejsce(miejsce, najblizszy) {
@@ -200,15 +344,25 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
     }
   }
 
-  // Co sekundę: same cyfry; pełne przerysowanie tylko po zmianie listy (odswiez).
+  function rysujMiejsca(najblizszy) {
+    for (const miejsce of document.querySelectorAll(".minutnik-miejsce")) {
+      rysujMiejsce(miejsce, najblizszy);
+    }
+  }
+
+  // Co sekundę: same cyfry i kółka; pełne przerysowanie tylko po zmianie listy (odswiez).
   function tik() {
     const najblizszy = minutniki.najblizszy();
     for (const czas of document.querySelectorAll(".pigulka-minutnika__czas")) {
       czas.textContent = formatujPozostaly(najblizszy?.minutnik.pozostalo ?? 0);
     }
-    const pozostale = new Map(minutniki.lista().map((m) => [String(m.id), m.pozostalo]));
-    for (const czas of document.querySelectorAll(".okno-minutnika__czas")) {
-      czas.textContent = formatujPozostaly(pozostale.get(czas.dataset.minutnik) ?? 0);
+    const wedlugId = new Map(minutniki.lista().map((m) => [String(m.id), m]));
+    for (const czas of document.querySelectorAll(".minutnik-czas[data-minutnik]")) {
+      czas.textContent = formatujPozostaly(wedlugId.get(czas.dataset.minutnik)?.pozostalo ?? 0);
+    }
+    for (const luk of document.querySelectorAll(".kolo-minutnika__postep[data-minutnik]")) {
+      const minutnik = wedlugId.get(luk.getAttribute("data-minutnik"));
+      if (minutnik) ustawPostep(luk, minutnik);
     }
     const minione = minutniki.minione();
     if (minione.length && alarmDla === null) pokazAlarm(minione[0]);
@@ -216,10 +370,8 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
 
   function odswiez() {
     const najblizszy = minutniki.najblizszy();
-    for (const miejsce of document.querySelectorAll(".minutnik-miejsce")) {
-      rysujMiejsce(miejsce, najblizszy);
-    }
-    rysujListe();
+    rysujMiejsca(najblizszy);
+    rysujOkno();
     zaplanujDzwonki();
     const liczy = Boolean(najblizszy);
     if (liczy !== blokadaEkranu.wymuszona) {
@@ -235,7 +387,8 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
   }
 
   function otworzOkno() {
-    rysujListe();
+    bohaterId = null;
+    rysujOkno();
     okno.showModal();
   }
 
