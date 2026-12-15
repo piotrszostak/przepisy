@@ -37,6 +37,8 @@ test("przepis: więcej porcji przelicza składniki, także linię z „+ trochę
   try {
     await strona.czekajNa(() => strona.przycisk("Więcej porcji"), "przycisk porcji");
     assert.match(strona.tekst(), /600 g mąki pszennej typ 450–550 \+ trochę/);
+    const pole = strona.element('.skladnik input[type="checkbox"]');
+    assert.match(pole.getAttribute("aria-label") ?? "", /\S/, "pole składnika bez nazwy");
     strona.przycisk("Więcej porcji").click();
     await strona.czekajNa(() => strona.tekst().includes("21 kawałków"), "21 kawałków");
     assert.match(strona.tekst(), /630 g mąki pszennej typ 450–550 \+ trochę/);
@@ -59,6 +61,12 @@ test("lista zakupów: przepis dodany z ekranu przepisu daje składniki do kupien
     assert.match(tekst, /Płatki owsiane/);
     assert.match(tekst, /Sprawdź w domu[\s\S]*Olej rzepakowy/);
     assert.doesNotMatch(tekst, /Masło klarowane/);
+    const pola = [...strona.dokument.querySelectorAll('.dzial input[type="checkbox"]')];
+    assert.ok(pola.length > 0);
+    for (const pole of pola) {
+      const nazwa = pole.closest("label").querySelector(".zakup__nazwa").textContent;
+      assert.match(pole.getAttribute("aria-label") ?? "", new RegExp(nazwa), "pole bez nazwy");
+    }
     const zapis = JSON.parse(strona.okno.localStorage.getItem("przepisy:lista"));
     assert.deepEqual(
       zapis.przepisy.map((p) => p.plik),

@@ -137,9 +137,9 @@ function zbudujSkladniki(przepis, plik, porcje, doZakupow) {
     const pozycja = element("li", "skladnik");
     const etykieta = element("label", "skladnik__etykieta");
     const tekst = element("span", "skladnik__tekst");
-    teksty.push({ wezel: tekst, linia: skladnik.tekst });
     const pole = element("input", "skladnik__pole");
     pole.type = "checkbox";
+    teksty.push({ wezel: tekst, linia: skladnik.tekst, pole });
     pole.checked = odhaczone.has(skladnik.tekst);
     pole.addEventListener("change", () => {
       odhaczone = new Set(odhaczone);
@@ -163,8 +163,9 @@ function zbudujSkladniki(przepis, plik, porcje, doZakupow) {
   odswiezPrzycisk();
 
   function przelicz(mnoznik) {
-    for (const { wezel, linia } of teksty) {
+    for (const { wezel, linia, pole } of teksty) {
       wezel.innerHTML = marked.parseInline(przeliczSkladnik(linia, mnoznik));
+      pole.setAttribute("aria-label", wezel.textContent.trim());
     }
   }
 

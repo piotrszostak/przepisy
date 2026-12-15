@@ -88,6 +88,7 @@ function zbudujDzial(tytul, pozycje, klasa, zmien) {
     const pole = element("input", "skladnik__pole");
     pole.type = "checkbox";
     pole.checked = pozycja.odhaczona;
+    pole.setAttribute("aria-label", [pozycja.ilosc, pozycja.nazwa].filter(Boolean).join(" "));
     pole.addEventListener("change", () =>
       zmien((stara) => przelaczOdhaczenie(stara, pozycja.klucz)),
     );
