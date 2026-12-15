@@ -11,6 +11,7 @@ import {
 } from "./minutnik.js";
 import { odswiezPrzyciskBlokady } from "./blokada-ekranu.js";
 import { pokazDymek } from "./pasek.js";
+import { utworzDzwonek } from "./dzwonek.js";
 
 const SZYBKIE_MINUTY = [5, 10, 15, 20, 30];
 const DZWIEK = "strona/dzwiek/alarm.mp3";
@@ -93,6 +94,21 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
   // Jedno odtwarzanie w pętli (plik ma 2 s: bip i cisza): Android ścisza muzykę raz na cały
   // alarm, a nie przy każdym bipie.
   dzwiek.loop = true;
+  // Bipy zaplanowane z góry grają przy zgaszonym ekranie (Brave); Firefox na Androidzie usypia
+  // silnik dźwięku, więc tam ich nie ma.
+  const dzwonek = utworzDzwonek({
+    Kontekst: dzwoniWTle(navigator.userAgent)
+      ? (window.AudioContext ?? window.webkitAudioContext)
+      : undefined,
+    pobierzDzwiek: () => fetch(DZWIEK).then((odpowiedz) => odpowiedz.arrayBuffer()),
+  });
+
+  function zaplanujDzwonki() {
+    dzwonek.zaplanuj(
+      minutniki.lista().map((minutnik) => minutnik.koniec),
+      Date.now(),
+    );
+  }
 
   // --- okno minutnika ---
   const okno = element("dialog", "okno-minutnika");
@@ -145,7 +161,10 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
     const ok = przycisk("alarm__ok", "ok");
     const odloz = przycisk("alarm__wiecej", "+5 min");
     ok.addEventListener("click", () => zakonczAlarm((id) => minutniki.usun(id)));
-    odloz.addEventListener("click", () => zakonczAlarm((id) => minutniki.odloz(id)));
+    odloz.addEventListener("click", () => {
+      dzwonek.odblokuj();
+      zakonczAlarm((id) => minutniki.odloz(id));
+    });
     const przyciski = element("div", "alarm__przyciski");
     przyciski.append(ok, odloz);
     const ikona = element("span", "alarm__ikona", "⏲️");
@@ -195,6 +214,8 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
     wlaczPlynneKola();
     // Pigułka przechodzi na najbliższy, który jeszcze liczy.
     rysujMiejsca(minutniki.najblizszy());
+    // Strona znów działa: bipy z planu dla tego minutnika ustępują dźwiękowi okienka.
+    zaplanujDzwonki();
     dzwiek.currentTime = 0;
     dzwiek.play().catch(() => {});
     zawibruj();
@@ -213,6 +234,7 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
   }
 
   function uruchom(nazwa, minuty) {
+    dzwonek.odblokuj();
     minutniki.dodaj(nazwa, minuty);
     if (dzwoniWTle(navigator.userAgent)) {
       pokazDymek(`Liczy ${minuty} min: ${nazwa}`);
@@ -295,6 +317,7 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
     const plus = przycisk("skladniki__wyczysc", "+1 min", `Dodaj minutę: ${minutnik.nazwa}`);
     plus.dataset.klucz = `plus-${minutnik.id}`;
     plus.addEventListener("click", () => {
+      dzwonek.odblokuj();
       minutniki.dodajMinute(minutnik.id);
       odswiez();
     });
@@ -413,6 +436,7 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
     const najblizszy = minutniki.najblizszy();
     rysujMiejsca(najblizszy);
     rysujOkno();
+    zaplanujDzwonki();
     const liczy = Boolean(najblizszy);
     if (liczy !== blokadaEkranu.wymuszona) {
       blokadaEkranu.ustawWymuszenie(liczy).then(() => {
