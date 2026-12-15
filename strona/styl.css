@@ -984,8 +984,11 @@ a {
   cursor: pointer;
 }
 
-.okno-minutnika__nazwa-pole {
+/* Pole nazwy w kółku bez ramki i obwódki zaznaczenia (stykała się z cyframi); widać tło i kursor. */
+.okno-minutnika__pole.okno-minutnika__nazwa-pole {
   inline-size: 10em;
+  border-color: transparent;
+  outline: none;
   text-align: center;
 }
 
