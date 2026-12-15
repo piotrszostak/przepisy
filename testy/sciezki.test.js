@@ -151,6 +151,7 @@ test("alarm: na dole minutniki, które liczą dalej", async () => {
       JSON.stringify([
         { id: 1, nazwa: "pieczenie", koniec: teraz - 1000, calosc: 15 * 60_000 },
         { id: 2, nazwa: "wyrastanie", koniec: teraz + 10 * 60_000, calosc: 30 * 60_000 },
+        { id: 3, nazwa: "ryż", koniec: teraz + 600, calosc: 10 * 60_000 },
       ]),
     );
     await strona.przejdz("#/");
@@ -158,14 +159,24 @@ test("alarm: na dole minutniki, które liczą dalej", async () => {
     assert.match(alarm.textContent, /minęło 15 min/);
     // Po czasie: ile minęło od końca, liczone dalej (po odblokowaniu telefonu widać, kiedy się skończył).
     assert.match(alarm.querySelector(".alarm__po-czasie").textContent, /^\+0:0\d$/);
-    assert.match(
-      alarm.querySelector(".alarm__dalej").textContent,
-      /dalej liczą\s*wyrastanie\s*\d+:\d\d/,
+    const dalej = alarm.querySelector(".alarm__dalej");
+    assert.match(dalej.textContent, /wyrastanie\s*\d+:\d\d/);
+    assert.doesNotMatch(dalej.textContent, /dalej liczą/);
+    assert.doesNotMatch(dalej.textContent, /pieczenie/);
+
+    // „ryż” kończy się w trakcie alarmu: kafelek zostaje, w kolorze alarmu, z licznikiem po czasie.
+    const kafelRyzu = () =>
+      [...dalej.querySelectorAll(".alarm__kafel")].find((k) => k.textContent.includes("ryż"));
+    await strona.czekajNa(
+      () => /\+0:0\d/.test(kafelRyzu()?.textContent ?? ""),
+      "licznik po czasie na kafelku ryżu",
     );
-    assert.doesNotMatch(alarm.querySelector(".alarm__dalej").textContent, /pieczenie/);
+    assert.ok(kafelRyzu().classList.contains("alarm__kafel--koniec"));
+    assert.match(kafelRyzu().querySelector(".alarm__czas").textContent, /^\+\d+:\d\d$/);
     // Pigułka: liczące „wyrastanie”, a nie minięte „pieczenie” („⏲️ 0:00 +1”).
     const pigulka = strona.element(".pigulka-minutnika").textContent;
-    assert.match(pigulka, /^⏲️ \d+:\d\d$/);
+    // „+1” to „ryż”: skończony, ale na liście do swojego „ok”.
+    assert.match(pigulka, /^⏲️ \d+:\d\d \+1$/);
     assert.doesNotMatch(pigulka, /⏲️ 0:00/);
   } finally {
     await strona.zamknij();

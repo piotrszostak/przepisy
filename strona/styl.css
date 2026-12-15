@@ -1014,11 +1014,13 @@ a {
   stroke-width: 7;
 }
 
-.kolo-minutnika__tor {
+.kolo-minutnika__tor,
+.alarm__kafel.alarm__kafel--koniec .kolo-minutnika__tor {
   stroke: var(--obramowanie);
 }
 
-.kolo-minutnika__postep {
+.kolo-minutnika__postep,
+.alarm__kafel.alarm__kafel--koniec .kolo-minutnika__postep {
   stroke: var(--akcent);
   stroke-linecap: round;
 }
@@ -1222,7 +1224,9 @@ a {
   cursor: pointer;
 }
 
-.alarm__ok {
+/* Kafelek minutnika, który skończył się w trakcie alarmu: w kolorach „ok”. */
+.alarm__ok,
+.alarm__kafel.alarm__kafel--koniec {
   border: 0;
   background: var(--na-akcencie);
   color: var(--akcent);
@@ -1239,11 +1243,6 @@ a {
   gap: calc(var(--odstep) / 2);
   padding-block-start: calc(var(--odstep) * 0.75);
   border-block-start: 1px solid color-mix(in srgb, var(--na-akcencie) 35%, transparent);
-}
-
-.alarm__dalej p {
-  margin: 0;
-  font-size: 0.9375rem;
 }
 
 .alarm__kafle {

@@ -175,21 +175,31 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
     navigator.vibrate?.([300, 150, 300]);
   }
 
+  // Pozostałe minutniki pod alarmem; te, które skończyły się w trakcie, liczą „+m:ss” (tik()).
   function rysujDalejWAlarmie() {
-    const liczace = minutniki.lista().filter((m) => m.id !== alarmDla && m.pozostalo > 0);
-    if (!liczace.length) {
+    const pozostale = minutniki.lista().filter((m) => m.id !== alarmDla);
+    if (!pozostale.length) {
       alarmDalej.replaceChildren();
       return;
     }
     const kafle = element("div", "alarm__kafle");
-    for (const minutnik of liczace) {
+    for (const minutnik of pozostale) {
       const kafel = element("div", "alarm__kafel");
       const opis = element("span", "", minutnik.nazwa);
-      opis.append(czasMinutnika("alarm__czas", minutnik));
+      const czas = czasMinutnika("alarm__czas", minutnik);
+      opis.append(czas);
       kafel.append(kolo(minutnik), opis);
       kafle.append(kafel);
+      pokazKoniecNaKaflu(czas, minutnik);
     }
-    alarmDalej.replaceChildren(element("p", "", "dalej liczą"), kafle);
+    alarmDalej.replaceChildren(kafle);
+  }
+
+  function pokazKoniecNaKaflu(czas, minutnik) {
+    const kafel = czas.closest(".alarm__kafel");
+    if (!kafel || minutnik.pozostalo > 0) return;
+    kafel.classList.add("alarm__kafel--koniec");
+    czas.textContent = formatujPoCzasie(Date.now() - minutnik.koniec);
   }
 
   function pokazAlarm(minutnik) {
@@ -416,7 +426,9 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
     }
     const wedlugId = new Map(minutniki.lista().map((m) => [String(m.id), m]));
     for (const czas of document.querySelectorAll(".minutnik-czas[data-minutnik]")) {
-      czas.textContent = formatujPozostaly(wedlugId.get(czas.dataset.minutnik)?.pozostalo ?? 0);
+      const minutnik = wedlugId.get(czas.dataset.minutnik);
+      czas.textContent = formatujPozostaly(minutnik?.pozostalo ?? 0);
+      if (minutnik) pokazKoniecNaKaflu(czas, minutnik);
     }
     // Z płynnym ruchem kółka przesuwa plynneKola(); tu co sekundę, gdy ruch wyłączony.
     if (klatka === null) {
