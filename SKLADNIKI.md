@@ -49,7 +49,7 @@ Jak dopisać składnik:
 | Śmietana 18%   | 🥛    | kwaśnej śmietany 18%, śmietany 18% |        |
 | Jajka          | 🥚    | jajka, jajek, jajko, jaj           |        |
 | Skyr naturalny | 🥛 | skyru naturalnego, skyru | |
-| Drożdże świeże | 🥄    | świeżych drożdży                   |        |
+| Drożdże świeże | 🟨    | świeżych drożdży                   |        |
 
 ## Mięso i ryby
 
@@ -73,7 +73,7 @@ Jak dopisać składnik:
 | Miód | 🍯 | miodu | |
 | Cukier puder | 🥄 | cukru pudru | tak |
 | Cukier z wanilią             | 🥄    | cukru z wanilią, cukru wanilinowego                   | tak    |
-| Drożdże suszone instant      | 🥄    | drożdży suszonych                                     |        |
+| Drożdże suszone instant      | 🟨    | drożdży suszonych                                     |        |
 | Proszek do pieczenia         | 🥄    | proszku do pieczenia                                  | tak    |
 | Ryż                          | 🍚    | ryżu                                                  |        |
 | Ryż brązowy                  | 🍚    | brązowego ryżu                                        |        |
