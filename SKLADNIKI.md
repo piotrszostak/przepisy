@@ -30,6 +30,7 @@ Jak dopisać składnik:
 | Jagody           | 🫐    | jagód, jagody, mrożonych jagód     |        |
 | Borówki amerykańskie | 🫐 | borówek amerykańskich, borówek | |
 | Banany           | 🍌    | banana, banany, bananów            |        |
+| Jabłka           | 🍎    | jabłka, jabłko, jabłek             |        |
 
 ## Pieczywo
 
@@ -64,6 +65,7 @@ Jak dopisać składnik:
 | Mąka pszenna typ 450         | 🌾    | mąki pszennej typ 450, mąki pszennej typ 450–550      |        |
 | Mąka pszenna razowa typ 2000 | 🌾    | mąki pszennej razowej typ 2000, mąki razowej typ 2000 |        |
 | Mąka orkiszowa pełnoziarnista | 🌾 | mąki orkiszowej pełnoziarnistej | |
+| Mąka orkiszowa | 🌾 | mąki orkiszowej | |
 | Mąka ziemniaczana            | 🥔    | mąki ziemniaczanej                                    |        |
 | Mąka owsiana | 🌾 | mąki owsianej | |
 | Płatki owsiane               | 🥣    | płatków owsianych                                     |        |

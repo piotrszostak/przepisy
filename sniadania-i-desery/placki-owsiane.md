@@ -20,11 +20,24 @@ Miękkie placuszki z płatków owsianych zmielonych na mąkę, jajek i dojrzałe
 
 - [ ] 100 g płatków owsianych *(ok. 1 szklanka)*
 - [ ] 3 jajka
-- [ ] 120 g dojrzałego banana bez skórki *(1 duży)*
 - [ ] 1 łyżeczka cynamonu
 - [ ] szczypta soli
 - [ ] ½ łyżeczki proszku do pieczenia *(opcjonalnie, dla puszystości)*
 - [ ] 2 łyżeczki oleju rzepakowego *(do smażenia; może być masło klarowane)*
+
+### Wariant bananowy
+
+- [ ] 120 g dojrzałego banana bez skórki *(1 duży)*
+
+### Wariant jabłkowy
+
+- [ ] 180 g jabłka *(1 duże)*
+- [ ] 1 łyżka mąki orkiszowej
+
+### Wariant kakaowy
+
+- [ ] 120 g bardzo dojrzałego banana bez skórki *(1 duży, z brązowymi plamkami)*
+- [ ] 1 łyżka kakao bez cukru
 
 ## Przygotowanie
 

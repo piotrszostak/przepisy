@@ -2,7 +2,7 @@ import { ADRES_ZAKUPOW, zbudujZamkniecieListy } from "./koszyk.js";
 import { zbudujPrzyciskBlokady } from "./blokada-ekranu.js";
 import { zbudujPowrot } from "./pasek.js";
 import { element } from "./element.js";
-import { opisPorcji, porcjeZMetryczki } from "./przepisy.js";
+import { opisPorcji, porcjeZMetryczki, warianty } from "./przepisy.js";
 import {
   dopisz,
   pustaLista,
@@ -12,6 +12,7 @@ import {
   zapiszListe,
   zlozListe,
   zmienPorcje,
+  zmienWariant,
   zmienWersje,
 } from "./lista.js";
 
@@ -25,7 +26,7 @@ function przycisk(klasa, tekst, etykieta) {
 }
 
 function zbudujPastylke(wpisListy, pozycja, zmien) {
-  const { plik, porcje, zdrowsza } = wpisListy;
+  const { plik, porcje, zdrowsza, wariant } = wpisListy;
   const przepis = zdrowsza && pozycja.zdrowszy ? pozycja.zdrowszy : pozycja.przepis;
   const slowa = porcjeZMetryczki(przepis.metryczka)?.slowa ?? ["porcja", "porcje", "porcji"];
   const karta = element("li", "pastylka-przepisu");
@@ -63,6 +64,24 @@ function zbudujPastylke(wpisListy, pozycja, zmien) {
       wersje.append(wybor);
     }
     dol.append(wersje);
+  }
+
+  const wariantyPrzepisu = warianty(przepis);
+  if (wariantyPrzepisu.length > 1) {
+    const wybrany = wariantyPrzepisu.includes(wariant) ? wariant : wariantyPrzepisu[0];
+    const wybor = element("div", "wersje wersje--male");
+    wybor.setAttribute("role", "group");
+    wybor.setAttribute("aria-label", "Wariant przepisu");
+    for (const nazwa of wariantyPrzepisu) {
+      const krotka = nazwa.replace(/^Wariant /, "");
+      const pigulka = przycisk("wersje__pastylka", krotka[0].toUpperCase() + krotka.slice(1));
+      pigulka.setAttribute("aria-pressed", String(nazwa === wybrany));
+      pigulka.addEventListener("click", () => {
+        if (nazwa !== wybrany) zmien((lista) => zmienWariant(lista, plik, nazwa));
+      });
+      wybor.append(pigulka);
+    }
+    dol.append(wybor);
   }
 
   karta.append(gora, dol);

@@ -1,8 +1,9 @@
 // Lista zakupów: wybrane przepisy z porcjami i wersją, odhaczone pozycje i dopisane rzeczy.
-// Zapis w przeglądarce: { wersja: 1, przepisy: [{ plik, porcje, zdrowsza }], odhaczone: [klucz], dopisane: [tekst] }.
+// Zapis w przeglądarce: { wersja: 1, przepisy: [{ plik, porcje, zdrowsza, wariant? }], odhaczone: [klucz], dopisane: [tekst] }.
+// „wariant” (nazwa grupy „Wariant …”) jest tylko przy przepisach, w których go wybrano.
 // „plik” to zawsze plik zwykłej wersji ze spisu; klucz pozycji to jej nazwa na liście.
 
-import { czytajSkladnik, opisIlosci, porcjeZMetryczki } from "./przepisy.js";
+import { czytajSkladnik, opisIlosci, porcjeZMetryczki, skladnikiWariantu } from "./przepisy.js";
 
 const KLUCZ = "przepisy:lista";
 const INNE = "Inne";
@@ -30,10 +31,11 @@ export function wczytajListe(magazyn) {
     wersja: 1,
     przepisy: zapis.przepisy
       .filter((wpis) => typeof wpis?.plik === "string")
-      .map(({ plik, porcje, zdrowsza }) => ({
+      .map(({ plik, porcje, zdrowsza, wariant }) => ({
         plik,
         porcje: Number.isInteger(porcje) && porcje > 0 ? porcje : 1,
         zdrowsza: zdrowsza === true,
+        ...(typeof wariant === "string" ? { wariant } : {}),
       })),
     odhaczone: tylkoTeksty(zapis.odhaczone),
     dopisane: tylkoTeksty(zapis.dopisane),
@@ -75,6 +77,10 @@ export function zmienWersje(lista, plik, zdrowsza) {
   return zmienPrzepis(lista, plik, () => ({ zdrowsza }));
 }
 
+export function zmienWariant(lista, plik, wariant) {
+  return zmienPrzepis(lista, plik, () => ({ wariant }));
+}
+
 export function usunPrzepis(lista, plik) {
   return { ...lista, przepisy: lista.przepisy.filter((wpis) => wpis.plik !== plik) };
 }
@@ -103,12 +109,12 @@ function iloscDoKupienia(skladnik) {
 
 function zbierzPozycje(lista, przepisy, dopasuj) {
   const pozycje = new Map();
-  for (const { plik, porcje, zdrowsza } of lista.przepisy) {
+  for (const { plik, porcje, zdrowsza, wariant } of lista.przepisy) {
     const wpis = przepisy.get(plik);
     const przepis = zdrowsza && wpis?.zdrowszy ? wpis.zdrowszy : wpis?.przepis;
     if (!przepis) continue;
     const mnoznik = porcje / (porcjeZMetryczki(przepis.metryczka)?.liczba ?? 1);
-    for (const skladnik of przepis.skladniki) {
+    for (const skladnik of skladnikiWariantu(przepis, wariant)) {
       const zeSlownika = dopasuj(skladnik.nazwa);
       const nazwa = zeSlownika?.naLiscie ?? skladnik.nazwa;
       if (!pozycje.has(nazwa)) {

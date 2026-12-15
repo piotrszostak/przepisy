@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { czytajPrzepis, opisIlosci } from "../strona/przepisy.js";
+import { czytajPrzepis, opisIlosci, warianty } from "../strona/przepisy.js";
 import {
   ustawPrzepis,
   dopisz,
@@ -12,6 +12,7 @@ import {
   zapiszListe,
   zlozListe,
   zmienPorcje,
+  zmienWariant,
   zmienWersje,
 } from "../strona/lista.js";
 
@@ -67,9 +68,33 @@ const PLACEK = przepis(
 );
 const PLACEK_ZDROWSZY = przepis("8 kawałków · trudność łatwa", "300 g mąki pszennej");
 
+const OMLET = czytajPrzepis(
+  [
+    "# Omlet",
+    "",
+    "**2 porcje · trudność łatwa**",
+    "",
+    "## Składniki",
+    "",
+    "- [ ] 2 jajka",
+    "",
+    "### Wariant mleczny",
+    "",
+    "- [ ] 100 ml mleka",
+    "",
+    "### Wariant czosnkowy",
+    "",
+    "- [ ] 2 ząbki czosnku",
+    "- [ ] 50 ml mleka",
+    "",
+  ].join("\n"),
+  "omlet.md",
+);
+
 const PRZEPISY = new Map([
   ["ciasto.md", { przepis: CIASTO, zdrowszy: null }],
   ["placek.md", { przepis: PLACEK, zdrowszy: PLACEK_ZDROWSZY }],
+  ["omlet.md", { przepis: OMLET, zdrowszy: null }],
 ]);
 
 function pozycje(zlozona) {
@@ -166,6 +191,64 @@ test("zlozListe: kolejność działów według słownika, gdy podana", () => {
 test("zlozListe: zdrowsza wersja bierze składniki z drugiego pliku", () => {
   const lista = zmienWersje(ustawPrzepis(pustaLista(), "placek.md", 4), "placek.md", true);
   assert.deepEqual(pozycje(zlozListe(lista, PRZEPISY, dopasuj)), { "Mąka pszenna": "150 g" });
+});
+
+test("warianty: grupy „Wariant …” w kolejności z przepisu; przepis bez nich nie ma wariantów", () => {
+  assert.deepEqual(warianty(OMLET), ["Wariant mleczny", "Wariant czosnkowy"]);
+  assert.deepEqual(warianty(CIASTO), []);
+});
+
+test("zlozListe: bez wyboru pierwszy wariant, baza zawsze", () => {
+  const lista = ustawPrzepis(pustaLista(), "omlet.md", 2);
+  assert.deepEqual(pozycje(zlozListe(lista, PRZEPISY, dopasuj)), {
+    Jajka: "2",
+    Mleko: "100 ml",
+  });
+});
+
+test("zlozListe: wybrany wariant zastępuje składniki pozostałych", () => {
+  const lista = zmienWariant(
+    ustawPrzepis(pustaLista(), "omlet.md", 2),
+    "omlet.md",
+    "Wariant czosnkowy",
+  );
+  assert.deepEqual(pozycje(zlozListe(lista, PRZEPISY, dopasuj)), {
+    Jajka: "2",
+    Czosnek: "2 ząbki",
+    Mleko: "50 ml",
+  });
+});
+
+test("zlozListe: nieznany wariant (np. po zmianie przepisu) liczy się jak pierwszy", () => {
+  const lista = zmienWariant(ustawPrzepis(pustaLista(), "omlet.md", 2), "omlet.md", "Wariant x");
+  assert.deepEqual(pozycje(zlozListe(lista, PRZEPISY, dopasuj)), {
+    Jajka: "2",
+    Mleko: "100 ml",
+  });
+});
+
+test("lista: ponowne dodanie z ekranu przepisu zostawia wybrany wariant", () => {
+  let lista = zmienWariant(
+    ustawPrzepis(pustaLista(), "omlet.md", 2),
+    "omlet.md",
+    "Wariant czosnkowy",
+  );
+  lista = ustawPrzepis(lista, "omlet.md", 4);
+  assert.equal(wpisPrzepisu(lista, "omlet.md").wariant, "Wariant czosnkowy");
+});
+
+test("zapis: wybrany wariant przetrwa zapis i odczyt, zły typ jest pomijany", () => {
+  const pamiec = magazyn();
+  zapiszListe(
+    pamiec,
+    zmienWariant(ustawPrzepis(pustaLista(), "omlet.md", 2), "omlet.md", "Wariant czosnkowy"),
+  );
+  assert.equal(wczytajListe(pamiec).przepisy[0].wariant, "Wariant czosnkowy");
+
+  const zly = magazyn({
+    "przepisy:lista": JSON.stringify({ przepisy: [{ plik: "omlet.md", porcje: 2, wariant: 7 }] }),
+  });
+  assert.equal("wariant" in wczytajListe(zly).przepisy[0], false);
 });
 
 test("zlozListe: przepis spoza spisu pominięty", () => {

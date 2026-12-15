@@ -67,10 +67,18 @@ test("lista zakupów: przepis dodany z ekranu przepisu daje składniki do kupien
       const nazwa = pole.closest("label").querySelector(".zakup__nazwa").textContent;
       assert.match(pole.getAttribute("aria-label") ?? "", new RegExp(nazwa), "pole bez nazwy");
     }
+    assert.match(tekst, /Banany/);
+    assert.doesNotMatch(tekst, /Jabłka/);
+
+    strona.przycisk("Jabłkowy").click();
+    await strona.czekajNa(() => strona.tekst().includes("Jabłka"), "jabłka na liście");
+    assert.doesNotMatch(strona.tekst(), /Banany/);
+    assert.equal(strona.przycisk("Jabłkowy").getAttribute("aria-pressed"), "true");
+
     const zapis = JSON.parse(strona.okno.localStorage.getItem("przepisy:lista"));
     assert.deepEqual(
-      zapis.przepisy.map((p) => p.plik),
-      ["sniadania-i-desery/placki-owsiane.md"],
+      zapis.przepisy.map((p) => [p.plik, p.wariant]),
+      [["sniadania-i-desery/placki-owsiane.md", "Wariant jabłkowy"]],
     );
   } finally {
     await strona.zamknij();

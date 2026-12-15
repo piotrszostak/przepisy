@@ -143,6 +143,20 @@ function czytajSkladniki(md) {
   return skladniki;
 }
 
+// Grupa składników „### Wariant …” to wybór zamiast innych wariantów; reszta składników to baza.
+const jestWariantem = (grupa) => grupa?.startsWith("Wariant ") ?? false;
+
+export function warianty(przepis) {
+  return [...new Set(przepis.skladniki.map(({ grupa }) => grupa).filter(jestWariantem))];
+}
+
+// Nieznany albo brakujący wybór liczy się jak pierwszy wariant.
+export function skladnikiWariantu(przepis, wariant) {
+  const wszystkie = warianty(przepis);
+  const wybrany = wszystkie.includes(wariant) ? wariant : wszystkie[0];
+  return przepis.skladniki.filter(({ grupa }) => !jestWariantem(grupa) || grupa === wybrany);
+}
+
 export function czytajPrzepis(md, plik) {
   const linie = md.replace(/\r\n/g, "\n").split("\n");
   const pierwszaSekcja = linie.findIndex((linia) => linia.startsWith("## "));
