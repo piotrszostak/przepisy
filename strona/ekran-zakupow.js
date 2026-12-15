@@ -1,6 +1,7 @@
 import { ADRES_ZAKUPOW, zbudujZamkniecieListy } from "./koszyk.js";
 import { zbudujPrzyciskBlokady } from "./blokada-ekranu.js";
 import { zbudujPowrot } from "./pasek.js";
+import { element } from "./element.js";
 import { opisPorcji, porcjeZMetryczki } from "./przepisy.js";
 import {
   dopisz,
@@ -15,13 +16,6 @@ import {
 } from "./lista.js";
 
 const CZAS_COFNIECIA_MS = 6000;
-
-function element(nazwa, klasa, tekst) {
-  const wezel = document.createElement(nazwa);
-  if (klasa) wezel.className = klasa;
-  if (tekst !== undefined) wezel.textContent = tekst;
-  return wezel;
-}
 
 function przycisk(klasa, tekst, etykieta) {
   const wezel = element("button", klasa, tekst);

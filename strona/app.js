@@ -10,6 +10,7 @@ import {
   zbudujPrzyciskBlokady,
 } from "./blokada-ekranu.js";
 import { zbudujPowrot } from "./pasek.js";
+import { element } from "./element.js";
 import { pasuje, tekstDoSzukania } from "./szukanie.js";
 import { utworzMinutniki } from "./minutnik.js";
 import { utworzMinutnikEkran } from "./minutnik-ekran.js";
@@ -53,13 +54,6 @@ async function wczytajKolekcje() {
 
 function adresPrzepisu(plik) {
   return `#/przepis/${plik.replace(/\.md$/, "")}`;
-}
-
-function element(nazwa, klasa, tekst) {
-  const nowy = document.createElement(nazwa);
-  if (klasa) nowy.className = klasa;
-  if (tekst) nowy.textContent = tekst;
-  return nowy;
 }
 
 function zbudujKarte({ wpis, przepis }, numer) {

@@ -12,19 +12,13 @@ import {
 import { odswiezPrzyciskBlokady } from "./blokada-ekranu.js";
 import { pokazDymek } from "./pasek.js";
 import { utworzDzwonek } from "./dzwonek.js";
+import { element } from "./element.js";
 
 const SZYBKIE_MINUTY = [5, 10, 15, 20, 30];
 const DZWIEK = "strona/dzwiek/alarm.mp3";
 const CO_ILE_ALARM = 2000;
 const MINUTA = 60_000;
 const SVG = "http://www.w3.org/2000/svg";
-
-function element(nazwa, klasa, tekst) {
-  const nowy = document.createElement(nazwa);
-  if (klasa) nowy.className = klasa;
-  if (tekst) nowy.textContent = tekst;
-  return nowy;
-}
 
 function przycisk(klasa, tekst, etykieta) {
   const nowy = element("button", klasa, tekst);

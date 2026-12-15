@@ -4,14 +4,8 @@ import { ADRES_ZAKUPOW, odswiezKoszyk, zbudujKoszyk } from "./koszyk.js";
 import { ustawPrzepis, wczytajListe, wpisPrzepisu, zapiszListe } from "./lista.js";
 import { wczytajOdhaczone, zapiszOdhaczone, wyczyscOdhaczone } from "./odhaczenia.js";
 import { zbudujPowrot } from "./pasek.js";
+import { element } from "./element.js";
 import { zbudujPrzyciskBlokady } from "./blokada-ekranu.js";
-
-function element(nazwa, klasa, tekst) {
-  const wezel = document.createElement(nazwa);
-  if (klasa) wezel.className = klasa;
-  if (tekst !== undefined) wezel.textContent = tekst;
-  return wezel;
-}
 
 function zMarkdownu(nazwa, klasa, md, wLinii = false) {
   const wezel = element(nazwa, klasa);
