@@ -32,6 +32,7 @@ Kolekcja przepisów w Markdown; szablon w `SZABLON.md`, spis w `README.md`.
 - Motyw w podglądzie idzie za motywem aplikacji Claude (zwykle ciemny). Do oglądania jasnego ustaw `localStorage` `przepisy:motyw` = `jasny`, potem usuń.
 - Testy ścieżek (happy-dom, `testy/strona-w-tescie.js`): nie używaj `waitUntilComplete` po starcie strony – czeka na wszystkie liczniki, a minutnik liczy co sekundę, więc test wisi bez końca. Czekaj na stan strony (`czekajNa`). Pamięć przeglądarki ginie przy `goto`: ustawiaj ją po wczytaniu.
 - Wikimedia Commons potrafi odpowiadać 429 nawet z `-A` po serii zapytań; pomaga przerwa ok. 90 s (komenda w tle).
+- Telefon przez adb (Android użytkownika, debugowanie USB): `adb` działa poza piaskownicą tylko jako sama komenda – bez `|`, `;`, `>` (inaczej idzie w piaskownicy i nie widzi telefonu). Strona z komputera na telefonie: `adb reverse tcp:8123 tcp:8123`, potem `adb shell am start -a android.intent.action.VIEW -d http://localhost:8123/… -p com.brave.browser`. Ekran czytaj `adb shell uiautomator dump` + `adb pull` (bez zrzutów prywatnego ekranu). Zgaszenie ekranu (`KEYCODE_SLEEP`) blokuje telefon – odblokowuje tylko użytkownik. Dźwięk i ściszanie muzyki: `adb shell dumpsys audio` (focus: `req=3` = prośba o ściszenie innych; gracze AAudio = silnik dźwięku).
 - Skill `przekazanie` jest wyłączony dla modelu (`skillOverrides`): `HANDOVER.md` pisz ręcznie w tym samym układzie, według pliku skilla.
 
 # Jak ze mną pracować
