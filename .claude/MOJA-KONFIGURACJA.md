@@ -25,6 +25,7 @@ Założony ze startera, dopasowany do wyborów z formularza 2026-12-07. Następn
 | Wersja centrali | `.claude/centrala-wersja` | commit centrali, z którego pochodzi wzór; od niego `./aktualizuj-projekt` liczy zmiany wzoru | usuń plik (aktualizacje z centrali przestaną działać) |
 | Bez przypomnień o gotowaniu, zachęta do nowych przepisów | `CLAUDE.md`, „Ten projekt” | agent nie przypomina o niesprawdzonych w kuchni przepisach; gdy strona nie ma otwartej pracy, zachęca do `/przepis` (2026-12-13) | usuń linie |
 | Bez ręcznych kroków użytkownika | `CLAUDE.md`, „Jak ze mną pracować” | agent sam robi komendy, zrzuty, kopiowanie; użytkownikowi zostaje tylko to, czego agentowi nie wolno (2026-12-13) | usuń linię |
+| Najpierw własne sprawdzenie, potem telefon; tylko Android | `CLAUDE.md`, „Ten projekt” | agent sprawdza testami z udawanym telefonem i w podglądzie, zanim poprosi o prawdziwy telefon (2026-12-15) | usuń linię |
 | Dziennik decyzji | `docs/decyzje.md` | decyzje o kolekcji z powodem i odrzuconymi opcjami | — |
 
 ## Zmiany z edytora
