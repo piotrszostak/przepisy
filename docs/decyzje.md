@@ -321,3 +321,9 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 - **Wybór użytkownika: dzwonek zaplanowany z góry** w silniku dźwięku przeglądarki (Web Audio, bez biblioteki): przy starcie minutnika sygnały na godzinę końca, co 2 s przez 5 minut, plus cicha pętla, żeby silnik nie zasnął. Plan od nowa po każdej zmianie (start, +1, ok, +5 min, usunięcie); gdy nic nie liczy – cisza i uśpienie. Okienko i wibracja jak dotąd, po zapaleniu ekranu; wtedy okienko przejmuje dzwonienie. Odrzucone: sama cicha pętla (mniej pewna), tylko napis o ograniczeniu.
 - Działanie przy zgaszonym ekranie do sprawdzenia na telefonie; możliwy odtwarzacz na ekranie blokady.
 - *Założenie Claude:* po przeładowaniu strony z liczącym minutnikiem dzwonek ożywa dopiero po dotknięciu („+1”, „+5 min”, nowy minutnik), bo przeglądarki włączają dźwięk tylko po geście.
+
+## 2026-12-15 – nowy wygląd okna minutnika (makiety)
+
+- **Wybór użytkownika: kierunek A „Tarcza”** (makiety z `docs/design/BRIEF-MINUTNIK.md`): najbliższy koniec w dużym kółku postępu z dużymi cyframi, nazwą i pauzą w środku; „+1 min” i „usuń” pod kółkiem; pozostałe minutniki jako małe pozycje „dalej” z kółkiem (dotknięcie przenosi na tarczę); gotowe czasy 5–30 min startują jednym dotknięciem. Odrzucone: B „Kafelki” (równorzędna siatka, mniejsze cyfry), C „Minutnik w kroku” (licznik w tekście przepisu).
+- **Uwagi użytkownika do A:** mniej podpowiedzi, same nazwy („nowy” zamiast „nowy minutnik · dotknij czasu, liczy od razu”, „dalej”, bez „własna liczba minut”). **Alarm z połączenia B i C:** cały ekran w kolorze akcentu z pulsującym obrzeżem, duże „ok” i „+5 min” na środku, bez napisu o dzwonieniu, na dole „dalej liczą” z kółkami.
+- **Pauza wraca** (odrzucona 2026-12-13): jest w wybranej makiecie, użytkownik jej nie skreślił. Format zapisu do rozstrzygnięcia kartą przed wdrożeniem.
