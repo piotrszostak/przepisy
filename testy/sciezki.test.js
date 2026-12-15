@@ -127,6 +127,8 @@ test("alarm: na dole minutniki, które liczą dalej", async () => {
     await strona.przejdz("#/");
     const alarm = await strona.czekajNa(() => strona.element("dialog.alarm[open]"), "alarm");
     assert.match(alarm.textContent, /minęło 15 min/);
+    // Po czasie: ile minęło od końca, liczone dalej (po odblokowaniu telefonu widać, kiedy się skończył).
+    assert.match(alarm.querySelector(".alarm__po-czasie").textContent, /^\+0:0\d$/);
     assert.match(
       alarm.querySelector(".alarm__dalej").textContent,
       /dalej liczą\s*wyrastanie\s*\d+:\d\d/,

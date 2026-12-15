@@ -2,10 +2,15 @@
 // (najbliższy w dużym kółku, pozostałe w „dalej”, gotowe czasy w „nowy”), alarm na cały ekran
 // i klikalne czasy w krokach przygotowania. Logika i zapis: minutnik.js.
 
-import { formatujPozostaly, nazwaZKroku, znajdzCzasy } from "./minutnik.js";
+import {
+  dzwoniWTle,
+  formatujPoCzasie,
+  formatujPozostaly,
+  nazwaZKroku,
+  znajdzCzasy,
+} from "./minutnik.js";
 import { odswiezPrzyciskBlokady } from "./blokada-ekranu.js";
 import { pokazDymek } from "./pasek.js";
-import { utworzDzwonek } from "./dzwonek.js";
 
 const SZYBKIE_MINUTY = [5, 10, 15, 20, 30];
 const DZWIEK = "strona/dzwiek/alarm.mp3";
@@ -32,8 +37,10 @@ function minutyCalosci(minutnik) {
 }
 
 // Łuk kółka: ile z pełnej długości jeszcze zostało (kółko opróżnia się z upływem czasu).
-function ustawPostep(luk, minutnik) {
-  const ulamek = minutnik.calosc > 0 ? Math.min(1, minutnik.pozostalo / minutnik.calosc) : 0;
+function ustawPostep(luk, teraz = Date.now()) {
+  const koniec = Number(luk.getAttribute("data-koniec"));
+  const calosc = Number(luk.getAttribute("data-calosc"));
+  const ulamek = calosc > 0 ? Math.min(1, Math.max(0, koniec - teraz) / calosc) : 0;
   luk.setAttribute("stroke-dasharray", `${(ulamek * 100).toFixed(2)} 100`);
 }
 
@@ -58,7 +65,9 @@ function kolo(minutnik) {
     luk.setAttribute("pathLength", "100");
     luk.setAttribute("transform", "rotate(-90 50 50)");
     luk.setAttribute("data-minutnik", String(minutnik.id));
-    ustawPostep(luk, minutnik);
+    luk.setAttribute("data-koniec", String(minutnik.koniec));
+    luk.setAttribute("data-calosc", String(minutnik.calosc));
+    ustawPostep(luk);
     svg.append(luk);
   }
   return svg;
@@ -75,22 +84,12 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
   let licznik = null;
   let alarmDla = null;
   let powtarzanie = null;
+  let poCzasie = null;
+  let klatka = null;
   // Minutnik wybrany z „dalej” do dużego kółka; po zamknięciu okna wraca najbliższy.
   let bohaterId = null;
   const dzwiek = new Audio(DZWIEK);
   dzwiek.preload = "none";
-  // Dzwonki zaplanowane z góry grają też przy uśpionej stronie (zgaszony ekran w Firefoksie).
-  const dzwonek = utworzDzwonek({
-    Kontekst: window.AudioContext ?? window.webkitAudioContext,
-    pobierzDzwiek: () => fetch(DZWIEK).then((odpowiedz) => odpowiedz.arrayBuffer()),
-  });
-
-  function zaplanujDzwonki() {
-    dzwonek.zaplanuj(
-      minutniki.lista().map((minutnik) => minutnik.koniec),
-      Date.now(),
-    );
-  }
 
   // --- okno minutnika ---
   const okno = element("dialog", "okno-minutnika");
@@ -136,21 +135,20 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
   alarm.setAttribute("aria-labelledby", "alarm-tytul");
   alarmTytul.id = "alarm-tytul";
   const alarmOpis = element("p", "alarm__opis");
+  // Ile minęło od końca, liczone dalej: po odblokowaniu telefonu widać, kiedy się skończył.
+  const alarmPoCzasie = element("p", "alarm__po-czasie");
   const alarmDalej = element("div", "alarm__dalej");
   {
     const ok = przycisk("alarm__ok", "ok");
     const odloz = przycisk("alarm__wiecej", "+5 min");
     ok.addEventListener("click", () => zakonczAlarm((id) => minutniki.usun(id)));
-    odloz.addEventListener("click", () => {
-      dzwonek.odblokuj();
-      zakonczAlarm((id) => minutniki.odloz(id));
-    });
+    odloz.addEventListener("click", () => zakonczAlarm((id) => minutniki.odloz(id)));
     const przyciski = element("div", "alarm__przyciski");
     przyciski.append(ok, odloz);
     const ikona = element("span", "alarm__ikona", "⏲️");
     ikona.setAttribute("aria-hidden", "true");
     const srodek = element("div", "alarm__srodek");
-    srodek.append(ikona, alarmTytul, alarmOpis, przyciski);
+    srodek.append(ikona, alarmTytul, alarmPoCzasie, alarmOpis, przyciski);
     alarm.append(srodek, alarmDalej);
     // Escape nie zamyka alarmu bez decyzji: ok albo +5 min.
     alarm.addEventListener("cancel", (zdarzenie) => zdarzenie.preventDefault());
@@ -186,18 +184,23 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
     alarmTytul.textContent = `${nazwa} – czas!`;
     alarmOpis.textContent = `minęło ${minutyCalosci(minutnik)} min`;
     rysujDalejWAlarmie();
+    const odswiezPoCzasie = () => {
+      alarmPoCzasie.textContent = formatujPoCzasie(Date.now() - minutnik.koniec);
+    };
+    odswiezPoCzasie();
+    poCzasie = setInterval(odswiezPoCzasie, 1000);
     if (okno.open) okno.close();
     alarm.showModal();
+    wlaczPlynneKola();
     // Pigułka przechodzi na najbliższy, który jeszcze liczy.
     rysujMiejsca(minutniki.najblizszy());
-    // Strona znów działa: dzwonki z planu dla tego minutnika ustępują dzwonieniu okienka.
-    zaplanujDzwonki();
     zadzwon();
     powtarzanie = setInterval(zadzwon, CO_ILE_ALARM);
   }
 
   function zakonczAlarm(akcja) {
     clearInterval(powtarzanie);
+    clearInterval(poCzasie);
     dzwiek.pause();
     navigator.vibrate?.(0);
     akcja(alarmDla);
@@ -219,9 +222,15 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
 
   function uruchom(nazwa, minuty) {
     odblokujDzwiek();
-    dzwonek.odblokuj();
     minutniki.dodaj(nazwa, minuty);
-    pokazDymek(`Liczy ${minuty} min: ${nazwa}`);
+    if (dzwoniWTle(navigator.userAgent)) {
+      pokazDymek(`Liczy ${minuty} min: ${nazwa}`);
+    } else {
+      pokazDymek(
+        `Liczy ${minuty} min: ${nazwa}. Firefox zadzwoni tylko przy otwartej stronie`,
+        5000,
+      );
+    }
     odswiez();
   }
 
@@ -253,7 +262,6 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
     const plus = przycisk("skladniki__wyczysc", "+1 min", `Dodaj minutę: ${minutnik.nazwa}`);
     plus.dataset.klucz = `plus-${minutnik.id}`;
     plus.addEventListener("click", () => {
-      dzwonek.odblokuj();
       minutniki.dodajMinute(minutnik.id);
       odswiez();
     });
@@ -360,9 +368,9 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
     for (const czas of document.querySelectorAll(".minutnik-czas[data-minutnik]")) {
       czas.textContent = formatujPozostaly(wedlugId.get(czas.dataset.minutnik)?.pozostalo ?? 0);
     }
-    for (const luk of document.querySelectorAll(".kolo-minutnika__postep[data-minutnik]")) {
-      const minutnik = wedlugId.get(luk.getAttribute("data-minutnik"));
-      if (minutnik) ustawPostep(luk, minutnik);
+    // Z płynnym ruchem kółka przesuwa plynneKola(); tu co sekundę, gdy ruch wyłączony.
+    if (klatka === null) {
+      for (const luk of document.querySelectorAll(".kolo-minutnika__postep")) ustawPostep(luk);
     }
     const minione = minutniki.minione();
     if (minione.length && alarmDla === null) pokazAlarm(minione[0]);
@@ -372,7 +380,6 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
     const najblizszy = minutniki.najblizszy();
     rysujMiejsca(najblizszy);
     rysujOkno();
-    zaplanujDzwonki();
     const liczy = Boolean(najblizszy);
     if (liczy !== blokadaEkranu.wymuszona) {
       blokadaEkranu.ustawWymuszenie(liczy).then(() => {
@@ -383,13 +390,34 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
     }
     clearInterval(licznik);
     licznik = liczy ? setInterval(tik, 1000) : null;
+    wlaczPlynneKola();
     tik();
+  }
+
+  // Kółka przesuwane w każdej klatce: odliczanie co sekundę nie trafia równo i ruch by szarpał.
+  // Tylko przy otwartym oknie albo alarmie i gdy coś liczy; bez ruchu (ustawienie systemu) – co sekundę.
+  function wlaczPlynneKola() {
+    const ruch = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (klatka === null && ruch && minutniki.najblizszy() && (okno.open || alarm.open)) {
+      plynneKola();
+    }
+  }
+
+  function plynneKola() {
+    if (!minutniki.najblizszy() || !(okno.open || alarm.open)) {
+      klatka = null;
+      return;
+    }
+    const teraz = Date.now();
+    for (const luk of document.querySelectorAll(".kolo-minutnika__postep")) ustawPostep(luk, teraz);
+    klatka = requestAnimationFrame(plynneKola);
   }
 
   function otworzOkno() {
     bohaterId = null;
     rysujOkno();
     okno.showModal();
+    wlaczPlynneKola();
   }
 
   return {

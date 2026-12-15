@@ -4,6 +4,8 @@ import {
   znajdzCzasy,
   nazwaZKroku,
   formatujPozostaly,
+  formatujPoCzasie,
+  dzwoniWTle,
   utworzMinutniki,
   KLUCZ_MINUTNIKOW,
 } from "../strona/minutnik.js";
@@ -456,4 +458,21 @@ test("minutniki: pamięć, która rzuca wyjątkiem, nie psuje działania", () =>
     minutniki.lista().map((m) => m.nazwa),
     ["ryż"],
   );
+});
+
+test("po czasie: pełne sekundy od końca, z plusem", () => {
+  assert.equal(formatujPoCzasie(0), "+0:00");
+  assert.equal(formatujPoCzasie(999), "+0:00");
+  assert.equal(formatujPoCzasie(133_500), "+2:13");
+  assert.equal(formatujPoCzasie(-5000), "+0:00");
+});
+
+test("dzwonienie w tle: Firefox na Androidzie usypia stronę, reszta dzwoni", () => {
+  const firefoxAndroid = "Mozilla/5.0 (Android 14; Mobile; rv:133.0) Gecko/133.0 Firefox/133.0";
+  const braveAndroid =
+    "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36";
+  const firefoxKomputer = "Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0";
+  assert.equal(dzwoniWTle(firefoxAndroid), false);
+  assert.equal(dzwoniWTle(braveAndroid), true);
+  assert.equal(dzwoniWTle(firefoxKomputer), true);
 });

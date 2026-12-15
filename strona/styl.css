@@ -977,7 +977,8 @@ a {
   font-size: 1.125rem;
 }
 
-.okno-minutnika__cyfry {
+.okno-minutnika__cyfry,
+.alarm__po-czasie {
   font-size: 3.5rem;
   font-weight: 700;
   line-height: 1;
@@ -1190,7 +1191,8 @@ a {
   line-height: 1.1;
 }
 
-.alarm__opis {
+.alarm__opis,
+.alarm__po-czasie {
   margin: 0;
 }
 
@@ -1269,10 +1271,6 @@ a {
 @media (prefers-reduced-motion: no-preference) {
   .alarm[open] {
     animation: alarm-puls 1s infinite;
-  }
-
-  .kolo-minutnika__postep {
-    transition: stroke-dasharray 1s linear;
   }
 }
 

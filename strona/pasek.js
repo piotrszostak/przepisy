@@ -13,12 +13,12 @@ export function zbudujPowrot() {
 }
 
 // Krótki napis na dole ekranu, np. po kliknięciu ☕. Nowy zastępuje poprzedni.
-export function pokazDymek(tresc) {
+export function pokazDymek(tresc, czas = 2000) {
   document.querySelector(".dymek")?.remove();
   const dymek = document.createElement("div");
   dymek.className = "dymek";
   dymek.setAttribute("role", "status");
   dymek.textContent = tresc;
   document.body.append(dymek);
-  setTimeout(() => dymek.remove(), 2000);
+  setTimeout(() => dymek.remove(), czas);
 }

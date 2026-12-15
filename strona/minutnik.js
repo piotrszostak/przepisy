@@ -63,6 +63,17 @@ export function formatujPozostaly(ms) {
   return `${minuty}:${ss}`;
 }
 
+// Ile minęło od końca (w alarmie): pełne sekundy, żeby „+0:00” stało przez pierwszą sekundę.
+export function formatujPoCzasie(ms) {
+  return `+${formatujPozostaly(Math.floor(Math.max(0, ms) / 1000) * 1000)}`;
+}
+
+// Firefox na Androidzie usypia stronę poza ekranem (zgaszony ekran, inna aplikacja):
+// odliczanie staje i alarm zadzwoni dopiero po powrocie. Inne przeglądarki dzwonią w tle.
+export function dzwoniWTle(userAgent) {
+  return !(/Android/.test(userAgent) && /Firefox\//.test(userAgent));
+}
+
 function poprawnyWpis(wpis) {
   return (
     wpis !== null &&

@@ -328,3 +328,10 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 - **Uwagi użytkownika do A:** mniej podpowiedzi, same nazwy („nowy” zamiast „nowy minutnik · dotknij czasu, liczy od razu”, „dalej”, bez „własna liczba minut”). **Alarm z połączenia B i C:** cały ekran w kolorze akcentu z pulsującym obrzeżem, duże „ok” i „+5 min” na środku, bez napisu o dzwonieniu, na dole „dalej liczą” z kółkami.
 - **Bez pauzy** (wybór użytkownika przed wdrożeniem; zostaje decyzja z 2026-12-13). Odrzucone: pauza z polem „wstrzymany, zostało X” w zapisie.
 - **Zapis minutnika dostaje pełną długość** (do kółka postępu): „+1” wydłuża ją o minutę, „+5 min” w alarmie liczy nowe 5 minut. Stare zapisy bez niej dalej się wczytują – kółko liczy wtedy od chwili wczytania.
+
+## 2026-12-15 – wycofany dzwonek z planu; licznik po czasie; płynne kółko
+
+- **Z telefonu:** Firefox na Androidzie nie dzwonił w tle mimo dzwonka planowanego z góry (także po przełączeniu aplikacji) – usypia też silnik dźwięku strony. Brave dzwonił przy zgaszonym ekranie, ale cicha pętla ściszała i podgłaśniała muzykę użytkownika.
+- **Wybór użytkownika: dzwonek planowany z góry wycofany** (zmienia decyzję „alarm minutnika przy zgaszonym ekranie” z tego dnia). W Firefoksie na Androidzie przy starcie minutnika napis: „Firefox zadzwoni tylko przy otwartej stronie” (5 s). Odrzucone: zwykły odtwarzacz dźwięku w tle (niepewny, zatrzymałby muzykę i pokazał odtwarzacz na ekranie blokady).
+- **Alarm liczy dalej po końcu:** duże „+2:13” pod tytułem, co sekundę – po odblokowaniu telefonu widać, kiedy minutnik się skończył.
+- **Kółko postępu przesuwane w każdej klatce** zamiast przejścia co sekundę (odliczanie co sekundę nie trafia równo i ruch szarpał). Przy wyłączonym ruchu w systemie – przeskok co sekundę. Tylko przy otwartym oknie albo alarmie.
