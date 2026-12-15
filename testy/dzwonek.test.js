@@ -1,0 +1,138 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { planDzwonkow, utworzDzwonek } from "../strona/dzwonek.js";
+
+test("planDzwonkow: od końca co 2 s przez 5 minut, tylko przyszłe minutniki", () => {
+  const plan = planDzwonkow([10_000], 0);
+  assert.equal(plan[0], 10_000);
+  assert.equal(plan[1], 12_000);
+  assert.equal(plan.at(-1), 10_000 + 5 * 60_000 - 2000);
+  assert.equal(plan.length, 150);
+  assert.deepEqual(planDzwonkow([500], 1000), []);
+});
+
+test("planDzwonkow: dwa minutniki – dzwonki obu, posortowane, bez dubli", () => {
+  const plan = planDzwonkow([4000, 3000], 0, { przez: 4000 });
+  assert.deepEqual(plan, [3000, 4000, 5000, 6000]);
+  assert.deepEqual(planDzwonkow([3000, 3000], 0, { przez: 4000 }), [3000, 5000]);
+});
+
+// Udawany silnik dźwięku: zapamiętuje, co i kiedy zagrałoby.
+function udawanyKontekst() {
+  const kontekst = {
+    stan: "suspended",
+    currentTime: 100,
+    destination: {},
+    zrodla: [],
+    resume() {
+      kontekst.stan = "running";
+      return Promise.resolve();
+    },
+    suspend() {
+      kontekst.stan = "suspended";
+      return Promise.resolve();
+    },
+    createBuffer: (kanaly, dlugosc) => ({ cisza: true, kanaly, dlugosc }),
+    decodeAudioData: async () => ({ dzwonek: true }),
+    createBufferSource() {
+      const zrodlo = {
+        buffer: null,
+        loop: false,
+        start(kiedy = 0) {
+          zrodlo.start_ = kiedy;
+        },
+        stop() {
+          zrodlo.zatrzymane = true;
+        },
+        connect() {},
+      };
+      kontekst.zrodla.push(zrodlo);
+      return zrodlo;
+    },
+    sampleRate: 8000,
+  };
+  return kontekst;
+}
+
+function dzwonekZUdawanym() {
+  const kontekst = udawanyKontekst();
+  const dzwonek = utworzDzwonek({
+    Kontekst: function () {
+      return kontekst;
+    },
+    pobierzDzwiek: async () => new ArrayBuffer(8),
+  });
+  const grajace = () => kontekst.zrodla.filter((z) => !z.zatrzymane);
+  const dzwonki = () => grajace().filter((z) => z.buffer?.dzwonek);
+  return { kontekst, dzwonek, grajace, dzwonki };
+}
+
+test("dzwonek: po odblokowaniu gra cisza, a dzwonki stoją w kolejce na godzinę końca", async () => {
+  const { kontekst, dzwonek, grajace, dzwonki } = dzwonekZUdawanym();
+  await dzwonek.odblokuj();
+  assert.equal(kontekst.stan, "running");
+  const cisza = grajace().find((z) => z.buffer?.cisza);
+  assert.ok(cisza && cisza.loop, "cicha pętla trzyma silnik dźwięku");
+
+  dzwonek.zaplanuj([60_000], 0);
+  assert.equal(dzwonki().length, 150);
+  assert.equal(dzwonki()[0].start_, 100 + 60);
+  assert.equal(dzwonki()[1].start_, 100 + 62);
+});
+
+test("dzwonek: nowy plan zastępuje stary (ok, +5 min, usunięcie)", async () => {
+  const { dzwonek, dzwonki } = dzwonekZUdawanym();
+  await dzwonek.odblokuj();
+  dzwonek.zaplanuj([60_000], 0);
+  dzwonek.zaplanuj([120_000], 0);
+  assert.equal(dzwonki().length, 150);
+  assert.equal(dzwonki()[0].start_, 100 + 120);
+});
+
+test("dzwonek: nic nie liczy – cisza, silnik dźwięku uśpiony", async () => {
+  const { kontekst, dzwonek, grajace } = dzwonekZUdawanym();
+  await dzwonek.odblokuj();
+  dzwonek.zaplanuj([60_000], 0);
+  dzwonek.zaplanuj([], 0);
+  assert.deepEqual(grajace(), []);
+  assert.equal(kontekst.stan, "suspended");
+});
+
+test("dzwonek: nowy plan po uśpieniu (np. „+5 min” w alarmie) budzi silnik i ciszę", async () => {
+  const { kontekst, dzwonek, grajace, dzwonki } = dzwonekZUdawanym();
+  await dzwonek.odblokuj();
+  dzwonek.zaplanuj([], 0);
+  dzwonek.zaplanuj([300_000], 0);
+  assert.equal(kontekst.stan, "running");
+  assert.ok(grajace().some((z) => z.buffer?.cisza && z.loop));
+  assert.equal(dzwonki().length, 150);
+});
+
+test("dzwonek: plan sprzed wczytania dźwięku działa po wczytaniu", async () => {
+  const { dzwonek, dzwonki } = dzwonekZUdawanym();
+  const odblokowanie = dzwonek.odblokuj();
+  // Po wczytaniu plan liczy się od bieżącej godziny, więc koniec względem Date.now().
+  dzwonek.zaplanuj([Date.now() + 10_000], Date.now());
+  await odblokowanie;
+  assert.equal(dzwonki().length, 150);
+});
+
+test("dzwonek: przeglądarka bez Web Audio – nic nie robi i nie psuje strony", async () => {
+  const dzwonek = utworzDzwonek({ Kontekst: undefined, pobierzDzwiek: async () => null });
+  await dzwonek.odblokuj();
+  dzwonek.zaplanuj([1000], 0);
+  dzwonek.zaplanuj([], 0);
+});
+
+test("dzwonek: błąd wczytania dźwięku nie psuje strony", async () => {
+  const dzwonek = utworzDzwonek({
+    Kontekst: function () {
+      return udawanyKontekst();
+    },
+    pobierzDzwiek: async () => {
+      throw new Error("brak sieci");
+    },
+  });
+  await dzwonek.odblokuj();
+  dzwonek.zaplanuj([1000], 0);
+});

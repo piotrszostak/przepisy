@@ -314,3 +314,10 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 - **happy-dom 21.0.4** (MIT, autor ze Szwecji, 7 zależności na licencjach MIT i BSD) jako narzędzie testów. Wybór użytkownika. Odrzucone: jsdom (nie obsługuje okien `dialog` minutnika), same scenariusze w panelu podglądu (ręczne, poza bramką). Prawdziwa przeglądarka bez okna (np. Playwright) nie działa w sandboxie.
 - Testy wczytują prawdziwe `index.html`, skrypty i przepisy z dysku przez „wirtualny serwer” happy-dom – bez podmieniania kodu strony. 5 ścieżek: start (filtr, szukanie), porcje w przepisie, lista zakupów, alarm minutnika, złe adresy. Wygląd, dotyk i dźwięk zostają do podglądu i telefonu.
 - *Założenie Claude:* włączone wykonywanie skryptów w happy-dom z wyciszonym ostrzeżeniem – wykonywany jest tylko kod strony z folderu projektu.
+
+## 2026-12-15 – alarm minutnika przy zgaszonym ekranie
+
+- **Błąd z telefonu:** Android, Firefox i jego odmiany – po zgaszeniu ekranu przyciskiem alarm dzwonił dopiero po zapaleniu; Brave działał. Przyczyna: Firefox usypia stronę, więc odliczanie w stronie staje.
+- **Wybór użytkownika: dzwonek zaplanowany z góry** w silniku dźwięku przeglądarki (Web Audio, bez biblioteki): przy starcie minutnika sygnały na godzinę końca, co 2 s przez 5 minut, plus cicha pętla, żeby silnik nie zasnął. Plan od nowa po każdej zmianie (start, +1, ok, +5 min, usunięcie); gdy nic nie liczy – cisza i uśpienie. Okienko i wibracja jak dotąd, po zapaleniu ekranu; wtedy okienko przejmuje dzwonienie. Odrzucone: sama cicha pętla (mniej pewna), tylko napis o ograniczeniu.
+- Działanie przy zgaszonym ekranie do sprawdzenia na telefonie; możliwy odtwarzacz na ekranie blokady.
+- *Założenie Claude:* po przeładowaniu strony z liczącym minutnikiem dzwonek ożywa dopiero po dotknięciu („+1”, „+5 min”, nowy minutnik), bo przeglądarki włączają dźwięk tylko po geście.

@@ -4,6 +4,7 @@
 import { formatujPozostaly, nazwaZKroku, znajdzCzasy } from "./minutnik.js";
 import { odswiezPrzyciskBlokady } from "./blokada-ekranu.js";
 import { pokazDymek } from "./pasek.js";
+import { utworzDzwonek } from "./dzwonek.js";
 
 const SZYBKIE_MINUTY = [5, 10, 15, 20, 30];
 const DZWIEK = "strona/dzwiek/alarm.mp3";
@@ -29,6 +30,18 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
   let powtarzanie = null;
   const dzwiek = new Audio(DZWIEK);
   dzwiek.preload = "none";
+  // Dzwonki zaplanowane z góry grają też przy uśpionej stronie (zgaszony ekran w Firefoksie).
+  const dzwonek = utworzDzwonek({
+    Kontekst: window.AudioContext ?? window.webkitAudioContext,
+    pobierzDzwiek: () => fetch(DZWIEK).then((odpowiedz) => odpowiedz.arrayBuffer()),
+  });
+
+  function zaplanujDzwonki() {
+    dzwonek.zaplanuj(
+      minutniki.lista().map((minutnik) => minutnik.koniec),
+      Date.now(),
+    );
+  }
 
   // --- okno nastawiania ---
   const okno = element("dialog", "okno-minutnika");
@@ -81,7 +94,10 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
     ok.type = "button";
     const odloz = przycisk("skladniki__wyczysc", "+5 min");
     ok.addEventListener("click", () => zakonczAlarm((id) => minutniki.usun(id)));
-    odloz.addEventListener("click", () => zakonczAlarm((id) => minutniki.odloz(id)));
+    odloz.addEventListener("click", () => {
+      dzwonek.odblokuj();
+      zakonczAlarm((id) => minutniki.odloz(id));
+    });
     const przyciski = element("div", "alarm__przyciski");
     przyciski.append(ok, odloz);
     alarm.append(alarmTytul, przyciski);
@@ -102,6 +118,8 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
     alarmTytul.textContent = `⏲️ ${nazwa} – czas!`;
     if (okno.open) okno.close();
     alarm.showModal();
+    // Strona znów działa: dzwonki z planu dla tego minutnika ustępują dzwonieniu okienka.
+    zaplanujDzwonki();
     zadzwon();
     powtarzanie = setInterval(zadzwon, CO_ILE_ALARM);
   }
@@ -129,6 +147,7 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
 
   function uruchom(nazwa, minuty) {
     odblokujDzwiek();
+    dzwonek.odblokuj();
     minutniki.dodaj(nazwa, minuty);
     pokazDymek(`Liczy ${minuty} min: ${nazwa}`);
     odswiez();
@@ -145,6 +164,7 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
         const wiersz = element("li", "okno-minutnika__wiersz");
         const plus = przycisk("przycisk-ikony", "+1", `Dodaj minutę: ${minutnik.nazwa}`);
         plus.addEventListener("click", () => {
+          dzwonek.odblokuj();
           minutniki.dodajMinute(minutnik.id);
           odswiez();
         });
@@ -200,6 +220,7 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
       rysujMiejsce(miejsce, najblizszy);
     }
     rysujListe();
+    zaplanujDzwonki();
     const liczy = Boolean(najblizszy);
     if (liczy !== blokadaEkranu.wymuszona) {
       blokadaEkranu.ustawWymuszenie(liczy).then(() => {
