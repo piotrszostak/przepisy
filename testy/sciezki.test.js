@@ -108,6 +108,19 @@ test("okno minutnika: najbliższy w dużym kółku, „dalej” przenosi do kó�
     strona.przycisk("Dodaj minutę: wyrastanie").click();
     assert.equal(wKolku(), "wyrastanie");
     assert.match(okno.querySelector(".okno-minutnika__z").textContent, /z 31 min/);
+
+    // Dotknięcie nazwy w kółku: pole z nazwą, Enter zapisuje nową.
+    strona.przycisk("Zmień nazwę: wyrastanie").click();
+    const pole = okno.querySelector(".okno-minutnika__nazwa-pole");
+    pole.value = "drugie wyrastanie";
+    pole.dispatchEvent(new strona.okno.KeyboardEvent("keydown", { key: "Enter" }));
+    assert.equal(wKolku(), "drugie wyrastanie");
+    // Pozostałe minutniki bez napisu „dalej”: widać, że to inne minutniki.
+    const etykiety = [...okno.querySelectorAll(".okno-minutnika__etykieta")];
+    assert.deepEqual(
+      etykiety.map((e) => e.textContent),
+      ["nowy"],
+    );
   } finally {
     await strona.zamknij();
   }

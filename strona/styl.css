@@ -974,7 +974,19 @@ a {
 }
 
 .okno-minutnika__nazwa {
+  min-block-size: 44px;
+  border: 0;
+  background: none;
+  font: inherit;
   font-size: 1.125rem;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.okno-minutnika__nazwa-pole {
+  inline-size: 10em;
+  text-align: center;
 }
 
 .okno-minutnika__cyfry,

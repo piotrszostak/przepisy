@@ -4,6 +4,7 @@
 
 import {
   dzwoniWTle,
+  trzebaOdblokowacDzwiek,
   formatujPoCzasie,
   formatujPozostaly,
   nazwaZKroku,
@@ -90,6 +91,9 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
   let bohaterId = null;
   const dzwiek = new Audio(DZWIEK);
   dzwiek.preload = "none";
+  // Jedno odtwarzanie w pętli (plik ma 2 s: bip i cisza): Android ścisza muzykę raz na cały
+  // alarm, a nie przy każdym bipie.
+  dzwiek.loop = true;
 
   // --- okno minutnika ---
   const okno = element("dialog", "okno-minutnika");
@@ -155,9 +159,7 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
   }
   document.body.append(okno, alarm);
 
-  function zadzwon() {
-    dzwiek.currentTime = 0;
-    dzwiek.play().catch(() => {});
+  function zawibruj() {
     navigator.vibrate?.([300, 150, 300]);
   }
 
@@ -194,8 +196,10 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
     wlaczPlynneKola();
     // Pigułka przechodzi na najbliższy, który jeszcze liczy.
     rysujMiejsca(minutniki.najblizszy());
-    zadzwon();
-    powtarzanie = setInterval(zadzwon, CO_ILE_ALARM);
+    dzwiek.currentTime = 0;
+    dzwiek.play().catch(() => {});
+    zawibruj();
+    powtarzanie = setInterval(zawibruj, CO_ILE_ALARM);
   }
 
   function zakonczAlarm(akcja) {
@@ -209,9 +213,10 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
     odswiez();
   }
 
-  // Przeglądarki telefonów grają dźwięk dopiero po geście: ciche odtworzenie przy starcie
-  // minutnika pozwala alarmowi zagrać później bez dotknięcia.
+  // Safari na iPhonie gra dźwięk dopiero po geście: ciche odtworzenie przy starcie minutnika
+  // pozwala alarmowi zagrać później bez dotknięcia.
   function odblokujDzwiek() {
+    if (!trzebaOdblokowacDzwiek(navigator.userAgent, navigator.maxTouchPoints)) return;
     dzwiek.muted = true;
     dzwiek
       .play()
@@ -249,10 +254,52 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
     return gotowe;
   }
 
+  // Nazwa w dużym kółku: dotknięcie zamienia ją w pole; Enter albo wyjście zapisuje, Escape wraca.
+  function nazwaDoZmiany(minutnik) {
+    const nazwa = przycisk(
+      "okno-minutnika__nazwa",
+      minutnik.nazwa,
+      `Zmień nazwę: ${minutnik.nazwa}`,
+    );
+    nazwa.addEventListener("click", () => {
+      const pole = element("input", "okno-minutnika__pole okno-minutnika__nazwa-pole");
+      pole.value = minutnik.nazwa;
+      pole.maxLength = 40;
+      pole.enterKeyHint = "done";
+      pole.setAttribute("aria-label", "Nazwa minutnika");
+      let gotowe = false;
+      const zakoncz = (zapisac) => {
+        if (gotowe) return;
+        gotowe = true;
+        if (zapisac) minutniki.zmienNazwe(minutnik.id, pole.value);
+        odswiez();
+        tresc.querySelector(`[data-klucz="nazwa-${minutnik.id}"]`)?.focus();
+      };
+      pole.addEventListener("keydown", (zdarzenie) => {
+        if (zdarzenie.key === "Enter") {
+          // Bez tego Enter trafia jeszcze w przycisk nazwy (fokus wraca na niego) i otwiera pole znowu.
+          zdarzenie.preventDefault();
+          zakoncz(true);
+        }
+        if (zdarzenie.key === "Escape") {
+          // Escape zamknąłby całe okno: tu tylko porzuca zmianę nazwy.
+          zdarzenie.preventDefault();
+          zakoncz(false);
+        }
+      });
+      pole.addEventListener("blur", () => zakoncz(true));
+      nazwa.replaceWith(pole);
+      pole.focus();
+      pole.select();
+    });
+    nazwa.dataset.klucz = `nazwa-${minutnik.id}`;
+    return nazwa;
+  }
+
   function tarcza(minutnik) {
     const srodek = element("div", "okno-minutnika__srodek");
     srodek.append(
-      element("span", "okno-minutnika__nazwa", minutnik.nazwa),
+      nazwaDoZmiany(minutnik),
       czasMinutnika("okno-minutnika__cyfry", minutnik),
       element("span", "okno-minutnika__z", `z ${minutyCalosci(minutnik)} min`),
     );
@@ -322,7 +369,7 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
       const pozostale = wszystkie.filter((m) => m !== bohater);
       const prawa = element("div", "okno-minutnika__prawa");
       if (pozostale.length) {
-        prawa.append(element("p", "okno-minutnika__etykieta", "dalej"), dalej(pozostale));
+        prawa.append(dalej(pozostale));
       }
       const nowy = element("div", "okno-minutnika__nowy");
       nowy.append(element("p", "okno-minutnika__etykieta", "nowy"), gotoweCzasy(false), reczny);

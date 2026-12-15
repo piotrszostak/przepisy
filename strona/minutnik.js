@@ -74,6 +74,14 @@ export function dzwoniWTle(userAgent) {
   return !(/Android/.test(userAgent) && /Firefox\//.test(userAgent));
 }
 
+// Safari na iPhonie i iPadzie gra dźwięk elementu dopiero, gdy ten raz zagrał po dotknięciu:
+// tam ciche odtworzenie przy starcie minutnika. Gdzie indziej go nie ma, bo Android (np. Brave)
+// ścisza wtedy muzykę; dźwięk alarmu i tak zagra po wcześniejszym dotknięciu strony.
+// iPad podaje się za komputer Mac – rozpoznaje go ekran dotykowy.
+export function trzebaOdblokowacDzwiek(userAgent, punktyDotyku) {
+  return /iPhone|iPad|iPod/.test(userAgent) || (/Macintosh/.test(userAgent) && punktyDotyku > 1);
+}
+
 function poprawnyWpis(wpis) {
   return (
     wpis !== null &&
@@ -177,6 +185,12 @@ export function utworzMinutniki({ magazyn, zegar = Date.now }) {
     // „+5 min” w alarmie: nowe odliczanie od teraz.
     odloz(id, minuty = 5) {
       return zmien(id, () => ({ koniec: zegar() + minuty * MINUTA, calosc: minuty * MINUTA }));
+    },
+    // Dotknięcie nazwy w dużym kółku; pusta nazwa nic nie zmienia.
+    zmienNazwe(id, nazwa) {
+      const nowa = nazwa.trim();
+      if (!nowa) return null;
+      return zmien(id, () => ({ nazwa: nowa }));
     },
     // ✕ w liście i „ok” w alarmie.
     usun(id) {

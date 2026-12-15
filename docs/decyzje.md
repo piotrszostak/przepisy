@@ -335,3 +335,10 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 - **Wybór użytkownika: dzwonek planowany z góry wycofany** (zmienia decyzję „alarm minutnika przy zgaszonym ekranie” z tego dnia). W Firefoksie na Androidzie przy starcie minutnika napis: „Firefox zadzwoni tylko przy otwartej stronie” (5 s). Odrzucone: zwykły odtwarzacz dźwięku w tle (niepewny, zatrzymałby muzykę i pokazał odtwarzacz na ekranie blokady).
 - **Alarm liczy dalej po końcu:** duże „+2:13” pod tytułem, co sekundę – po odblokowaniu telefonu widać, kiedy minutnik się skończył.
 - **Kółko postępu przesuwane w każdej klatce** zamiast przejścia co sekundę (odliczanie co sekundę nie trafia równo i ruch szarpał). Przy wyłączonym ruchu w systemie – przeskok co sekundę. Tylko przy otwartym oknie albo alarmie.
+
+## 2026-12-15 – okno minutnika bez „dalej”, zmiana nazwy, dźwięk w Brave
+
+- **Bez napisu „dalej”** nad pozostałymi minutnikami (wybór użytkownika: widać, że to inne minutniki); zostaje odstęp. *Założenie Claude:* odstęp zamiast linii; „dalej liczą” w alarmie bez zmian.
+- **Zmiana nazwy w dużym kółku** (prośba użytkownika): dotknięcie nazwy zamienia ją w pole; Enter albo wyjście z pola zapisuje, Escape porzuca, pusta nazwa nic nie zmienia. *Założenie Claude:* nazwa podkreślona kropkami jako znak, że da się ją dotknąć; najwyżej 40 znaków. Zapis bez zmian formatu (pole `nazwa` już było).
+- **Z telefonu (Brave):** muzyka ściszała się przy starcie minutnika i na przemian ściszała i wracała przy alarmie; Firefox dzwoni dopiero po odblokowaniu (jak zapowiada napis).
+- *Założenie Claude:* przyczyna to przejmowanie dźwięku przez Androida przy każdym odtworzeniu. Ciche odtworzenie przy starcie zostaje tylko na iPhonie i iPadzie (Safari bez niego nie zagra alarmu); Android i komputer grają alarm po wcześniejszym dotknięciu strony. Alarm gra jednym odtwarzaniem w pętli: `alarm.mp3` dopełniony ciszą do 2 s (rytm „bip co 2 s” bez zmian, ten sam dźwięk CC0 ze źródła z 2026-12-13), więc muzyka cichnie raz na cały alarm. Do sprawdzenia na telefonie.
