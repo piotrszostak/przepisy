@@ -85,14 +85,23 @@ export function utworzMinutniki({ magazyn, zegar = Date.now }) {
     } catch {
       return zapasowe;
     }
+    let dane;
     try {
-      const dane = JSON.parse(zapis);
-      return Array.isArray(dane)
-        ? dane.filter(poprawnyWpis).map(({ id, nazwa, koniec }) => ({ id, nazwa, koniec }))
-        : [];
+      dane = JSON.parse(zapis);
     } catch {
       return [];
     }
+    if (!Array.isArray(dane)) return [];
+    // Zapis sprzed pełnej długości (albo z błędną): kółko liczy od chwili wczytania,
+    // a uzupełniona długość od razu trafia do pamięci, żeby kółko dalej się opróżniało.
+    let uzupelnione = false;
+    const minutniki = dane.filter(poprawnyWpis).map(({ id, nazwa, koniec, calosc }) => {
+      if (Number.isFinite(calosc) && calosc > 0) return { id, nazwa, koniec, calosc };
+      uzupelnione = true;
+      return { id, nazwa, koniec, calosc: Math.max(koniec - zegar(), MINUTA) };
+    });
+    if (uzupelnione) zapisz(minutniki);
+    return minutniki;
   }
 
   function zapisz(minutniki) {
@@ -104,11 +113,11 @@ export function utworzMinutniki({ magazyn, zegar = Date.now }) {
     }
   }
 
-  function zmien(id, nowyKoniec) {
+  function zmien(id, zmiana) {
     const minutniki = wczytaj();
     const minutnik = minutniki.find((m) => m.id === id);
     if (!minutnik) return null;
-    minutnik.koniec = nowyKoniec(minutnik.koniec);
+    Object.assign(minutnik, zmiana(minutnik));
     zapisz(minutniki);
     return { ...minutnik };
   }
@@ -126,28 +135,37 @@ export function utworzMinutniki({ magazyn, zegar = Date.now }) {
       const teraz = zegar();
       // Godzina dodania jako id; przy dwóch w tej samej milisekundzie – następna liczba.
       const id = Math.max(teraz, ...minutniki.map((m) => m.id + 1));
-      const nowy = { id, nazwa: nazwa || DOMYSLNA_NAZWA, koniec: teraz + minuty * MINUTA };
+      const calosc = minuty * MINUTA;
+      const nowy = { id, nazwa: nazwa || DOMYSLNA_NAZWA, koniec: teraz + calosc, calosc };
       zapisz([...minutniki, nowy]);
       return { ...nowy };
     },
     lista,
-    // Do pigułki „⏲️ 4:12 +1”: najbliższy koniec i ile jeszcze poza nim.
+    // Do pigułki „⏲️ 4:12 +1”: najbliższy koniec i ile jeszcze poza nim. Minione czekają
+    // w alarmie, więc pigułka pokazuje te, które jeszcze liczą (gdy żaden – minięty, „0:00”).
     najblizszy() {
       const wszystkie = lista();
       if (wszystkie.length === 0) return null;
-      return { minutnik: wszystkie[0], wiecej: wszystkie.length - 1 };
+      const liczace = wszystkie.filter((m) => m.pozostalo > 0);
+      const pokazywane = liczace.length ? liczace : wszystkie;
+      return { minutnik: pokazywane[0], wiecej: pokazywane.length - 1 };
     },
     minione() {
       const teraz = zegar();
       return lista().filter((m) => m.koniec <= teraz);
     },
-    // „+1” w liście; minięty liczy minutę od teraz.
+    // „+1” w oknie: minuta więcej, także pełnej długości; minięty liczy nową minutę od teraz.
     dodajMinute(id) {
-      return zmien(id, (koniec) => Math.max(koniec, zegar()) + MINUTA);
+      const teraz = zegar();
+      return zmien(id, ({ koniec, calosc }) =>
+        koniec > teraz
+          ? { koniec: koniec + MINUTA, calosc: calosc + MINUTA }
+          : { koniec: teraz + MINUTA, calosc: MINUTA },
+      );
     },
-    // „+5 min” w alarmie.
+    // „+5 min” w alarmie: nowe odliczanie od teraz.
     odloz(id, minuty = 5) {
-      return zmien(id, () => zegar() + minuty * MINUTA);
+      return zmien(id, () => ({ koniec: zegar() + minuty * MINUTA, calosc: minuty * MINUTA }));
     },
     // ✕ w liście i „ok” w alarmie.
     usun(id) {

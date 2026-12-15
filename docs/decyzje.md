@@ -326,4 +326,5 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 
 - **Wybór użytkownika: kierunek A „Tarcza”** (makiety z `docs/design/BRIEF-MINUTNIK.md`): najbliższy koniec w dużym kółku postępu z dużymi cyframi, nazwą i pauzą w środku; „+1 min” i „usuń” pod kółkiem; pozostałe minutniki jako małe pozycje „dalej” z kółkiem (dotknięcie przenosi na tarczę); gotowe czasy 5–30 min startują jednym dotknięciem. Odrzucone: B „Kafelki” (równorzędna siatka, mniejsze cyfry), C „Minutnik w kroku” (licznik w tekście przepisu).
 - **Uwagi użytkownika do A:** mniej podpowiedzi, same nazwy („nowy” zamiast „nowy minutnik · dotknij czasu, liczy od razu”, „dalej”, bez „własna liczba minut”). **Alarm z połączenia B i C:** cały ekran w kolorze akcentu z pulsującym obrzeżem, duże „ok” i „+5 min” na środku, bez napisu o dzwonieniu, na dole „dalej liczą” z kółkami.
-- **Pauza wraca** (odrzucona 2026-12-13): jest w wybranej makiecie, użytkownik jej nie skreślił. Format zapisu do rozstrzygnięcia kartą przed wdrożeniem.
+- **Bez pauzy** (wybór użytkownika przed wdrożeniem; zostaje decyzja z 2026-12-13). Odrzucone: pauza z polem „wstrzymany, zostało X” w zapisie.
+- **Zapis minutnika dostaje pełną długość** (do kółka postępu): „+1” wydłuża ją o minutę, „+5 min” w alarmie liczy nowe 5 minut. Stare zapisy bez niej dalej się wczytują – kółko liczy wtedy od chwili wczytania.

@@ -187,7 +187,76 @@ test("minutniki: dodaj zwraca minutnik z godziną końca i zapisuje go w pamięc
 
   assert.equal(KLUCZ_MINUTNIKOW, "przepisy:minutniki");
   const zapis = JSON.parse(magazyn.dane.get("przepisy:minutniki"));
-  assert.deepEqual(zapis, [{ id: nowy.id, nazwa: "pieczenie", koniec: 1_000_000 + 30 * MINUTA }]);
+  assert.deepEqual(zapis, [
+    { id: nowy.id, nazwa: "pieczenie", koniec: 1_000_000 + 30 * MINUTA, calosc: 30 * MINUTA },
+  ]);
+});
+
+test("minutniki: pełna długość do kółka – lista podaje ją obok pozostałego czasu", () => {
+  const zegar = zegarTestowy();
+  const minutniki = utworzMinutniki({ magazyn: magazynTestowy(), zegar });
+  minutniki.dodaj("pieczenie", 15);
+  zegar.przesun(5 * MINUTA);
+  const [pieczenie] = minutniki.lista();
+  assert.equal(pieczenie.calosc, 15 * MINUTA);
+  assert.equal(pieczenie.pozostalo, 10 * MINUTA);
+});
+
+test("minutniki: +1 wydłuża też pełną długość; minięty liczy nową minutę", () => {
+  const zegar = zegarTestowy();
+  const minutniki = utworzMinutniki({ magazyn: magazynTestowy(), zegar });
+  const ryz = minutniki.dodaj("ryż", 5);
+  minutniki.dodajMinute(ryz.id);
+  assert.equal(minutniki.lista()[0].calosc, 6 * MINUTA);
+
+  zegar.przesun(10 * MINUTA);
+  minutniki.dodajMinute(ryz.id);
+  const [poKoncu] = minutniki.lista();
+  assert.equal(poKoncu.pozostalo, MINUTA);
+  assert.equal(poKoncu.calosc, MINUTA);
+});
+
+test("minutniki: „+5 min” w alarmie to nowe 5 minut pełnej długości", () => {
+  const zegar = zegarTestowy();
+  const minutniki = utworzMinutniki({ magazyn: magazynTestowy(), zegar });
+  const ryz = minutniki.dodaj("ryż", 15);
+  zegar.przesun(16 * MINUTA);
+  minutniki.odloz(ryz.id);
+  assert.equal(minutniki.lista()[0].calosc, 5 * MINUTA);
+});
+
+test("minutniki: stały przykład zapisu bez pełnej długości dalej się wczytuje, kółko liczy od wczytania", () => {
+  const zegar = zegarTestowy(1_000_000);
+  const magazyn = magazynTestowy({
+    "przepisy:minutniki":
+      '[{"id":900000,"nazwa":"pieczenie","koniec":2200000},{"id":900001,"nazwa":"ryż","koniec":990000}]',
+  });
+  const minutniki = utworzMinutniki({ magazyn, zegar });
+  assert.deepEqual(
+    minutniki.lista().map((m) => [m.nazwa, m.pozostalo, m.calosc]),
+    [
+      ["ryż", 0, MINUTA],
+      ["pieczenie", 20 * MINUTA, 20 * MINUTA],
+    ],
+  );
+
+  zegar.przesun(5 * MINUTA);
+  const pieczenie = minutniki.lista().find((m) => m.nazwa === "pieczenie");
+  assert.equal(pieczenie.pozostalo, 15 * MINUTA);
+  assert.equal(pieczenie.calosc, 20 * MINUTA);
+});
+
+test("minutniki: zła pełna długość w zapisie traktowana jak brak", () => {
+  const zegar = zegarTestowy(1_000_000);
+  const magazyn = magazynTestowy({
+    "przepisy:minutniki":
+      '[{"id":1,"nazwa":"a","koniec":1600000,"calosc":-5},{"id":2,"nazwa":"b","koniec":1600000,"calosc":"x"}]',
+  });
+  const minutniki = utworzMinutniki({ magazyn, zegar });
+  assert.deepEqual(
+    minutniki.lista().map((m) => m.calosc),
+    [10 * MINUTA, 10 * MINUTA],
+  );
 });
 
 test("minutniki: bez nazwy dostaje „minutnik”", () => {
@@ -238,6 +307,24 @@ test("minutniki: najbliższy i liczba pozostałych do pigułki", () => {
   assert.equal(minutnik.id, ryz.id);
   assert.equal(formatujPozostaly(minutnik.pozostalo), "4:12");
   assert.equal(wiecej, 1);
+});
+
+test("minutniki: przy alarmie pigułka pokazuje najbliższy, który jeszcze liczy", () => {
+  const zegar = zegarTestowy();
+  const minutniki = utworzMinutniki({ magazyn: magazynTestowy(), zegar });
+  minutniki.dodaj("ciasto", 2);
+  minutniki.dodaj("pieczenie", 15);
+  minutniki.dodaj("wyrastanie", 30);
+  zegar.przesun(3 * MINUTA);
+
+  const { minutnik, wiecej } = minutniki.najblizszy();
+  assert.equal(minutnik.nazwa, "pieczenie");
+  assert.equal(wiecej, 1);
+
+  zegar.przesun(60 * MINUTA);
+  const wszystkieMiniete = minutniki.najblizszy();
+  assert.equal(wszystkieMiniete.minutnik.nazwa, "ciasto");
+  assert.equal(wszystkieMiniete.minutnik.pozostalo, 0);
 });
 
 test("minutniki: +1 dodaje minutę do końca", () => {
