@@ -46,6 +46,7 @@ Jak dopisać składnik:
 | Masło klarowane | 🧈 | masła klarowanego | |
 | Twaróg półtłusty | 🥣 | twarogu półtłustego, twarogu | |
 | Mleko          | 🥛    | mleka, mleko                       |        |
+| Maślanka | 🥛 | maślanki | |
 | Śmietana 18%   | 🥛    | kwaśnej śmietany 18%, śmietany 18% |        |
 | Jajka          | 🥚    | jajka, jajek, jajko, jaj           |        |
 | Skyr naturalny | 🥛 | skyru naturalnego, skyru | |
@@ -75,6 +76,8 @@ Jak dopisać składnik:
 | Cukier z wanilią             | 🥄    | cukru z wanilią, cukru wanilinowego                   | tak    |
 | Drożdże suszone instant      | 🟨    | drożdży suszonych                                     |        |
 | Proszek do pieczenia         | 🥄    | proszku do pieczenia                                  | tak    |
+| Soda oczyszczona | 🥄 | sody oczyszczonej, sody | tak |
+| Ekstrakt waniliowy | 🥄 | ekstraktu waniliowego | tak |
 | Ryż                          | 🍚    | ryżu                                                  |        |
 | Ryż brązowy                  | 🍚    | brązowego ryżu                                        |        |
 
