@@ -360,3 +360,12 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 - **Bez własnych zdjęć** (użytkownik): tylko tematyczne obrazy z domeny publicznej, jak dotąd. Zamyka sprawę „podmienić na własne zdjęcie”.
 - **Zdjęcie omletu zostaje** (598 px, użytkownik): bez szukania większego.
 - **Alarm bez napisu „dalej liczą”** (użytkownik, jak w oknie minutnika); kafelki oddziela dotychczasowa cienka linia. Skończone przed otwarciem alarmu (inne niż ten, który dzwoni) też są kafelkami „+m:ss”.
+
+## 2026-12-16 – aktualizacja z centrali 7ce0c3c → c69a011
+
+- Edytor centrali naniósł sam: skille `/aktualizuj-projekt` i `/sprawdz-izolacje`, `narzedzia/README.md`, `narzedzia/package.json` (ten sam co nasz z 2026-12-13).
+- Bramka przed commitem: dopisany gitleaks, gdy jest w systemie (jest). Ustawienia projektu (`npm run verify`, komplet plików) bez zmian.
+- `CLAUDE.md` ze wzoru: drobiazgi i sprawdzenia z zadania przed raportem; po skończonym zadaniu zalecana nowa sesja; `cel: projekt` w propozycjach; podagent tylko do dużego problemu, domyślnie Sonnet (dotąd każdy problem, Opus); nowa zasada „Pisanie kodu”; wyjątek w ustawieniach jako propozycja „Wgraj do projektu”.
+- „Zaproponuj w porę”: `/szkic` przed `/prototyp` ze wzoru, dopiski projektu zostają.
+- **Panel podglądu: bez `autoPort`, port 8123 zostaje** (użytkownik). Powód: na stałym porcie opiera się `adb reverse` przy przeglądzie na telefonie. Z zasady wzoru wzięte tylko „najpierw `preview_list`” – dopisane do pułapki o podglądzie. Odrzucone: zasada w całości, pominięcie.
+- Pominięte: zasada wzoru o sprawdzaniu przed telefonem (projekt ma własną, dokładniejszą w „Ten projekt”); „Dopóki Ten projekt nie jest uzupełniony” (jest).
