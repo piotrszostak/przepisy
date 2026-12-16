@@ -369,3 +369,12 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 - „Zaproponuj w porę”: `/szkic` przed `/prototyp` ze wzoru, dopiski projektu zostają.
 - **Panel podglądu: bez `autoPort`, port 8123 zostaje** (użytkownik). Powód: na stałym porcie opiera się `adb reverse` przy przeglądzie na telefonie. Z zasady wzoru wzięte tylko „najpierw `preview_list`” – dopisane do pułapki o podglądzie. Odrzucone: zasada w całości, pominięcie.
 - Pominięte: zasada wzoru o sprawdzaniu przed telefonem (projekt ma własną, dokładniejszą w „Ten projekt”); „Dopóki Ten projekt nie jest uzupełniony” (jest).
+
+## 2026-12-16 – omlet cesarski (Kaiserschmarrn)
+
+- **Źródło:** [Kwestia Smaku, „Kaiserschmarrn – omlet cesarski”](https://www.kwestiasmaku.com/przepis/kaiserschmarrn-omlet-cesarski). Porównanie z austria.info, Salzburgerland, Winiary, Figlmüller, ORF i Smitten Kitchen.
+- **Przyjęte zmiany** (użytkownik: wszystkie z raportu, cukier ograniczony): cukier do piany i karmel z masłem na koniec, skórka z ½ cytryny, rodzynki na wierzch zamiast do masy, 10 min odpoczynku masy, rwanie przy lekko wilgotnym wierzchu (kremowe środki), gramatury zamiast szklanek, zdrowsza wersja (połowa mąki orkiszowej pełnoziarnistej, 15 g masła, bez karmelu i pudru, z prażonymi jabłkami).
+- **Cukier najwyżej 5× tyle co w oryginale** (użytkownik). *Założenie Claude:* liczy się cukier w cieście i w karmelu, bez pudru do posypania: oryginał ma ok. 4 g (łyżeczka cukru wanilinowego), więc razem 20 g – 4 g wanilinowego + 8 g do piany + 8 g do karmelu. Odrzucone: 12 g do piany + 12 g do karmelu (ok. 8× oryginału).
+- *Założenie Claude:* ocieplanie jajek w ciepłej wodzie z oryginału zostaje; wersja z piekarnika tylko jako wskazówka dla 4 osób. Nowe wpisy słownika: Rodzynki 🍇, Powidła śliwkowe 🫙, Rum 🥃.
+- **Obraz** (wybór użytkownika z trzech): Hans Francken (przypisywany), „Zimowa martwa natura z naleśnikami”, ok. 1600, domena publiczna – https://commons.wikimedia.org/wiki/File:Hans_Francken_-_christoforos-winter-still-life-with-pancakes_KMSKB.jpg (kadr 960×720). Odrzucone: Anton Hartinger, śliwki i brzoskwinie (1848); Emilie Preyer, śliwki i morele; Gerard Dou, „Pancake Baker” (tylko 497 px).
+- **Skill `/przepis`** (użytkownik): najpierw ustalić źródło przepisu i przeczytać oryginał z komentarzami, wyszukiwarką strony źródła, bez zgadywania adresu.

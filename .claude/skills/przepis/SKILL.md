@@ -12,6 +12,7 @@ Znajdź w sieci popularne przepisy (co najmniej 3 polskie i 3 zagraniczne) i pok
 
 ## 2. Porównanie
 
+- Najpierw ustal źródło przepisu (argument, link, wygląd zrzutu, np. „Dodaj notatkę” to Kwestia Smaku) i znajdź oryginał wyszukiwarką strony źródła (np. `kwestiasmaku.com/szukaj?search_api_views_fulltext=…`) albo ogólną, nie zgadując adresu. Przeczytaj go razem z komentarzami (zmiany i problemy innych kucharzy) i weź go do porównania i oceny jako punkt wyjścia. Nie da się otworzyć: powiedz to wprost i oceniaj z tego, co dostałeś.
 - Wyszukaj w sieci popularne przepisy na to danie: zawsze co najmniej 3 polskie i 3 zagraniczne. Podaj linki.
 - Przelicz proporcje na wspólną bazę (np. na 500 g mąki albo na porcję) i pokaż w małej tabeli kluczowe składniki, temperatury i czasy.
 - Wskaż, gdzie ten przepis odstaje od reszty i czy to zaleta, czy ryzyko.

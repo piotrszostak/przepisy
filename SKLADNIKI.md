@@ -86,12 +86,14 @@ Jak dopisać składnik:
 | Ciecierzyca          | 🫘    | ciecierzycy            |        |
 | Mleko kokosowe       | 🥥    | mleka kokosowego       |        |
 | Mleko kokosowe light | 🥥    | mleka kokosowego light |        |
+| Powidła śliwkowe | 🫙 | powidła śliwkowe, powideł śliwkowych | |
 
 ## Bakalie i orzechy
 
 | Na liście        | Emoji | W przepisach                 | W domu |
 | ---------------- | ----- | ---------------------------- | ------ |
 | Orzechy nerkowca | 🥜    | orzechów nerkowca, nerkowców |        |
+| Rodzynki | 🍇 | rodzynek, rodzynki | |
 
 ## Przyprawy i oleje
 
@@ -114,6 +116,7 @@ Jak dopisać składnik:
 | ------------- | ----- | -------------- | ------ |
 | Woda          | 💧    | wody           | tak    |
 | Woda gazowana | 🫧    | wody gazowanej |        |
+| Rum | 🥃 | rumu | |
 
 ## Mrożonki
 

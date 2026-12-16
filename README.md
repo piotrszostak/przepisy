@@ -18,6 +18,7 @@ Moja kolekcja sprawdzonych przepisów. Każdy przepis to osobny plik Markdown, p
 - [Naleśniki](sniadania-i-desery/nalesniki.md) · [zdrowsza wersja](sniadania-i-desery/nalesniki-zdrowsze.md)
 - [Placki owsiane](sniadania-i-desery/placki-owsiane.md)
 - [Omlet jogurtowy z borówkami](sniadania-i-desery/omlet-jogurtowy.md) · [zdrowsza wersja](sniadania-i-desery/omlet-jogurtowy-zdrowsze.md)
+- [Omlet cesarski (Kaiserschmarrn)](sniadania-i-desery/omlet-cesarski.md) · [zdrowsza wersja](sniadania-i-desery/omlet-cesarski-zdrowsze.md)
 - [Serniczki](sniadania-i-desery/serniczki.md) · [zdrowsza wersja](sniadania-i-desery/serniczki-zdrowsze.md)
 
 ## Jak dodać nowy przepis
