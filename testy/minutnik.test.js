@@ -6,6 +6,7 @@ import {
   formatujPozostaly,
   formatujPoCzasie,
   dzwoniWTle,
+  przytnijDoMiejsca,
   utworzMinutniki,
   KLUCZ_MINUTNIKOW,
 } from "../strona/minutnik.js";
@@ -35,6 +36,21 @@ function skrot(trafienia) {
 }
 
 // --- odczyt czasów z tekstu kroku ---
+
+test("nazwa w kółku: mieszcząca się zostaje, za długa kończy się wielokropkiem", () => {
+  const doDziesieciu = (tekst) => tekst.length <= 10;
+  assert.equal(przytnijDoMiejsca("pieczenie", doDziesieciu), "pieczenie");
+  assert.equal(przytnijDoMiejsca("drugie wyrastanie", doDziesieciu), "drugie wy…");
+  // Bez spacji przed wielokropkiem.
+  assert.equal(
+    przytnijDoMiejsca("drugie wyrastanie", (t) => t.length <= 8),
+    "drugie…",
+  );
+  assert.equal(
+    przytnijDoMiejsca("drugie", () => false),
+    "…",
+  );
+});
 
 test("czasy: zakres z półpauzą liczy krótszy czas, pozycja wskazuje fragment", () => {
   const tekst = "Wyrabiaj naoliwionymi dłońmi przez pełne 8–10 minut. Gotowe.";

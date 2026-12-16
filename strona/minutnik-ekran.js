@@ -7,6 +7,7 @@ import {
   formatujPoCzasie,
   formatujPozostaly,
   nazwaZKroku,
+  przytnijDoMiejsca,
   znajdzCzasy,
 } from "./minutnik.js";
 import { odswiezPrzyciskBlokady } from "./blokada-ekranu.js";
@@ -130,7 +131,7 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
         pole.value = "";
       }
     });
-    const zamknij = przycisk("skladniki__wyczysc", "zamknij");
+    const zamknij = przycisk("przycisk-ikony okno-minutnika__zamknij", "✕", "Zamknij minutniki");
     zamknij.addEventListener("click", () => okno.close());
     const glowa = element("div", "okno-minutnika__glowa");
     glowa.append(tytul, zamknij);
@@ -266,24 +267,65 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
     return gotowe;
   }
 
-  // Nazwa w dużym kółku: dotknięcie zamienia ją w pole; Enter albo wyjście zapisuje, Escape wraca.
+  // Nazwa w kole: najwyżej dwa rzędy, górny węższy (wcięcia po bokach), jak cięciwy okręgu.
+  function ksztaltNazwy(znacznik) {
+    const ksztalt = element(znacznik, "okno-minutnika__nazwa");
+    for (const strona of ["lewe", "prawe"]) {
+      const wciecie = element("span", `okno-minutnika__wciecie okno-minutnika__wciecie--${strona}`);
+      wciecie.setAttribute("aria-hidden", "true");
+      ksztalt.append(wciecie);
+    }
+    return ksztalt;
+  }
+
+  // Rząd może się składać z kilku prostokątów: liczy różne wysokości.
+  const rzedy = (tekst) =>
+    new Set([...tekst.getClientRects()].map((prostokat) => Math.round(prostokat.top))).size;
+
+  // Za długa nazwa kończy się „…”; mierzy dopiero okno na ekranie (zamknięte nie ma wymiarów).
+  function dopasujNazwe() {
+    const tekst = tresc.querySelector(".okno-minutnika__nazwa-tekst");
+    if (!tekst || !okno.open) return;
+    tekst.textContent = przytnijDoMiejsca(tekst.dataset.pelna, (proba) => {
+      tekst.textContent = proba;
+      return rzedy(tekst) <= 2;
+    });
+  }
+
+  // Nazwa w dużym kółku: dotknięcie pozwala ją pisać w tym samym miejscu, bez pola;
+  // Enter albo wyjście zapisuje, Escape wraca.
   function nazwaDoZmiany(minutnik) {
-    const nazwa = przycisk(
-      "okno-minutnika__nazwa",
-      minutnik.nazwa,
-      `Zmień nazwę: ${minutnik.nazwa}`,
-    );
+    const nazwa = ksztaltNazwy("button");
+    nazwa.type = "button";
+    nazwa.setAttribute("aria-label", `Zmień nazwę: ${minutnik.nazwa}`);
+    const tekst = element("span", "okno-minutnika__nazwa-tekst", minutnik.nazwa);
+    tekst.dataset.pelna = minutnik.nazwa;
+    nazwa.append(tekst);
     nazwa.addEventListener("click", () => {
-      const pole = element("input", "okno-minutnika__pole okno-minutnika__nazwa-pole");
-      pole.value = minutnik.nazwa;
-      pole.maxLength = 40;
+      const edycja = ksztaltNazwy("div");
+      edycja.classList.add("okno-minutnika__nazwa--edycja");
+      const pole = element("span", "okno-minutnika__nazwa-pole", minutnik.nazwa);
+      pole.contentEditable = "plaintext-only";
       pole.enterKeyHint = "done";
+      pole.setAttribute("role", "textbox");
       pole.setAttribute("aria-label", "Nazwa minutnika");
+      edycja.append(pole);
+      // Więcej niż dwa rzędy albo 40 znaków: ostatni znak nie wchodzi. Dawną dłuższą nazwę da się skracać.
+      let ostatnia = minutnik.nazwa;
+      pole.addEventListener("input", () => {
+        const krotsza = pole.textContent.length < ostatnia.length;
+        if (krotsza || (pole.textContent.length <= 40 && rzedy(pole) <= 2)) {
+          ostatnia = pole.textContent;
+          return;
+        }
+        pole.textContent = ostatnia;
+        getSelection().collapse(pole, pole.childNodes.length);
+      });
       let gotowe = false;
       const zakoncz = (zapisac) => {
         if (gotowe) return;
         gotowe = true;
-        if (zapisac) minutniki.zmienNazwe(minutnik.id, pole.value);
+        if (zapisac) minutniki.zmienNazwe(minutnik.id, pole.textContent);
         odswiez();
         tresc.querySelector(`[data-klucz="nazwa-${minutnik.id}"]`)?.focus();
       };
@@ -300,9 +342,9 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
         }
       });
       pole.addEventListener("blur", () => zakoncz(true));
-      nazwa.replaceWith(pole);
+      nazwa.replaceWith(edycja);
       pole.focus();
-      pole.select();
+      getSelection().selectAllChildren(pole);
     });
     nazwa.dataset.klucz = `nazwa-${minutnik.id}`;
     return nazwa;
@@ -390,6 +432,7 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
       tresc.classList.add("okno-minutnika__tresc--dwie");
       tresc.replaceChildren(tarcza(bohater), prawa);
     }
+    dopasujNazwe();
     if (klucz) tresc.querySelector(`[data-klucz="${klucz}"]`)?.focus();
   }
 
@@ -480,6 +523,7 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
     bohaterId = null;
     rysujOkno();
     okno.showModal();
+    dopasujNazwe();
     wlaczPlynneKola();
   }
 

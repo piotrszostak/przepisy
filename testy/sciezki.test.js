@@ -125,10 +125,11 @@ test("okno minutnika: najbliższy w dużym kółku, „dalej” przenosi do kó�
     assert.equal(wKolku(), "wyrastanie");
     assert.match(okno.querySelector(".okno-minutnika__z").textContent, /z 31 min/);
 
-    // Dotknięcie nazwy w kółku: pole z nazwą, Enter zapisuje nową.
+    // Dotknięcie nazwy w kółku: nazwę pisze się w tym samym miejscu, Enter zapisuje nową.
     strona.przycisk("Zmień nazwę: wyrastanie").click();
     const pole = okno.querySelector(".okno-minutnika__nazwa-pole");
-    pole.value = "drugie wyrastanie";
+    assert.equal(pole.textContent, "wyrastanie");
+    pole.textContent = "drugie wyrastanie";
     pole.dispatchEvent(new strona.okno.KeyboardEvent("keydown", { key: "Enter" }));
     assert.equal(wKolku(), "drugie wyrastanie");
     // Pozostałe minutniki bez napisu „dalej”: widać, że to inne minutniki.

@@ -147,7 +147,8 @@ a {
   display: none;
 }
 
-.koszyk--zamknij {
+.koszyk--zamknij,
+.okno-minutnika__zamknij {
   color: var(--akcent);
   font-weight: 700;
 }
@@ -944,6 +945,7 @@ a {
 /* Duże kółko: najbliższy koniec (albo wybrany z „dalej”), cyfry w środku. */
 .okno-minutnika__tarcza {
   position: relative;
+  container-type: inline-size;
   inline-size: min(232px, 70vw);
   aspect-ratio: 1;
   margin-inline: auto;
@@ -973,23 +975,48 @@ a {
   color: var(--tekst-cichy);
 }
 
+/* Nazwa w kole: szerokość cięciwy, najwyżej dwa rzędy; pisze się w tym samym miejscu, bez pola. */
 .okno-minutnika__nazwa {
+  display: block;
+  inline-size: 74cqi;
   min-block-size: 44px;
+  padding: 0;
   border: 0;
   background: none;
   font: inherit;
   font-size: 1.125rem;
-  text-decoration: underline dotted;
-  text-underline-offset: 0.25em;
+  line-height: 1.3;
+  text-align: center;
+  overflow-wrap: anywhere;
   cursor: pointer;
 }
 
-/* Pole nazwy w kółku bez ramki i obwódki zaznaczenia (stykała się z cyframi); widać tło i kursor. */
-.okno-minutnika__pole.okno-minutnika__nazwa-pole {
-  inline-size: 10em;
-  border-color: transparent;
+/* Wcięcia po bokach pierwszego rzędu: górny rząd węższy, jak wyżej w okręgu. */
+.okno-minutnika__wciecie {
+  float: left;
+  inline-size: 4cqi;
+  block-size: 1lh;
+}
+
+.okno-minutnika__wciecie--prawe {
+  float: right;
+}
+
+.okno-minutnika__nazwa-tekst {
+  text-decoration: underline dotted;
+  text-underline-offset: 0.25em;
+}
+
+/* Dawna dłuższa nazwa: dwa rzędy widać, reszta przewija się za kursorem. */
+.okno-minutnika__nazwa--edycja {
+  max-block-size: 2lh;
+  overflow: hidden;
+}
+
+.okno-minutnika__nazwa-pole {
   outline: none;
-  text-align: center;
+  caret-color: var(--akcent);
+  cursor: text;
 }
 
 .okno-minutnika__cyfry,

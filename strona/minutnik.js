@@ -53,6 +53,20 @@ export function nazwaZKroku(tytul) {
   return nazwa || DOMYSLNA_NAZWA;
 }
 
+// Najdłuższy początek tekstu z „…”, który jeszcze się mieści (miesci mierzy na ekranie).
+export function przytnijDoMiejsca(tekst, miesci) {
+  if (miesci(tekst)) return tekst;
+  const zWielokropkiem = (dlugosc) => `${tekst.slice(0, dlugosc).trimEnd()}…`;
+  let od = 0;
+  let do_ = tekst.length - 1;
+  while (od < do_) {
+    const srodek = Math.ceil((od + do_) / 2);
+    if (miesci(zWielokropkiem(srodek))) od = srodek;
+    else do_ = srodek - 1;
+  }
+  return zWielokropkiem(od);
+}
+
 // Część sekundy liczy jako pełną, żeby „0:00” pokazało się dopiero na końcu.
 export function formatujPozostaly(ms) {
   const sekundy = Math.ceil(Math.max(0, ms) / 1000);
