@@ -25,7 +25,7 @@ Zdrowsza wersja (310 kcal/porcję): [Serniczki – zdrowsza wersja](serniczki-zd
 - [ ] 15 g cukru z wanilią *(1 łyżka)*
 - [ ] szczypta soli
 - [ ] 40–50 g mąki pszennej typ 450 *(30 g, czyli 2 płaskie łyżki, do masy + 10 g do obtaczania + do 10 g, gdy masa się klei)*
-- [ ] 1 łyżka masła klarowanego *(ok. 15 g)*
+- [ ] 15 g masła klarowanego *(1 łyżka)*
 - [ ] 1 łyżeczka cukru pudru *(ok. 5 g)*
 
 ## Przygotowanie

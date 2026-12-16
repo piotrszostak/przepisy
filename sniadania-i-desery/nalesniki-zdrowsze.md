@@ -20,18 +20,18 @@ Wersja podstawowa (530 kcal/porcję bez nadzienia): [Naleśniki](nalesniki.md).
 
 ## Składniki
 
-- [ ] 1 szklanka mąki pszennej typ 450 *(150 g)*
-- [ ] 1 szklanka mąki pszennej razowej typ 2000 *(150 g)*
+- [ ] 150 g mąki pszennej typ 450 *(1 szklanka)*
+- [ ] 150 g mąki pszennej razowej typ 2000 *(1 szklanka)*
 - [ ] 4 jajka
-- [ ] 2 szklanki mleka 2% *(500 ml)*
-- [ ] 1½ szklanki wody gazowanej albo zwykłej *(375 ml)*
+- [ ] 500 ml mleka 2% *(2 szklanki)*
+- [ ] 375 ml wody gazowanej albo zwykłej *(1½ szklanki)*
 - [ ] ½ łyżeczki soli *(ok. 3 g)*
-- [ ] 2 łyżki oleju rzepakowego *(ok. 26 g)*
+- [ ] 26 g oleju rzepakowego *(2 łyżki)*
 
 ## Przygotowanie
 
-1. **Jajka i płyny.** W dużej misce roztrzep 4 jajka z ½ łyżeczki soli. Dodaj 2 szklanki mleka i wymieszaj trzepaczką.
-2. **Mąka.** Wymieszaj 1 szklankę mąki pszennej z 1 szklanką mąki razowej i wsypuj je partiami, cały czas mieszając, aż ciasto będzie gładkie i bez grudek. Na końcu wlej 1½ szklanki wody gazowanej (albo zwykłej) i 2 łyżki oleju i delikatnie wymieszaj. Ciasto ma konsystencję płynnej śmietanki i swobodnie spływa z łyżki.
+1. **Jajka i płyny.** W dużej misce roztrzep 4 jajka z ½ łyżeczki soli. Dodaj 500 ml mleka (2 szklanki) i wymieszaj trzepaczką.
+2. **Mąka.** Wymieszaj 150 g mąki pszennej (1 szklanka) ze 150 g mąki razowej (1 szklanka) i wsypuj je partiami, cały czas mieszając, aż ciasto będzie gładkie i bez grudek. Na końcu wlej 375 ml wody gazowanej albo zwykłej (1½ szklanki) i 26 g oleju (2 łyżki) i delikatnie wymieszaj. Ciasto ma konsystencję płynnej śmietanki i swobodnie spływa z łyżki.
 3. **Odpoczynek.** Odstaw ciasto na 15 minut – mąka razowa wchłonie w tym czasie część płynu. W tym czasie przygotuj nadzienie, a pod koniec odpoczynku rozgrzej patelnię (najlepiej o średnicy 22–24 cm) na średnim ogniu.
 4. **Smażenie.** Przed pierwszym naleśnikiem przetrzyj patelnię papierowym ręcznikiem z odrobiną oleju; dalej tłuszcz z ciasta wystarczy. Zamieszaj ciasto, wlej ok. ¼ szklanki na środek patelni i od razu nią obróć, żeby ciasto rozlało się cienko po całym dnie. Smaż ok. 1 minuty, aż brzegi zaczną odchodzić od patelni i się zezłocą, przewróć łopatką i smaż jeszcze ok. 30 sekund.
 5. **Układanie.** Gotowe naleśniki układaj jeden na drugim na talerzu i przykryj drugim talerzem, żeby nie wyschły. Przed każdym naleśnikiem zamieszaj ciasto.

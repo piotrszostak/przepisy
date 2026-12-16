@@ -25,6 +25,7 @@ Zdrowsza wersja (kcal na porcję): [Nazwa – zdrowsza wersja](nazwa-przepisu-zd
 ## Składniki
 
 <!-- Suma na cały przepis; w nawiasie podział, gdy składnik idzie do kilku etapów. -->
+<!-- Ilości: od 15 g najpierw g albo ml, łyżki i szklanki w nawiasie („70 g mąki *(½ szklanki)*”); poniżej 15 g najpierw łyżeczki i łyżki, gramy w nawiasie („1 łyżeczka soli *(ok. 6 g)*”); przyprawy same łyżeczki; sztuki i puszki bez zmian. -->
 
 - [ ] 500 g składnika *(400 g do ciasta + 100 g do posypki)*
 - [ ] 

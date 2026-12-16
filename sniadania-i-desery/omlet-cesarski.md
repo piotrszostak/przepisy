@@ -30,9 +30,9 @@ Zdrowsza wersja (420 kcal/porcję, z prażonymi jabłkami): [Omlet cesarski – 
 - [ ] ½ cytryny *(skórka)*
 - [ ] mała szczypta soli
 - [ ] 35 g masła *(25 g do smażenia + 10 g do karmelu)*
-- [ ] 10 g cukru pudru *(do posypania)*
+- [ ] 1 łyżka cukru pudru *(ok. 10 g, do posypania)*
 - [ ] 20 g rodzynek *(2 łyżki; opcjonalnie)*
-- [ ] 2 łyżki rumu *(opcjonalnie, do namoczenia rodzynek; może być gorąca woda)*
+- [ ] 30 ml rumu *(2 łyżki; opcjonalnie, do namoczenia rodzynek; może być gorąca woda)*
 - [ ] szczypta cynamonu *(opcjonalnie)*
 - [ ] powidła śliwkowe *(do podania; może być mus jabłkowy)*
 

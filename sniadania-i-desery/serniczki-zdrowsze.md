@@ -22,7 +22,7 @@ Wersja podstawowa (360 kcal/porcję): [Serniczki](serniczki.md).
 
 - [ ] 250 g twarogu półtłustego w kostce
 - [ ] 1 jajko
-- [ ] 8 g cukru z wanilią *(½ łyżki)*
+- [ ] ½ łyżki cukru z wanilią *(ok. 8 g)*
 - [ ] szczypta soli
 - [ ] 40–50 g mąki owsianej *(30 g do masy + 10 g do obtaczania + do 10 g, gdy masa się klei)*
 - [ ] 1 łyżeczka oleju rzepakowego *(ok. 5 g)*

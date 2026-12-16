@@ -378,3 +378,8 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 - *Założenie Claude:* ocieplanie jajek w ciepłej wodzie z oryginału zostaje; wersja z piekarnika tylko jako wskazówka dla 4 osób. Nowe wpisy słownika: Rodzynki 🍇, Powidła śliwkowe 🫙, Rum 🥃.
 - **Obraz** (wybór użytkownika z trzech): Hans Francken (przypisywany), „Zimowa martwa natura z naleśnikami”, ok. 1600, domena publiczna – https://commons.wikimedia.org/wiki/File:Hans_Francken_-_christoforos-winter-still-life-with-pancakes_KMSKB.jpg (kadr 960×720). Odrzucone: Anton Hartinger, śliwki i brzoskwinie (1848); Emilie Preyer, śliwki i morele; Gerard Dou, „Pancake Baker” (tylko 497 px).
 - **Skill `/przepis`** (użytkownik): najpierw ustalić źródło przepisu i przeczytać oryginał z komentarzami, wyszukiwarką strony źródła, bez zgadywania adresu.
+
+## 2026-12-16 – zapis ilości składników
+
+- **Reguła** (wybór użytkownika): od 15 g najpierw g albo ml, łyżki i szklanki w nawiasie; poniżej 15 g najpierw łyżeczki i łyżki, gramy w nawiasie; przyprawy same łyżeczki; sztuki i puszki bez zmian. W skillu `/przepis` i w `SZABLON.md`; wszystkie przepisy poprawione (naleśniki także w krokach). Odrzucone: zawsze najpierw gramy; reguła tylko dla nowych przepisów.
+- *Założenie Claude:* nawiasy z ilościami zawsze kursywą `*( … )*`; sól w chlebie (zakres łyżeczek z podziałem) bez gramów.

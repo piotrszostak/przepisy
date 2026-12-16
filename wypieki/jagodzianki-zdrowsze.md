@@ -27,8 +27,8 @@ Wersja podstawowa (350 kcal/szt.): [Jagodzianki z kruszonką](jagodzianki.md).
 - [ ] 100 g mąki razowej typ 2000
 - [ ] 30 g płatków owsianych
 - [ ] 159 g cukru *(70 g do ciasta + 64 g do nadzienia + 25 g do kruszonki)*
-- [ ] 16 g cukru z wanilią (1 opakowanie)
-- [ ] 1 łyżeczka soli (ok. 6 g)
+- [ ] 16 g cukru z wanilią *(1 opakowanie)*
+- [ ] 1 łyżeczka soli *(ok. 6 g)*
 - [ ] 14 g drożdży suszonych instant
 - [ ] 130 g masła *(100 g miękkiego do ciasta + 30 g zimnego do kruszonki)*
 - [ ] 3 jajka w temperaturze pokojowej *(2 do ciasta + 1 do smarowania)*

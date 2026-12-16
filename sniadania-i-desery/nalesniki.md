@@ -20,17 +20,17 @@ Zdrowsza wersja (440 kcal/porcję bez nadzienia): [Naleśniki – zdrowsza wersj
 
 ## Składniki
 
-- [ ] 2 szklanki mąki pszennej typ 450 *(300 g)*
+- [ ] 300 g mąki pszennej typ 450 *(2 szklanki)*
 - [ ] 4 jajka w temperaturze pokojowej
-- [ ] 2 szklanki mleka w temperaturze pokojowej *(500 ml)*
-- [ ] 1½ szklanki wody gazowanej albo zwykłej *(375 ml)*
+- [ ] 500 ml mleka w temperaturze pokojowej *(2 szklanki)*
+- [ ] 375 ml wody gazowanej albo zwykłej *(1½ szklanki)*
 - [ ] ½ łyżeczki soli *(ok. 3 g)*
-- [ ] 5 łyżek oleju kokosowego *(ok. 65 g)*
+- [ ] 65 g oleju kokosowego *(ok. 5 łyżek)*
 
 ## Przygotowanie
 
-1. **Jajka i płyny.** W dużej misce roztrzep 4 jajka z ½ łyżeczki soli. Dodaj 2 szklanki mleka i wymieszaj trzepaczką.
-2. **Mąka.** Wsypuj 2 szklanki mąki partiami, cały czas mieszając, aż ciasto będzie gładkie i bez grudek. Na końcu wlej 1½ szklanki wody gazowanej (albo zwykłej) i delikatnie wymieszaj.
+1. **Jajka i płyny.** W dużej misce roztrzep 4 jajka z ½ łyżeczki soli. Dodaj 500 ml mleka (2 szklanki) i wymieszaj trzepaczką.
+2. **Mąka.** Wsypuj 300 g mąki (2 szklanki) partiami, cały czas mieszając, aż ciasto będzie gładkie i bez grudek. Na końcu wlej 375 ml wody (1½ szklanki) gazowanej (albo zwykłej) i delikatnie wymieszaj.
 3. **Odpoczynek.** Odstaw ciasto na 15 minut. W tym czasie przygotuj nadzienie.
 4. **Olej z patelni.** Pod koniec odpoczynku rozgrzej 5 łyżek oleju kokosowego na patelni (najlepiej o średnicy 22–24 cm) na średnim ogniu, aż się roztopi i będzie gorący, ale nie zacznie dymić. Wlej go do ciasta cienką strużką, cały czas mieszając; na patelni zostanie cienka warstwa tłuszczu na pierwszy naleśnik. Ciasto ma konsystencję płynnej śmietanki i swobodnie spływa z łyżki.
 5. **Smażenie.** Postaw patelnię z powrotem na średnim ogniu; tłuszcz z ciasta wystarczy, więc dalej jej nie smaruj. Zamieszaj ciasto, wlej ok. ¼ szklanki na środek patelni i od razu nią obróć, żeby ciasto rozlało się cienko po całym dnie. Smaż ok. 1 minuty, aż brzegi zaczną odchodzić od patelni i się zezłocą, przewróć łopatką i smaż jeszcze ok. 30 sekund.

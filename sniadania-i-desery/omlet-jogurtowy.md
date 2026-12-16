@@ -29,7 +29,7 @@ Zdrowsza wersja (330 kcal/porcję): [Omlet jogurtowy z borówkami – zdrowsza w
 - [ ] 1 łyżeczka proszku do pieczenia *(płaska)*
 - [ ] szczypta soli
 - [ ] 100 g borówek amerykańskich *(świeże albo mrożone)*
-- [ ] 1 łyżka masła *(do smażenia)*
+- [ ] 1 łyżka masła *(ok. 12 g, do smażenia)*
 
 ## Przygotowanie
 

@@ -26,7 +26,7 @@ Wersja podstawowa (490 kcal/porcję bez ryżu): [Curry z batatów i kalafiora](c
 ## Składniki
 
 - [ ] 1 średnia cebula
-- [ ] 1 łyżka oleju roślinnego
+- [ ] 1 łyżka oleju roślinnego *(ok. 13 g)*
 - [ ] 2 ząbki czosnku
 - [ ] 3 cm imbiru
 - [ ] 2 łyżeczki mielonego kminu rzymskiego
@@ -41,7 +41,7 @@ Wersja podstawowa (490 kcal/porcję bez ryżu): [Curry z batatów i kalafiora](c
 - [ ] 1 puszka ciecierzycy (ok. 240 g po odsączeniu)
 - [ ] 1 puszka mleka kokosowego light (400 ml)
 - [ ] 100 g świeżego szpinaku (2 garście)
-- [ ] ½ łyżeczki soli (3 g) i pieprz
+- [ ] ½ łyżeczki soli i pieprz *(ok. 3 g soli)*
 - [ ] ½ limonki (sok)
 - [ ] 40 g orzechów nerkowca
 - [ ] 250–300 g brązowego ryżu

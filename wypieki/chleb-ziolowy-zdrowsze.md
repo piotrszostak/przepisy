@@ -27,7 +27,7 @@ Wersja podstawowa (160 kcal/kawałek): [Chleb ziołowy do odrywania](chleb-ziolo
 - [ ] 200 g mąki pszennej razowej typ 2000
 - [ ] 310 g letniej wody (ok. 37°C)
 - [ ] 40 g świeżych drożdży
-- [ ] ½ łyżeczki cukru
+- [ ] ½ łyżeczki cukru *(ok. 2 g)*
 - [ ] 1¼ łyżeczki soli + szczypta *(1¼ do ciasta + szczypta do masła)*
 - [ ] 40 g oleju rzepakowego
 - [ ] 60 g miękkiego masła + trochę do natłuszczenia formy

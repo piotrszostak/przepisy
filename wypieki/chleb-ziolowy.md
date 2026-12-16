@@ -26,7 +26,7 @@ Zdrowsza wersja (150 kcal/kawałek): [Chleb ziołowy – zdrowsza wersja](chleb-
 - [ ] 600 g mąki pszennej typ 450–550 + trochę do podsypania blatu
 - [ ] 300 g letniej wody (ok. 37°C)
 - [ ] 40 g świeżych drożdży
-- [ ] ½ łyżeczki cukru
+- [ ] ½ łyżeczki cukru *(ok. 2 g)*
 - [ ] 2–2,5 łyżeczki soli *(1½–2 do ciasta + ½–1 do masła)*
 - [ ] 50 g oleju rzepakowego
 - [ ] 80 g miękkiego masła + trochę do natłuszczenia formy

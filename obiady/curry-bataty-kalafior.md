@@ -26,7 +26,7 @@ Zdrowsza wersja (420 kcal/porcję bez ryżu): [Curry z batatów i kalafiora – 
 ## Składniki
 
 - [ ] 1 średnia cebula
-- [ ] 1 łyżka oleju roślinnego
+- [ ] 1 łyżka oleju roślinnego *(ok. 13 g)*
 - [ ] 2 ząbki czosnku
 - [ ] 3 cm imbiru
 - [ ] 2 łyżeczki mielonego kminu rzymskiego
@@ -39,7 +39,7 @@ Zdrowsza wersja (420 kcal/porcję bez ryżu): [Curry z batatów i kalafiora – 
 - [ ] 500 g batatów
 - [ ] 300 g kalafiora
 - [ ] 1 puszka mleka kokosowego (400 ml)
-- [ ] ok. 1 łyżeczka soli (6 g) i pieprz
+- [ ] ok. 1 łyżeczka soli i pieprz *(ok. 6 g soli)*
 - [ ] ½ limonki (sok)
 - [ ] 70 g orzechów nerkowca
 - [ ] 250–300 g ryżu

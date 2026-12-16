@@ -27,7 +27,7 @@ Zwykła wersja (460 kcal/porcję, bez dodatków): [Omlet cesarski (Kaiserschmarr
 - [ ] 35 g mąki orkiszowej pełnoziarnistej
 - [ ] 125 ml mleka *(½ szklanki)*
 - [ ] 1 łyżeczka cukru z wanilią *(ok. 4 g)*
-- [ ] 8 g cukru *(2 łyżeczki, do piany)*
+- [ ] 2 łyżeczki cukru *(ok. 8 g, do piany)*
 - [ ] ½ cytryny *(skórka do masy + 1 łyżka soku do jabłek)*
 - [ ] mała szczypta soli
 - [ ] 15 g masła *(do smażenia)*

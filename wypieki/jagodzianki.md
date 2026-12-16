@@ -25,8 +25,8 @@ Zdrowsza wersja (290 kcal/szt.): [Jagodzianki – zdrowsza wersja](jagodzianki-z
 
 - [ ] 560 g mąki pszennej typ 450 *(500 g do ciasta + 60 g do kruszonki)*
 - [ ] 280 g cukru *(100 g do ciasta + 140 g do nadzienia + 40 g do kruszonki)*
-- [ ] 16 g cukru z wanilią (1 opakowanie)
-- [ ] 1 łyżeczka soli (ok. 6 g)
+- [ ] 16 g cukru z wanilią *(1 opakowanie)*
+- [ ] 1 łyżeczka soli *(ok. 6 g)*
 - [ ] 14 g drożdży suszonych instant
 - [ ] 190 g masła *(150 g miękkiego do ciasta + 40 g zimnego do kruszonki)*
 - [ ] 3 jajka w temperaturze pokojowej *(2 do ciasta + 1 do smarowania)*
