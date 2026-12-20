@@ -1007,6 +1007,12 @@ a {
   text-underline-offset: 0.25em;
 }
 
+/* Najdłuższa nazwa wypełnia cięciwę: każda ramka dotknęłaby liter albo pierścienia, więc fokus to kolor. */
+.okno-minutnika__nazwa:focus-visible {
+  outline: none;
+  color: var(--akcent);
+}
+
 /* Dawna dłuższa nazwa: dwa rzędy widać, reszta przewija się za kursorem. */
 .okno-minutnika__nazwa--edycja {
   max-block-size: 2lh;

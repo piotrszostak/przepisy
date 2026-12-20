@@ -398,3 +398,10 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 - `CLAUDE.md` ze wzoru: do trzech pytań na karcie przy wypytaniu; `/komendy-po-jednej` w „Zaproponuj w porę” (dopiski projektu zostają); `zbuduj`, `narzedzia/` i `.githooks/` to pliki projektu – zmiany Edit/Write za zgodą w oknie, nie propozycją do centrali.
 - Ustawienia: propozycja `.claude/do-centrali/aktualizacja-ustawien.md` – lista `allow` z narzędziami podglądu i artefaktów tylko do odczytu; wgrywa użytkownik.
 - Pominięte: zasada o poziomie kontenera (projekt nie działa w kontenerze); zasada o `autoPort` z wyjątkiem dla stałego portu (projekt ma ją po swojemu w pułapce o podglądzie, port 8123 dla `adb reverse`).
+
+## 2026-12-20 – przegląd na telefonie; fokus nazwy minutnika kolorem
+
+- Przegląd przez adb (Brave, Android): pigułki wariantów na liście zakupów (zmiana wariantu podmienia składniki), przyklejony pasek, okno alarmu z „+m:ss”, „+5 min”, okno minutnika, zmiana nazwy z klawiaturą Androida – działają.
+- Usterka: po ✓ na klawiaturze wokół nazwy w kole zostawała prostokątna ramka fokusu, wystająca poza koło na pierścień.
+- Wybór użytkownika: fokus nazwy pokazuje kolor akcentu, bez ramki. Zasada: elementy w kole nie mogą się stykać (ramka z pierścieniem, ramka z literami i kropkowanym podkreśleniem).
+- Odrzucone: zaokrąglona ramka przy tekście – najdłuższa nazwa (dwa pełne rzędy) wypełnia cięciwę, więc każda ramka dotyka liter albo pierścienia; węższa nazwa z ramką – mniej znaków w rzędzie i przeróbka przycinania.
