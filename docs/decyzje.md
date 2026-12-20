@@ -391,3 +391,10 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 - **Kefir zamiast maślanki:** odrzucony (użytkownik) – nie jest zdrowszy: probiotyki giną przy smażeniu, kefir 2% ma trochę więcej tłuszczu.
 - *Założenie Claude:* szklanka mąki ok. 160 g, ¼ szklanki cukru pudru ok. 35 g; oleju w cieście 55 ml (zamiast pełnej ¼ szklanki, 62 ml). Nowe wpisy słownika: Maślanka 🥛, Soda oczyszczona 🥄, Ekstrakt waniliowy 🥄.
 - **Obraz** (wybór użytkownika z czterech): Gabriel Metsu, „Smażenie naleśników” („The Pancake Baker”, ok. 1655–1658), Gemäldegalerie Berlin, domena publiczna (sprawdzone w API Commons) – https://commons.wikimedia.org/wiki/File:Gabriel_Metsu_-_The_Pancake_Baker_-_Gem%C3%A4ldegalerie_Berlin.jpg (kadr 960×720 z dolnej części). Odrzucone: Eastman Johnson, „Sugaring Off” (bez placków, 1024 px); Hieronymus Francken II, martwa natura z naleśnikami (podobna do obrazu omletu cesarskiego); Jan Miense Molenaer, „De pannenkoekenbakster” (ciemna).
+
+## 2026-12-20 – aktualizacja z centrali c69a011 → 865477c
+
+- Edytor centrali naniósł sam: skille `/aktualizuj-projekt` (nowa sesja przy długiej rozmowie, odkładanie samych drobnych zmian) i `/nowy-projekt`.
+- `CLAUDE.md` ze wzoru: do trzech pytań na karcie przy wypytaniu; `/komendy-po-jednej` w „Zaproponuj w porę” (dopiski projektu zostają); `zbuduj`, `narzedzia/` i `.githooks/` to pliki projektu – zmiany Edit/Write za zgodą w oknie, nie propozycją do centrali.
+- Ustawienia: propozycja `.claude/do-centrali/aktualizacja-ustawien.md` – lista `allow` z narzędziami podglądu i artefaktów tylko do odczytu; wgrywa użytkownik.
+- Pominięte: zasada o poziomie kontenera (projekt nie działa w kontenerze); zasada o `autoPort` z wyjątkiem dla stałego portu (projekt ma ją po swojemu w pułapce o podglądzie, port 8123 dla `adb reverse`).
