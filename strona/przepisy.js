@@ -248,7 +248,48 @@ const ZAOKRAGLENIE_BEZ_JEDNOSTKI = 1;
 const JEDNOSTKI_CALE = new Set(["puszka"]);
 const JEDNOSTKI_DZIESIETNE = new Set(["kg", "l"]);
 
-const ILOSC_Z_JEDNOSTKA = String.raw`(${LICZBA})(?:(\s*[–-]\s*)(${LICZBA}))?(?!\d|[.,]\d|[¼½¾⅓⅔]|\s*[°%])(?:(\s+)(\p{L}+))?`;
+// Przymiotniki przy ilości („1 duży”, „2 płaskie łyżki”), odmiana jak w RZECZOWNIKI: [1, 2–4, 5+, ułamek].
+const PRZYMIOTNIKI = [
+  {
+    m: ["duży", "duże", "dużych", "dużego"],
+    ż: ["duża", "duże", "dużych", "dużej"],
+    n: ["duże", "duże", "dużych", "dużego"],
+  },
+  {
+    m: ["średni", "średnie", "średnich", "średniego"],
+    ż: ["średnia", "średnie", "średnich", "średniej"],
+    n: ["średnie", "średnie", "średnich", "średniego"],
+  },
+  {
+    m: ["płaski", "płaskie", "płaskich", "płaskiego"],
+    ż: ["płaska", "płaskie", "płaskich", "płaskiej"],
+    n: ["płaskie", "płaskie", "płaskich", "płaskiego"],
+  },
+];
+
+const PRZYMIOTNIK = new Map(
+  PRZYMIOTNIKI.flatMap((rodzaje) =>
+    Object.values(rodzaje).flatMap((odmiany) => odmiany.map((forma) => [forma, rodzaje])),
+  ),
+);
+
+const RODZAJ_JEDNOSTKI = {
+  łyżka: "ż",
+  łyżeczka: "ż",
+  szczypta: "ż",
+  ząbek: "m",
+  puszka: "ż",
+  opakowanie: "n",
+  garść: "ż",
+  szklanka: "ż",
+  plaster: "m",
+  pęczek: "m",
+  gałązka: "ż",
+  kostka: "ż",
+};
+
+const PRZYMIOTNIK_PRZED_SLOWEM = String.raw`(?:(${[...PRZYMIOTNIK.keys()].join("|")})(\s+))?`;
+const ILOSC_Z_JEDNOSTKA = String.raw`(${LICZBA})(?:(\s*[–-]\s*)(${LICZBA}))?(?!\d|[.,]\d|[¼½¾⅓⅔]|\s*[°%])(?:(\s+)${PRZYMIOTNIK_PRZED_SLOWEM}(\p{L}+))?`;
 const ILOSC_NA_POCZATKU = new RegExp(String.raw`^(ok\.\s+)?${ILOSC_Z_JEDNOSTKA}(?=\s|$)`, "u");
 const ILOSC_W_DOPISKU = new RegExp(String.raw`(?<![\p{L}\d])${ILOSC_Z_JEDNOSTKA}`, "gu");
 const DOPISEK_W_NAWIASIE = /(?<!\])\(([^)]*)\)/g;
@@ -313,43 +354,54 @@ function odmienJednostke(slowo, jednostka, liczba, jestZakres) {
   return odmiany[jestZakres && liczba === 1 ? 1 : indeksOdmiany(liczba)];
 }
 
-// Słowa w nazwach składników liczonych w sztukach: [1, 2–4, 5+, ułamek].
+// Rzeczowniki składników, które przepisy liczą w sztukach: [1, 2–4, 5+, ułamek].
 // Nowy składnik w sztukach wymaga wpisu – pilnuje tego test na przepisach z repozytorium.
-const ODMIANY_NAZW = [
-  ["jajko", "jajka", "jajek", "jajka"],
-  ["cebula", "cebule", "cebul", "cebuli"],
-  ["średnia", "średnie", "średnich", "średniej"],
-  ["cytryna", "cytryny", "cytryn", "cytryny"],
-  ["limonka", "limonki", "limonek", "limonki"],
+const RZECZOWNIKI = [
+  { rodzaj: "n", odmiany: ["jajko", "jajka", "jajek", "jajka"] },
+  { rodzaj: "ż", odmiany: ["cebula", "cebule", "cebul", "cebuli"] },
+  { rodzaj: "ż", odmiany: ["cytryna", "cytryny", "cytryn", "cytryny"] },
+  { rodzaj: "ż", odmiany: ["limonka", "limonki", "limonek", "limonki"] },
+  { rodzaj: "n", odmiany: ["jabłko", "jabłka", "jabłek", "jabłka"] },
+  { rodzaj: "m", odmiany: ["banan", "banany", "bananów", "banana"] },
 ];
 
-const ODMIANA_SLOWA = new Map(
-  ODMIANY_NAZW.flatMap((odmiany) => odmiany.map((forma) => [forma, odmiany])),
+const RZECZOWNIK = new Map(
+  RZECZOWNIKI.flatMap((wpis) => wpis.odmiany.map((forma) => [forma, wpis])),
 );
 
+export function rodzajNazwy(nazwa) {
+  const slowo = nazwa.split(" ").find((jedno) => RZECZOWNIK.has(jedno));
+  return RZECZOWNIK.get(slowo)?.rodzaj ?? null;
+}
+
 export function maOdmiane(slowo) {
-  return ODMIANA_SLOWA.has(slowo);
+  return RZECZOWNIK.has(slowo) || PRZYMIOTNIK.has(slowo);
 }
 
-function odmienNazwe(nazwa, liczba, jestZakres) {
-  const indeks = !Number.isInteger(liczba)
-    ? 3
-    : jestZakres && liczba === 1
-      ? 1
-      : indeksOdmiany(liczba);
-  const slowa = nazwa.split(" ");
-  for (let i = 0; i < slowa.length; i++) {
-    if (slowa[i] === "") continue;
-    const odmiany = ODMIANA_SLOWA.get(slowa[i]);
-    if (!odmiany) break;
-    slowa[i] = odmiany[indeks];
-  }
-  return slowa.join(" ");
+function indeksNazwy(liczba, jestZakres) {
+  // „½–1 płaskiej łyżki”: zakres kończący się na 1 odmieniamy jak ułamek.
+  return !Number.isInteger(liczba) || (jestZakres && liczba === 1) ? 3 : indeksOdmiany(liczba);
 }
 
-function przeliczIlosc(mnoznik, jednostkaDomyslna, [, od, separator, do_, odstep, slowo]) {
-  const jednostkaSlowa = slowo ? (FORMA_PODSTAWOWA.get(slowo) ?? null) : null;
-  const jednostka = jednostkaSlowa ?? jednostkaDomyslna;
+function odmienPrzymiotnik(slowo, rodzaj, indeks) {
+  return PRZYMIOTNIK.get(slowo)?.[rodzaj]?.[indeks] ?? slowo;
+}
+
+function rodzajLinii({ jednostka, nazwa }) {
+  return jednostka ? RODZAJ_JEDNOSTKI[jednostka] : rodzajNazwy(nazwa);
+}
+
+// „linia” to jednostka i nazwa składnika: ilość w dopisku bez własnej jednostki albo rzeczownika
+// („1¼ do ciasta”, „1 duży”) bierze je z linii.
+function przeliczIlosc(
+  mnoznik,
+  linia,
+  [, od, separator, do_, odstep, przymiotnik, odstepPrzymiotnika, slowo],
+) {
+  const jednostkaSlowa = FORMA_PODSTAWOWA.get(slowo) ?? null;
+  const rzeczownik = RZECZOWNIK.get(slowo);
+  const wSztukach = rzeczownik || PRZYMIOTNIK.has(slowo);
+  const jednostka = jednostkaSlowa ?? (wSztukach ? null : linia.jednostka);
   // Bez jednostki do całych, chyba że przepis podaje ułamek („½ limonki”) – wtedy do ½.
   const krok = jednostka || Number.isInteger(naLiczbe(od)) ? undefined : 0.5;
   const nowaOd = zaokraglij(naLiczbe(od) * mnoznik, jednostka, krok);
@@ -359,51 +411,54 @@ function przeliczIlosc(mnoznik, jednostkaDomyslna, [, od, separator, do_, odstep
     ? `${zapiszLiczbe(nowaOd, jednostka)}${separator}${zapiszLiczbe(nowaDo, jednostka)}`
     : zapiszLiczbe(nowaOd, jednostka);
   const liczba = nowaDo ?? nowaOd;
-  const odmienionaNazwa = Boolean(slowo && !jednostkaSlowa && maOdmiane(slowo));
+  const indeks = indeksNazwy(liczba, jestZakres);
   let poLiczbie = "";
-  if (jednostkaSlowa)
-    poLiczbie = odstep + odmienJednostke(slowo, jednostkaSlowa, liczba, jestZakres);
-  else if (odmienionaNazwa) poLiczbie = odstep + odmienNazwe(slowo, liczba, jestZakres);
-  else if (slowo) poLiczbie = odstep + slowo;
-  return {
-    tekst: liczby + poLiczbie,
-    jednostka: jednostkaSlowa,
-    liczba,
-    jestZakres,
-    odmienionaNazwa,
-  };
+  if (slowo) {
+    const rodzaj =
+      RODZAJ_JEDNOSTKI[jednostkaSlowa] ?? rzeczownik?.rodzaj ?? rodzajNazwy(linia.nazwa);
+    let odmienione = odmienPrzymiotnik(slowo, rodzaj, indeks);
+    if (jednostkaSlowa) odmienione = odmienJednostke(slowo, jednostkaSlowa, liczba, jestZakres);
+    else if (rzeczownik) odmienione = rzeczownik.odmiany[indeks];
+    const przed = przymiotnik
+      ? odmienPrzymiotnik(przymiotnik, rodzaj, indeks) + odstepPrzymiotnika
+      : "";
+    poLiczbie = odstep + przed + odmienione;
+  }
+  return { tekst: liczby + poLiczbie, jednostka: jednostkaSlowa, liczba, indeks };
 }
 
-function przeliczDopisek(dopisek, mnoznik, jednostkaLinii) {
+function przeliczDopisek(dopisek, mnoznik, linia) {
+  // „1 łyżeczka proszku (płaska)”: sam przymiotnik opisuje ilość z linii.
+  if (PRZYMIOTNIK.has(dopisek)) return odmienPrzymiotnik(dopisek, rodzajLinii(linia), linia.indeks);
   return dopisek.replace(
     ILOSC_W_DOPISKU,
-    (...dopasowanie) => przeliczIlosc(mnoznik, jednostkaLinii, dopasowanie).tekst,
+    (...dopasowanie) => przeliczIlosc(mnoznik, linia, dopasowanie).tekst,
   );
 }
 
 export function przeliczSkladnik(tekstLinii, mnoznik) {
   if (mnoznik === 1) return tekstLinii;
   // „600 g mąki + trochę do podsypania”: przeliczana część przed „+”, jak na liście zakupów.
+  // Nawias po dodatku („*(1¼ do ciasta + szczypta do masła)*”) dzieli ilość sprzed „+”, więc też się przelicza.
   const plus = tekstLinii.indexOf(" + ");
   const nawias = tekstLinii.search(/\(/);
-  if (plus > 0 && (nawias < 0 || plus < nawias)) {
-    return przeliczSkladnik(tekstLinii.slice(0, plus), mnoznik) + tekstLinii.slice(plus);
-  }
-  const skladnik = czytajSkladnik(tekstLinii);
+  const maDodatek = plus > 0 && (nawias < 0 || plus < nawias);
+  const glowna = maDodatek ? tekstLinii.slice(0, plus) : tekstLinii;
+  const dodatek = maDodatek ? tekstLinii.slice(plus) : "";
+  const skladnik = czytajSkladnik(glowna);
   if (!skladnik.rozpoznana || skladnik.ilosc === null) return tekstLinii;
   const dopasowanie = skladnik.tekst.match(ILOSC_NA_POCZATKU);
   if (!dopasowanie) return tekstLinii;
   const [poczatek, ok = ""] = dopasowanie;
-  const ilosc = przeliczIlosc(mnoznik, null, [poczatek, ...dopasowanie.slice(2)]);
-  const nazwa = skladnik.tekst.slice(poczatek.length);
+  const linia = { jednostka: null, nazwa: skladnik.nazwa };
+  const ilosc = przeliczIlosc(mnoznik, linia, [poczatek, ...dopasowanie.slice(2)]);
   const mnoznikDopiskow = JEDNOSTKI_CALE.has(ilosc.jednostka)
     ? ilosc.liczba / naLiczbe(dopasowanie[2])
     : mnoznik;
-  const reszta = (
-    ilosc.odmienionaNazwa ? odmienNazwe(nazwa, ilosc.liczba, ilosc.jestZakres) : nazwa
-  ).replace(
+  const reszta = (skladnik.tekst.slice(poczatek.length) + dodatek).replace(
     DOPISEK_W_NAWIASIE,
-    (_, dopisek) => `(${przeliczDopisek(dopisek, mnoznikDopiskow, ilosc.jednostka)})`,
+    (_, dopisek) =>
+      `(${przeliczDopisek(dopisek, mnoznikDopiskow, { ...linia, jednostka: ilosc.jednostka, indeks: ilosc.indeks })})`,
   );
   return ok + ilosc.tekst + reszta;
 }

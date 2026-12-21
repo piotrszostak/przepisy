@@ -3,10 +3,12 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   czytajPrzepis,
+  czytajSkladnik,
   maOdmiane,
   opisPorcji,
   porcjeZMetryczki,
   przeliczSkladnik,
+  rodzajNazwy,
 } from "../strona/przepisy.js";
 import { plikiPrzepisow } from "./pliki-przepisow.js";
 
@@ -122,6 +124,7 @@ test("przeliczSkladnik: każdy składnik w sztukach z repozytorium ma odmianę w
       if (!skladnik.rozpoznana || skladnik.ilosc === null || skladnik.jednostka) continue;
       const pierwszeSlowo = skladnik.nazwa.split(" ")[0];
       assert.ok(maOdmiane(pierwszeSlowo), `${sciezka}: brak odmiany „${pierwszeSlowo}”`);
+      assert.ok(rodzajNazwy(skladnik.nazwa), `${sciezka}: brak rzeczownika w „${skladnik.nazwa}”`);
     }
   }
 });
@@ -219,8 +222,64 @@ test("przeliczSkladnik: linie z „+” – przeliczona część przed plusem", 
   );
   assert.equal(
     przeliczSkladnik("1¼ łyżeczki soli + szczypta *(1¼ do ciasta + szczypta do masła)*", 2),
-    "2½ łyżeczki soli + szczypta *(1¼ do ciasta + szczypta do masła)*",
+    "2½ łyżeczki soli + szczypta *(2½ do ciasta + szczypta do masła)*",
   );
+  assert.equal(
+    przeliczSkladnik("1¼ łyżeczki soli + szczypta *(1¼ do ciasta + szczypta do masła)*", 0.5),
+    "¾ łyżeczki soli + szczypta *(¾ do ciasta + szczypta do masła)*",
+  );
+});
+
+test("przeliczSkladnik: przymiotnik w nawiasie zgodny z rzeczownikiem z linii", () => {
+  const banan = "120 g dojrzałego banana bez skórki *(1 duży, z plamkami)*";
+  assert.equal(
+    przeliczSkladnik(banan, 1.5),
+    "180 g dojrzałego banana bez skórki *(2 duże, z plamkami)*",
+  );
+  assert.equal(
+    przeliczSkladnik(banan, 5),
+    "600 g dojrzałego banana bez skórki *(5 dużych, z plamkami)*",
+  );
+  assert.equal(przeliczSkladnik("240 g bananów *(2 duże)*", 0.5), "120 g bananów *(1 duży)*");
+  assert.equal(przeliczSkladnik("300 g jabłek *(2 średnie)*", 0.5), "150 g jabłek *(1 średnie)*");
+  assert.equal(przeliczSkladnik("180 g jabłka *(1 duże)*", 2), "360 g jabłka *(2 duże)*");
+});
+
+test("przeliczSkladnik: przymiotnik przed jednostką w nawiasie", () => {
+  const maka = "40–50 g mąki *(30 g, czyli 2 płaskie łyżki, do masy)*";
+  assert.equal(przeliczSkladnik(maka, 0.5), "20–25 g mąki *(15 g, czyli 1 płaska łyżka, do masy)*");
+  assert.equal(
+    przeliczSkladnik(maka, 1.25),
+    "50–63 g mąki *(38 g, czyli 2½ płaskiej łyżki, do masy)*",
+  );
+  assert.equal(
+    przeliczSkladnik(maka, 3),
+    "120–150 g mąki *(90 g, czyli 6 płaskich łyżek, do masy)*",
+  );
+});
+
+test("przeliczSkladnik: sam przymiotnik w nawiasie zgodny z ilością w linii", () => {
+  const proszek = "1 łyżeczka proszku do pieczenia *(płaska)*";
+  assert.equal(przeliczSkladnik(proszek, 2), "2 łyżeczki proszku do pieczenia *(płaskie)*");
+  assert.equal(przeliczSkladnik(proszek, 0.5), "½ łyżeczki proszku do pieczenia *(płaskiej)*");
+});
+
+// „1 czubata łyżka” bez odmiany dałaby po zmianie porcji „2 czubata łyżka”.
+test("przeliczSkladnik: każde słowo po liczbie w nawiasach z repozytorium ma odmianę", () => {
+  const PO_LICZBIE = /[\d¼½¾⅓⅔]\s+(\p{L}+)(?:\s+(\p{L}+))?/gu;
+  const jestJednostka = (slowo) => czytajSkladnik(`1 ${slowo} mąki`).jednostka !== null;
+  for (const sciezka of plikiPrzepisow) {
+    for (const { tekst, nazwa, dopisek } of czytajPrzepis(czytajPlik(sciezka), sciezka).skladniki) {
+      for (const [, slowo, nastepne = ""] of (dopisek ?? "").matchAll(PO_LICZBIE)) {
+        if (slowo === "do" || jestJednostka(slowo)) continue;
+        assert.ok(maOdmiane(slowo), `${sciezka}: brak odmiany „${slowo}” w „${tekst}”`);
+        assert.ok(
+          jestJednostka(nastepne) || rodzajNazwy(`${nastepne} ${nazwa}`),
+          `${sciezka}: nieznany rodzaj dla „${slowo}” w „${tekst}”`,
+        );
+      }
+    }
+  }
 });
 
 test("przeliczSkladnik: linia bez ilości bez zmian", () => {
