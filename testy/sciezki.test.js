@@ -195,3 +195,30 @@ test("złe adresy: zepsuty prowadzi na start, nieznany przepis – komunikat bez
     await strona.zamknij();
   }
 });
+
+test("lista zakupów: składniki opcjonalne są oznaczone przy ilości", async () => {
+  const strona = await otworzStrone();
+  try {
+    // Pamięć przeglądarki dopiero po wczytaniu: znika przy przejściu na adres.
+    strona.okno.localStorage.setItem(
+      "przepisy:lista",
+      JSON.stringify({
+        wersja: 1,
+        przepisy: [{ plik: "sniadania-i-desery/omlet-cesarski.md", porcje: 2, zdrowsza: false }],
+        odhaczone: [],
+        dopisane: [],
+      }),
+    );
+    await strona.przejdz("#/zakupy");
+    await strona.czekajNa(() => strona.tekst().includes("Rum"), "składniki na liście");
+    const ilosc = (nazwa) =>
+      [...strona.dokument.querySelectorAll(".zakup")]
+        .find((wiersz) => wiersz.querySelector(".zakup__nazwa").textContent === nazwa)
+        .querySelector(".zakup__ilosc").textContent;
+    assert.equal(ilosc("Rum"), "30 ml · opcjonalnie");
+    assert.equal(ilosc("Rodzynki"), "20 g · opcjonalnie");
+    assert.doesNotMatch(ilosc("Jajka"), /opcjonalnie/);
+  } finally {
+    await strona.zamknij();
+  }
+});

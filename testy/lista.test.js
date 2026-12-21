@@ -232,6 +232,40 @@ test("zlozListe: nieznany wariant (np. po zmianie przepisu) liczy się jak pierw
   });
 });
 
+const RUM = przepis("4 porcje · trudność łatwa", "30 ml rumu *(2 łyżki; opcjonalnie)*", "3 jajka");
+const PONCZ = przepis(
+  "4 porcje · trudność łatwa",
+  "100 ml rumu",
+  "1 jajka *(Opcjonalnie, do piany)*",
+);
+const Z_RUMEM = new Map([
+  ["rum.md", { tytul: "Omlet z rumem", przepis: RUM, zdrowszy: null }],
+  ["poncz.md", { tytul: "Poncz", przepis: PONCZ, zdrowszy: null }],
+]);
+const opcjonalne = (zlozona) =>
+  Object.fromEntries(
+    zlozona.dzialy.flatMap(({ pozycje: lista }) =>
+      lista.map(({ nazwa, opcjonalna }) => [nazwa, opcjonalna]),
+    ),
+  );
+
+test("zlozListe: składnik z dopiskiem „opcjonalnie” jest oznaczony", () => {
+  const lista = ustawPrzepis(pustaLista(), "rum.md", 4);
+  assert.deepEqual(opcjonalne(zlozListe(lista, Z_RUMEM, dopasuj)), { rumu: true, Jajka: false });
+});
+
+test("zlozListe: opcjonalny w jednym przepisie i wymagany w drugim jest wymagany", () => {
+  for (const kolejnosc of [
+    ["rum.md", "poncz.md"],
+    ["poncz.md", "rum.md"],
+  ]) {
+    const lista = kolejnosc.reduce((l, plik) => ustawPrzepis(l, plik, 4), pustaLista());
+    const zlozona = zlozListe(lista, Z_RUMEM, dopasuj);
+    assert.deepEqual(opcjonalne(zlozona), { rumu: false, Jajka: false });
+    assert.equal(pozycje(zlozona).rumu, "130 ml");
+  }
+});
+
 test("lista: ponowne dodanie z ekranu przepisu zostawia wybrany wariant", () => {
   let lista = zmienWariant(
     ustawPrzepis(pustaLista(), "omlet.md", 2),

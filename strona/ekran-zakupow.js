@@ -96,12 +96,13 @@ function zbudujDzial(tytul, pozycje, klasa, zmien) {
     const wiersz = element("li", "zakup");
     const etykieta = element("label", "zakup__etykieta");
     const tekst = element("span", "zakup__tekst");
-    if (pozycja.ilosc) tekst.append(element("span", "zakup__ilosc", pozycja.ilosc));
+    const ilosc = [pozycja.ilosc, pozycja.opcjonalna && "opcjonalnie"].filter(Boolean).join(" · ");
+    if (ilosc) tekst.append(element("span", "zakup__ilosc", ilosc));
     tekst.append(element("span", "zakup__nazwa", pozycja.nazwa));
     const pole = element("input", "skladnik__pole");
     pole.type = "checkbox";
     pole.checked = pozycja.odhaczona;
-    pole.setAttribute("aria-label", [pozycja.ilosc, pozycja.nazwa].filter(Boolean).join(" "));
+    pole.setAttribute("aria-label", [ilosc, pozycja.nazwa].filter(Boolean).join(" "));
     pole.addEventListener("change", () =>
       zmien((stara) => przelaczOdhaczenie(stara, pozycja.klucz)),
     );

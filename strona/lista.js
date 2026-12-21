@@ -12,6 +12,8 @@ const ZNAK_BRAKU = "🥄";
 const JEDNOSTKI_WAGI = new Set(["g", "ml"]);
 const PRZELICZNIK = { kg: ["g", 1000], l: ["ml", 1000] };
 
+const OPCJONALNIE = /(?<!\p{L})opcjonalnie(?!\p{L})/iu;
+
 export function pustaLista() {
   return { wersja: 1, przepisy: [], odhaczone: [], dopisane: [] };
 }
@@ -123,12 +125,16 @@ function zbierzPozycje(lista, przepisy, dopasuj) {
           emoji: zeSlownika?.emoji ?? ZNAK_BRAKU,
           dzial: zeSlownika?.dzial ?? INNE,
           wDomu: zeSlownika?.wDomu ?? false,
+          opcjonalna: true,
           sumy: new Map(),
         });
       }
+      const pozycja = pozycje.get(nazwa);
+      // Wystarczy jeden przepis, w którym składnik jest wymagany.
+      if (!OPCJONALNIE.test(skladnik.dopisek ?? "")) pozycja.opcjonalna = false;
       const ilosc = iloscDoKupienia(skladnik);
       if (ilosc) {
-        const sumy = pozycje.get(nazwa).sumy;
+        const { sumy } = pozycja;
         sumy.set(ilosc.jednostka, (sumy.get(ilosc.jednostka) ?? 0) + ilosc.liczba * mnoznik);
       }
     }
@@ -136,12 +142,12 @@ function zbierzPozycje(lista, przepisy, dopasuj) {
   return [...pozycje.values()];
 }
 
-function naPozycje({ nazwa, emoji, sumy }, odhaczone) {
+function naPozycje({ nazwa, emoji, opcjonalna, sumy }, odhaczone) {
   const ilosc = [...sumy]
     .toSorted(([a], [b]) => Number(!JEDNOSTKI_WAGI.has(a)) - Number(!JEDNOSTKI_WAGI.has(b)))
     .map(([jednostka, liczba]) => opisIlosci(liczba, jednostka))
     .join(" + ");
-  return { klucz: nazwa, nazwa, emoji, ilosc, odhaczona: odhaczone.has(nazwa) };
+  return { klucz: nazwa, nazwa, emoji, ilosc, opcjonalna, odhaczona: odhaczone.has(nazwa) };
 }
 
 const odhaczoneNaDol = (pozycje) =>
