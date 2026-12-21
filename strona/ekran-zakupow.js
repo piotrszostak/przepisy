@@ -99,10 +99,18 @@ function zbudujDzial(tytul, pozycje, klasa, zmien) {
     const ilosc = [pozycja.ilosc, pozycja.opcjonalna && "opcjonalnie"].filter(Boolean).join(" · ");
     if (ilosc) tekst.append(element("span", "zakup__ilosc", ilosc));
     tekst.append(element("span", "zakup__nazwa", pozycja.nazwa));
+    // Bez dopisku w nawiasie z tytułu: „Omlet cesarski (Kaiserschmarrn)” → „Omlet cesarski”.
+    const zPrzepisow = (pozycja.zPrzepisow ?? [])
+      .map((tytul) => tytul.replace(/\s*\([^)]*\)$/, ""))
+      .join(", ");
+    if (zPrzepisow) tekst.append(element("span", "zakup__przepisy", zPrzepisow));
     const pole = element("input", "skladnik__pole");
     pole.type = "checkbox";
     pole.checked = pozycja.odhaczona;
-    pole.setAttribute("aria-label", [ilosc, pozycja.nazwa].filter(Boolean).join(" "));
+    pole.setAttribute(
+      "aria-label",
+      [[ilosc, pozycja.nazwa].filter(Boolean).join(" "), zPrzepisow].filter(Boolean).join(", "),
+    );
     pole.addEventListener("change", () =>
       zmien((stara) => przelaczOdhaczenie(stara, pozycja.klucz)),
     );

@@ -770,7 +770,8 @@ a {
   line-height: 1.3;
 }
 
-.zakup__ilosc {
+.zakup__ilosc,
+.zakup__przepisy {
   font-size: 0.8125rem;
   color: var(--tekst-cichy);
 }

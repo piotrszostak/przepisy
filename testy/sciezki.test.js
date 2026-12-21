@@ -196,28 +196,50 @@ test("złe adresy: zepsuty prowadzi na start, nieznany przepis – komunikat bez
   }
 });
 
-test("lista zakupów: składniki opcjonalne są oznaczone przy ilości", async () => {
+async function otworzZakupy(przepisy) {
   const strona = await otworzStrone();
-  try {
-    // Pamięć przeglądarki dopiero po wczytaniu: znika przy przejściu na adres.
-    strona.okno.localStorage.setItem(
-      "przepisy:lista",
-      JSON.stringify({
-        wersja: 1,
-        przepisy: [{ plik: "sniadania-i-desery/omlet-cesarski.md", porcje: 2, zdrowsza: false }],
-        odhaczone: [],
-        dopisane: [],
-      }),
+  // Pamięć przeglądarki dopiero po wczytaniu: znika przy przejściu na adres.
+  strona.okno.localStorage.setItem(
+    "przepisy:lista",
+    JSON.stringify({ wersja: 1, przepisy, odhaczone: [], dopisane: [] }),
+  );
+  await strona.przejdz("#/zakupy");
+  await strona.czekajNa(() => strona.element(".zakup"), "składniki na liście");
+  const wiersz = (nazwa) =>
+    [...strona.dokument.querySelectorAll(".zakup")].find(
+      (jeden) => jeden.querySelector(".zakup__nazwa").textContent === nazwa,
     );
-    await strona.przejdz("#/zakupy");
-    await strona.czekajNa(() => strona.tekst().includes("Rum"), "składniki na liście");
-    const ilosc = (nazwa) =>
-      [...strona.dokument.querySelectorAll(".zakup")]
-        .find((wiersz) => wiersz.querySelector(".zakup__nazwa").textContent === nazwa)
-        .querySelector(".zakup__ilosc").textContent;
+  return { strona, wiersz };
+}
+
+const OMLET_CESARSKI = {
+  plik: "sniadania-i-desery/omlet-cesarski.md",
+  porcje: 2,
+  zdrowsza: false,
+};
+
+test("lista zakupów: składniki opcjonalne są oznaczone przy ilości", async () => {
+  const { strona, wiersz } = await otworzZakupy([OMLET_CESARSKI]);
+  try {
+    const ilosc = (nazwa) => wiersz(nazwa).querySelector(".zakup__ilosc").textContent;
     assert.equal(ilosc("Rum"), "30 ml · opcjonalnie");
     assert.equal(ilosc("Rodzynki"), "20 g · opcjonalnie");
     assert.doesNotMatch(ilosc("Jajka"), /opcjonalnie/);
+    assert.equal(strona.element(".zakup__przepisy"), null, "jeden przepis – bez dopisku");
+  } finally {
+    await strona.zamknij();
+  }
+});
+
+test("lista zakupów: przy dwóch przepisach dopisek, z którego jest składnik", async () => {
+  const { strona, wiersz } = await otworzZakupy([
+    OMLET_CESARSKI,
+    { plik: "sniadania-i-desery/nalesniki.md", porcje: 4, zdrowsza: false },
+  ]);
+  try {
+    const zPrzepisow = (nazwa) => wiersz(nazwa).querySelector(".zakup__przepisy").textContent;
+    assert.equal(zPrzepisow("Rum"), "Omlet cesarski");
+    assert.equal(zPrzepisow("Jajka"), "Omlet cesarski, Naleśniki");
   } finally {
     await strona.zamknij();
   }

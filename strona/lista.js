@@ -111,10 +111,12 @@ function iloscDoKupienia(skladnik) {
 
 function zbierzPozycje(lista, przepisy, dopasuj) {
   const pozycje = new Map();
+  let policzone = 0;
   for (const { plik, porcje, zdrowsza, wariant } of lista.przepisy) {
     const wpis = przepisy.get(plik);
     const przepis = zdrowsza && wpis?.zdrowszy ? wpis.zdrowszy : wpis?.przepis;
     if (!przepis) continue;
+    policzone++;
     const mnoznik = porcje / (porcjeZMetryczki(przepis.metryczka)?.liczba ?? 1);
     for (const skladnik of skladnikiWariantu(przepis, wariant)) {
       const zeSlownika = dopasuj(skladnik.nazwa);
@@ -126,10 +128,12 @@ function zbierzPozycje(lista, przepisy, dopasuj) {
           dzial: zeSlownika?.dzial ?? INNE,
           wDomu: zeSlownika?.wDomu ?? false,
           opcjonalna: true,
+          przepisy: new Set(),
           sumy: new Map(),
         });
       }
       const pozycja = pozycje.get(nazwa);
+      pozycja.przepisy.add(wpis.tytul);
       // Wystarczy jeden przepis, w którym składnik jest wymagany.
       if (!OPCJONALNIE.test(skladnik.dopisek ?? "")) pozycja.opcjonalna = false;
       const ilosc = iloscDoKupienia(skladnik);
@@ -139,15 +143,27 @@ function zbierzPozycje(lista, przepisy, dopasuj) {
       }
     }
   }
-  return [...pozycje.values()];
+  // Przy jednym przepisie wiadomo, skąd jest składnik.
+  return [...pozycje.values()].map((pozycja) => ({
+    ...pozycja,
+    zPrzepisow: policzone > 1 ? [...pozycja.przepisy] : [],
+  }));
 }
 
-function naPozycje({ nazwa, emoji, opcjonalna, sumy }, odhaczone) {
+function naPozycje({ nazwa, emoji, opcjonalna, zPrzepisow, sumy }, odhaczone) {
   const ilosc = [...sumy]
     .toSorted(([a], [b]) => Number(!JEDNOSTKI_WAGI.has(a)) - Number(!JEDNOSTKI_WAGI.has(b)))
     .map(([jednostka, liczba]) => opisIlosci(liczba, jednostka))
     .join(" + ");
-  return { klucz: nazwa, nazwa, emoji, ilosc, opcjonalna, odhaczona: odhaczone.has(nazwa) };
+  return {
+    klucz: nazwa,
+    nazwa,
+    emoji,
+    ilosc,
+    opcjonalna,
+    zPrzepisow,
+    odhaczona: odhaczone.has(nazwa),
+  };
 }
 
 const odhaczoneNaDol = (pozycje) =>

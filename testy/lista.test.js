@@ -266,6 +266,43 @@ test("zlozListe: opcjonalny w jednym przepisie i wymagany w drugim jest wymagany
   }
 });
 
+const zrodla = (zlozona) =>
+  Object.fromEntries(
+    [...zlozona.dzialy.flatMap(({ pozycje: lista }) => lista), ...zlozona.wDomu].map(
+      ({ nazwa, zPrzepisow }) => [nazwa, zPrzepisow],
+    ),
+  );
+
+test("zlozListe: przy kilku przepisach pozycja mówi, z których jest", () => {
+  let lista = ustawPrzepis(pustaLista(), "rum.md", 4);
+  assert.deepEqual(zrodla(zlozListe(lista, Z_RUMEM, dopasuj)), { rumu: [], Jajka: [] });
+
+  lista = ustawPrzepis(lista, "poncz.md", 4);
+  assert.deepEqual(zrodla(zlozListe(lista, Z_RUMEM, dopasuj)), {
+    rumu: ["Omlet z rumem", "Poncz"],
+    Jajka: ["Omlet z rumem", "Poncz"],
+  });
+});
+
+test("zlozListe: przepis z tym samym składnikiem w dwóch liniach liczy się raz", () => {
+  const DWA_RAZY = przepis("4 porcje · trudność łatwa", "100 ml mleka", "50 ml mleka", "1 jajka");
+  const przepisy = new Map([
+    ["dwa.md", { tytul: "Dwa razy", przepis: DWA_RAZY, zdrowszy: null }],
+    ["poncz.md", { tytul: "Poncz", przepis: PONCZ, zdrowszy: null }],
+  ]);
+  const lista = ustawPrzepis(ustawPrzepis(pustaLista(), "dwa.md", 4), "poncz.md", 4);
+  assert.deepEqual(zrodla(zlozListe(lista, przepisy, dopasuj)), {
+    Mleko: ["Dwa razy"],
+    Jajka: ["Dwa razy", "Poncz"],
+    rumu: ["Poncz"],
+  });
+});
+
+test("zlozListe: przepis usunięty ze spisu nie liczy się jako drugi", () => {
+  const lista = ustawPrzepis(ustawPrzepis(pustaLista(), "rum.md", 4), "usuniety.md", 4);
+  assert.deepEqual(zrodla(zlozListe(lista, Z_RUMEM, dopasuj)), { rumu: [], Jajka: [] });
+});
+
 test("lista: ponowne dodanie z ekranu przepisu zostawia wybrany wariant", () => {
   let lista = zmienWariant(
     ustawPrzepis(pustaLista(), "omlet.md", 2),
