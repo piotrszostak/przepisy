@@ -415,3 +415,12 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 - **Pomiar po zmianie (2026-12-21, ten sam układ, minutnik 15 min, pamięć Brave wyczyszczona, serwer potwierdził pobranie nowych plików):** okno zamknięte ok. 30% (bez zmian), okno otwarte ok. 66% (było ok. 100%): karta strony ok. 34% (było 45%), grafika Brave ok. 9,5% (27%), `surfaceflinger` ok. 11% (15%). Koszt otwartego okna ponad zamknięte spadł z ok. 70 do ok. 36 punktów, czyli o połowę, ale nie zniknął. Przyczyna reszty nieustalona (przy 15 min łuk przerysowuje się ok. 2 razy na sekundę, więc to nie sam łuk); podejrzenia: pętla `requestAnimationFrame` wymusza pełne klatki, przebudowa okna co sekundę, okno modalne nad stroną. Do ustalenia profilem (zdalne narzędzia Brave) albo próbą bez pętli klatek.
 - **Wybór użytkownika (2026-12-21):** zostawić jak jest. Powód: koszt jest tylko przy otwartym oknie, a przy gotowaniu okno jest zwykle zamknięte (ok. 30%). Odrzucone: dalsze szukanie przyczyny, kółko co sekundę. Temat zamknięty; wracamy do niego, gdy baterię albo grzanie telefonu użytkownik zauważy w kuchni.
 - Uwaga do pomiarów: `adb` z potokiem (`|`) idzie w piaskownicy i „nie widzi” telefonu (`no devices/emulators found`); komendy dawać samodzielnie.
+
+## 2026-12-21 – pomysły z zewnętrznego promptu
+
+- Użytkownik przyniósł prompt z czterema funkcjami (składniki jako dane, spiżarnia, notatki i warianty, eksport) od agenta, który nie znał projektu. Prompt zakładał bazę danych, serwer i konta.
+- **Do zrobienia od razu** (użytkownik): kakao w słowniku i zasada, że słowo po „bez” nie decyduje o składniku („kakao bez cukru” trafiało na listę jako cukier); oznaczenie składników opcjonalnych na liście zakupów; dopisek, z którego przepisu jest składnik, gdy na liście jest kilka przepisów.
+- **Potem** (użytkownik: tak): krótka lista zmian w składnikach pod przełącznikiem „Zwykła / Zdrowsza”, najpierw szkic wyglądu.
+- **Czeka** (użytkownik): „Ugotowałem” z historią gotowania. Powód: zapis tylko w telefonie, a z notatek prawie nie korzystamy (1 z 17 plików).
+- **„Co ugotuję z tego, co mam”** bez prowadzenia spiżarni: wracamy przy ok. 25–30 przepisach (użytkownik: ok). Powód: przy 9 wystarcza szukanie.
+- *Założenie Claude* (przedstawione użytkownikowi, bez sprzeciwu): pominięte baza danych, konta, głosy, kody kreskowe, daty ważności, kopie zip, Cooklang, LLM w aplikacji (wymagają serwera albo stałego wpisywania, a korzysta jedna osoba) oraz połówki sztuk i przeliczanie na gramy (odrzucone już 2026-12-11).
