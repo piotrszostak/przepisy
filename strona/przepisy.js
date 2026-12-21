@@ -222,7 +222,10 @@ const SLOWA_PORCJI = [
   ["porcja", "porcje", "porcji"],
 ];
 
-const ZNAK_ULAMKA = { 0.25: "¼", 0.5: "½", 0.75: "¾" };
+// Klucz: część ułamkowa z dwoma miejscami.
+const ZNAK_ULAMKA = Object.fromEntries(
+  Object.entries(ULAMKI).map(([znak, wartosc]) => [wartosc.toFixed(2), znak]),
+);
 
 const ZAOKRAGLENIE = {
   g: 1,
@@ -238,7 +241,6 @@ const ZAOKRAGLENIE = {
   gałązka: 1,
   puszka: 1,
   opakowanie: 0.5,
-  szklanka: 0.25,
   kostka: 0.5,
   pęczek: 0.5,
   garść: 0.5,
@@ -246,6 +248,8 @@ const ZAOKRAGLENIE = {
 const ZAOKRAGLENIE_BEZ_JEDNOSTKI = 1;
 // Kupuje się całe puszki, więc dopisek w nawiasie („(400 g)”) liczy się od zaokrąglonej liczby puszek.
 const JEDNOSTKI_CALE = new Set(["puszka"]);
+// Miarki szklanek nie mają równego kroku: ¼, ⅓, ½, ⅔, ¾ i całe.
+const MIARKI_SZKLANKI = [0, 1 / 4, 1 / 3, 1 / 2, 2 / 3, 3 / 4, 1];
 const JEDNOSTKI_DZIESIETNE = new Set(["kg", "l"]);
 
 // Przymiotniki przy ilości („1 duży”, „2 płaskie łyżki”), odmiana jak w RZECZOWNIKI: [1, 2–4, 5+, ułamek].
@@ -316,11 +320,20 @@ export function opisPorcji(liczba, slowa) {
   return `${liczba} ${slowa[indeksOdmiany(liczba)]}`;
 }
 
+function zaokraglijSzklanki(wartosc) {
+  const calosc = Math.floor(wartosc);
+  const odleglosc = (miarka) => Math.abs(calosc + miarka - wartosc);
+  // Miarki rosną, więc „<=” przy remisie wybiera większą, jak zwykłe zaokrąglanie.
+  const najblizsza = MIARKI_SZKLANKI.reduce((a, b) => (odleglosc(b) <= odleglosc(a) ? b : a));
+  return Math.max(ULAMKI["¼"], calosc + najblizsza);
+}
+
 function zaokraglij(
   wartosc,
   jednostka,
   krok = ZAOKRAGLENIE[jednostka] ?? ZAOKRAGLENIE_BEZ_JEDNOSTKI,
 ) {
+  if (jednostka === "szklanka") return zaokraglijSzklanki(wartosc);
   const zaokraglona = Math.max(krok, Math.round(wartosc / krok) * krok);
   return Number(zaokraglona.toFixed(2));
 }
@@ -328,7 +341,7 @@ function zaokraglij(
 function zapiszLiczbe(liczba, jednostka) {
   if (Number.isInteger(liczba)) return String(liczba);
   const calosc = Math.floor(liczba);
-  const znak = ZNAK_ULAMKA[liczba - calosc];
+  const znak = ZNAK_ULAMKA[(liczba - calosc).toFixed(2)];
   if (znak && !JEDNOSTKI_DZIESIETNE.has(jednostka)) return `${calosc || ""}${znak}`;
   return String(liczba).replace(".", ",");
 }

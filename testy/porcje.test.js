@@ -305,7 +305,7 @@ test("przeliczSkladnik: łyżeczki i łyżki do ćwiartek, minimum ¼", () => {
   assert.equal(przeliczSkladnik("1 łyżka oleju roślinnego", 1.5), "1½ łyżki oleju roślinnego");
 });
 
-test("przeliczSkladnik: szklanki do ćwiartek, zgodnie z ml w dopisku", () => {
+test("przeliczSkladnik: szklanki zgodnie z ml w dopisku", () => {
   assert.equal(
     przeliczSkladnik("1½ szklanki wody gazowanej *(375 ml)*", 0.5),
     "¾ szklanki wody gazowanej *(188 ml)*",
@@ -315,6 +315,22 @@ test("przeliczSkladnik: szklanki do ćwiartek, zgodnie z ml w dopisku", () => {
     "1½ szklanki mleka *(375 ml)*",
   );
   assert.equal(przeliczSkladnik("1 szklanka mleka", 0.25), "¼ szklanki mleka");
+});
+
+test("przeliczSkladnik: szklanki także do ⅓ i ⅔, do najbliższej", () => {
+  assert.equal(przeliczSkladnik("⅔ szklanki mąki", 0.5), "⅓ szklanki mąki");
+  assert.equal(przeliczSkladnik("⅓ szklanki mąki", 2), "⅔ szklanki mąki");
+  assert.equal(przeliczSkladnik("⅓ szklanki mąki", 3), "1 szklanka mąki");
+  assert.equal(przeliczSkladnik("1⅓ szklanki mąki", 2), "2⅔ szklanki mąki");
+  assert.equal(przeliczSkladnik("½ szklanki mąki", 0.1), "¼ szklanki mąki");
+  assert.equal(przeliczSkladnik("1¼ szklanki mąki", 1.5), "2 szklanki mąki", "remis w górę");
+  assert.equal(przeliczSkladnik("1½ szklanki wody", 0.75), "1¼ szklanki wody", "remis w górę");
+  assert.equal(przeliczSkladnik("1 szklanka mąki", 1.95), "2 szklanki mąki");
+  assert.equal(
+    przeliczSkladnik("100 g mąki pszennej typ 450 *(⅔ szklanki)*", 0.5),
+    "50 g mąki pszennej typ 450 *(⅓ szklanki)*",
+  );
+  assert.equal(przeliczSkladnik("1 łyżka oleju", 1 / 3), "¼ łyżki oleju");
 });
 
 test("przeliczSkladnik: temperatura i procenty nie są przeliczane", () => {

@@ -115,6 +115,11 @@ test("opisIlosci: zaokrąglenie, odmiana i zamiana na kg i l", () => {
   assert.equal(opisIlosci(2.4, null), "3");
 });
 
+test("opisIlosci: suma szklanek do ⅓ i ⅔", () => {
+  assert.equal(opisIlosci(1 / 3 + 1 / 3, "szklanka"), "⅔ szklanki");
+  assert.equal(opisIlosci(4 / 3, "szklanka"), "1⅓ szklanki");
+});
+
 test("opisIlosci: puszki zawsze całe, do najbliższej", () => {
   assert.equal(opisIlosci(1.25, "puszka"), "1 puszka");
   assert.equal(opisIlosci(1.5, "puszka"), "2 puszki");
