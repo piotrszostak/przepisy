@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { czytajPrzepis } from "../strona/przepisy.js";
-import { czytajSlownik, dopasujSkladnik } from "../strona/slownik.js";
+import { czytajPrzepis, czytajSkladnik } from "../strona/przepisy.js";
+import { czytajSlownik, dopasujSkladnik, znajdzFraze } from "../strona/slownik.js";
 import { plikiPrzepisow } from "./pliki-przepisow.js";
 
 const PRZYKLAD = `# Słownik
@@ -72,6 +72,14 @@ test("dopasujSkladnik: null dla nieznanego składnika", () => {
   assert.equal(naLiscie(""), null);
 });
 
+test("dopasujSkladnik: słowo po „bez” nie decyduje o składniku", () => {
+  assert.equal(naLiscie("jogurtu bez cukru"), null);
+  assert.equal(naLiscie("jogurtu bez dodatku cukru"), null);
+  assert.equal(naLiscie("mleka bez cukru"), "Mleko");
+  assert.equal(naLiscie("mieszanki bez soli, cukru"), "Cukier");
+  assert.equal(naLiscie("bezglutenowego mleka"), "Mleko");
+});
+
 const slownik = czytajSlownik(readFileSync("SKLADNIKI.md", "utf8"));
 
 test("SKLADNIKI.md: każdy wpis ma nazwę, emoji, dział i frazy", () => {
@@ -107,6 +115,63 @@ test("SKLADNIKI.md: każdy składnik każdego przepisu ma wpis w słowniku", () 
   assert.deepEqual(braki, [], `Składniki bez wpisu w SKLADNIKI.md:\n${braki.join("\n")}`);
 });
 
+// Słowa, które mogą stać obok frazy ze słownika, bo nie zmieniają tego, co kupujemy.
+// Słowo, które zmienia produkt („mleka migdałowego”), nie trafia tutaj, tylko do SKLADNIKI.md.
+const ZWYKLE_OKRESLENIA = [
+  "albo zwykłej",
+  "bardzo dojrzałego",
+  "bez cukru",
+  "bez skórki",
+  "dojrzałego",
+  "instant",
+  "letniej",
+  "mała szczypta",
+  "miękkiego",
+  "szczypta",
+  "średnia",
+  "świeżej",
+  "trochę do natłuszczenia formy",
+  "trochę do podsypania blatu",
+  "w kostce",
+  "w temperaturze pokojowej",
+  "2%",
+].toSorted((a, b) => b.length - a.length);
+
+function nieznaneSlowa(nazwa) {
+  // Nazwa z „+” ma w środku ilości („150 ml mleka + 1 łyżka”), więc każdą część czytamy osobno.
+  const bezIlosci = nazwa
+    .split(" + ")
+    .map((czesc) => czytajSkladnik(czesc).nazwa)
+    .join(" + ");
+  let reszta = bezIlosci.replace(znajdzFraze(slownik, nazwa)?.tekst ?? "", " ");
+  for (const okreslenie of ZWYKLE_OKRESLENIA) {
+    reszta = reszta.replace(new RegExp(`(?<!\\S)${okreslenie}(?!\\S)`, "giu"), " ");
+  }
+  return reszta.split(/[\s+]+/).filter(Boolean);
+}
+
+test("strażnik słownika: łapie słowo, które zmienia produkt", () => {
+  assert.deepEqual(nieznaneSlowa("mleka migdałowego"), ["migdałowego"]);
+  assert.deepEqual(nieznaneSlowa("makaronu jajecznego"), ["makaronu", "ecznego"]);
+  assert.deepEqual(nieznaneSlowa("150 ml mleka + 1 łyżka śmietanki"), ["śmietanki"]);
+  assert.deepEqual(nieznaneSlowa("60 g miękkiego masła + trochę do natłuszczenia formy"), []);
+  assert.deepEqual(nieznaneSlowa("mleka 2%"), []);
+});
+
+test("SKLADNIKI.md: obok frazy ze słownika stoją tylko zwykłe określenia", () => {
+  const nieznane = plikiPrzepisow.flatMap((plik) =>
+    czytajPrzepis(readFileSync(plik, "utf8"), plik).skladniki.flatMap(({ nazwa }) => {
+      const slowa = nieznaneSlowa(nazwa);
+      return slowa.length ? [`${plik}: „${nazwa}” – ${slowa.join(", ")}`] : [];
+    }),
+  );
+  assert.deepEqual(
+    nieznane,
+    [],
+    `Inny produkt dopisz do SKLADNIKI.md, zwykłe określenie do ZWYKLE_OKRESLENIA:\n${nieznane.join("\n")}`,
+  );
+});
+
 test("SKLADNIKI.md: trudne przypadki z przepisów trafiają do właściwych wpisów", () => {
   const przypadki = {
     "soli i pieprz": "Sól",
@@ -121,6 +186,7 @@ test("SKLADNIKI.md: trudne przypadki z przepisów trafiają do właściwych wpis
     "1¼ łyżeczki soli + szczypta": "Sól",
     "jajka w temperaturze pokojowej": "Jajka",
     "letniej wody": "Woda",
+    "kakao bez cukru": "Kakao",
   };
   for (const [nazwa, oczekiwany] of Object.entries(przypadki)) {
     assert.equal(dopasujSkladnik(slownik, nazwa)?.naLiscie, oczekiwany, nazwa);

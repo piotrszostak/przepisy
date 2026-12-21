@@ -38,21 +38,28 @@ export function czytajSlownik(md) {
   return { dzialy, wpisy };
 }
 
-function zawieraOdPoczatkuSlowa(tekst, fraza) {
+function szukajOdPoczatkuSlowa(tekst, fraza) {
   const wzor = fraza.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return new RegExp(`(?<![\\p{L}\\p{N}])${wzor}`, "iu").test(tekst);
+  return tekst.match(new RegExp(`(?<![\\p{L}\\p{N}])${wzor}`, "iu"))?.[0] ?? null;
+}
+
+// „kakao bez cukru” to nie cukier: to, co po „bez” (do przecinka albo „+”), nie wskazuje składnika.
+const PO_BEZ = /(?<!\p{L})bez\s[^,+]*/giu;
+
+// Najdłuższa pasująca fraza: wpis słownika i tekst, który w nazwie do niej pasuje.
+export function znajdzFraze(slownik, nazwa) {
+  const szukana = nazwa.replace(PO_BEZ, " ");
+  let najlepsza = null;
+  for (const wpis of slownik.wpisy) {
+    for (const fraza of wpis.frazy) {
+      if (fraza.length <= (najlepsza?.tekst.length ?? 0)) continue;
+      const tekst = szukajOdPoczatkuSlowa(szukana, fraza);
+      if (tekst) najlepsza = { wpis, tekst };
+    }
+  }
+  return najlepsza;
 }
 
 export function dopasujSkladnik(slownik, nazwa) {
-  let najlepszy = null;
-  let dlugosc = 0;
-  for (const wpis of slownik.wpisy) {
-    for (const fraza of wpis.frazy) {
-      if (fraza.length > dlugosc && zawieraOdPoczatkuSlowa(nazwa, fraza)) {
-        najlepszy = wpis;
-        dlugosc = fraza.length;
-      }
-    }
-  }
-  return najlepszy;
+  return znajdzFraze(slownik, nazwa)?.wpis ?? null;
 }

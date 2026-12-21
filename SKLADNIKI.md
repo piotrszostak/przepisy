@@ -8,9 +8,10 @@ Jak dopisać składnik:
 2. Dopisz wiersz tabeli:
    - **Na liście** – nazwa w mianowniku, tak jak ma się pokazać na liście, np. „Mąka pszenna typ 450”.
    - **Emoji** – konkretne, gdy istnieje; gdy nie ma pasującego, 🥄.
-   - **W przepisach** – frazy tak, jak stoją w przepisach (zwykle w dopełniaczu), rozdzielone przecinkiem, np. „mąki pszennej typ 450, mąki pszennej typ 450–550”. Fraza pasuje, gdy nazwa składnika ją zawiera (od początku słowa, bez względu na wielkość liter); przy kilku pasujących wygrywa najdłuższa, więc „mleka kokosowego” wygrywa z „mleka”.
+   - **W przepisach** – frazy tak, jak stoją w przepisach (zwykle w dopełniaczu), rozdzielone przecinkiem, np. „mąki pszennej typ 450, mąki pszennej typ 450–550”. Fraza pasuje, gdy nazwa składnika ją zawiera (od początku słowa, bez względu na wielkość liter); przy kilku pasujących wygrywa najdłuższa, więc „mleka kokosowego” wygrywa z „mleka”. To, co stoi po „bez”, nie wskazuje składnika („kakao bez cukru” to Kakao).
    - **W domu** – „tak”, gdy zwykle jest w domu (sól, przyprawy, olej); inaczej puste.
-3. Jedna pozycja może łączyć warianty tego samego produktu (np. jagody świeże i mrożone).
+3. Słowo obok frazy, którego strona nie zna, zatrzymuje commit. Inny produkt („mleka migdałowego”) dostaje własny wiersz; zwykłe określenie („letniej”, „miękkiego”) dopisz do `ZWYKLE_OKRESLENIA` w `testy/slownik.test.js`.
+4. Jedna pozycja może łączyć warianty tego samego produktu (np. jagody świeże i mrożone).
 
 ## Warzywa i owoce
 
@@ -74,6 +75,7 @@ Jak dopisać składnik:
 | Miód | 🍯 | miodu | |
 | Cukier puder | 🥄 | cukru pudru | tak |
 | Cukier z wanilią             | 🥄    | cukru z wanilią, cukru wanilinowego                   | tak    |
+| Kakao                        | 🥄    | kakao                                                 |        |
 | Drożdże suszone instant      | 🟨    | drożdży suszonych                                     |        |
 | Proszek do pieczenia         | 🥄    | proszku do pieczenia                                  | tak    |
 | Soda oczyszczona | 🥄 | sody oczyszczonej, sody | tak |
