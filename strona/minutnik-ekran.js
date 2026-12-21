@@ -32,12 +32,24 @@ function minutyCalosci(minutnik) {
   return Math.max(1, Math.round(minutnik.calosc / MINUTA));
 }
 
+// Najmniejszy ruch łuku (z 100 długości kółka), który warto przerysować: ok. 0,8 px w oknie minutnika.
+// Przerysowanie w każdej klatce (120 Hz) zjadało na telefonie cały rdzeń procesora.
+const NAJMNIEJSZY_RUCH_LUKU = 0.05;
+const ostatniUlamek = new WeakMap();
+
 // Łuk kółka: ile z pełnej długości jeszcze zostało (kółko opróżnia się z upływem czasu).
-function ustawPostep(luk, teraz = Date.now()) {
+// Z `pomijajDrobne` łuk zmienia się dopiero przy widocznym ruchu (przy końcu odliczania zawsze).
+function ustawPostep(luk, teraz = Date.now(), { pomijajDrobne = false } = {}) {
   const koniec = Number(luk.getAttribute("data-koniec"));
   const calosc = Number(luk.getAttribute("data-calosc"));
   const ulamek = calosc > 0 ? Math.min(1, Math.max(0, koniec - teraz) / calosc) : 0;
-  luk.setAttribute("stroke-dasharray", `${(ulamek * 100).toFixed(2)} 100`);
+  const dlugosc = ulamek * 100;
+  const poprzednia = ostatniUlamek.get(luk);
+  if (pomijajDrobne && poprzednia !== undefined && dlugosc > 0) {
+    if (Math.abs(dlugosc - poprzednia) < NAJMNIEJSZY_RUCH_LUKU) return;
+  }
+  ostatniUlamek.set(luk, dlugosc);
+  luk.setAttribute("stroke-dasharray", `${dlugosc.toFixed(2)} 100`);
 }
 
 function okrag(klasa) {
@@ -515,7 +527,9 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
       return;
     }
     const teraz = Date.now();
-    for (const luk of document.querySelectorAll(".kolo-minutnika__postep")) ustawPostep(luk, teraz);
+    for (const luk of document.querySelectorAll(".kolo-minutnika__postep")) {
+      ustawPostep(luk, teraz, { pomijajDrobne: true });
+    }
     klatka = requestAnimationFrame(plynneKola);
   }
 
