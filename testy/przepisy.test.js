@@ -413,6 +413,45 @@ test("prawdziwe przepisy: wybrane linie składników", () => {
   assert.deepEqual([szpinak.ilosc, szpinak.jednostka, szpinak.dopisek], [100, "g", "2 garście"]);
 });
 
+// Strona rozumie ¼, ⅓, ½, ⅔, ¾ i gramy; „1/2 łyżeczki” czy „pół cytryny” po cichu zostałyby bez przeliczenia.
+const ZLE_ZAPISY =
+  /\d\s*[/⁄]\s*\d|(?<!\p{L})(?:pół|półtora|półtorej|ćwierć|dag|dkg)(?!\p{L})|[⅕-⅞⅐-⅒]/iu;
+
+test("zapis ilości: wzorzec łapie formy, których strona nie przelicza, i tylko je", () => {
+  for (const zly of [
+    "1/2 łyżeczki soli",
+    "1 1/2 szklanki mleka",
+    "pół cytryny",
+    "Półtorej łyżki oleju",
+    "10 dag masła",
+    "100 g masła *(10 dkg)*",
+    "⅛ łyżeczki soli",
+  ]) {
+    assert.match(zly, ZLE_ZAPISY);
+  }
+  for (const dobry of [
+    "250 g twarogu półtłustego w kostce",
+    "1½ szklanki mleka",
+    "⅔ szklanki mąki",
+    "2–2,5 łyżeczki soli",
+  ]) {
+    assert.doesNotMatch(dobry, ZLE_ZAPISY);
+  }
+});
+
+test("prawdziwe przepisy: ilości tylko w zapisie, który strona przelicza", () => {
+  const zle = plikiPrzepisow.flatMap((plik) =>
+    czytajPrzepis(readFileSync(plik, "utf8"), plik)
+      .skladniki.filter(({ tekst }) => ZLE_ZAPISY.test(tekst))
+      .map(({ tekst }) => `${plik}: „${tekst}”`),
+  );
+  assert.deepEqual(
+    zle,
+    [],
+    `Zapisz ilość jak w SZABLON.md (½, ⅔, gramy zamiast dag):\n${zle.join("\n")}`,
+  );
+});
+
 test("prawdziwe przepisy: nierozpoznane linie (ostrzeżenie)", (t) => {
   for (const plik of plikiPrzepisow) {
     for (const linia of nierozpoznaneSkladniki(czytajPlik(plik))) {
