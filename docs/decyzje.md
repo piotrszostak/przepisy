@@ -405,3 +405,10 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 - Usterka: po ✓ na klawiaturze wokół nazwy w kole zostawała prostokątna ramka fokusu, wystająca poza koło na pierścień.
 - Wybór użytkownika: fokus nazwy pokazuje kolor akcentu, bez ramki. Zasada: elementy w kole nie mogą się stykać (ramka z pierścieniem, ramka z literami i kropkowanym podkreśleniem).
 - Odrzucone: zaokrąglona ramka przy tekście – najdłuższa nazwa (dwa pełne rzędy) wypełnia cięciwę, więc każda ramka dotyka liter albo pierścienia; węższa nazwa z ramką – mniej znaków w rzędzie i przeróbka przycinania.
+
+## 2026-12-21 – pomiar wydajności minutnika na telefonie (Brave, Android)
+
+- **Ekran włączony, telefon na USB, jeden minutnik 10 min liczy** (`top`, 2 odczyty po 10 s; 100% = jeden z ośmiu rdzeni): okno zamknięte ok. 28% (karta strony ok. 17%, aplikacja Brave ok. 5%, grafika ok. 3,5%, dźwięk ok. 3%); okno otwarte ok. 100% (karta ok. 45%, grafika Brave ok. 27%, `surfaceflinger` ok. 15%, aplikacja ok. 6%, dźwięk ok. 3,5%, kompozytor ekranu ok. 3%). Poprzedni pomiar (2026-12-15) dawał ok. 56% przy zamkniętym oknie, ale z dodatkową, zbędną kartą.
+- **Przyczyna kosztu okna:** kółko przesuwane w każdej klatce (`requestAnimationFrame`, `plynneKola` w `strona/minutnik-ekran.js`), na ekranie ok. 120 Hz. Gdy okno jest zamknięte, strona liczy tylko co sekundę.
+- **Bateria (przy zgaszonym ekranie):** wczorajszy pomiar użytkownika (od 2026-12-20 20:54, statystyki od 19:45) dał dla Brave 125 mAh z 1951 mAh całego telefonu, z tego 101 mAh za 1 h 32 min usługi pierwszoplanowej (dźwięk). Liczba jest górną granicą: część czasu okno dodawania minutnika było otwarte, a w statystykach są też wcześniejsze próby dźwięku. Czystego pomiaru z odłączonym USB nie ma.
+- Uwaga do pomiarów: `adb` z potokiem (`|`) idzie w piaskownicy i „nie widzi” telefonu (`no devices/emulators found`); komendy dawać samodzielnie.
