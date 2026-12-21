@@ -424,3 +424,14 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 - **Czeka** (użytkownik): „Ugotowałem” z historią gotowania. Powód: zapis tylko w telefonie, a z notatek prawie nie korzystamy (1 z 17 plików).
 - **„Co ugotuję z tego, co mam”** bez prowadzenia spiżarni: wracamy przy ok. 25–30 przepisach (użytkownik: ok). Powód: przy 9 wystarcza szukanie.
 - *Założenie Claude* (przedstawione użytkownikowi, bez sprzeciwu): pominięte baza danych, konta, głosy, kody kreskowe, daty ważności, kopie zip, Cooklang, LLM w aplikacji (wymagają serwera albo stałego wpisywania, a korzysta jedna osoba) oraz połówki sztuk i przeliczanie na gramy (odrzucone już 2026-12-11).
+
+## 2026-12-21 – składniki jako dane
+
+- **Bez przebudowy** (ocena Claude, przedstawiona użytkownikowi): strona już rozbija linię na ilość, zakres, jednostkę, nazwę, dopisek i grupę. Problemem są ciche pomyłki, więc poprawiamy je i dokładamy testy.
+- **Do zrobienia teraz** (użytkownik):
+  - **Strażnik słownika:** nieznane słowo obok frazy ze słownika zatrzymuje commit, zwykłe określenia („letniej”, „miękkiego”) są na liście dozwolonych. Powód: dziś „mleka migdałowego” trafiłoby na listę jako „Mleko”, a „makaronu jajecznego” jako „Jajka”, i test by przeszedł.
+  - **Błędy przy zmianie porcji:** nieprzeliczony nawias w liniach z „+” (sól w zdrowszym chlebie) i odmiana w nawiasach („2 duży”, „1 płaskie łyżki”).
+  - **Szklanki zaokrąglane także do ⅓ i ⅔.** Zmienia wpis z 2026-12-13 (szklanki do ¼). Powód: połowa z „⅔ szklanki” dawała „¼ szklanki” zamiast „⅓”.
+  - **Test zapisu ilości:** nie przepuszcza „1/2”, „pół”, „półtora”, „dag”. Odrzucone: nauczenie strony tych form (szablon ich nie używa).
+- **Później** (użytkownik): sprawdzanie kalorii sumą składników. Wymaga wartości odżywczych dla ok. 60 pozycji słownika oraz wag sztuk i łyżek.
+- *Założenie Claude* (przedstawione użytkownikowi, bez sprzeciwu): pominięte hierarchia produktów (przydaje się dopiero ze spiżarnią), gęstości, edytor składników i LLM (przepisy zapisuje `/przepis`).
