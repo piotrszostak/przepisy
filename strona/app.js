@@ -4,6 +4,7 @@ import { pokazListeZakupow } from "./ekran-zakupow.js";
 import { ADRES_ZAKUPOW, adresPowrotuZListy, odswiezKoszyk, zbudujKoszyk } from "./koszyk.js";
 import { czytajSlownik, dopasujSkladnik } from "./slownik.js";
 import { wczytajListe } from "./lista.js";
+import { policzRoznice } from "./roznice.js";
 import {
   odswiezPrzyciskBlokady,
   utworzBlokadeEkranu,
@@ -205,6 +206,17 @@ function wersjePrzepisu(wpis, plik) {
   ];
 }
 
+// Zwraca funkcję: mnożnik porcji → lista różnic; null, gdy zdrowszej wersji albo słownika nie da się wczytać.
+async function wczytajRoznice(pozycja) {
+  const [{ przepis: zdrowszy }, slownikNazw] = await Promise.all([
+    wczytajZdrowsza(pozycja),
+    wczytajSlownik(),
+  ]);
+  if (!pozycja.przepis || !zdrowszy || !slownikNazw.wpisy.length) return null;
+  const dopasuj = (nazwa) => dopasujSkladnik(slownikNazw, nazwa);
+  return (mnoznik) => policzRoznice(pozycja.przepis, zdrowszy, dopasuj, mnoznik);
+}
+
 async function pokazEkranPrzepisu(sciezka) {
   const plik = `${sciezka}.md`;
   const pozycja = kolekcja.find(({ wpis }) => wpis.plik === plik || wpis.plikZdrowszy === plik);
@@ -224,6 +236,7 @@ async function pokazEkranPrzepisu(sciezka) {
     plikGlowny: pozycja.wpis.plik,
     tytul: pozycja.wpis.tytul,
     wersje: wersjePrzepisu(pozycja.wpis, plik),
+    roznice: pozycja.wpis.plikZdrowszy ? wczytajRoznice(pozycja) : null,
     blokadaEkranu,
     minutnik,
   });

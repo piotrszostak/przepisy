@@ -446,3 +446,26 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
   - Przymiotniki w ilościach („duży”, „średni”, „płaski”) odmieniane według rodzaju rzeczownika, także sam przymiotnik w nawiasie („2 łyżeczki proszku (płaskie)”). Nowy przymiotnik po liczbie zatrzyma test.
   - „opcjonalnie” stoi po ilości („30 ml · opcjonalnie”), tytuły przepisów pod nazwą, tym samym małym tekstem co ilość, bez dopisku w nawiasie („Omlet cesarski”). Pokazujemy wszystkie tytuły, także przy kilku liniach tekstu.
 - Test porcji, który zapisywał stary błąd (nawias po „+” bez przeliczenia przy soli w chlebie), zmieniony zgodnie z decyzją użytkownika o poprawce.
+
+## 2026-12-21 – „Co się zmienia” w zdrowszej wersji
+
+- **Wybór użytkownika:** wariant A ze szkicu – zwinięta linia pod przełącznikiem „Zwykła / Zdrowsza”, w obu wersjach, lista po dotknięciu. Powód: ekran zostaje krótki. Odrzucone: lista zawsze widoczna w grupach (składniki niżej przy każdym otwarciu), dopiski przy składnikach (nie widać całości ani tego, co wypadło).
+
+```
+[ Zwykła ] [●Zdrowsza ]
+▾ Co się zmienia: 6 składników
+  + ciecierzyca        1 puszka
+  + szpinak            100 g
+  mleko kokosowe       → light
+  sól                  1 → ½ łyżeczki
+  orzechy nerkowca     70 → 40 g
+  ryż                  → brązowy
+```
+
+- *Założenia Claude:*
+  - Listę liczy strona z obu plików przepisu i słownika składników; w przepisach nic się nie dopisuje. Kierunek zawsze „zwykła → zdrowsza”.
+  - Kolejność: nowe („+”), zmienione, usunięte („−”). Nazwy ze słownika, jak na liście zakupów.
+  - Ilości idą za wybraną liczbą porcji. Przy różnych miarach (łyżka i łyżeczka) porównanie w mierze, którą mają obie wersje, zwykle w gramach z nawiasu.
+  - Ten sam rodzaj produktu (pierwsze słowo nazwy: „Olej kokosowy”, „Olej rzepakowy”) to jedna zamiana, a nie „odpada” i „dochodzi”.
+  - Różnice w samych uwagach są pomijane (np. „mleka 2%”, dodatkowa łyżka soku z tej samej połówki cytryny).
+  - Otwarta lista zostaje otwarta przy przełączaniu wersji, do odświeżenia strony.

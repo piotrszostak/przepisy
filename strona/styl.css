@@ -362,6 +362,36 @@ a {
   color: var(--tlo);
 }
 
+.roznice {
+  margin-block-start: calc(var(--odstep) / 2);
+}
+
+.roznice__naglowek {
+  inline-size: fit-content;
+  padding-block: calc(var(--odstep) * 0.6);
+  color: var(--akcent);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.roznice .skladniki__lista {
+  margin-block-start: 0;
+}
+
+.roznice__pozycja {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--odstep);
+  padding: calc(var(--odstep) / 2) var(--odstep);
+}
+
+.roznice__opis {
+  flex: 0 1 auto;
+  color: var(--tekst-cichy);
+  text-align: end;
+}
+
 .przepis h2 {
   margin-block: 2rem 0.75rem;
   font-size: 1.375rem;
@@ -525,7 +555,8 @@ a {
   color: var(--tekst-cichy);
 }
 
-.skladnik + .skladnik {
+.skladnik + .skladnik,
+.roznice__pozycja + .roznice__pozycja {
   border-block-start: 1px solid var(--obramowanie);
 }
 

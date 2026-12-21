@@ -205,6 +205,64 @@ function zbudujWersje(wersje) {
   return nawigacja;
 }
 
+const SLOWA_SKLADNIKOW = ["składnik", "składniki", "składników"];
+const ZNAK_ROZNICY = { nowy: ["+", "dochodzi"], znika: ["−", "odpada"] };
+// Twarde spacje: „150 g” i „→ light” nie rozdzielają się na dwie linie.
+const PRZY_SOBIE = /(?<=[\d¼½¾⅓⅔→]) /g;
+// Otwarta lista zostaje otwarta przy przełączaniu „Zwykła / Zdrowsza”.
+const otwarteRoznice = new Set();
+
+function zbudujRoznice(ekran) {
+  const sekcja = element("details", "roznice");
+  const naglowek = element("summary", "roznice__naglowek", "Co się zmienia");
+  const lista = element("ul", "skladniki__lista");
+  sekcja.open = otwarteRoznice.has(ekran.plikGlowny);
+  sekcja.addEventListener("toggle", () => {
+    if (sekcja.open) otwarteRoznice.add(ekran.plikGlowny);
+    else otwarteRoznice.delete(ekran.plikGlowny);
+  });
+  sekcja.append(naglowek, lista);
+
+  let policz = null;
+  let mnoznik = 1;
+  function odswiez() {
+    if (!policz) return;
+    const roznice = policz(mnoznik);
+    naglowek.textContent = `Co się zmienia: ${opisPorcji(roznice.length, SLOWA_SKLADNIKOW)}`;
+    lista.replaceChildren(
+      ...roznice.map(({ rodzaj, nazwa, opis }) => {
+        const pozycja = element("li", "roznice__pozycja");
+        const opisNazwy = element("span", "roznice__nazwa");
+        if (ZNAK_ROZNICY[rodzaj]) {
+          const [znak, slownie] = ZNAK_ROZNICY[rodzaj];
+          const oznaczenie = element("span", "", znak);
+          oznaczenie.setAttribute("role", "img");
+          oznaczenie.setAttribute("aria-label", slownie);
+          opisNazwy.append(oznaczenie, " ");
+        }
+        opisNazwy.append(nazwa);
+        pozycja.append(
+          opisNazwy,
+          element("span", "roznice__opis", opis.replace(PRZY_SOBIE, "\u00a0")),
+        );
+        return pozycja;
+      }),
+    );
+  }
+  ekran.roznice.then((wczytane) => {
+    policz = wczytane;
+    if (policz) odswiez();
+    else lista.replaceWith(element("p", "komunikat", "Nie udało się wczytać porównania wersji."));
+  });
+  return {
+    sekcja,
+    ustawMnoznik(nowy) {
+      mnoznik = nowy;
+      odswiez();
+    },
+  };
+}
+
 function nadajIdNaglowkom(artykul) {
   const naglowki = [...artykul.querySelectorAll("h2, h3, h4")];
   const zajete = [...document.querySelectorAll("[id]")].map((wezel) => wezel.id);
@@ -287,6 +345,8 @@ export function pokazPrzepis(kontener, przepis, ekran) {
   artykul.append(element("h1", "przepis__tytul", przepis.tytul || ekran.tytul));
   if (przepis.metryczka) artykul.append(element("p", "przepis__metryczka", przepis.metryczka));
   if (ekran.wersje.length) artykul.append(zbudujWersje(ekran.wersje));
+  const roznice = ekran.roznice && zbudujRoznice(ekran);
+  if (roznice) artykul.append(roznice.sekcja);
   if (przepis.opisMd) artykul.append(zMarkdownu("div", "przepis__opis", przepis.opisMd));
 
   const zMetryczki = porcjeZMetryczki(przepis.metryczka);
@@ -297,6 +357,7 @@ export function pokazPrzepis(kontener, przepis, ekran) {
     wybrana: wybranePorcje.get(ekran.plikGlowny) ?? zMetryczki.liczba,
     poZmianie(liczba) {
       wybranePorcje.set(ekran.plikGlowny, liczba);
+      roznice?.ustawMnoznik(liczba / zMetryczki.liczba);
       uwaga.hidden = liczba === zMetryczki.liczba;
       uwaga.textContent = `Ilości w krokach są na ${opisPorcji(zMetryczki.liczba, zMetryczki.slowa)}.`;
     },

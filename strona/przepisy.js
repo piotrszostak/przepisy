@@ -79,6 +79,20 @@ export function czytajSkladnik(linia) {
   return { tekst, ...czesci, dopisek, rozpoznana: czesci.nazwa !== "" };
 }
 
+// Ilości z linii składnika: główna i te same w innej mierze z dopisku („1 łyżka masła (ok. 12 g)”).
+// W linii z „+” liczy się część przed nim.
+export function czytajIlosci(linia) {
+  const skladnik = czytajSkladnik(linia);
+  const glowna = skladnik.rozpoznana ? skladnik : czytajSkladnik(skladnik.nazwa.split(" + ")[0]);
+  const zDopisku = (skladnik.dopisek ?? "")
+    .split(/[;:·]|,\s/)
+    .map((czesc) => czytajSkladnik(czesc))
+    .filter(({ jednostka, nazwa }) => jednostka && !nazwa);
+  return [glowna, ...zDopisku]
+    .filter(({ ilosc }) => ilosc !== null)
+    .map(({ ilosc, iloscDo, jednostka }) => ({ ilosc, iloscDo, jednostka }));
+}
+
 function sciezkaOdGlownegoFolderu(sciezka, plik) {
   if (/^[a-z]+:|^\//i.test(sciezka)) return sciezka;
   const wynik = plik.split("/").slice(0, -1);
@@ -365,6 +379,16 @@ function odmienJednostke(slowo, jednostka, liczba, jestZakres) {
   if (odmiany.length === 1) return slowo;
   // „½–1 łyżeczki”: zakres kończący się na 1 odmieniamy jak ułamek.
   return odmiany[jestZakres && liczba === 1 ? 1 : indeksOdmiany(liczba)];
+}
+
+export function zapiszIlosc({ ilosc, iloscDo, jednostka }, { zJednostka = true } = {}) {
+  const jestZakres = iloscDo !== null && iloscDo !== ilosc;
+  const liczby = (jestZakres ? [ilosc, iloscDo] : [ilosc])
+    .map((liczba) => zapiszLiczbe(liczba, jednostka))
+    .join("–");
+  if (!jednostka || !zJednostka) return liczby;
+  const slowo = odmienJednostke(jednostka, jednostka, iloscDo ?? ilosc, jestZakres);
+  return `${liczby} ${slowo}`;
 }
 
 // Rzeczowniki składników, które przepisy liczą w sztukach: [1, 2–4, 5+, ułamek].

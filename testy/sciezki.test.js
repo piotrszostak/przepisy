@@ -244,3 +244,45 @@ test("lista zakupów: przy dwóch przepisach dopisek, z którego jest składnik"
     await strona.zamknij();
   }
 });
+
+test("zdrowsza wersja: zwinięta linia z listą zmian, w obu wersjach i z porcjami", async () => {
+  const strona = await otworzStrone({ adres: "#/przepis/obiady/curry-bataty-kalafior" });
+  const linia = () => strona.element(".roznice summary")?.textContent;
+  const pozycje = () =>
+    [...strona.dokument.querySelectorAll(".roznice li")].map((li) =>
+      li.textContent.replaceAll("\u00a0", " "),
+    );
+  try {
+    await strona.czekajNa(() => /\d/.test(linia() ?? ""), "liczba zmian");
+    assert.equal(linia(), "Co się zmienia: 6 składników");
+    assert.equal(strona.element(".roznice").open, false);
+    assert.ok(pozycje().includes("Orzechy nerkowca70 → 40 g"), pozycje().join("; "));
+    assert.ok(pozycje().includes("+ Ciecierzyca1 puszka"), pozycje().join("; "));
+
+    strona.przycisk("Więcej porcji").click();
+    assert.ok(pozycje().includes("Orzechy nerkowca88 → 50 g"), pozycje().join("; "));
+
+    strona.element(".roznice").open = true;
+    strona.element(".roznice").dispatchEvent(new strona.okno.Event("toggle"));
+    strona.przycisk("Zdrowsza").click();
+    await strona.czekajNa(
+      () => strona.tekst().includes("125 g świeżego szpinaku"),
+      "zdrowsza wersja",
+    );
+    await strona.czekajNa(() => /\d/.test(linia() ?? ""), "liczba zmian w zdrowszej");
+    assert.equal(strona.element(".roznice").open, true, "otwarta lista zostaje otwarta");
+    assert.ok(pozycje().includes("Orzechy nerkowca88 → 50 g"), pozycje().join("; "));
+  } finally {
+    await strona.zamknij();
+  }
+});
+
+test("przepis bez zdrowszej wersji nie ma linii zmian", async () => {
+  const strona = await otworzStrone({ adres: "#/przepis/sniadania-i-desery/placki-owsiane" });
+  try {
+    await strona.czekajNa(() => strona.przycisk("+ do zakupów"), "przepis");
+    assert.equal(strona.element(".roznice"), null);
+  } finally {
+    await strona.zamknij();
+  }
+});
