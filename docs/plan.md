@@ -12,5 +12,5 @@ Kierunek projektu. Decyzje: `docs/decyzje.md`, bieżący stan: `HANDOVER.md`.
 ## Teraz: telefon i wydajność
 
 1. Przegląd na telefonie przez adb – **zrobiony 2026-12-20** (wynik w `docs/decyzje.md`). Zostało: kolor nazwy minutnika po ✓ (poprawka 0dc76b3) obejrzeć na telefonie, gdy Brave pobierze nowy styl (patrz pułapka o pamięci podręcznej Brave w `CLAUDE.md`).
-2. Pomiar wydajności minutnika – **czeka na użytkownika**: telefon przez USB, przy zgaszonym ekranie odłączenie i podłączenie po ok. 30 min. Szczegóły kroków w `HANDOVER.md` („Dalej”, punkt 2).
-3. Wnioski z pomiaru do `docs/decyzje.md`, a przy dużym koszcie karta decyzji (np. kółko co sekundę, krótszy szum) – **czeka na krok 2**.
+2. Pomiar wydajności minutnika – **zrobiony 2026-12-21** przy włączonym ekranie (okno zamknięte ok. 28% rdzenia, otwarte ok. 100%); wynik w `docs/decyzje.md`. Pomiar baterii przy zgaszonym ekranie z odłączonym USB został jako opcjonalny.
+3. Wniosek: koszt robi otwarte okno (kółko w każdej klatce). Poprawka **zrobiona** (łuk tylko przy widocznym ruchu, commit 7afc7a4). Zostaje **sprawdzić na telefonie**, że okno kosztuje mniej: po wyczyszczeniu pamięci Brave, ten sam pomiar `top` co 2026-12-21.
