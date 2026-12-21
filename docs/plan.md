@@ -7,17 +7,14 @@ Kierunek projektu. Decyzje: `docs/decyzje.md`, bieżący stan: `HANDOVER.md`.
 - **Zrobione** – kolekcja przepisów w Markdown (szablon, spis, słownik składników, reguła zapisu ilości).
 - **Zrobione** – strona na GitHub Pages: start z szukaniem, przepis z porcjami i wersją zdrowszą, lista zakupów z wariantami, minutniki z alarmem, motyw, „Nie wygaszaj”.
 - **Zrobione** – strona sprawdzona na telefonie (Android, Brave) i lżejszy minutnik.
-- **Teraz** – składniki bez cichych pomyłek i lista zakupów, potem „czym różni się zdrowsza wersja”.
+- **Zrobione** – składniki bez cichych pomyłek i lista zakupów (opcjonalne, z którego przepisu).
+- **Teraz** – „czym różni się zdrowsza wersja” (najpierw szkic).
 - **Później** – kolejne przepisy przez `/przepis` (źródła proponuje użytkownik); gotowanie i sprawdzanie w kuchni to stały etap, bez przypominania. Kalorie sprawdzane sumą składników – osobne zadanie. „Co ugotuję z tego, co mam” – wrócić przy ok. 25–30 przepisach. „Ugotowałem” (historia gotowania) – czeka.
 
 ## Teraz: składniki, lista zakupów i zdrowsza wersja
 
-1. Słownik ostrzega zamiast zgadywać: kakao we właściwym wpisie, słowo po „bez” nie decyduje o składniku, nieznane słowo przy znanym składniku („mleka migdałowego”) zatrzymuje commit.
-2. Zmiana porcji bez błędów w nawiasach i odmianie.
-3. Szklanki także do ⅓ i ⅔.
-4. Test nie przepuszcza zapisów, których strona nie rozumie („1/2”, „pół”, „dag”).
-5. Składniki opcjonalne oznaczone na liście zakupów.
-6. Przy pozycji dopisek, z którego jest przepisu, gdy na liście jest ich kilka.
+Punkty 1–6 **zrobione 2026-12-21** (słownik, porcje, szklanki, test zapisu, opcjonalne, z którego przepisu); wynik w `docs/decyzje.md`.
+
 7. Lista zmian w składnikach pod przełącznikiem „Zwykła / Zdrowsza” – najpierw szkic wyglądu.
 
 ## Zrobione: telefon i wydajność

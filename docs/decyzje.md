@@ -435,3 +435,14 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
   - **Test zapisu ilości:** nie przepuszcza „1/2”, „pół”, „półtora”, „dag”. Odrzucone: nauczenie strony tych form (szablon ich nie używa).
 - **Później** (użytkownik): sprawdzanie kalorii sumą składników. Wymaga wartości odżywczych dla ok. 60 pozycji słownika oraz wag sztuk i łyżek.
 - *Założenie Claude* (przedstawione użytkownikowi, bez sprzeciwu): pominięte hierarchia produktów (przydaje się dopiero ze spiżarnią), gęstości, edytor składników i LLM (przepisy zapisuje `/przepis`).
+
+## 2026-12-21 – składniki i lista zakupów: wykonanie
+
+- Zrobione wszystkie punkty „od razu” z dwóch wpisów powyżej (słownik ze strażnikiem, porcje, szklanki, test zapisu, „opcjonalnie”, z którego przepisu).
+- *Założenia Claude:*
+  - Kakao: 🥄, dział z mąką i cukrem, nie „zwykle w domu”.
+  - Zwykłe określenia („letniej”, „miękkiego”) są na liście `ZWYKLE_OKRESLENIA` w `testy/slownik.test.js`, bo potrzebuje ich tylko test; zasada opisana w `SKLADNIKI.md`.
+  - Szklanki przy remisie (1⅛) w górę, jak dotąd.
+  - Przymiotniki w ilościach („duży”, „średni”, „płaski”) odmieniane według rodzaju rzeczownika, także sam przymiotnik w nawiasie („2 łyżeczki proszku (płaskie)”). Nowy przymiotnik po liczbie zatrzyma test.
+  - „opcjonalnie” stoi po ilości („30 ml · opcjonalnie”), tytuły przepisów pod nazwą, tym samym małym tekstem co ilość, bez dopisku w nawiasie („Omlet cesarski”). Pokazujemy wszystkie tytuły, także przy kilku liniach tekstu.
+- Test porcji, który zapisywał stary błąd (nawias po „+” bez przeliczenia przy soli w chlebie), zmieniony zgodnie z decyzją użytkownika o poprawce.
