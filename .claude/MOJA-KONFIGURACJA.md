@@ -29,6 +29,7 @@ Założony ze startera, dopasowany do wyborów z formularza 2026-12-07. Następn
 | Najpierw własne sprawdzenie, potem telefon; tylko Android | `CLAUDE.md`, „Ten projekt” | agent sprawdza testami z udawanym telefonem i w podglądzie, zanim poprosi o prawdziwy telefon (2026-12-15) | usuń linię |
 | Dziennik decyzji | `docs/decyzje.md` | decyzje o kolekcji z powodem i odrzuconymi opcjami | — |
 | Podagenci na Sonnecie | `CLAUDE.md`, „Jak ze mną pracować” | od 2026-12-16 podagent tylko do dużego, osobnego problemu, domyślnie Sonnet; Opus do trudnego błędu albo projektowania (wzór centrali) | przywróć linię „każdy zlecaj osobnemu subagentowi (Opus…)” |
+| Przekazanie także bez commita, `HANDOVER.md` poza commitem | `CLAUDE.md`, „Jak ze mną pracować”, punkt „Zadanie skończone…” | od 2026-12-22 agent sam pisze przekazanie także po sesji z decyzjami, planem albo testami bez commita i nie dodaje `HANDOVER.md` do `git add` (jest w `.gitignore`); z post-mortemu 2026-12-22 | usuń dopiski z punktu |
 
 ## Zmiany z edytora
 
