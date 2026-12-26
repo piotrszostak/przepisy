@@ -469,3 +469,7 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
   - Ten sam rodzaj produktu (pierwsze słowo nazwy: „Olej kokosowy”, „Olej rzepakowy”) to jedna zamiana, a nie „odpada” i „dochodzi”.
   - Różnice w samych uwagach są pomijane (np. „mleka 2%”, dodatkowa łyżka soku z tej samej połówki cytryny).
   - Otwarta lista zostaje otwarta przy przełączaniu wersji, do odświeżenia strony.
+
+## 2026-12-26 – aktualizacja z centrali 865477c → 6a03f32
+
+- Aktualizacja z centrali 865477c → 6a03f32 (naniesiona z sesji centrali na prośbę użytkownika). Naniesione w `CLAUDE.md`: zasada o przekazaniu po sesji bez commita, blok JSON w propozycjach ustawień, „elementy się nie stykają”, narzędzia z katalogu domowego (Claude Code pomija `allowRead` pod `~/`).
