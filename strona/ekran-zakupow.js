@@ -2,6 +2,7 @@ import { ADRES_ZAKUPOW, zbudujZamkniecieListy } from "./koszyk.js";
 import { zbudujPrzyciskBlokady } from "./blokada-ekranu.js";
 import { zbudujPowrot } from "./pasek.js";
 import { element } from "./element.js";
+import { zCzyszczeniem } from "./pole.js";
 import { opisPorcji, porcjeZMetryczki, warianty } from "./przepisy.js";
 import {
   dopisz,
@@ -131,7 +132,7 @@ function zbudujDopisz(zmien) {
   pole.enterKeyHint = "done";
   const dodaj = element("button", "dopisz__przycisk", "Dodaj");
   dodaj.type = "submit";
-  formularz.append(pole, dodaj);
+  formularz.append(zCzyszczeniem(pole, "Wyczyść pole"), dodaj);
   formularz.addEventListener("submit", (zdarzenie) => {
     zdarzenie.preventDefault();
     if (!pole.value.trim()) return;

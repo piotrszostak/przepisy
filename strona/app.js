@@ -12,6 +12,7 @@ import {
 } from "./blokada-ekranu.js";
 import { zbudujPowrot } from "./pasek.js";
 import { element } from "./element.js";
+import { zCzyszczeniem } from "./pole.js";
 import { pasuje, tekstDoSzukania } from "./szukanie.js";
 import { utworzMinutniki } from "./minutnik.js";
 import { utworzMinutnikEkran } from "./minutnik-ekran.js";
@@ -153,7 +154,8 @@ function zbudujEkranStartowy(pozycje) {
   const stopka = element("div", "stopka");
   stopka.append(zbudujPrzyciskMotywu());
 
-  ekran.append(naglowek, szukaj, filtr, brak, lista, stopka);
+  const poleSzukania = zCzyszczeniem(szukaj, "Wyczyść szukanie");
+  ekran.append(naglowek, poleSzukania, filtr, brak, lista, stopka);
   zastosujFiltr(ekran, wybrana, szukaj.value);
   return ekran;
 }
