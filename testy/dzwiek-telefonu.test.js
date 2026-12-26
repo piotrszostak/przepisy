@@ -40,7 +40,8 @@ async function uruchomMinutnik(telefon) {
   return { strona, dzwiek };
 }
 
-test("Brave: start minutnika nie włącza dźwięku (Android ściszałby muzykę)", async () => {
+// Bip przy starcie gra silnik dźwięku (testy/dzwonek.test.js), a nie element dźwięku strony.
+test("Brave: start minutnika nie włącza elementu dźwięku (Android ściszałby muzykę)", async () => {
   const { strona, dzwiek } = await uruchomMinutnik(BRAVE);
   try {
     await new Promise((gotowe) => setTimeout(gotowe, 50));
@@ -80,5 +81,19 @@ test("Firefox na Androidzie: przy starcie napis, że zadzwoni tylko przy otwarte
     assert.deepEqual(dzwiek.odtworzenia, []);
   } finally {
     await strona.zamknij();
+  }
+});
+
+test("okno minutnika na Androidzie mówi, którą głośnością gra alarm; na komputerze nie", async () => {
+  const napis = /Alarm gra głośnością multimediów/;
+  const { strona } = await uruchomMinutnik(BRAVE);
+  const komputer = await otworzStrone();
+  try {
+    strona.przycisk("Minutniki").click();
+    assert.match(strona.element(".okno-minutnika").textContent, napis);
+    assert.doesNotMatch(komputer.element(".okno-minutnika").textContent, napis);
+  } finally {
+    await strona.zamknij();
+    await komputer.zamknij();
   }
 });

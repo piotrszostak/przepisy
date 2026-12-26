@@ -21,6 +21,9 @@ test("planDzwonkow: dwa minutniki – dzwonki obu, posortowane, bez dubli", () =
 function udawanyKontekst() {
   const kontekst = {
     stan: "suspended",
+    get state() {
+      return kontekst.stan;
+    },
     currentTime: 100,
     destination: {},
     zrodla: [],
@@ -57,13 +60,14 @@ function udawanyKontekst() {
   return kontekst;
 }
 
-function dzwonekZUdawanym() {
+function dzwonekZUdawanym(opcje) {
   const kontekst = udawanyKontekst();
   const dzwonek = utworzDzwonek({
     Kontekst: function () {
       return kontekst;
     },
     pobierzDzwiek: async () => new ArrayBuffer(8),
+    ...opcje,
   });
   const grajace = () => kontekst.zrodla.filter((z) => !z.zatrzymane);
   const dzwonki = () => grajace().filter((z) => z.buffer?.dzwonek);
@@ -142,4 +146,50 @@ test("dzwonek: błąd wczytania dźwięku nie psuje strony", async () => {
   });
   await dzwonek.odblokuj();
   dzwonek.zaplanuj([1000], 0);
+});
+
+test("bip przy starcie: jeden dźwięk alarmu od razu, obok planu", async () => {
+  const { dzwonek, dzwonki } = dzwonekZUdawanym();
+  const bip = dzwonek.bip();
+  dzwonek.zaplanuj([Date.now() + 60_000], Date.now());
+  await bip;
+  const odRazu = dzwonki().filter((z) => z.start_ === 0);
+  assert.equal(odRazu.length, 1);
+  assert.equal(odRazu[0].loop, false);
+  assert.equal(dzwonki().length, 151);
+});
+
+test("bip przy starcie: minutnik usunięty od razu – bip nie wraca przy następnym", async () => {
+  const { dzwonek, dzwonki } = dzwonekZUdawanym();
+  await dzwonek.bip();
+  dzwonek.zaplanuj([], 0);
+  assert.deepEqual(dzwonki(), []);
+  // Usunięty, zanim dźwięk się wczytał.
+  const bip = dzwonek.bip();
+  dzwonek.zaplanuj([], 0);
+  await bip;
+  assert.deepEqual(dzwonki(), []);
+});
+
+test("Firefox na Androidzie (bez planu w tle): sam bip, potem silnik śpi", async () => {
+  const { kontekst, dzwonek, grajace, dzwonki } = dzwonekZUdawanym({ wTle: false });
+  const bip = dzwonek.bip();
+  dzwonek.zaplanuj([Date.now() + 60_000], Date.now());
+  await bip;
+  assert.equal(grajace().length, 1);
+  assert.equal(dzwonki()[0].start_, 0);
+  dzwonki()[0].onended();
+  assert.equal(kontekst.stan, "suspended");
+});
+
+test("bip: przeglądarka bez Web Audio albo bez pliku dźwięku – cisza bez błędu", async () => {
+  const bezSilnika = utworzDzwonek({ Kontekst: undefined, pobierzDzwiek: async () => null });
+  await bezSilnika.bip();
+  const { dzwonek, dzwonki } = dzwonekZUdawanym({
+    pobierzDzwiek: async () => {
+      throw new Error("brak sieci");
+    },
+  });
+  await dzwonek.bip();
+  assert.deepEqual(dzwonki(), []);
 });

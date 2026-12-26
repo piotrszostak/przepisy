@@ -473,3 +473,10 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 ## 2026-12-26 – aktualizacja z centrali 865477c → 6a03f32
 
 - Aktualizacja z centrali 865477c → 6a03f32 (naniesiona z sesji centrali na prośbę użytkownika). Naniesione w `CLAUDE.md`: zasada o przekazaniu po sesji bez commita, blok JSON w propozycjach ustawień, „elementy się nie stykają”, narzędzia z katalogu domowego (Claude Code pomija `allowRead` pod `~/`).
+
+## 2026-12-26 – ✕ w polach i bip przy starcie minutnika
+
+- **✕ do czyszczenia** (użytkownik): w szukaniu i w „Dopisz” na liście zakupów, tylko przy wpisanym tekście. *Założenia Claude:* wygląd jak ✕ przy przepisie na liście zakupów, kursor zostaje w polu, ✕ przeglądarki w szukaniu ukryty.
+- **Alarm przy wyciszonych multimediach:** strona nie może odczytać ani zmienić głośności telefonu, a wibruje tylko, gdy jest widoczna. **Wybór użytkownika:** krótki bip przy starcie każdego minutnika (ten sam dźwięk co alarm) i napis w oknie minutnika „Alarm gra głośnością multimediów”. Powód: od razu słychać, czy alarm będzie głośny. Powiadomienie systemowe (własna głośność i wibracja, wymaga zgody i próby na telefonie) – wrócić, jeśli mimo bipu alarm zostanie przegapiony.
+- *Założenia Claude:* bip gra silnik dźwięku, więc według prób z 2026-12-15 nie powinien ściszać muzyki; „+1” i „+5 min” bez bipu; napis tylko na Androidzie; bip także w Firefoksie, który dalej dzwoni tylko przy otwartej stronie.
+- **„Sprawdź w domu”** zostaje według znacznika w `SKLADNIKI.md`; listę 15 składników może poprawić użytkownik.

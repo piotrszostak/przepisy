@@ -102,11 +102,10 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
   // alarm, a nie przy każdym bipie.
   dzwiek.loop = true;
   // Bipy zaplanowane z góry grają przy zgaszonym ekranie (Brave); Firefox na Androidzie usypia
-  // silnik dźwięku, więc tam ich nie ma.
+  // silnik dźwięku, więc tam gra tylko bip przy starcie.
   const dzwonek = utworzDzwonek({
-    Kontekst: dzwoniWTle(navigator.userAgent)
-      ? (window.AudioContext ?? window.webkitAudioContext)
-      : undefined,
+    Kontekst: window.AudioContext ?? window.webkitAudioContext,
+    wTle: dzwoniWTle(navigator.userAgent),
     pobierzDzwiek: () => fetch(DZWIEK).then((odpowiedz) => odpowiedz.arrayBuffer()),
   });
 
@@ -251,7 +250,7 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
   }
 
   function uruchom(nazwa, minuty) {
-    dzwonek.odblokuj();
+    dzwonek.bip();
     minutniki.dodaj(nazwa, minuty);
     if (dzwoniWTle(navigator.userAgent)) {
       pokazDymek(`Liczy ${minuty} min: ${nazwa}`);
@@ -262,6 +261,12 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
       );
     }
     odswiez();
+  }
+
+  // Na komputerze bez napisu: „głośność multimediów” to osobny suwak tylko w telefonie.
+  function napisOGlosnosci() {
+    if (!/Android/.test(navigator.userAgent)) return [];
+    return [element("p", "okno-minutnika__etykieta", "Alarm gra głośnością multimediów")];
   }
 
   function gotoweCzasy(duze) {
@@ -425,7 +430,7 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
       const pusta = element("div", "okno-minutnika__tarcza okno-minutnika__tarcza--pusta");
       pusta.append(kolo(null), srodek);
       tresc.classList.remove("okno-minutnika__tresc--dwie");
-      tresc.replaceChildren(pusta, gotoweCzasy(true), reczny);
+      tresc.replaceChildren(pusta, gotoweCzasy(true), reczny, ...napisOGlosnosci());
     } else {
       if (wszystkie.length === 1) {
         tytul.textContent = "⏲️ Minutnik";
@@ -439,7 +444,12 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
         prawa.append(dalej(pozostale));
       }
       const nowy = element("div", "okno-minutnika__nowy");
-      nowy.append(element("p", "okno-minutnika__etykieta", "nowy"), gotoweCzasy(false), reczny);
+      nowy.append(
+        element("p", "okno-minutnika__etykieta", "nowy"),
+        gotoweCzasy(false),
+        reczny,
+        ...napisOGlosnosci(),
+      );
       prawa.append(nowy);
       tresc.classList.add("okno-minutnika__tresc--dwie");
       tresc.replaceChildren(tarcza(bohater), prawa);
