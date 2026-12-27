@@ -87,6 +87,25 @@ test("Firefox na Androidzie: przy starcie napis, że alarm zadzwoni tylko przy o
   }
 });
 
+// Okno minutnika leży w najwyższej warstwie przeglądarki: zwykły element na stronie jest pod nim.
+test("Brave: napis o alarmie po starcie z okna minutnika jest nad oknem", async () => {
+  const strona = await otworzStrone({ adres: PRZEPIS, telefon: BRAVE });
+  podsluchajDzwiek(strona.okno);
+  const naWierzchu = [];
+  strona.okno.HTMLElement.prototype.showPopover = function () {
+    assert.ok(this.isConnected && this.hasAttribute("popover"));
+    naWierzchu.push(this.textContent);
+  };
+  try {
+    await strona.czekajNa(() => strona.przycisk("Minutnik"), "przycisk minutnika");
+    strona.przycisk("Minutnik").click();
+    strona.przycisk("Uruchom minutnik 5 min").click();
+    assert.match(naWierzchu.at(-1) ?? "", /Alarm zadzwoni tylko przy otwartej stronie/);
+  } finally {
+    await strona.zamknij();
+  }
+});
+
 test("okno minutnika na Androidzie mówi, którą głośnością gra alarm; na komputerze nie", async () => {
   const napis = /Alarm gra głośnością multimediów/;
   const { strona } = await uruchomMinutnik(BRAVE);

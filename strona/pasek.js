@@ -19,6 +19,9 @@ export function pokazDymek(tresc, czas = 2000) {
   dymek.className = "dymek";
   dymek.setAttribute("role", "status");
   dymek.textContent = tresc;
+  // Najwyższa warstwa przeglądarki, bo inaczej otwarte okno minutnika zasłania napis.
+  dymek.setAttribute("popover", "manual");
   document.body.append(dymek);
+  dymek.showPopover?.();
   setTimeout(() => dymek.remove(), czas);
 }

@@ -545,3 +545,8 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 - **Wybór użytkownika:** podgląd wysyła `Cache-Control: no-cache` (`narzedzia/serwer-podgladu.py`), więc telefon przed użyciem zapamiętanego pliku pyta, czy się zmienił. Strona na GitHub Pages bez zmian.
 - **Pomiar baterii minutnika** (użytkownik): pominięty, usunięty z planu.
 - **„Sprawdź w domu”** (użytkownik): na razie bez zmian.
+
+## 2026-12-27 – minutnik na telefonie: sprawdzenie i napis nad oknem
+
+- Sprawdzone przez adb (Android 17, Brave): kolor nazwy po ✓ jest w kolorze akcentu, bez ramki; napis o alarmie mieści się w dwóch rzędach.
+- **Błąd:** po starcie minutnika z okna minutnika napis „Alarm zadzwoni tylko przy otwartej stronie” był pod oknem, niewidoczny. Dymek jest teraz w najwyższej warstwie przeglądarki (`popover`), nad każdym oknem; w starej przeglądarce zostaje jak dawniej.

@@ -24,8 +24,8 @@ Gotowanie i sprawdzanie w kuchni to stały etap, bez przypominania.
 
 Drobne sprawy obok:
 
-3. Kolor nazwy minutnika po ✓ (poprawka 0dc76b3) na telefonie – **czeka na użytkownika**: Brave pokaże nowy styl dopiero po wyczyszczeniu pamięci podręcznej (pułapka w `CLAUDE.md`).
+3. Kolor nazwy minutnika po ✓ na telefonie – **zrobione** (2026-12-27).
 4. Serwer podglądu, po którym telefon sam bierze świeże pliki – **zrobione** (2026-12-27).
-5. Bip przy starcie minutnika na telefonie: czy go słychać i czy nie ścisza muzyki – **czeka na użytkownika** (telefon).
+5. Bip przy starcie minutnika: czy go słychać, także przy muzyce z innej aplikacji – **czeka na użytkownika** (ucho).
 6. Które składniki mają być w „Sprawdź w domu” – na razie bez zmian (użytkownik, 2026-12-27).
-7. Napis o alarmie przy starcie minutnika, wygląd na telefonie – **czeka na użytkownika** (telefon); w podglądzie i testach sprawdzony.
+7. Napis o alarmie przy starcie minutnika na telefonie – **zrobione** (2026-12-27; był schowany za oknem minutnika).
