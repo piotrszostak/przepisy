@@ -4,7 +4,7 @@
     {
       "name": "strona",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8123", "--bind", "127.0.0.1"],
+      "runtimeArgs": ["narzedzia/serwer-podgladu.py", "8123"],
       "port": 8123,
       "autoVerify": false
     }
