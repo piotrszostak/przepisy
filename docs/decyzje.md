@@ -514,3 +514,13 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 - *Założenia Claude:* sos sojowy zamiast rybnego (rybny nie jest wegetariański), uwaga o krewetkach w pastach; 4 porcje; nowa kategoria „Zupy” (folder `zupy/`); nowy dział zakupów „Tofu”; miary „sztuka”, „kawałek”, „ziarno” i „gwiazdka” zawsze całe przy zmianie porcji.
 - **Obraz** (wybór użytkownika z czterech): Jean-Siméon Chardin, „Warzywa na zupę” (ok. 1732, domena publiczna), kadr poziomy: <https://commons.wikimedia.org/wiki/File:Chardin,_Jean-Sim%C3%A9on_-_Vegetables_for_the_Soup_-_Google_Art_Project.jpg>. Odrzucone: Blanco (orzeszki ziemne), Renoir (Coco je zupę), Hicks (kuchnia parafialna).
 - **Białko, zmiana tego samego dnia** (użytkownik): podstawowa wersja z ciecierzycą z puszki, zdrowsza z tofu; tylko te dwie wersje, bez listy zamienników białka. Zastępuje tofu w obu wersjach. Podstawowa ma teraz 500 kcal i 13 g białka na porcję (było 600 kcal i 22 g).
+
+## 2026-12-27 – alarm minutnika w tle: zwykły odtwarzacz działa (Android 17, Brave)
+
+- **Trzy próby na telefonie**, każda 10 min przy zgaszonym ekranie i udawanej pracy na baterii, za zgodą użytkownika. Strona odtwarza szum elementem `<audio>` przez cały czas liczenia.
+- **1. Szum jak w dzwonku (amplituda 0,0001):** alarm nie zagrał. Brave zatrzymał odtwarzacz i uśpił kartę 60 s po zgaszeniu ekranu. Prawdopodobnie uznał ją za milczącą.
+- **2. Głośniejszy szum (0,0017, ok. −60 dB, uchem niesłyszalny przy głośności 3/16), 10-sekundowa pętla zamieniana na plik alarmu:** strona liczyła całe 10 min, alarm zagrał o czasie, ale po 5 s Android go wyciszył. Przy zamianie na krótki dźwięk Brave traci status odtwarzacza.
+- **3. Ten sam szum i alarm w jednym nagraniu, bez zamiany:** alarm zagrał o czasie i przez pełną minutę (użytkownik słyszał). Ekran wybudził się po ok. 15 sygnałach, najpewniej od cofnięcia udawania baterii; do tej chwili alarm grał przy zgaszonym ekranie bez wyciszenia.
+- **Koszt:** na czas liczenia Brave prosi Androida o cały dźwięk (`req=1`), więc muzyka z innej aplikacji zwykle się zatrzyma (z prawdziwą muzyką nie sprawdzone); na ekranie blokady jest odtwarzacz.
+- **Do rozwiązania przy budowie:** kilka minutników, „+1” i „+5 min” wymagają nowego nagrania, a przy zgaszonym ekranie nie wolno go zamieniać; długie minutniki to duże nagrania (próbne: ok. 2 MB na minutę).
+- **Otwarte (decyzja użytkownika):** alarm zawsze pewny kosztem muzyki (rekomendacja), przełącznik w oknie minutnika albo muzyka bez zmian i napis „alarm zadzwoni tylko przy otwartej stronie”. Kod strony na razie bez zmian.
