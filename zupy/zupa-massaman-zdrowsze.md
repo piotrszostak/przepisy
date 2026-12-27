@@ -3,11 +3,11 @@
 ![Zupa massaman z tofu – zdrowsza wersja](../zdjecia/zupa-massaman.jpg)
 *Obraz: Jean-Siméon Chardin, „Warzywa na zupę” (ok. 1732).*
 
-Ta sama zupa z lżejszym mlekiem kokosowym, większą ilością warzyw oraz mniejszą ilością oleju, cukru i sosu sojowego. Jest rzadsza i mniej słodka, ale dalej wyraźnie orzechowa.
+Ta sama zupa z tofu zamiast ciecierzycy, lżejszym mlekiem kokosowym, większą ilością warzyw oraz mniejszą ilością masła orzechowego, cukru i sosu sojowego. Ma więcej białka, jest rzadsza i mniej słodka, ale dalej wyraźnie orzechowa.
 
 **4 porcje · trudność łatwa · ok. 40 min · 430 kcal/porcję**
 
-Wersja podstawowa (600 kcal/porcję): [Zupa massaman z tofu](zupa-massaman.md).
+Wersja podstawowa, z ciecierzycą (500 kcal/porcję): [Zupa massaman z ciecierzycą](zupa-massaman.md).
 
 ## Plan
 

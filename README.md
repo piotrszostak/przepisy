@@ -15,7 +15,7 @@ Moja kolekcja sprawdzonych przepisów. Każdy przepis to osobny plik Markdown, p
 
 ### Zupy
 
-- [Zupa massaman z tofu](zupy/zupa-massaman.md) · [zdrowsza wersja](zupy/zupa-massaman-zdrowsze.md)
+- [Zupa massaman z ciecierzycą](zupy/zupa-massaman.md) · [zdrowsza wersja](zupy/zupa-massaman-zdrowsze.md)
 
 ### Śniadania i desery
 
