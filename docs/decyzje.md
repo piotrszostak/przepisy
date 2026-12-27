@@ -488,3 +488,7 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 - **Powiadomienie systemowe wysyłane przez stronę** (wybór użytkownika do próby): 30 s w tle – przyszło o czasie, z wibracją; 10 min przy zgaszonym ekranie – nie przyszło. **Odrzucone** jako samodzielne rozwiązanie. Powód: zamrożona strona nie ma jak go wysłać.
 - **Powiadomienie zlecane serwerowi ntfy** (wybór użytkownika do próby; otwarta aplikacja, licencja Apache 2.0): publiczny serwer ntfy.sh odrzuca zlecenia ze stron internetowych (sprawdzone w podglądzie, zgodnie z dokumentacją <https://docs.ntfy.sh/publish/>). **Odrzucone**, chyba że powstanie własny serwer; strona na GitHub Pages go nie ma.
 - **Otwarte:** próba zwykłego odtwarzacza przez cały czas liczenia (może zapobiec zamrożeniu, ale ścisza albo zatrzymuje muzykę i pokazuje odtwarzacz na ekranie blokady) albo napis przy starcie „alarm zadzwoni tylko przy otwartej stronie”, jak w Firefoksie. Kod strony na razie bez zmian.
+
+## 2026-12-27 – aktualizacja z centrali 805c8bf → 1f46bdb
+
+- Aktualizacja z centrali 805c8bf → 1f46bdb (naniesiona z sesji centrali na prośbę użytkownika). Naniesione w `CLAUDE.md`: krótka instrukcja użycia w raporcie, gdy narzędzie jest gotowe; wynik komendy uruchamianej przez użytkownika agent czyta z pliku.
