@@ -48,7 +48,7 @@ test("Brave: start minutnika nie włącza elementu dźwięku (Android ściszałb
     assert.deepEqual(dzwiek.odtworzenia, []);
     assert.match(
       strona.element(".dymek").textContent,
-      /^Odlicza 30 min: wyrastanie\. Alarm zadzwoni tylko przy otwartej stronie$/,
+      /^Odliczanie – 30 min – wyrastanie\nAlarm zadzwoni tylko przy otwartej stronie$/,
     );
   } finally {
     await strona.zamknij();
@@ -106,14 +106,32 @@ test("Brave: napis o alarmie po starcie z okna minutnika jest nad oknem", async 
   }
 });
 
-test("okno minutnika na Androidzie mówi, którą głośnością gra alarm; na komputerze nie", async () => {
-  const napis = /Alarm gra głośnością multimediów/;
+test("pomoc pod ⏲️ w oknie minutnika: głośność tylko na Androidzie, krótki dźwięk wszędzie", async () => {
+  const glosnosc = /Alarm gra głośnością multimediów/;
+  const krotkiDzwiek = /zagra krótki dźwięk/;
   const { strona } = await uruchomMinutnik(BRAVE);
   const komputer = await otworzStrone();
   try {
     strona.przycisk("Minutniki").click();
-    assert.match(strona.element(".okno-minutnika").textContent, napis);
-    assert.doesNotMatch(komputer.element(".okno-minutnika").textContent, napis);
+    const pomoc = strona.element(".okno-minutnika__pomoc");
+    const ikona = strona.przycisk("Pomoc: dźwięk alarmu");
+    assert.equal(pomoc.hidden, true);
+    ikona.click();
+    assert.equal(pomoc.hidden, false);
+    assert.equal(ikona.getAttribute("aria-expanded"), "true");
+    assert.match(pomoc.textContent, glosnosc);
+    assert.match(pomoc.textContent, krotkiDzwiek);
+    ikona.click();
+    assert.equal(pomoc.hidden, true);
+    // Zamknięcie okna chowa pomoc: następne otwarcie zaczyna bez niej.
+    ikona.click();
+    strona.przycisk("Zamknij minutniki").click();
+    await strona.czekajNa(() => pomoc.hidden, "schowana pomoc");
+    assert.equal(ikona.getAttribute("aria-expanded"), "false");
+
+    const naKomputerze = komputer.element(".okno-minutnika__pomoc").textContent;
+    assert.match(naKomputerze, krotkiDzwiek);
+    assert.doesNotMatch(naKomputerze, glosnosc);
   } finally {
     await strona.zamknij();
     await komputer.zamknij();
@@ -123,7 +141,7 @@ test("okno minutnika na Androidzie mówi, którą głośnością gra alarm; na k
 test("komputer: przy starcie bez napisu o otwartej stronie", async () => {
   const { strona } = await uruchomMinutnik(undefined);
   try {
-    assert.match(strona.element(".dymek").textContent, /^Odlicza 30 min: wyrastanie$/);
+    assert.match(strona.element(".dymek").textContent, /^Odliczanie – 30 min – wyrastanie$/);
   } finally {
     await strona.zamknij();
   }

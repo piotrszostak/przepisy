@@ -551,3 +551,9 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 - Sprawdzone przez adb (Android 17, Brave): kolor nazwy po ✓ jest w kolorze akcentu, bez ramki; napis o alarmie mieści się w dwóch rzędach.
 - **Błąd:** po starcie minutnika z okna minutnika napis „Alarm zadzwoni tylko przy otwartej stronie” był pod oknem, niewidoczny. Dymek jest teraz w najwyższej warstwie przeglądarki (`popover`), nad każdym oknem; w starej przeglądarce zostaje jak dawniej.
 - **Napisy minutnika mówią „odlicza”, nie „liczy”** (użytkownik), we wszystkich miejscach, także „Nic nie odlicza.” i „odliczają 2”.
+
+## 2026-12-27 – minutnik: krótszy napis po starcie i pomoc pod ⏲️
+
+- **Napis po starcie w dwóch rzędach** (użytkownik): „Odliczanie – 5 min – minutnik”, pod nim „Alarm zadzwoni tylko przy otwartej stronie” (drugi rząd tylko na Androidzie).
+- **Pomoc o dźwięku alarmu pod ⏲️ w tytule okna minutnika** (wybór użytkownika) zamiast stałego napisu „Alarm gra głośnością multimediów”. Mówi też o krótkim dźwięku przy włączeniu; na komputerze tylko o nim. Odrzucone: osobny znak „?” (dodatkowy przycisk), ikonka w napisie po starcie (znika po 5 s).
+- *Założenia Claude:* pomoc rozsuwa się pod tytułem, niczego nie zasłania, a po zamknięciu okna sama się chowa.

@@ -32,6 +32,12 @@ function przycisk(klasa, tekst, etykieta) {
   return nowy;
 }
 
+// Na komputerze bez głośności multimediów: to osobny suwak tylko w telefonie.
+function trescPomocy() {
+  const krotkiDzwiek = "Przy włączeniu minutnika zagra krótki dźwięk – tak głośno zadzwoni alarm.";
+  return naAndroidzie() ? `Alarm gra głośnością multimediów. ${krotkiDzwiek}` : krotkiDzwiek;
+}
+
 function minutyCalosci(minutnik) {
   return Math.max(1, Math.round(minutnik.calosc / MINUTA));
 }
@@ -149,8 +155,19 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
     const zamknij = przycisk("przycisk-ikony okno-minutnika__zamknij", "✕", "Zamknij minutniki");
     zamknij.addEventListener("click", () => okno.close());
     const glowa = element("div", "okno-minutnika__glowa");
-    glowa.append(tytul, zamknij);
-    okno.append(glowa, tresc);
+    const ikonaPomocy = przycisk("przycisk-ikony", "⏲️", "Pomoc: dźwięk alarmu");
+    const pomoc = element("p", "przepis__uwaga okno-minutnika__pomoc", trescPomocy());
+    pomoc.id = "pomoc-minutnika";
+    ikonaPomocy.setAttribute("aria-controls", pomoc.id);
+    const pokazPomoc = (widoczna) => {
+      pomoc.hidden = !widoczna;
+      ikonaPomocy.setAttribute("aria-expanded", String(widoczna));
+    };
+    pokazPomoc(false);
+    ikonaPomocy.addEventListener("click", () => pokazPomoc(pomoc.hidden));
+    okno.addEventListener("close", () => pokazPomoc(false));
+    glowa.append(ikonaPomocy, tytul, zamknij);
+    okno.append(glowa, pomoc, tresc);
     // Dotknięcie tła poza oknem zamyka je.
     okno.addEventListener("click", (zdarzenie) => {
       if (zdarzenie.target === okno) okno.close();
@@ -256,17 +273,12 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
   function uruchom(nazwa, minuty) {
     dzwonek.bip();
     minutniki.dodaj(nazwa, minuty);
-    const odlicza = `Odlicza ${minuty} min: ${nazwa}`;
+    const odliczanie = `Odliczanie – ${minuty} min – ${nazwa}`;
     // Android wycisza i zamraża stronę w tle (docs/decyzje.md, 2026-12-26).
-    if (naAndroidzie()) pokazDymek(`${odlicza}. Alarm zadzwoni tylko przy otwartej stronie`, 5000);
-    else pokazDymek(odlicza);
+    if (naAndroidzie())
+      pokazDymek(`${odliczanie}\nAlarm zadzwoni tylko przy otwartej stronie`, 5000);
+    else pokazDymek(odliczanie);
     odswiez();
-  }
-
-  // Na komputerze bez napisu: „głośność multimediów” to osobny suwak tylko w telefonie.
-  function napisOGlosnosci() {
-    if (!naAndroidzie()) return [];
-    return [element("p", "okno-minutnika__etykieta", "Alarm gra głośnością multimediów")];
   }
 
   function gotoweCzasy(duze) {
@@ -424,19 +436,19 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
     // Przerysowanie podmienia przyciski: fokus wraca na odpowiednik (np. „+1 min” tego samego minutnika).
     const klucz = document.activeElement?.dataset?.klucz;
     if (!wszystkie.length) {
-      tytul.textContent = "⏲️ Minutnik";
+      tytul.textContent = "Minutnik";
       const srodek = element("div", "okno-minutnika__srodek");
       srodek.append(element("span", "", "Nic nie odlicza."));
       const pusta = element("div", "okno-minutnika__tarcza okno-minutnika__tarcza--pusta");
       pusta.append(kolo(null), srodek);
       tresc.classList.remove("okno-minutnika__tresc--dwie");
-      tresc.replaceChildren(pusta, gotoweCzasy(true), reczny, ...napisOGlosnosci());
+      tresc.replaceChildren(pusta, gotoweCzasy(true), reczny);
     } else {
       if (wszystkie.length === 1) {
-        tytul.textContent = "⏲️ Minutnik";
+        tytul.textContent = "Minutnik";
       } else {
         tytul.replaceChildren(
-          "⏲️ Minutniki ",
+          "Minutniki ",
           element("small", "", `· odliczają ${wszystkie.length}`),
         );
       }
@@ -447,12 +459,7 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
         prawa.append(dalej(pozostale));
       }
       const nowy = element("div", "okno-minutnika__nowy");
-      nowy.append(
-        element("p", "okno-minutnika__etykieta", "nowy"),
-        gotoweCzasy(false),
-        reczny,
-        ...napisOGlosnosci(),
-      );
+      nowy.append(element("p", "okno-minutnika__etykieta", "nowy"), gotoweCzasy(false), reczny);
       prawa.append(nowy);
       tresc.classList.add("okno-minutnika__tresc--dwie");
       tresc.replaceChildren(tarcza(bohater), prawa);

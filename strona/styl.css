@@ -694,6 +694,8 @@ a {
   font-size: 0.95rem;
   text-align: center;
   text-wrap: balance;
+  /* Nowa linia w treści napisu to nowy rząd. */
+  white-space: pre-line;
   box-shadow: 0 4px 14px rgb(0 0 0 / 0.25);
 }
 
@@ -998,6 +1000,7 @@ a {
 }
 
 .okno-minutnika__tytul {
+  flex: 1;
   margin: 0;
   font-size: 1.25rem;
 }
