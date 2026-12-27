@@ -54,7 +54,6 @@ strona/styl.css: gap: 12px
 strona/styl.css: padding: 10px 16px
 strona/styl.css: inset-block-end: calc(24px + env(safe-area-inset-bottom))
 strona/styl.css: padding: 10px 18px
-strona/styl.css: border-radius: 999px
 strona/styl.css: box-shadow: 0 4px 14px rgb(0 0 0 / 0.25)
 strona/styl.css: padding-block: 2rem
 strona/styl.css: gap: 8px
