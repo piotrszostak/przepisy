@@ -530,3 +530,7 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 - **Wybór użytkownika:** muzyka z innej aplikacji gra bez zmian; przy starcie minutnika na Androidzie (Brave, Firefox i inne) napis „Alarm zadzwoni tylko przy otwartej stronie” (5 s). Na komputerze bez napisu.
 - **Odrzucone:** alarm zawsze pewny kosztem zatrzymanej muzyki (odtwarzacz przez cały czas liczenia) i przełącznik w oknie minutnika. Próbna strona odtwarzacza usunięta; opis prób wyżej.
 - *Założenia Claude:* napis zastępuje dawny „Firefox zadzwoni…”; dzwonek planowany z góry zostaje (nie zmienia muzyki, a na starszym Androidzie może zadziałać); dymek z dłuższym tekstem zawija się, zamiast wychodzić poza ekran.
+
+## 2026-12-27 – aktualizacja z centrali 72aa629 → a2b7100
+
+- Aktualizacja z centrali 72aa629 → a2b7100 (z sesji centrali, za zgodą użytkownika). Propozycje ustawień tylko dla tego projektu idą do `.claude/do-projektu/` (nagłówek: samo `dlaczego:`), nie do `do-centrali/`; naniesione w `CLAUDE.md` i skillach obsługi. Propozycja `nazwa-propozycji-projektu` zrealizowana i usunięta.
