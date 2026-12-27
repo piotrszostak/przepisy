@@ -234,6 +234,10 @@ export function czytajSpis(readmeMd) {
   return spis;
 }
 
+export function ulozAlfabetycznie(pozycje) {
+  return pozycje.toSorted((a, b) => a.wpis.tytul.localeCompare(b.wpis.tytul, "pl"));
+}
+
 const SLOWA_PORCJI = [
   ["sztuka", "sztuki", "sztuk"],
   ["kawałek", "kawałki", "kawałków"],

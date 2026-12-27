@@ -249,6 +249,17 @@ a {
   list-style: none;
 }
 
+/* Komputer: dwie karty obok siebie, szerszy tylko ekran startowy. */
+@media (width >= 900px) {
+  .kolumna:has(> .ekran-startowy) {
+    max-inline-size: 980px;
+  }
+
+  .karty {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 .karta {
   position: relative;
   display: block;

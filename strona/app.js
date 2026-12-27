@@ -1,4 +1,4 @@
-import { czytajSpis, czytajPrzepis, krotkaMetryczka } from "./przepisy.js";
+import { czytajSpis, czytajPrzepis, krotkaMetryczka, ulozAlfabetycznie } from "./przepisy.js";
 import { pokazPrzepis } from "./ekran-przepisu.js";
 import { pokazListeZakupow } from "./ekran-zakupow.js";
 import { ADRES_ZAKUPOW, adresPowrotuZListy, odswiezKoszyk, zbudujKoszyk } from "./koszyk.js";
@@ -71,7 +71,7 @@ function zbudujKarte({ wpis, przepis }, numer) {
     obraz.src = przepis.obraz;
     obraz.alt = "";
     obraz.decoding = "async";
-    if (numer > 0) obraz.loading = "lazy";
+    if (numer > 1) obraz.loading = "lazy";
     karta.append(obraz);
   } else {
     karta.classList.add("karta--bez-obrazu");
@@ -149,7 +149,7 @@ function zbudujEkranStartowy(pozycje) {
 
   const lista = element("ul", "karty");
   lista.setAttribute("aria-label", "Przepisy");
-  lista.append(...pozycje.map(zbudujKarte));
+  lista.append(...ulozAlfabetycznie(pozycje).map(zbudujKarte));
 
   const stopka = element("div", "stopka");
   stopka.append(zbudujPrzyciskMotywu());

@@ -534,3 +534,14 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 ## 2026-12-27 – aktualizacja z centrali 72aa629 → a2b7100
 
 - Aktualizacja z centrali 72aa629 → a2b7100 (z sesji centrali, za zgodą użytkownika). Propozycje ustawień tylko dla tego projektu idą do `.claude/do-projektu/` (nagłówek: samo `dlaczego:`), nie do `do-centrali/`; naniesione w `CLAUDE.md` i skillach obsługi. Propozycja `nazwa-propozycji-projektu` zrealizowana i usunięta.
+
+## 2026-12-27 – ekran startowy: dwie kolumny na komputerze, kolejność od A do Z
+
+- **Wybór użytkownika:** na komputerze przepisy w dwóch kolumnach, wszędzie ułożone alfabetycznie. Zmienia „jedną kolumnę” z 2026-12-11 tylko na szerokim ekranie; telefon zostaje przy jednej kolumnie.
+- *Założenia Claude:* dwie kolumny od 900 px (próg z okna minutnika); poszerza się tylko ekran startowy, przepis i lista zakupów zostają wąskie; polskie litery na swoim miejscu („Ł” po „L”); kategorie w filtrze i spis w `README.md` bez zmiany kolejności.
+
+## 2026-12-27 – serwer podglądu bez starych plików
+
+- **Wybór użytkownika:** podgląd wysyła `Cache-Control: no-cache` (`narzedzia/serwer-podgladu.py`), więc telefon przed użyciem zapamiętanego pliku pyta, czy się zmienił. Strona na GitHub Pages bez zmian.
+- **Pomiar baterii minutnika** (użytkownik): pominięty, usunięty z planu.
+- **„Sprawdź w domu”** (użytkownik): na razie bez zmian.

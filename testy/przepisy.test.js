@@ -7,6 +7,7 @@ import {
   czytajSkladnik,
   krotkaMetryczka,
   nierozpoznaneSkladniki,
+  ulozAlfabetycznie,
 } from "../strona/przepisy.js";
 import { plikiPrzepisow } from "./pliki-przepisow.js";
 
@@ -294,6 +295,17 @@ test("czytajPrzepis: przepis bez obrazu i podpisu", () => {
 
 test("nierozpoznaneSkladniki: zwraca teksty linii z plusem", () => {
   assert.deepEqual(nierozpoznaneSkladniki(przykladowyPrzepis), ["100 ml mleka + 1 łyżka"]);
+});
+
+test("ulozAlfabetycznie: polskie litery na swoim miejscu, spis bez zmian", () => {
+  const spis = ["Żurek", "Zupa", "Łosoś", "Makaron", "Lazania", "ćwikła", "Curry"].map((tytul) => ({
+    wpis: { tytul },
+  }));
+  assert.deepEqual(
+    ulozAlfabetycznie(spis).map(({ wpis }) => wpis.tytul),
+    ["Curry", "ćwikła", "Lazania", "Łosoś", "Makaron", "Zupa", "Żurek"],
+  );
+  assert.equal(spis[0].wpis.tytul, "Żurek");
 });
 
 // Stały przykład w układzie README: nowy przepis w README nie wymaga zmian w tym teście.

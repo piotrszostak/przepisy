@@ -10,6 +10,30 @@ function tytulyNaStarcie(strona) {
   );
 }
 
+test("start: przepisy od A do Z, kategorie w kolejności ze spisu", async () => {
+  const strona = await otworzStrone();
+  try {
+    const wybrane = [
+      "Chleb ziołowy do odrywania",
+      "Curry z batatów i kalafiora",
+      "Jagodzianki z kruszonką",
+      "Kasza manna na mleku",
+      "Zupa massaman z ciecierzycą",
+    ];
+    assert.deepEqual(
+      tytulyNaStarcie(strona).filter((tytul) => wybrane.includes(tytul)),
+      wybrane,
+    );
+    const filtry = [...strona.dokument.querySelectorAll(".filtr__pastylka")];
+    assert.deepEqual(
+      filtry.slice(0, 3).map((przycisk) => przycisk.textContent),
+      ["Wszystkie", "Wypieki", "Obiady"],
+    );
+  } finally {
+    await strona.zamknij();
+  }
+});
+
 test("start: spis z README, filtr kategorii i szukanie po składniku", async () => {
   const strona = await otworzStrone();
   try {
