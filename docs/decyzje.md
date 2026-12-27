@@ -492,3 +492,7 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 ## 2026-12-27 – aktualizacja z centrali 805c8bf → 1f46bdb
 
 - Aktualizacja z centrali 805c8bf → 1f46bdb (naniesiona z sesji centrali na prośbę użytkownika). Naniesione w `CLAUDE.md`: krótka instrukcja użycia w raporcie, gdy narzędzie jest gotowe; wynik komendy uruchamianej przez użytkownika agent czyta z pliku.
+
+## 2026-12-27 – aktualizacja z centrali 1f46bdb → 72aa629
+
+- Aktualizacja z centrali 1f46bdb → 72aa629 (naniesiona z sesji centrali na prośbę użytkownika). Naniesione w `CLAUDE.md`: po „dalej” agent zaczyna ustalony krok bez osobnego „ok”.
