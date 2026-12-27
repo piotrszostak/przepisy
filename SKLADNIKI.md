@@ -22,6 +22,9 @@ Jak dopisać składnik:
 | Imbir            | 🫚    | imbiru, imbir                      |        |
 | Bataty           | 🍠    | batatów, batata, bataty            |        |
 | Kalafior         | 🥦    | kalafiora, kalafior                |        |
+| Ziemniaki        | 🥔    | ziemniaków, ziemniaki              |        |
+| Marchewka        | 🥕    | marchewki, marchewek               |        |
+| Fasolka szparagowa | 🫛  | fasolki szparagowej                |        |
 | Szpinak          | 🥬    | świeżego szpinaku, szpinaku        |        |
 | Natka pietruszki | 🌿    | natki pietruszki, natka pietruszki |        |
 | Bazylia          | 🌿    | świeżej bazylii, bazylii           |        |
@@ -61,6 +64,12 @@ Jak dopisać składnik:
 | Pierś z kurczaka | 🍗    | piersi z kurczaka, piersi kurczaka |        |
 | Boczek           | 🥓    | boczku                             |        |
 
+## Tofu
+
+| Na liście       | Emoji | W przepisach           | W domu |
+| --------------- | ----- | ---------------------- | ------ |
+| Tofu naturalne  | 🥄    | tofu naturalnego, tofu |        |
+
 ## Mąka, cukier, kasze i ryż
 
 | Na liście                    | Emoji | W przepisach                                          | W domu |
@@ -94,6 +103,9 @@ Jak dopisać składnik:
 | Ciecierzyca          | 🫘    | ciecierzycy            |        |
 | Mleko kokosowe       | 🥥    | mleka kokosowego       |        |
 | Mleko kokosowe light | 🥥    | mleka kokosowego light |        |
+| Pasta curry massaman | 🫙    | pasty curry massaman   |        |
+| Masło orzechowe crunchy | 🥜 | masła orzechowego crunchy |     |
+| Sos sojowy           | 🥄    | sosu sojowego          |        |
 | Powidła śliwkowe | 🫙 | powidła śliwkowe, powideł śliwkowych | |
 
 ## Bakalie i orzechy
@@ -117,6 +129,10 @@ Jak dopisać składnik:
 | Kolendra mielona     | 🥄    | mielonej kolendry                            | tak    |
 | Garam masala         | 🥄    | garam masali, garam masala                   | tak    |
 | Cynamon              | 🥄    | cynamonu                                     | tak    |
+| Cynamon w korze      | 🥄    | kory cynamonu                                |        |
+| Anyż gwiaździsty     | 🥄    | anyżu gwiaździstego, anyżu                   |        |
+| Liście laurowe       | 🍃    | liści laurowych                              | tak    |
+| Ziele angielskie     | 🥄    | ziela angielskiego                           | tak    |
 
 ## Napoje
 

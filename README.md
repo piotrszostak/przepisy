@@ -13,6 +13,10 @@ Moja kolekcja sprawdzonych przepisów. Każdy przepis to osobny plik Markdown, p
 
 - [Curry z batatów i kalafiora](obiady/curry-bataty-kalafior.md) · [zdrowsza wersja](obiady/curry-bataty-kalafior-zdrowsze.md)
 
+### Zupy
+
+- [Zupa massaman z tofu](zupy/zupa-massaman.md) · [zdrowsza wersja](zupy/zupa-massaman-zdrowsze.md)
+
 ### Śniadania i desery
 
 - [Naleśniki](sniadania-i-desery/nalesniki.md) · [zdrowsza wersja](sniadania-i-desery/nalesniki-zdrowsze.md)

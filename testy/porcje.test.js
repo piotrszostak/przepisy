@@ -138,6 +138,22 @@ test("przeliczSkladnik: zakres ząbków z odmianą, równe końce scalone", () =
   ]);
 });
 
+test("przeliczSkladnik: przyprawy w sztukach i ziarnach, zawsze całe", () => {
+  sprawdzMnozniki("4 ziarna ziela angielskiego", [
+    "2 ziarna ziela angielskiego",
+    "8 ziaren ziela angielskiego",
+    "4 ziarna ziela angielskiego",
+    "1 ziarno ziela angielskiego",
+  ]);
+  assert.equal(przeliczSkladnik("1 gwiazdka anyżu", 0.5), "1 gwiazdka anyżu");
+  assert.equal(przeliczSkladnik("1 gwiazdka anyżu", 5), "5 gwiazdek anyżu");
+  assert.equal(przeliczSkladnik("3 sztuki liści laurowych", 2), "6 sztuk liści laurowych");
+  assert.equal(
+    przeliczSkladnik("1 kawałek kory cynamonu *(ok. 5 cm)*", 2),
+    "2 kawałki kory cynamonu *(ok. 10 cm)*",
+  );
+});
+
 test("przeliczSkladnik: odmiana jednostki dla 12 i 22", () => {
   assert.equal(przeliczSkladnik("3 ząbki czosnku", 4), "12 ząbków czosnku");
   assert.equal(przeliczSkladnik("2 ząbki czosnku", 11), "22 ząbki czosnku");

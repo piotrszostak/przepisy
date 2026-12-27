@@ -18,6 +18,10 @@ const JEDNOSTKI = {
   pęczek: ["pęczek", "pęczki", "pęczków"],
   gałązka: ["gałązka", "gałązki", "gałązek"],
   kostka: ["kostka", "kostki", "kostek", "kostkę"],
+  sztuka: ["sztuka", "sztuki", "sztuk", "sztukę"],
+  kawałek: ["kawałek", "kawałki", "kawałków"],
+  ziarno: ["ziarno", "ziarna", "ziaren"],
+  gwiazdka: ["gwiazdka", "gwiazdki", "gwiazdek", "gwiazdkę"],
 };
 
 const FORMA_PODSTAWOWA = new Map(
@@ -253,6 +257,10 @@ const ZAOKRAGLENIE = {
   ząbek: 1,
   plaster: 1,
   gałązka: 1,
+  sztuka: 1,
+  kawałek: 1,
+  ziarno: 1,
+  gwiazdka: 1,
   puszka: 1,
   opakowanie: 0.5,
   kostka: 0.5,
@@ -304,6 +312,10 @@ const RODZAJ_JEDNOSTKI = {
   pęczek: "m",
   gałązka: "ż",
   kostka: "ż",
+  sztuka: "ż",
+  kawałek: "m",
+  ziarno: "n",
+  gwiazdka: "ż",
 };
 
 const PRZYMIOTNIK_PRZED_SLOWEM = String.raw`(?:(${[...PRZYMIOTNIK.keys()].join("|")})(\s+))?`;

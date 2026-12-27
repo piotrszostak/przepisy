@@ -504,3 +504,12 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 - **Masło** (użytkownik): opcjonalne, nie wliczone do wartości odżywczych.
 - *Założenia Claude:* sok malinowy opcjonalny, zamiast cukru z cynamonem; maliny w zdrowszej wersji podgrzane, żeby puściły sok; na liście zakupów „Kasza manna razowa” to osobna pozycja.
 - **Obraz** (wybór użytkownika z czterech): William Hemsley, „Porridge” (najpóźniej 1893, domena publiczna), kadr poziomy: <https://commons.wikimedia.org/wiki/File:William_Hemsley_Porridge.jpg>. Odrzucone: Bouguereau, Metsu, Jordaens.
+
+## 2026-12-27 – zupa massaman z tofu
+
+- **Źródło:** zrzut ekranu od użytkownika, oryginału nie znaleziono. Porównanie: Rudzielec w kuchni, Adonai.pl, PrzyslijPrzepis.pl, Hot Thai Kitchen, Taste Better From Scratch, Well Plated, RecipeTin Eats.
+- **Przyjęte zmiany** (użytkownik): mniej słonego sosu i limonki (½, reszta do smaku), podsmażona cebula, dokładne ilości warzyw, wody i przypraw, cynamon w korze i anyż, przyprawy do wersji z czerwoną pastą curry, zdrowsza wersja (lekkie mleko kokosowe, fasolka, szpinak, mniej oleju, cukru i masła orzechowego).
+- **Wersja wege zamiast kurczaka** (użytkownik): tofu w obu wersjach.
+- **Masło orzechowe crunchy** (użytkownik); gładkie masło z prażonymi orzeszkami jako zamiennik we wskazówkach.
+- *Założenia Claude:* sos sojowy zamiast rybnego (rybny nie jest wegetariański), uwaga o krewetkach w pastach; 4 porcje; nowa kategoria „Zupy” (folder `zupy/`); nowy dział zakupów „Tofu”; miary „sztuka”, „kawałek”, „ziarno” i „gwiazdka” zawsze całe przy zmianie porcji.
+- **Obraz** (wybór użytkownika z czterech): Jean-Siméon Chardin, „Warzywa na zupę” (ok. 1732, domena publiczna), kadr poziomy: <https://commons.wikimedia.org/wiki/File:Chardin,_Jean-Sim%C3%A9on_-_Vegetables_for_the_Soup_-_Google_Art_Project.jpg>. Odrzucone: Blanco (orzeszki ziemne), Renoir (Coco je zupę), Hicks (kuchnia parafialna).
