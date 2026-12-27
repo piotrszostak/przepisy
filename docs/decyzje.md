@@ -550,3 +550,4 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 
 - Sprawdzone przez adb (Android 17, Brave): kolor nazwy po ✓ jest w kolorze akcentu, bez ramki; napis o alarmie mieści się w dwóch rzędach.
 - **Błąd:** po starcie minutnika z okna minutnika napis „Alarm zadzwoni tylko przy otwartej stronie” był pod oknem, niewidoczny. Dymek jest teraz w najwyższej warstwie przeglądarki (`popover`), nad każdym oknem; w starej przeglądarce zostaje jak dawniej.
+- **Napisy minutnika mówią „odlicza”, nie „liczy”** (użytkownik), we wszystkich miejscach, także „Nic nie odlicza.” i „odliczają 2”.

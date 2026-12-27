@@ -256,10 +256,10 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
   function uruchom(nazwa, minuty) {
     dzwonek.bip();
     minutniki.dodaj(nazwa, minuty);
-    const liczy = `Liczy ${minuty} min: ${nazwa}`;
+    const odlicza = `Odlicza ${minuty} min: ${nazwa}`;
     // Android wycisza i zamraża stronę w tle (docs/decyzje.md, 2026-12-26).
-    if (naAndroidzie()) pokazDymek(`${liczy}. Alarm zadzwoni tylko przy otwartej stronie`, 5000);
-    else pokazDymek(liczy);
+    if (naAndroidzie()) pokazDymek(`${odlicza}. Alarm zadzwoni tylko przy otwartej stronie`, 5000);
+    else pokazDymek(odlicza);
     odswiez();
   }
 
@@ -426,7 +426,7 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
     if (!wszystkie.length) {
       tytul.textContent = "⏲️ Minutnik";
       const srodek = element("div", "okno-minutnika__srodek");
-      srodek.append(element("span", "", "Nic nie liczy."));
+      srodek.append(element("span", "", "Nic nie odlicza."));
       const pusta = element("div", "okno-minutnika__tarcza okno-minutnika__tarcza--pusta");
       pusta.append(kolo(null), srodek);
       tresc.classList.remove("okno-minutnika__tresc--dwie");
@@ -435,7 +435,10 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
       if (wszystkie.length === 1) {
         tytul.textContent = "⏲️ Minutnik";
       } else {
-        tytul.replaceChildren("⏲️ Minutniki ", element("small", "", `· liczą ${wszystkie.length}`));
+        tytul.replaceChildren(
+          "⏲️ Minutniki ",
+          element("small", "", `· odliczają ${wszystkie.length}`),
+        );
       }
       const bohater = wszystkie.find((m) => m.id === bohaterId) ?? wszystkie[0];
       const pozostale = wszystkie.filter((m) => m !== bohater);

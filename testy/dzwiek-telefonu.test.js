@@ -48,7 +48,7 @@ test("Brave: start minutnika nie włącza elementu dźwięku (Android ściszałb
     assert.deepEqual(dzwiek.odtworzenia, []);
     assert.match(
       strona.element(".dymek").textContent,
-      /^Liczy 30 min: wyrastanie\. Alarm zadzwoni tylko przy otwartej stronie$/,
+      /^Odlicza 30 min: wyrastanie\. Alarm zadzwoni tylko przy otwartej stronie$/,
     );
   } finally {
     await strona.zamknij();
@@ -123,7 +123,7 @@ test("okno minutnika na Androidzie mówi, którą głośnością gra alarm; na k
 test("komputer: przy starcie bez napisu o otwartej stronie", async () => {
   const { strona } = await uruchomMinutnik(undefined);
   try {
-    assert.match(strona.element(".dymek").textContent, /^Liczy 30 min: wyrastanie$/);
+    assert.match(strona.element(".dymek").textContent, /^Odlicza 30 min: wyrastanie$/);
   } finally {
     await strona.zamknij();
   }

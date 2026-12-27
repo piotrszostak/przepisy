@@ -87,7 +87,7 @@ export function zbudujPrzyciskBlokady(blokada) {
   const odswiez = () => odswiezPrzyciskBlokady(przycisk, blokada);
   przycisk.addEventListener("click", async () => {
     if (blokada.wymuszona) {
-      pokazDymek("Ekran nie zgaśnie, dopóki minutnik liczy");
+      pokazDymek("Ekran nie zgaśnie, dopóki minutnik odlicza");
       return;
     }
     const wlaczac = !blokada.wlaczona;
