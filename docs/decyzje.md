@@ -524,3 +524,9 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 - **Koszt:** na czas liczenia Brave prosi Androida o cały dźwięk (`req=1`), więc muzyka z innej aplikacji zwykle się zatrzyma (z prawdziwą muzyką nie sprawdzone); na ekranie blokady jest odtwarzacz.
 - **Do rozwiązania przy budowie:** kilka minutników, „+1” i „+5 min” wymagają nowego nagrania, a przy zgaszonym ekranie nie wolno go zamieniać; długie minutniki to duże nagrania (próbne: ok. 2 MB na minutę).
 - **Otwarte (decyzja użytkownika):** alarm zawsze pewny kosztem muzyki (rekomendacja), przełącznik w oknie minutnika albo muzyka bez zmian i napis „alarm zadzwoni tylko przy otwartej stronie”. Kod strony na razie bez zmian.
+
+## 2026-12-27 – alarm w tle: muzyka bez zmian, napis przy starcie
+
+- **Wybór użytkownika:** muzyka z innej aplikacji gra bez zmian; przy starcie minutnika na Androidzie (Brave, Firefox i inne) napis „Alarm zadzwoni tylko przy otwartej stronie” (5 s). Na komputerze bez napisu.
+- **Odrzucone:** alarm zawsze pewny kosztem zatrzymanej muzyki (odtwarzacz przez cały czas liczenia) i przełącznik w oknie minutnika. Próbna strona odtwarzacza usunięta; opis prób wyżej.
+- *Założenia Claude:* napis zastępuje dawny „Firefox zadzwoni…”; dzwonek planowany z góry zostaje (nie zmienia muzyki, a na starszym Androidzie może zadziałać); dymek z dłuższym tekstem zawija się, zamiast wychodzić poza ekran.

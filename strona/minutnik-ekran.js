@@ -21,6 +21,10 @@ const CO_ILE_ALARM = 2000;
 const MINUTA = 60_000;
 const SVG = "http://www.w3.org/2000/svg";
 
+function naAndroidzie() {
+  return /Android/.test(navigator.userAgent);
+}
+
 function przycisk(klasa, tekst, etykieta) {
   const nowy = element("button", klasa, tekst);
   nowy.type = "button";
@@ -252,20 +256,16 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
   function uruchom(nazwa, minuty) {
     dzwonek.bip();
     minutniki.dodaj(nazwa, minuty);
-    if (dzwoniWTle(navigator.userAgent)) {
-      pokazDymek(`Liczy ${minuty} min: ${nazwa}`);
-    } else {
-      pokazDymek(
-        `Liczy ${minuty} min: ${nazwa}. Firefox zadzwoni tylko przy otwartej stronie`,
-        5000,
-      );
-    }
+    const liczy = `Liczy ${minuty} min: ${nazwa}`;
+    // Android wycisza i zamraża stronę w tle (docs/decyzje.md, 2026-12-26).
+    if (naAndroidzie()) pokazDymek(`${liczy}. Alarm zadzwoni tylko przy otwartej stronie`, 5000);
+    else pokazDymek(liczy);
     odswiez();
   }
 
   // Na komputerze bez napisu: „głośność multimediów” to osobny suwak tylko w telefonie.
   function napisOGlosnosci() {
-    if (!/Android/.test(navigator.userAgent)) return [];
+    if (!naAndroidzie()) return [];
     return [element("p", "okno-minutnika__etykieta", "Alarm gra głośnością multimediów")];
   }
 

@@ -46,7 +46,10 @@ test("Brave: start minutnika nie włącza elementu dźwięku (Android ściszałb
   try {
     await new Promise((gotowe) => setTimeout(gotowe, 50));
     assert.deepEqual(dzwiek.odtworzenia, []);
-    assert.match(strona.element(".dymek").textContent, /^Liczy 30 min: wyrastanie$/);
+    assert.match(
+      strona.element(".dymek").textContent,
+      /^Liczy 30 min: wyrastanie\. Alarm zadzwoni tylko przy otwartej stronie$/,
+    );
   } finally {
     await strona.zamknij();
   }
@@ -71,12 +74,12 @@ test("Brave: alarm włącza dźwięk raz, w pętli; co 2 s tylko wibracja", asyn
   }
 });
 
-test("Firefox na Androidzie: przy starcie napis, że zadzwoni tylko przy otwartej stronie", async () => {
+test("Firefox na Androidzie: przy starcie napis, że alarm zadzwoni tylko przy otwartej stronie", async () => {
   const { strona, dzwiek } = await uruchomMinutnik(FIREFOX);
   try {
     assert.match(
       strona.element(".dymek").textContent,
-      /Firefox zadzwoni tylko przy otwartej stronie/,
+      /Alarm zadzwoni tylko przy otwartej stronie/,
     );
     assert.deepEqual(dzwiek.odtworzenia, []);
   } finally {
@@ -95,5 +98,14 @@ test("okno minutnika na Androidzie mówi, którą głośnością gra alarm; na k
   } finally {
     await strona.zamknij();
     await komputer.zamknij();
+  }
+});
+
+test("komputer: przy starcie bez napisu o otwartej stronie", async () => {
+  const { strona } = await uruchomMinutnik(undefined);
+  try {
+    assert.match(strona.element(".dymek").textContent, /^Liczy 30 min: wyrastanie$/);
+  } finally {
+    await strona.zamknij();
   }
 });
