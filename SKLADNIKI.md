@@ -30,6 +30,7 @@ Jak dopisać składnik:
 | Limonka          | 🍋    | limonki, limonka, limonek          |        |
 | Jagody           | 🫐    | jagód, jagody, mrożonych jagód     |        |
 | Borówki amerykańskie | 🫐 | borówek amerykańskich, borówek | |
+| Maliny           | 🍓    | malin, maliny                      |        |
 | Banany           | 🍌    | banana, banany, bananów            |        |
 | Jabłka           | 🍎    | jabłka, jabłko, jabłek             |        |
 
@@ -80,6 +81,8 @@ Jak dopisać składnik:
 | Proszek do pieczenia         | 🥄    | proszku do pieczenia                                  | tak    |
 | Soda oczyszczona | 🥄 | sody oczyszczonej, sody | tak |
 | Ekstrakt waniliowy | 🥄 | ekstraktu waniliowego | tak |
+| Kasza manna | 🥣 | kaszy manny, kaszy mannej | |
+| Kasza manna razowa | 🥣 | kaszy manny razowej, razowej kaszy manny | |
 | Ryż                          | 🍚    | ryżu                                                  |        |
 | Ryż brązowy                  | 🍚    | brązowego ryżu                                        |        |
 
@@ -121,6 +124,7 @@ Jak dopisać składnik:
 | ------------- | ----- | -------------- | ------ |
 | Woda          | 💧    | wody           | tak    |
 | Woda gazowana | 🫧    | wody gazowanej |        |
+| Sok malinowy | 🧃 | soku malinowego | |
 | Rum | 🥃 | rumu | |
 
 ## Mrożonki

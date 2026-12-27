@@ -496,3 +496,11 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 ## 2026-12-27 – aktualizacja z centrali 1f46bdb → 72aa629
 
 - Aktualizacja z centrali 1f46bdb → 72aa629 (naniesiona z sesji centrali na prośbę użytkownika). Naniesione w `CLAUDE.md`: po „dalej” agent zaczyna ustalony krok bez osobnego „ok”.
+
+## 2026-12-27 – kasza manna na mleku
+
+- **Źródło:** zrzut ekranu od użytkownika; oryginał to „Kasza manna na mleku” z nieistniejącego już Allrecipes.pl (autorka: Jola), odczytany z kopii w archiwum internetowym. Porównanie: Ania Gotuje, Moje Wypieki, Mała Porcja, Offbeat Budapest (Węgry), North Wild Kitchen (Norwegia), Wikibooks (Niemcy).
+- **Przyjęte zmiany** (użytkownik): 110 g kaszy zamiast 10 czubatych łyżek (ok. 150–200 g, bardzo gęsta); cukier z wanilią zamiast części cukru; gotowanie na małym ogniu z oznaką gotowości; dodatki z ilością; płukanie talerzy tylko przy podaniu na zimno; zdrowsza wersja z kaszą razową i malinami.
+- **Masło** (użytkownik): opcjonalne, nie wliczone do wartości odżywczych.
+- *Założenia Claude:* sok malinowy opcjonalny, zamiast cukru z cynamonem; maliny w zdrowszej wersji podgrzane, żeby puściły sok; na liście zakupów „Kasza manna razowa” to osobna pozycja.
+- **Obraz** (wybór użytkownika z czterech): William Hemsley, „Porridge” (najpóźniej 1893, domena publiczna), kadr poziomy: <https://commons.wikimedia.org/wiki/File:William_Hemsley_Porridge.jpg>. Odrzucone: Bouguereau, Metsu, Jordaens.
