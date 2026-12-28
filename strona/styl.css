@@ -1396,6 +1396,7 @@ a {
 .alarm__dalej:not(:empty) {
   display: grid;
   gap: calc(var(--odstep) / 2);
+  margin-block-start: var(--odstep);
   padding-block-start: calc(var(--odstep) * 0.75);
   border-block-start: 1px solid color-mix(in srgb, var(--na-akcencie) 35%, transparent);
 }
