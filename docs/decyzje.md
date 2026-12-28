@@ -618,3 +618,19 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 - To nowy powód wobec wpisu wyżej: brakowało działania, nie innego układu.
 - Odrzucone: 1 „Podpowiedź” („Co na obiad?”, losowanie, „Jem o” z planem na prawdziwe godziny), 2 „Nastrój” (plakaty przewijane w bok, obraz na całą szerokość, pismo szeryfowe).
 - **Szczegóły do ustalenia w `/wypytaj`** przed kodem; prototyp pokazuje kierunek, a nie gotowe ustalenia.
+
+## 2026-12-28 – „Prowadzenie”: ustalenia (`/wypytaj`)
+
+- **Początek:** „▶ Zacznij gotować” pod metryczką, po rozpoczęciu „Wróć do kroku 3”. Najpierw ekran „Przygotuj składniki” z tymi samymi odhaczeniami co w przepisie, potem krok 1. Odrzucone: przycisk przy „Przygotowaniu”, start od razu od kroku 1.
+- **Przechodzenie:** „←” i „dalej” na dole ekranu gotowania (pasek narzędzi na dole z 2026-12-13 pozostaje odrzucony) oraz dotknięcie odcinka paska postępu – skok do tego kroku (prośba użytkownika). Odrzucone: przesuwanie palcem (przypadkowa zmiana kroku, ruch od krawędzi to „wstecz” Androida).
+- **Systemowe „wstecz”** wraca do całego przepisu, krok zostaje zapamiętany. Odrzucone: cofanie o krok.
+- **Porcje:** ilości w krokach zostają z przepisu, z uwagą „Ilości w krokach są na 4 porcje”; przeliczona jest lista „Składniki” pod krokiem. Odrzucone: przeliczanie w krokach (trzeba by oznaczyć ilości we wszystkich przepisach).
+- **Pod krokiem zwinięte wiersze:** „Składniki” i dodatkowe części przygotowania (np. „Wersja z piekarnika, bez odwracania”). Odrzucone: warianty tylko w całym przepisie.
+- **Ekran nie gaśnie** podczas gotowania; po wyjściu wraca ustawienie ☕.
+- **Minutnik niezależny od kroków:** „dalej” działa, gdy liczy; po alarmie zostajesz na kroku. Odrzucone: alarm proponujący następny krok.
+- **Rezygnacja** (prośba użytkownika): „Zrezygnuj z gotowania” na samym dole treści kroku, z „Cofnij” przez kilka sekund; wraca do całego przepisu. Odrzucone: ✕ u góry obok „cały przepis”.
+- **„Gotujesz teraz”:** osobna karta dla każdego gotowanego dania; znika po „Gotowe, smacznego!”, rezygnacji, ✕ na karcie albo po 12 godzinach bez zmiany kroku. Odrzucone: tylko jedno gotowanie naraz, karta bez ✕.
+- **Znaczek na karcie przepisu:** sama ikonka 🛒 w rogu, ledwo widoczna (słowa użytkownika). Odrzucone: napis „na liście”.
+- **Zakupy:** pasek „W koszyku 7 z 19” liczy tylko rzeczy do kupienia, bez „Sprawdź w domu”, i zostaje u góry przy przewijaniu.
+- **Nowy zapis w przeglądarce** (zgoda użytkownika): przepis, krok, liczba porcji i czas ostatniej zmiany kroku. Odrzucone: zapis bez porcji. Pozostałe zapisy bez zmian.
+- *Założenie Claude* (pokazane w streszczeniu, przyjęte): start zdrowszej wersji zastępuje gotowanie zwykłej i odwrotnie; ✕ na karcie też ma „Cofnij”.
