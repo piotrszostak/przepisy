@@ -344,9 +344,13 @@ function otworzGotowanie(plik) {
   pokazEkran();
 }
 
-function wrocDoPrzepisu(plik) {
-  if (history.state?.poPrzepisie) history.back();
-  else location.replace(adresPrzepisu(plik));
+// Cofanie działa z opóźnieniem: podwójne dotknięcie nie może cofnąć o dwa ekrany.
+let wraca = false;
+
+function wrocDoPrzepisu() {
+  if (wraca) return;
+  wraca = true;
+  history.back();
 }
 
 async function pokazEkranGotowania(sciezka) {
@@ -361,6 +365,11 @@ async function pokazEkranGotowania(sciezka) {
     location.replace(adresPrzepisu(plik));
     return;
   }
+  // Wejście samym adresem, np. ✕ na liście zakupów: przepis trafia do historii pod gotowanie.
+  if (!history.state?.poPrzepisie) {
+    history.replaceState(null, "", adresPrzepisu(plik));
+    history.pushState({ poPrzepisie: true }, "", adresGotowania(plik));
+  }
   blokadaEkranu.ustawWymuszenie("gotowanie", true);
   pokazGotowanie(kontener, przepis, {
     plik,
@@ -370,17 +379,17 @@ async function pokazEkranGotowania(sciezka) {
     blokadaEkranu,
     minutnik,
     zmienKrok: (krok) => gotowania.ustaw(danie, { plik, krok, porcje: zapis.porcje }),
-    calyPrzepis: () => wrocDoPrzepisu(plik),
+    calyPrzepis: wrocDoPrzepisu,
     zrezygnuj() {
       przerwijGotowanie(danie, () => {
         if (location.hash === adresPrzepisu(plik)) otworzGotowanie(plik);
         else pokazEkran();
       });
-      wrocDoPrzepisu(plik);
+      wrocDoPrzepisu();
     },
     zakoncz() {
       gotowania.usun(danie);
-      wrocDoPrzepisu(plik);
+      wrocDoPrzepisu();
     },
   });
   document.title = `Gotujesz: ${pozycja.wpis.tytul} – Przepisy`;
@@ -430,6 +439,7 @@ async function pokazZakupy() {
 }
 
 function pokazEkran() {
+  wraca = false;
   if (location.hash !== obecnyAdres) {
     poprzedniAdres = obecnyAdres;
     obecnyAdres = location.hash;

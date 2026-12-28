@@ -9,6 +9,9 @@ import { zbudujPrzyciskiNaglowka } from "./naglowek.js";
 import { zbudujPowrot } from "./pasek.js";
 import { idNaglowka, opisPorcji, podzielPrzygotowanie, porcjeZMetryczki } from "./przepisy.js";
 
+// Drugie z szybkich dotknięć „dalej” trafia już w „Gotowe, smacznego!”, które kasuje gotowanie.
+const PRZERWA_PRZED_KONCEM_MS = 500;
+
 function przycisk(klasa, tekst, akcja) {
   const nowy = element("button", klasa, tekst);
   nowy.type = "button";
@@ -61,6 +64,7 @@ export function pokazGotowanie(kontener, przepis, ekran) {
   const mnoznik = porcje ? wybranePorcje / porcje.liczba : 1;
   // Przepis mógł się skrócić od zapisu.
   let krok = Math.min(ekran.krok, kroki.length);
+  let zmianaKroku = 0;
 
   const naglowek = element("header", "naglowek-przepisu naglowek-przepisu--przyklejony");
   const koszyk = zbudujKoszyk(wczytajListe(localStorage).przepisy.length);
@@ -123,9 +127,10 @@ export function pokazGotowanie(kontener, przepis, ekran) {
     wstecz.setAttribute("aria-label", "Poprzedni krok");
     wstecz.disabled = krok === 0;
     const ostatni = krok === kroki.length;
-    const dalej = przycisk("gotowanie__dalej", null, () =>
-      ostatni ? ekran.zakoncz() : pokaz(krok + 1),
-    );
+    const dalej = przycisk("gotowanie__dalej", null, () => {
+      if (!ostatni) pokaz(krok + 1);
+      else if (Date.now() - zmianaKroku > PRZERWA_PRZED_KONCEM_MS) ekran.zakoncz();
+    });
     dalej.append(
       element("small", "", ostatni ? "to był ostatni krok" : "dalej"),
       element("span", "gotowanie__nastepny", ostatni ? "Gotowe, smacznego!" : kroki[krok].nazwa),
@@ -150,6 +155,7 @@ export function pokazGotowanie(kontener, przepis, ekran) {
   function pokaz(numer) {
     if (numer === krok) return;
     krok = numer;
+    zmianaKroku = Date.now();
     ekran.zmienKrok(krok);
     rysuj();
     sekcja.querySelector(".gotowanie__nazwa").focus({ preventScroll: true });

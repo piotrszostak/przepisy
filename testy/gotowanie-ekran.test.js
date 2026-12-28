@@ -56,6 +56,9 @@ test("gotowanie: składniki, kroki, powrót do przepisu i „Gotowe, smacznego!�
     strona.dalej();
     assert.match(strona.element(".gotowanie__dalej").textContent, /Gotowe, smacznego!/);
     strona.dalej();
+    assert.equal(strona.zapis().krok, 7, "podwójne dotknięcie „dalej” nie kończy gotowania");
+    await new Promise((minelo) => setTimeout(minelo, 600));
+    strona.dalej();
     await strona.czekajNa(() => strona.element(".przepis"), "cały przepis");
     assert.equal(strona.element(".gotuj").textContent, "▶ Zacznij gotować");
     assert.equal(strona.zapis(), null);
@@ -269,6 +272,46 @@ test("„Zrezygnuj z gotowania” wraca do przepisu, „Cofnij” z powrotem do 
     strona.element(".gotuj").click();
     await strona.naKrok("Przygotuj składniki");
     assert.equal(strona.przycisk("Cofnij"), undefined);
+  } finally {
+    await strona.zamknij();
+  }
+});
+
+test("gotowanie: po powrocie z listy zakupów „wstecz” dalej prowadzi do całego przepisu", async () => {
+  const strona = await otworzPrzepis(CHLEB);
+  try {
+    strona.element(".gotuj").click();
+    await strona.naKrok("Przygotuj składniki");
+    strona.dalej();
+    await strona.przejdz("#/zakupy");
+    await strona.czekajNa(() => strona.element(".koszyk--zamknij"), "lista zakupów");
+    const { history } = strona.okno;
+    // Przeglądarka przy zmianie „#” zeruje stan wpisu, a happy-dom kopiuje poprzedni.
+    history.replaceState(null, "");
+    await strona.przejdz(strona.element(".koszyk--zamknij").getAttribute("href"));
+    await strona.naKrok("Ciasto");
+    history.back();
+    await strona.czekajNa(() => strona.element(".przepis"), "cały przepis");
+    assert.equal(strona.element(".gotuj").textContent, "Wróć do kroku 1");
+  } finally {
+    await strona.zamknij();
+  }
+});
+
+test("gotowanie: podwójne dotknięcie „Gotowe, smacznego!” wraca tylko do przepisu", async () => {
+  const strona = await otworzStartZGotowaniem([
+    CHLEB,
+    { plik: `${CHLEB}.md`, krok: 7, zmienione: Date.now() },
+  ]);
+  try {
+    strona.element(".gotujesz a").click();
+    await strona.naKrok("Pieczenie");
+    const gotowe = strona.element(".gotowanie__dalej");
+    gotowe.click();
+    gotowe.click();
+    await strona.czekajNa(() => strona.element(".przepis"), "cały przepis");
+    await new Promise((koniec) => setTimeout(koniec, 100));
+    assert.equal(strona.okno.location.hash, `#/przepis/${CHLEB}`);
   } finally {
     await strona.zamknij();
   }
