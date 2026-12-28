@@ -7,9 +7,9 @@ export function odswiezKoszyk(link, liczba) {
   link.setAttribute("aria-label", `Lista zakupów, przepisów: ${liczba}`);
 }
 
-// ✕ na liście zakupów wraca do przepisu, z którego przyszedłeś; inaczej na ekran główny.
+// ✕ na liście zakupów wraca do przepisu albo gotowania, z którego przyszedłeś; inaczej na ekran główny.
 export function adresPowrotuZListy(poprzedni) {
-  return poprzedni?.startsWith("#/przepis/") ? poprzedni : "#/";
+  return /^#\/(przepis|gotuj)\//.test(poprzedni ?? "") ? poprzedni : "#/";
 }
 
 export function zbudujZamkniecieListy(adres) {

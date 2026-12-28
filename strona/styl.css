@@ -1463,3 +1463,148 @@ a {
 .przepis h2 {
   scroll-margin-block-start: calc(var(--odstep) * 8);
 }
+
+/* Gotowanie: jeden krok na ekranie, „←” i „dalej” przyklejone na dole. */
+.gotuj {
+  display: block;
+  inline-size: 100%;
+  min-block-size: 56px;
+  margin-block-start: var(--odstep);
+  border-radius: var(--promien);
+  font-size: 1.1875rem;
+}
+
+.gotuj,
+.gotowanie__dalej {
+  text-transform: none;
+}
+
+.gotowanie {
+  /* Miejsce na przyklejone przyciski kroków. */
+  padding-block-end: calc(var(--odstep) * 6 + env(safe-area-inset-bottom));
+}
+
+.gotowanie__gora {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--odstep);
+  color: var(--tekst-cichy);
+  font-weight: 600;
+}
+
+.gotowanie__postep {
+  display: flex;
+  gap: calc(var(--odstep) / 4);
+  margin-block-end: calc(var(--odstep) / 2);
+}
+
+/* Kreska jest cienka, ale dotyka się całego pola o wysokości 44 px. */
+.gotowanie__odcinek {
+  flex: 1;
+  min-block-size: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gotowanie__odcinek::before {
+  content: "";
+  display: block;
+  block-size: 6px;
+  border-radius: var(--promien-pigulki);
+  background: var(--obramowanie);
+}
+
+.gotowanie__odcinek[data-stan="za-toba"]::before {
+  background: var(--tekst-cichy);
+}
+
+.gotowanie__odcinek[aria-current="step"]::before {
+  background: var(--akcent);
+}
+
+.gotowanie__nazwa {
+  margin: 0 0 calc(var(--odstep) * 0.75);
+  font-size: 2rem;
+  line-height: 1.15;
+}
+
+/* Fokus trafia tu z „dalej”, tylko po to, żeby czytnik ekranu przeczytał nowy krok. */
+.gotowanie__nazwa:focus {
+  outline: none;
+}
+
+.gotowanie__zdania {
+  font-size: 1.375rem;
+  line-height: 1.5;
+}
+
+.gotowanie__zdania p {
+  margin: 0;
+}
+
+.gotowanie__zdania * + p {
+  margin-block-start: var(--odstep);
+}
+
+.gotowanie__dol {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 5;
+  padding: calc(var(--odstep) * 0.75) max(var(--odstep), env(safe-area-inset-right))
+    max(calc(var(--odstep) * 0.75), env(safe-area-inset-bottom))
+    max(var(--odstep), env(safe-area-inset-left));
+  border-block-start: 1px solid var(--obramowanie);
+  background: var(--tlo);
+}
+
+.gotowanie__przyciski {
+  display: flex;
+  gap: calc(var(--odstep) / 2);
+  max-inline-size: 608px;
+  margin-inline: auto;
+}
+
+.gotowanie__przyciski button {
+  min-block-size: 64px;
+  border-radius: var(--promien);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gotowanie__wstecz {
+  flex: 0 0 64px;
+  border: 1px solid var(--obramowanie);
+  background: var(--pastylka);
+  color: var(--tekst);
+}
+
+.gotowanie__wstecz:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.gotowanie__dalej {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  border: 0;
+  background: var(--akcent);
+  color: var(--na-akcencie);
+  line-height: 1.25;
+}
+
+.gotowanie__nastepny {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+/* Napisy na dole ekranu nad przyklejonymi przyciskami, żeby nie zasłaniały „dalej”. */
+body:has(.gotowanie__dol) .dymek {
+  inset-block-end: calc(var(--odstep) * 6.5 + env(safe-area-inset-bottom));
+}

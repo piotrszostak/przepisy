@@ -1,5 +1,7 @@
 import { czytajSpis, czytajPrzepis, krotkaMetryczka, ulozAlfabetycznie } from "./przepisy.js";
 import { pokazPrzepis } from "./ekran-przepisu.js";
+import { pokazGotowanie } from "./ekran-gotowania.js";
+import { utworzGotowania } from "./gotowanie.js";
 import { pokazListeZakupow } from "./ekran-zakupow.js";
 import { ADRES_ZAKUPOW, adresPowrotuZListy, odswiezKoszyk, zbudujKoszyk } from "./koszyk.js";
 import { czytajSlownik, dopasujSkladnik } from "./slownik.js";
@@ -29,6 +31,7 @@ const minutnik = utworzMinutnikEkran({
   minutniki: utworzMinutniki({ magazyn: localStorage }),
   blokadaEkranu,
 });
+const gotowania = utworzGotowania({ magazyn: localStorage });
 let przewiniecieStartu = 0;
 // Ekran sprzed wejścia na listę zakupów – tam wraca ✕.
 let poprzedniAdres = null;
@@ -56,6 +59,10 @@ async function wczytajKolekcje() {
 
 function adresPrzepisu(plik) {
   return `#/przepis/${plik.replace(/\.md$/, "")}`;
+}
+
+function adresGotowania(plik) {
+  return `#/gotuj/${plik.replace(/\.md$/, "")}`;
 }
 
 function zbudujKarte({ wpis, przepis }, numer) {
@@ -219,31 +226,96 @@ async function wczytajRoznice(pozycja) {
   return (mnoznik) => policzRoznice(pozycja.przepis, zdrowszy, dopasuj, mnoznik);
 }
 
-async function pokazEkranPrzepisu(sciezka) {
-  const plik = `${sciezka}.md`;
+// Zwraca { pozycja, przepis } albo null, gdy pokazany jest błąd albo użytkownik przeszedł dalej.
+async function przepisDoEkranu(plik, adres) {
   const pozycja = kolekcja.find(({ wpis }) => wpis.plik === plik || wpis.plikZdrowszy === plik);
   if (!pozycja) {
     pokazBlad("Nie ma takiego przepisu w spisie.", { zPobierania: false });
-    return;
+    return null;
   }
   const { przepis, blad } = plik === pozycja.wpis.plik ? pozycja : await wczytajZdrowsza(pozycja);
-  if (location.hash !== adresPrzepisu(plik)) return;
+  if (location.hash !== adres) return null;
   if (!przepis) {
     pokazBlad(blad?.message ?? "Nie udało się wczytać przepisu.");
-    return;
+    return null;
   }
+  return { pozycja, przepis };
+}
+
+// Zapis gotowania tej wersji; druga wersja dania ma własny ekran i start od nowa.
+function gotowanieWersji(danie, plik) {
+  const zapis = gotowania.wczytaj(danie);
+  return zapis?.plik === plik ? zapis : null;
+}
+
+async function pokazEkranPrzepisu(sciezka) {
+  const plik = `${sciezka}.md`;
+  const wczytane = await przepisDoEkranu(plik, adresPrzepisu(plik));
+  if (!wczytane) return;
+  const { pozycja, przepis } = wczytane;
+  const danie = pozycja.wpis.plik;
   const przewiniecie = kontener.querySelector(".przepis") ? window.scrollY : 0;
   pokazPrzepis(kontener, przepis, {
     plik,
-    plikGlowny: pozycja.wpis.plik,
+    plikGlowny: danie,
     tytul: pozycja.wpis.tytul,
     wersje: wersjePrzepisu(pozycja.wpis, plik),
     roznice: pozycja.wpis.plikZdrowszy ? wczytajRoznice(pozycja) : null,
     blokadaEkranu,
     minutnik,
+    gotowanie: {
+      wczytaj: () => gotowanieWersji(danie, plik),
+      zmienPorcje(porcje) {
+        if (gotowanieWersji(danie, plik)) gotowania.zmienPorcje(danie, porcje);
+      },
+      otworz(porcje) {
+        if (!gotowanieWersji(danie, plik)) gotowania.ustaw(danie, { plik, krok: 0, porcje });
+        otworzGotowanie(plik);
+      },
+    },
   });
   document.title = `${pozycja.wpis.tytul} – Przepisy`;
   window.scrollTo(0, przewiniecie);
+}
+
+// Pod gotowaniem w historii zawsze leży cały przepis, żeby „wstecz” telefonu do niego wracało.
+function otworzGotowanie(plik) {
+  history.pushState({ poPrzepisie: true }, "", adresGotowania(plik));
+  pokazEkran();
+}
+
+function wrocDoPrzepisu(plik) {
+  if (history.state?.poPrzepisie) history.back();
+  else location.replace(adresPrzepisu(plik));
+}
+
+async function pokazEkranGotowania(sciezka) {
+  const plik = `${sciezka}.md`;
+  const wczytane = await przepisDoEkranu(plik, adresGotowania(plik));
+  if (!wczytane) return;
+  const { pozycja, przepis } = wczytane;
+  const danie = pozycja.wpis.plik;
+  const zapis = gotowanieWersji(danie, plik);
+  // Zakończone albo wygasłe, np. „do przodu” w przeglądarce: nie zaczynamy od nowa bez pytania.
+  if (!zapis) {
+    location.replace(adresPrzepisu(plik));
+    return;
+  }
+  pokazGotowanie(kontener, przepis, {
+    plik,
+    tytul: pozycja.wpis.tytul,
+    krok: zapis.krok,
+    porcje: zapis.porcje,
+    blokadaEkranu,
+    minutnik,
+    zmienKrok: (krok) => gotowania.ustaw(danie, { plik, krok, porcje: zapis.porcje }),
+    calyPrzepis: () => wrocDoPrzepisu(plik),
+    zakoncz() {
+      gotowania.usun(danie);
+      wrocDoPrzepisu(plik);
+    },
+  });
+  document.title = `Gotujesz: ${pozycja.wpis.tytul} – Przepisy`;
 }
 
 let slownik = null;
@@ -304,6 +376,10 @@ function pokazEkran() {
   if (kontener.querySelector(".ekran-startowy")) przewiniecieStartu = window.scrollY;
   if (trasa.startsWith("przepis/")) {
     pokazEkranPrzepisu(trasa.slice("przepis/".length));
+    return;
+  }
+  if (trasa.startsWith("gotuj/")) {
+    pokazEkranGotowania(trasa.slice("gotuj/".length));
     return;
   }
   if (trasa === "zakupy") {

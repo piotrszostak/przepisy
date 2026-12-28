@@ -1,17 +1,11 @@
-import { marked } from "./lib/marked.esm.js";
-import { idNaglowkow, opisPorcji, porcjeZMetryczki, przeliczSkladnik } from "./przepisy.js";
+import { idNaglowkow, opisPorcji, podzielPrzygotowanie, porcjeZMetryczki } from "./przepisy.js";
 import { ADRES_ZAKUPOW, odswiezKoszyk, zbudujKoszyk } from "./koszyk.js";
 import { ustawPrzepis, wczytajListe, wpisPrzepisu, zapiszListe } from "./lista.js";
-import { wczytajOdhaczone, zapiszOdhaczone, wyczyscOdhaczone } from "./odhaczenia.js";
+import { zbudujListeSkladnikow } from "./lista-skladnikow.js";
+import { zMarkdownu } from "./markdown.js";
+import { zbudujPrzyciskiNaglowka } from "./naglowek.js";
 import { zbudujPowrot } from "./pasek.js";
 import { element } from "./element.js";
-import { zbudujPrzyciskBlokady } from "./blokada-ekranu.js";
-
-function zMarkdownu(nazwa, klasa, md, wLinii = false) {
-  const wezel = element(nazwa, klasa);
-  wezel.innerHTML = wLinii ? marked.parseInline(md) : marked.parse(md);
-  return wezel;
-}
 
 function maWidocznaTresc(md) {
   return md.replace(/<!--[\s\S]*?-->/g, "").trim() !== "";
@@ -104,65 +98,8 @@ function zbudujDoZakupow(ekran, koszyki) {
 function zbudujSkladniki(przepis, plik, porcje, doZakupow) {
   const sekcja = element("section", "skladniki");
   const naglowek = element("div", "skladniki__naglowek");
-  const tytul = element("h2", "", "Składniki");
-  const wyczysc = element("button", "skladniki__wyczysc", "Wyczyść");
-  wyczysc.type = "button";
-  wyczysc.setAttribute("aria-label", "Wyczyść zaznaczone składniki");
-  naglowek.append(tytul);
-  // Pod listą, żeby było widać, że czyści zaznaczenia składników.
-  const podLista = element("div", "skladniki__pod-lista");
-  podLista.append(wyczysc);
-
-  let odhaczone = wczytajOdhaczone(localStorage, plik, Date.now());
-  const pola = [];
-  const teksty = [];
-
-  function odswiezPrzycisk() {
-    wyczysc.disabled = odhaczone.size === 0;
-  }
-
-  const lista = element("ul", "skladniki__lista");
-  let ostatniaGrupa = null;
-  for (const skladnik of przepis.skladniki) {
-    if (skladnik.grupa && skladnik.grupa !== ostatniaGrupa) {
-      lista.append(element("li", "skladniki__grupa", skladnik.grupa));
-      ostatniaGrupa = skladnik.grupa;
-    }
-    const pozycja = element("li", "skladnik");
-    const etykieta = element("label", "skladnik__etykieta");
-    const tekst = element("span", "skladnik__tekst");
-    const pole = element("input", "skladnik__pole");
-    pole.type = "checkbox";
-    teksty.push({ wezel: tekst, linia: skladnik.tekst, pole });
-    pole.checked = odhaczone.has(skladnik.tekst);
-    pole.addEventListener("change", () => {
-      odhaczone = new Set(odhaczone);
-      if (pole.checked) odhaczone.add(skladnik.tekst);
-      else odhaczone.delete(skladnik.tekst);
-      zapiszOdhaczone(localStorage, plik, odhaczone, Date.now());
-      odswiezPrzycisk();
-    });
-    pola.push(pole);
-    etykieta.append(tekst, pole);
-    pozycja.append(etykieta);
-    lista.append(pozycja);
-  }
-
-  wyczysc.addEventListener("click", () => {
-    odhaczone = new Set();
-    wyczyscOdhaczone(localStorage, plik);
-    for (const pole of pola) pole.checked = false;
-    odswiezPrzycisk();
-  });
-  odswiezPrzycisk();
-
-  function przelicz(mnoznik) {
-    for (const { wezel, linia, pole } of teksty) {
-      wezel.innerHTML = marked.parseInline(przeliczSkladnik(linia, mnoznik));
-      pole.setAttribute("aria-label", wezel.textContent.trim());
-    }
-  }
-
+  naglowek.append(element("h2", "", "Składniki"));
+  const { lista, podLista, przelicz } = zbudujListeSkladnikow(przepis, plik);
   const narzedzia = element("div", "skladniki__narzedzia");
   sekcja.append(naglowek, narzedzia, lista, podLista);
   if (porcje) {
@@ -300,12 +237,8 @@ function zbudujPasekPrzyklejony(tytul, ekran, koszyk) {
   const pasek = element("div", "pasek-przyklejony");
   pasek.hidden = true;
   const gora = element("div", "pasek-przyklejony__gora");
-  const przyciski = element("div", "naglowek__przyciski");
-  przyciski.append(ekran.minutnik.miejsceWPasku({ zegar: true }));
-  const nieWygaszaj = zbudujPrzyciskBlokady(ekran.blokadaEkranu);
-  if (nieWygaszaj) przyciski.append(nieWygaszaj);
-  przyciski.append(koszyk);
-  gora.append(zbudujPowrot(), element("span", "pasek-przyklejony__tytul", tytul), przyciski);
+  const nazwa = element("span", "pasek-przyklejony__tytul", tytul);
+  gora.append(zbudujPowrot(), nazwa, zbudujPrzyciskiNaglowka(ekran, koszyk));
   const skoki = element("nav", "pasek-przyklejony__skoki");
   skoki.setAttribute("aria-label", "Sekcje przepisu");
   pasek.append(gora, skoki);
@@ -327,23 +260,31 @@ function zbudujPasekPrzyklejony(tytul, ekran, koszyk) {
   };
 }
 
+function zbudujGotuj({ gotowanie }, porcje) {
+  const zapis = gotowanie.wczytaj();
+  let napis = "▶ Zacznij gotować";
+  if (zapis) napis = zapis.krok ? `Wróć do kroku ${zapis.krok}` : "Wróć do gotowania";
+  const przycisk = element("button", "do-zakupow gotuj", napis);
+  przycisk.type = "button";
+  przycisk.addEventListener("click", () => gotowanie.otworz(porcje()));
+  return przycisk;
+}
+
 export function pokazPrzepis(kontener, przepis, ekran) {
   const naglowek = element("header", "naglowek-przepisu");
   const naLiscie = wczytajListe(localStorage).przepisy.length;
   const koszyk = zbudujKoszyk(naLiscie);
   const koszykPaska = zbudujKoszyk(naLiscie);
-  const przyciski = element("div", "naglowek__przyciski");
-  przyciski.append(ekran.minutnik.miejsceWPasku({ zegar: true }));
-  const nieWygaszaj = zbudujPrzyciskBlokady(ekran.blokadaEkranu);
-  if (nieWygaszaj) przyciski.append(nieWygaszaj);
-  przyciski.append(koszyk);
-  naglowek.append(zbudujPowrot(), przyciski);
+  naglowek.append(zbudujPowrot(), zbudujPrzyciskiNaglowka(ekran, koszyk));
 
   const artykul = element("article", "przepis");
   const obraz = zbudujObraz(przepis);
   if (obraz) artykul.append(obraz);
   artykul.append(element("h1", "przepis__tytul", przepis.tytul || ekran.tytul));
   if (przepis.metryczka) artykul.append(element("p", "przepis__metryczka", przepis.metryczka));
+  if (podzielPrzygotowanie(przepis).kroki.length) {
+    artykul.append(zbudujGotuj(ekran, () => wybranePorcje.get(ekran.plikGlowny) ?? null));
+  }
   if (ekran.wersje.length) artykul.append(zbudujWersje(ekran.wersje));
   const roznice = ekran.roznice && zbudujRoznice(ekran);
   if (roznice) artykul.append(roznice.sekcja);
@@ -354,9 +295,11 @@ export function pokazPrzepis(kontener, przepis, ekran) {
   uwaga.hidden = true;
   const porcje = zMetryczki && {
     ...zMetryczki,
-    wybrana: wybranePorcje.get(ekran.plikGlowny) ?? zMetryczki.liczba,
+    wybrana:
+      ekran.gotowanie.wczytaj()?.porcje ?? wybranePorcje.get(ekran.plikGlowny) ?? zMetryczki.liczba,
     poZmianie(liczba) {
       wybranePorcje.set(ekran.plikGlowny, liczba);
+      ekran.gotowanie.zmienPorcje(liczba);
       roznice?.ustawMnoznik(liczba / zMetryczki.liczba);
       uwaga.hidden = liczba === zMetryczki.liczba;
       uwaga.textContent = `Ilości w krokach są na ${opisPorcji(zMetryczki.liczba, zMetryczki.slowa)}.`;

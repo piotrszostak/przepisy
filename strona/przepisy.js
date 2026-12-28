@@ -188,6 +188,28 @@ export function czytajPrzepis(md, plik) {
   };
 }
 
+// Kroki („1. **Nazwa.** treść”) i dodatkowe części („### Wariant w keksówce”) sekcji „Przygotowanie”.
+export function podzielPrzygotowanie(przepis) {
+  const md = przepis.sekcje.find(({ tytul }) => tytul === "Przygotowanie")?.md ?? "";
+  const kroki = [];
+  const czesci = [];
+  let obecny = null;
+  for (const linia of md.split("\n")) {
+    const podnaglowek = linia.match(/^### (.+)/);
+    const krok = !czesci.length && linia.match(/^\d+\.\s+(?:\*\*(.+?)[.:]?\*\*\s*)?(.*)/);
+    if (podnaglowek) {
+      obecny = { tytul: podnaglowek[1].trim(), linie: [] };
+      czesci.push(obecny);
+    } else if (krok) {
+      obecny = { nazwa: krok[1] ?? `Krok ${kroki.length + 1}`, linie: [krok[2]] };
+      kroki.push(obecny);
+      // Dalsze linie kroku są wcięte pod numerem listy.
+    } else obecny?.linie.push(czesci.length ? linia : linia.replace(/^ {1,4}/, ""));
+  }
+  const zMd = ({ linie, ...reszta }) => ({ ...reszta, md: linie.join("\n").trim() });
+  return { kroki: kroki.map(zMd), czesci: czesci.map(zMd) };
+}
+
 // Na kafelku trudność odnosi się do przepisu („przepis łatwy”), w metryczce – do trudności („trudność łatwa”).
 const TRUDNOSC_NA_KAFELKU = { łatwa: "łatwy", średnia: "średni", trudna: "trudny" };
 
