@@ -70,6 +70,24 @@ test("start: spis z README, filtr kategorii i szukanie po składniku", async () 
   }
 });
 
+test("przepis: „odznacz wszystkie” działa dopiero po zaznaczeniu i zdejmuje wszystkie", async () => {
+  const strona = await otworzStrone({ adres: "#/przepis/wypieki/chleb-ziolowy" });
+  try {
+    await strona.czekajNa(() => strona.przycisk("Odznacz wszystkie"), "lista składników");
+    const odznacz = strona.przycisk("Odznacz wszystkie");
+    assert.equal(odznacz.disabled, true, "nic nie zaznaczone");
+    const pola = [...strona.dokument.querySelectorAll(".skladnik__pole")];
+    pola[0].click();
+    pola[1].click();
+    assert.equal(odznacz.disabled, false);
+    odznacz.click();
+    assert.ok(pola.every((pole) => !pole.checked));
+    assert.equal(odznacz.disabled, true);
+  } finally {
+    await strona.zamknij();
+  }
+});
+
 test("przepis: więcej porcji przelicza składniki, także linię z „+ trochę”", async () => {
   const strona = await otworzStrone({ adres: "#/przepis/wypieki/chleb-ziolowy" });
   try {

@@ -6,7 +6,7 @@ import { zbudujListeSkladnikow, zbudujSpisSkladnikow } from "./lista-skladnikow.
 import { wczytajListe } from "./lista.js";
 import { zMarkdownu } from "./markdown.js";
 import { zbudujPrzyciskiNaglowka } from "./naglowek.js";
-import { zbudujPowrot } from "./pasek.js";
+import { zbudujPowrotDoPrzepisu } from "./pasek.js";
 import { idNaglowka, opisPorcji, podzielPrzygotowanie, porcjeZMetryczki } from "./przepisy.js";
 
 // Drugie z szybkich dotknięć „dalej” trafia już w „Gotowe, smacznego!”, które kasuje gotowanie.
@@ -68,7 +68,10 @@ export function pokazGotowanie(kontener, przepis, ekran) {
 
   const naglowek = element("header", "naglowek-przepisu naglowek-przepisu--przyklejony");
   const koszyk = zbudujKoszyk(wczytajListe(localStorage).przepisy.length);
-  naglowek.append(zbudujPowrot(), zbudujPrzyciskiNaglowka(ekran, koszyk));
+  naglowek.append(
+    zbudujPowrotDoPrzepisu(ekran.calyPrzepis),
+    zbudujPrzyciskiNaglowka(ekran, koszyk),
+  );
 
   const sekcja = element("section", "gotowanie");
   sekcja.setAttribute("aria-label", `Gotowanie krok po kroku: ${ekran.tytul}`);
@@ -103,7 +106,7 @@ export function pokazGotowanie(kontener, przepis, ekran) {
     }
     tresc.append(
       zbudujWiersze(),
-      przycisk("zakupy__nowa", "Zrezygnuj z gotowania", ekran.zrezygnuj),
+      przycisk("cichy-przycisk gotowanie__zakoncz", "Zakończ gotowanie", ekran.zrezygnuj),
     );
     return tresc;
   }
@@ -144,10 +147,7 @@ export function pokazGotowanie(kontener, przepis, ekran) {
 
   function rysuj() {
     const gora = element("div", "gotowanie__gora");
-    gora.append(
-      element("span", "", krok ? `Krok ${krok} z ${kroki.length}` : "Zanim zaczniesz"),
-      przycisk("filtr__pastylka", "cały przepis", ekran.calyPrzepis),
-    );
+    gora.textContent = krok ? `Krok ${krok} z ${kroki.length}` : "Zanim zaczniesz";
     sekcja.replaceChildren(gora, zbudujPostep(kroki, krok, pokaz), zbudujTresc(), zbudujDol());
     window.scrollTo(0, 0);
   }

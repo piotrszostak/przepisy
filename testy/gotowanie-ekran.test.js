@@ -239,7 +239,7 @@ test("„Gotujesz teraz”: ✕ usuwa kartę, „Cofnij” ją oddaje", async ()
   const strona = await otworzStartZGotowaniem([CHLEB, { plik: `${CHLEB}.md`, krok: 0, zmienione }]);
   try {
     assert.match(gotowane(strona)[0], /przygotuj składniki$/);
-    strona.przycisk("Zrezygnuj z gotowania: Chleb ziołowy do odrywania").click();
+    strona.przycisk("Zakończ gotowanie: Chleb ziołowy do odrywania").click();
     assert.deepEqual(gotowane(strona), []);
     assert.equal(strona.zapis(), null);
     strona.przycisk("Cofnij").click();
@@ -251,13 +251,13 @@ test("„Gotujesz teraz”: ✕ usuwa kartę, „Cofnij” ją oddaje", async ()
   }
 });
 
-test("„Zrezygnuj z gotowania” wraca do przepisu, „Cofnij” z powrotem do kroku", async () => {
+test("„Zakończ gotowanie” wraca do przepisu, „Cofnij” z powrotem do kroku", async () => {
   const strona = await otworzPrzepis(CHLEB);
   try {
     strona.element(".gotuj").click();
     await strona.naKrok("Przygotuj składniki");
     strona.przycisk("Krok 4: Wałkowanie").click();
-    strona.przycisk("Zrezygnuj z gotowania").click();
+    strona.przycisk("Zakończ gotowanie").click();
     await strona.czekajNa(() => strona.element(".przepis"), "cały przepis");
     assert.equal(strona.element(".gotuj").textContent, "▶ Zacznij gotować");
     assert.equal(strona.zapis(), null);
@@ -267,7 +267,7 @@ test("„Zrezygnuj z gotowania” wraca do przepisu, „Cofnij” z powrotem do 
     assert.equal(strona.zapis().krok, 4);
 
     // Nowe gotowanie zaczęte po rezygnacji: „Cofnij” znika, żeby go nie nadpisać.
-    strona.przycisk("Zrezygnuj z gotowania").click();
+    strona.przycisk("Zakończ gotowanie").click();
     await strona.czekajNa(() => strona.element(".przepis"), "cały przepis");
     strona.element(".gotuj").click();
     await strona.naKrok("Przygotuj składniki");

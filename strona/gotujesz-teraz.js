@@ -36,7 +36,7 @@ function zbudujKarte({ tytul, obraz, krok, przepis, adres, otworz, zrezygnuj }) 
 
   const usun = element("button", "pastylka-przepisu__usun", "✕");
   usun.type = "button";
-  usun.setAttribute("aria-label", `Zrezygnuj z gotowania: ${tytul}`);
+  usun.setAttribute("aria-label", `Zakończ gotowanie: ${tytul}`);
   usun.addEventListener("click", zrezygnuj);
   karta.append(link, usun);
   return karta;

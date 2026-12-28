@@ -552,6 +552,12 @@ a {
 
 .skladniki__pod-lista {
   margin-block-start: calc(var(--odstep) / 2);
+  text-align: end;
+}
+
+/* Miejsce zostaje, żeby treść pod listą nie skakała po pierwszym zaznaczeniu. */
+.skladniki__pod-lista .cichy-przycisk:disabled {
+  visibility: hidden;
 }
 
 .skladniki__wyczysc:disabled {
@@ -707,6 +713,32 @@ a {
   text-decoration: none;
 }
 
+button.link-powrotu {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--akcent);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Rzadkie działania obok treści: sam napis, bez ramki. */
+.cichy-przycisk {
+  min-block-size: 44px;
+  padding: 0 var(--odstep);
+  border: 0;
+  background: none;
+  color: var(--tekst-cichy);
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .cichy-przycisk:hover {
+    color: var(--tekst);
+  }
+}
+
 @media (width < 360px) {
   .link-powrotu__slowo {
     display: none;
@@ -726,7 +758,8 @@ a {
 .do-zakupow,
 .dopisz__przycisk,
 .cofnij__przycisk,
-.zakupy__nowa {
+.zakupy__nowa,
+.cichy-przycisk {
   text-transform: lowercase;
 }
 
@@ -1625,10 +1658,6 @@ a {
 }
 
 .gotowanie__gora {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--odstep);
   color: var(--tekst-cichy);
   font-weight: 600;
 }
@@ -1696,6 +1725,11 @@ a {
 
 .gotowanie__wiersze {
   margin-block-start: var(--odstep);
+}
+
+.gotowanie__zakoncz {
+  display: block;
+  margin: var(--odstep) auto 0;
 }
 
 .gotowanie__wiersz .skladniki__lista {

@@ -1,15 +1,27 @@
 // Wspólne elementy górnego paska ekranów.
 
-export function zbudujPowrot() {
-  const link = document.createElement("a");
-  link.className = "link-powrotu";
-  link.href = "#/";
-  link.setAttribute("aria-label", "przepisy");
+function wypelnijPowrot(powrot, dokad) {
+  powrot.className = "link-powrotu";
+  powrot.setAttribute("aria-label", dokad);
   const slowo = document.createElement("span");
   slowo.className = "link-powrotu__slowo";
-  slowo.textContent = "przepisy";
-  link.append("←", slowo);
-  return link;
+  slowo.textContent = dokad;
+  powrot.append("←", slowo);
+  return powrot;
+}
+
+export function zbudujPowrot() {
+  const link = document.createElement("a");
+  link.href = "#/";
+  return wypelnijPowrot(link, "przepisy");
+}
+
+// Przycisk, a nie link: cofa historię, żeby „wstecz” telefonu nie wracało potem do gotowania.
+export function zbudujPowrotDoPrzepisu(wroc) {
+  const przycisk = document.createElement("button");
+  przycisk.type = "button";
+  przycisk.addEventListener("click", wroc);
+  return wypelnijPowrot(przycisk, "cały przepis");
 }
 
 const CZAS_COFNIECIA_MS = 6000;

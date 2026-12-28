@@ -230,7 +230,7 @@ function przerwijGotowanie(danie, poCofnieciu) {
   const zapis = gotowania.wczytaj(danie);
   gotowania.usun(danie);
   if (!zapis) return;
-  pokazCofnij("Gotowanie przerwane.", () => {
+  pokazCofnij("Gotowanie zakończone.", () => {
     gotowania.przywroc(danie, zapis);
     poCofnieciu();
   });

@@ -31,10 +31,9 @@ export function zbudujSpisSkladnikow(przepis, mnoznik) {
 }
 
 export function zbudujListeSkladnikow(przepis, plik) {
-  const wyczysc = element("button", "skladniki__wyczysc", "Wyczyść");
+  const wyczysc = element("button", "cichy-przycisk", "Odznacz wszystkie");
   wyczysc.type = "button";
-  wyczysc.setAttribute("aria-label", "Wyczyść zaznaczone składniki");
-  // Pod listą, żeby było widać, że czyści zaznaczenia składników.
+  // Pod listą, żeby było widać, że odznacza składniki.
   const podLista = element("div", "skladniki__pod-lista");
   podLista.append(wyczysc);
 

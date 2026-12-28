@@ -656,3 +656,10 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 - **Link:** „zobacz przepisy w repozytorium” zamiast „repozytorium na GitHubie” (użytkownik).
 - **Autor:** „© 2026 Piotr Szostak”, jak w stopce <https://piotrszostak.github.io/> (użytkownik).
 - *Założenie Claude:* autor w osobnej linii pod linkiem, cichym kolorem; rok wpisany na stałe, jak w portfolio.
+
+## 2026-12-28 – spokojniejsze przyciski w gotowaniu i pod składnikami
+
+- **Powód** (użytkownik): nie podobały mu się napisy i ułożenie „wyczyść”, „cały przepis” i „zrezygnuj z gotowania”. Zmienia wpisy z 2026-12-13 („Wyczyść”) i 2026-12-28 („Rezygnacja”).
+- **Gotowanie** (wybór z karty, wzór: aplikacja Cook – strzałka wychodzi, krok zostaje): „← cały przepis” w lewym górnym rogu zamiast „← przepisy”; „zakończ gotowanie” cichym tekstem pod krokiem, nadal z „Cofnij”. Koszt: do listy przepisów dwa dotknięcia. Odrzucone: menu ⋮ przy numerze kroku, dwa linki pod krokiem.
+- **Składniki** (wybór z karty): „odznacz wszystkie” cichym tekstem po prawej, widoczne dopiero po zaznaczeniu; miejsce na tę linię jest zawsze (prośba użytkownika), więc treść nie skacze. Odrzucone: ostatni wiersz listy, brak przycisku.
+- *Założenia Claude:* ✕ na karcie „Gotujesz teraz” czyta się „Zakończ gotowanie”, a pasek z „Cofnij” mówi „Gotowanie zakończone.”.
