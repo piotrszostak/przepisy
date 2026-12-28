@@ -161,7 +161,9 @@ function zbudujEkranStartowy(pozycje) {
   lista.append(...ulozAlfabetycznie(pozycje).map(zbudujKarte));
 
   const stopka = element("div", "stopka");
-  stopka.append(zbudujPrzyciskMotywu());
+  const repozytorium = element("a", "stopka__repozytorium", "repozytorium na GitHubie");
+  repozytorium.href = "https://github.com/piotrszostak/przepisy";
+  stopka.append(zbudujPrzyciskMotywu(), repozytorium);
 
   const poleSzukania = zCzyszczeniem(szukaj, "Wyczyść szukanie");
   ekran.append(naglowek, zbudujGotujeszTeraz([]), poleSzukania, filtr, brak, lista, stopka);

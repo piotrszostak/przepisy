@@ -155,8 +155,15 @@ a {
 
 .stopka {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
+  gap: var(--odstep);
   margin-block-start: calc(var(--odstep) * 2);
+}
+
+.stopka__repozytorium {
+  padding-block: calc(var(--odstep) * 0.75);
 }
 
 .naglowek__tytul {
@@ -432,6 +439,29 @@ a {
 
 .roznice .skladniki__lista {
   margin-block-start: 0;
+}
+
+/* Napis „Zmiany” w tej samej linii co zdanie o źródle; rozwinięta lista pod spodem. */
+.przepis__zrodlo details {
+  display: contents;
+}
+
+.przepis__zrodlo p,
+.przepis__zrodlo summary {
+  display: inline;
+}
+
+.przepis__zrodlo summary {
+  margin-inline-start: calc(var(--odstep) / 2);
+}
+
+/* Napis w linii tekstu traci strzałkę przeglądarki, więc rysujemy własną. */
+.przepis__zrodlo summary::before {
+  content: "▸ " / "";
+}
+
+.przepis__zrodlo [open] summary::before {
+  content: "▾ " / "";
 }
 
 .roznice__pozycja {

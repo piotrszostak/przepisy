@@ -644,3 +644,9 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 - Znaczek 🛒 ma delikatne kółko w kolorze tła: sama ikonka znikała na jasnym obrazie.
 - „Gotowe, smacznego!” nie reaguje przez pół sekundy po pokazaniu ostatniego kroku: podwójne dotknięcie „dalej” kasowałoby gotowanie bez „Cofnij”.
 - Po kupieniu wszystkiego pasek zakupów pokazuje „Wszystko kupione 🎉” (z prototypu).
+
+## 2026-12-28 – stopki: „Zmiany” w linii ze źródłem, link do repozytorium
+
+- **Przepis** (użytkownik): rozwijane „Zmiany” zaczynają się w tej samej linii co zdanie o źródle, bo osobna linia zajmowała dużo miejsca. Lista otwiera się pod spodem.
+- **Strona główna** (użytkownik): w stopce link do repozytorium.
+- *Założenia Claude:* napis „repozytorium na GitHubie”, obok przycisku motywu (na telefonie pod nim), otwiera się w tej samej karcie. Na telefonie długi napis „Zmiany względem zwykłej wersji” zawija się do drugiej linii.

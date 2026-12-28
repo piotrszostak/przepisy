@@ -34,6 +34,18 @@ test("start: przepisy od A do Z, kategorie w kolejności ze spisu", async () => 
   }
 });
 
+test("start: stopka prowadzi do repozytorium na GitHubie", async () => {
+  const strona = await otworzStrone();
+  try {
+    assert.equal(
+      strona.element(".stopka a").getAttribute("href"),
+      "https://github.com/piotrszostak/przepisy",
+    );
+  } finally {
+    await strona.zamknij();
+  }
+});
+
 test("start: spis z README, filtr kategorii i szukanie po składniku", async () => {
   const strona = await otworzStrone();
   try {
