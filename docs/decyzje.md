@@ -601,3 +601,8 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 ## 2026-12-28 – lista zakupów: odhaczone na miejscu
 
 - **Odhaczony produkt zostaje na swoim miejscu** (użytkownik; zmienia decyzję z 2026-12-11, że spada na dół działu): tak samo jak lista składników w przepisie. Dotyczy też „Sprawdź w domu” i rzeczy dopisanych. Format zapisu bez zmian.
+
+## 2026-12-28 – ikonka karty przeglądarki
+
+- **🥘 potrawa w garnku** (wybór użytkownika z makiety w rozmiarze karty). Odrzucone: 🍳 patelnia (ginie na ciemnej karcie), 🥣 miska, 📖 książka.
+- *Założenie Claude:* emoji w pliku `strona/ikona.svg`, bez pobranej grafiki, jak reszta ikonek strony; rysunek zależy od systemu.
