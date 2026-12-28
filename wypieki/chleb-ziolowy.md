@@ -27,7 +27,7 @@ Zdrowsza wersja (150 kcal/kawałek): [Chleb ziołowy – zdrowsza wersja](chleb-
 - [ ] 300 g letniej wody *(ok. 37°C)*
 - [ ] 40 g świeżych drożdży
 - [ ] ½ łyżeczki cukru *(ok. 2 g)*
-- [ ] 12–15 g soli *(2–2½ łyżeczki: 1½–2 łyżeczki do ciasta + ½–1 łyżeczki do masła)*
+- [ ] 12–15 g soli *(2–2½ łyżeczki: 1½–2 łyżeczki do ciasta + ½ łyżeczki do masła)*
 - [ ] 50 g oleju rzepakowego
 - [ ] 80 g miękkiego masła + trochę do natłuszczenia formy
 - [ ] 60–80 g cebuli
@@ -38,7 +38,7 @@ Zdrowsza wersja (150 kcal/kawałek): [Chleb ziołowy – zdrowsza wersja](chleb-
 ## Przygotowanie
 
 1. **Ciasto.** Najpierw wyjmij masło z lodówki, żeby zmiękło. W dużej misce połącz 600 g mąki, 300 g letniej wody, 40 g pokruszonych drożdży, ½ łyżeczki cukru, 9–12 g soli (1½–2 łyżeczki) i 50 g oleju. Wyrabiaj naoliwionymi dłońmi lub mikserem z hakiem przez pełne 8–10 minut. Drożdżowe ciasto na początku się klei, więc mąki dosyp najwyżej 2 łyżki. W Thermomixie: tryb ciasta, 2 min. Jeśli ciasto jest potem jeszcze lepkie, zostaw je na 5 minut pod przykryciem, żeby mąka wchłonęła wodę, i włącz tryb ciasta jeszcze na 1–2 minuty. Dopiero potem ewentualnie dosyp te 2 łyżki mąki. Ciasto jest gotowe, gdy jest gładkie, elastyczne i nie klei się do rąk. Przykryj miskę i zostaw ciasto na ok. 10 minut, wtedy łatwiej się wałkuje.
-2. **Masło ziołowe.** Gdy ciasto odpoczywa, bardzo drobno posiekaj 60–80 g cebuli, 3 ząbki czosnku, 15 g natki i 15 g bazylii (w Thermomixie: najpierw przełóż ciasto do miski, potem 8 s/obr. 5, zgarnij ze ścianek). Utrzyj z 80 g miękkiego masła i ½–1 łyżeczki soli na gładką, zieloną pastę (w Thermomixie: 15 s/obr. 6). Przełóż do miseczki.
+2. **Masło ziołowe.** Gdy ciasto odpoczywa, bardzo drobno posiekaj 60–80 g cebuli, 3 ząbki czosnku, 15 g natki i 15 g bazylii (w Thermomixie: najpierw przełóż ciasto do miski, potem 8 s/obr. 5, zgarnij ze ścianek). Utrzyj z 80 g miękkiego masła i ½ łyżeczki soli na gładką, zieloną pastę (w Thermomixie: 15 s/obr. 6). Przełóż do miseczki.
 3. **Forma.** Natłuść masłem tortownicę o średnicy 26 cm albo keksówkę ok. 30 × 11 cm ([wariant poniżej](#wariant-w-keksówce)).
 4. **Wałkowanie.** Na oprószonym mąką blacie rozwałkuj ciasto na prostokąt 30 × 40 cm. Rozsmaruj na nim równo całe masło ziołowe.
 5. **Formowanie.** Potnij ciasto wzdłuż dłuższego boku na 6 pasków o szerokości 5 cm. Ułóż paski w dwa stosy po 3, masłem do góry, i każdy stos przetnij w poprzek co ok. 4 cm na 10 kawałków – razem 20. Kawałki postaw w tortownicy bokiem (warstwami pionowo), w okręgach od brzegu do środka, luźno, bo urosną.

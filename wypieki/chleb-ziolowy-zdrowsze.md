@@ -91,6 +91,6 @@ Na podstawie przepisu z Cookidoo.
 - 310 g wody zamiast 300 g
 - 60 g masła zamiast 80 g
 - 40 g oleju zamiast 50 g
-- 1¼ łyżeczki soli zamiast 2–2,5 łyżeczki
+- 8 g soli zamiast 12–15 g
 
 </details>
