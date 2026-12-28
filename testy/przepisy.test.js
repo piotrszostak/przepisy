@@ -418,7 +418,8 @@ test("prawdziwe przepisy: stopka to jedno zdanie o źródle bez linku i zwinięt
     const [, napis] = md.match(stopka) ?? [];
     const oczekiwany = plik.endsWith("-zdrowsze.md") ? "Zmiany względem zwykłej wersji" : "Zmiany";
     assert.equal(napis, oczekiwany, plik);
-    assert.doesNotMatch(md, /\]\(|https?:/, plik);
+    assert.doesNotMatch(md, /\]\(|https?:|www\./, `${plik}: link w stopce`);
+    assert.doesNotMatch(md, /Nazwy Strony/, `${plik}: niewypełniona stopka z szablonu`);
   }
 });
 

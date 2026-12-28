@@ -32,6 +32,6 @@ Moja kolekcja sprawdzonych przepisów. Każdy przepis to osobny plik Markdown, p
 
 1. Skopiuj [`SZABLON.md`](SZABLON.md) do folderu odpowiedniej kategorii (np. `wypieki/`, `obiady/`, `zupy/`). Jeśli takiego folderu jeszcze nie ma, utwórz go.
 2. Nazwij plik małymi literami, bez polskich znaków i spacji, np. `pierogi-ruskie.md`.
-3. Uzupełnij wszystkie sekcje. Sekcje Plan, Składniki, Przygotowanie, Moje notatki i Źródło są obowiązkowe (Źródło na końcu), podobnie zdjęcie z podpisem, opis i linijka z kaloriami – bez nich strona i testy odrzucą przepis. Pozostałe możesz usunąć.
+3. Uzupełnij wszystkie sekcje. Sekcje Plan, Składniki, Przygotowanie, Moje notatki i Źródło są obowiązkowe (Źródło na końcu), podobnie zdjęcie z podpisem, opis i linijka z kaloriami – bez nich strona i testy odrzucą przepis. Źródło to jedno zdanie bez linku i zwinięta lista 1–6 zmian, dokładnie jak w szablonie. Pozostałe możesz usunąć.
 4. Zdjęcia wrzucaj do folderu [`zdjecia/`](zdjecia/), nazywając je tak samo jak przepis (np. `pierogi-ruskie.jpg`).
 5. Dopisz link do przepisu w spisie powyżej, w odpowiedniej kategorii.
