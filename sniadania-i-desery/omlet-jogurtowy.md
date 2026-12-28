@@ -71,4 +71,15 @@ Na początku nagrzej piekarnik do 180 °C (góra–dół). Smaż omlet na pateln
 
 ---
 
-Na podstawie przepisu na jogurtowy omlet z borówkami, porównanego z siedmioma przepisami z sieci: czterema polskimi i trzema zagranicznymi.
+Na podstawie przepisu nieznanego autora.
+
+<details>
+<summary>Zmiany</summary>
+
+- 150 g skyru zamiast 160 g jogurtu
+- skórka z ½ cytryny i szczypta soli
+- smażenie pod pokrywką
+- odwracanie za pomocą talerza
+- dodana wersja z piekarnika, bez odwracania
+
+</details>

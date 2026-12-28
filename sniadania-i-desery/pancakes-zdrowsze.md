@@ -66,4 +66,14 @@ Wersja podstawowa (520 kcal/porcję bez dodatków): [Pancakes na maślance](panc
 
 ---
 
-Na podstawie przepisu z [Kwestii Smaku](https://www.kwestiasmaku.com/dania_dla_dwojga/pancakes/pancakes.html).
+Na podstawie przepisu z Kwestii Smaku.
+
+<details>
+<summary>Zmiany względem zwykłej wersji</summary>
+
+- połowa mąki razowa
+- 15 g cukru pudru zamiast 35 g
+- 35 ml oleju zamiast 60 ml
+- 340 ml maślanki zamiast 320 ml
+
+</details>

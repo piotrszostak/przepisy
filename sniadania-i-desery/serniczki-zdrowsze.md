@@ -67,4 +67,15 @@ Na początku nagrzej piekarnik do 180 °C (góra–dół). Uformowane placki uł
 
 ---
 
-Na podstawie przepisu z [PrzyslijPrzepis.pl](https://www.przyslijprzepis.pl/przepis/serniczki-73).
+Na podstawie przepisu z PrzyslijPrzepis.pl.
+
+<details>
+<summary>Zmiany względem zwykłej wersji</summary>
+
+- mąka owsiana zamiast pszennej
+- 8 g cukru z wanilią zamiast 15 g
+- łyżeczka oleju zamiast łyżki masła klarowanego
+- jogurt i owoce zamiast cukru pudru i dżemu
+- dodana wersja z piekarnika, bez tłuszczu
+
+</details>

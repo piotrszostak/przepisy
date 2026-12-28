@@ -71,4 +71,15 @@ Na początku nagrzej piekarnik do 180 °C (góra–dół). Smaż omlet na pateln
 
 ---
 
-Na podstawie przepisu na jogurtowy omlet z borówkami, porównanego z siedmioma przepisami z sieci: czterema polskimi i trzema zagranicznymi.
+Na podstawie przepisu nieznanego autora.
+
+<details>
+<summary>Zmiany względem zwykłej wersji</summary>
+
+- mąka orkiszowa pełnoziarnista zamiast pszennej
+- 10 g miodu zamiast 20 g
+- 150 g borówek zamiast 100 g
+- łyżeczka masła zamiast łyżki
+- smażenie 8–10 minut zamiast 7–9
+
+</details>

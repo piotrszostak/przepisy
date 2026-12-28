@@ -67,4 +67,15 @@ Miękkie, mocno kakaowe batoniki z banana, daktyli, orzechów i nasion, bez piec
 
 ---
 
-Na podstawie przepisu z [Poradnika Zdrowie](https://fit.poradnikzdrowie.pl/diety-i-zywienie/zdrowe-odzywianie/zdrowe-batony-energetyczne-przepisy-na-batony-domowej-roboty-aa-7p65-SnxG-p3DP.html), z książki Iwony Bates „Sportowe kalorie”.
+Na podstawie przepisu Iwony Bates z książki „Sportowe kalorie”.
+
+<details>
+<summary>Zmiany</summary>
+
+- 30 g kakao zamiast 40 g
+- 80 g daktyli zamiast 50 g
+- prażone orzechy i pestki słonecznika, część grubo posiekana
+- dodane cynamon i szczypta soli
+- 8 batoników zamiast 5
+
+</details>

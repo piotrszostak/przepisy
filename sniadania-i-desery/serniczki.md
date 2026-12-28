@@ -65,4 +65,15 @@ Zdrowsza wersja (310 kcal/porcję): [Serniczki – zdrowsza wersja](serniczki-zd
 
 ---
 
-Na podstawie przepisu z [PrzyslijPrzepis.pl](https://www.przyslijprzepis.pl/przepis/serniczki-73).
+Na podstawie przepisu z PrzyslijPrzepis.pl.
+
+<details>
+<summary>Zmiany</summary>
+
+- 30 g mąki w masie zamiast 2 kopiastych łyżek
+- dodana szczypta soli
+- twaróg odciśnięty i przetarty albo zmiksowany
+- smażenie 3–4 minuty na stronę zamiast 2
+- na koniec 2 minuty pod przykryciem
+
+</details>

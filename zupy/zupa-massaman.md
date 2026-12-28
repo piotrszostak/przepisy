@@ -84,4 +84,16 @@ Zdrowsza wersja, z tofu (430 kcal/porcję): [Zupa massaman z tofu – zdrowsza w
 
 ---
 
-Na podstawie przepisu ze zrzutu ekranu (źródło nieznane).
+Na podstawie przepisu Jana, wzorowanego na „Zupie Tajskiej” z Żabki.
+
+<details>
+<summary>Zmiany</summary>
+
+- ciecierzyca zamiast kurczaka
+- sos sojowy zamiast rybnego
+- mniej sosu i soku z limonki, reszta do smaku
+- podsmażona cebula
+- kora cynamonu i gwiazdka anyżu
+- podane ilości warzyw, wody i przypraw
+
+</details>

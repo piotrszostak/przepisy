@@ -85,4 +85,15 @@ Zdrowsza wersja (420 kcal/porcję bez ryżu): [Curry z batatów i kalafiora – 
 
 ---
 
-Na podstawie przepisu z [Kwestii Smaku](https://www.kwestiasmaku.com/przepis/curry-warzywne-z-batatami-kalafiorem-i-orzechami-nerkowca).
+Na podstawie przepisu z Kwestii Smaku.
+
+<details>
+<summary>Zmiany</summary>
+
+- bataty w kostkę 2 cm, gotowane 15 minut zamiast 30
+- cała puszka mleka kokosowego (400 ml) i 100 ml wody
+- sok z limonki i garam masala na koniec
+- 250–300 g ryżu zamiast 100 g
+- podana ilość soli i czas smażenia przypraw
+
+</details>

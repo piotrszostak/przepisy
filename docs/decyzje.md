@@ -566,3 +566,18 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 - *Założenia Claude:* „banan ma być” znaczy, że banan zostaje obok większej ilości daktyli; prażony jest też słonecznik, a len i konopie nie (tłuszcze omega-3 źle znoszą prażenie).
 - **Obraz** (wybór użytkownika z czterech): Albert Eckhout, „Banany, gujawy i inne owoce” (XVII w., domena publiczna), kadr poziomy: <https://commons.wikimedia.org/wiki/File:Albert_Eckhout_-_Bananas,_goiaba_e_outras_frutas.jpg>. Odrzucone: Bouguereau (Orzechy laskowe), Dunstall (Studia orzechów).
 - **Obraz na później** (użytkownik): Pedro Alexandrino, „Banany i metal” (1900, domena publiczna), do przyszłego przepisu z bananami w roli głównej: <https://commons.wikimedia.org/wiki/File:Pedro_Alexandrino_-_Bananas_e_metal.jpg>.
+
+## 2026-12-28 – jednakowe stopki przepisów
+
+- **Stopka** (użytkownik): jedno zdanie, skąd albo czyj jest przepis, bez linku; pod nim domyślnie zwinięta krótka lista zmian. Zastępuje decyzję z 2026-12-12 („tylko jedno zdanie o źródle”, bez listy „Zmiany”).
+- **Zdrowsze wersje** (wybór użytkownika): lista tylko względem zwykłej wersji. Odrzucone: względem oryginału; bez listy w zdrowszych.
+- *Założenia Claude:* w zdrowszych napis „Zmiany względem zwykłej wersji”, bo samo „Zmiany” pod zdaniem o źródle znaczyłoby zmiany względem oryginału; najwyżej 6 punktów; styl linii jak „Co się zmienia”; bez znanego źródła „przepisu nieznanego autora” (omlet jogurtowy) albo „przepisów z sieci” (placki owsiane, z czterech). Wzoru pilnuje test.
+- **Zupa massaman** (użytkownik): autorem przepisu jest Jan, wzorował się na „Zupie Tajskiej” z Żabki. Uzupełnia wpis z 2026-12-27 („oryginału nie znaleziono”).
+- **Linki do oryginałów** (przeniesione ze stopek):
+  - curry: <https://www.kwestiasmaku.com/przepis/curry-warzywne-z-batatami-kalafiorem-i-orzechami-nerkowca>
+  - omlet cesarski: <https://www.kwestiasmaku.com/przepis/kaiserschmarrn-omlet-cesarski>
+  - pancakes: <https://www.kwestiasmaku.com/dania_dla_dwojga/pancakes/pancakes.html>
+  - serniczki: <https://www.przyslijprzepis.pl/przepis/serniczki-73>
+  - jagodzianki: <https://wszystkiegoslodkiego.pl/przepisy/ciasta-drozdzowe/jagodzianki>
+  - kasza manna (kopia w archiwum): <https://web.archive.org/web/20160416023010/http://allrecipes.pl/przepis/2910/kasza-manna-na-mleku.aspx>
+  - batoniki: <https://fit.poradnikzdrowie.pl/diety-i-zywienie/zdrowe-odzywianie/zdrowe-batony-energetyczne-przepisy-na-batony-domowej-roboty-aa-7p65-SnxG-p3DP.html>

@@ -61,4 +61,15 @@ Wersja podstawowa (280 kcal/porcję): [Kasza manna na mleku](kasza-manna.md).
 
 ---
 
-Na podstawie przepisu z [Allrecipes.pl](https://web.archive.org/web/20160416023010/http://allrecipes.pl/przepis/2910/kasza-manna-na-mleku.aspx) (kopia w archiwum), porównanego z sześcioma przepisami z sieci: trzema polskimi i trzema zagranicznymi.
+Na podstawie przepisu Joli z Allrecipes.pl.
+
+<details>
+<summary>Zmiany względem zwykłej wersji</summary>
+
+- 100 g kaszy razowej zamiast 110 g zwykłej
+- 8 g cukru zamiast 24 g
+- 400 g ciepłych malin zamiast cukru na wierzchu
+- bez masła
+- gotowanie 8–10 minut zamiast 5–7
+
+</details>

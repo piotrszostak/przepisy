@@ -63,3 +63,12 @@ Wersja podstawowa (530 kcal/porcję bez nadzienia): [Naleśniki](nalesniki.md).
 ---
 
 Na podstawie przepisu z Kwestii Smaku.
+
+<details>
+<summary>Zmiany względem zwykłej wersji</summary>
+
+- połowa mąki razowa
+- 26 g oleju rzepakowego zamiast 65 g kokosowego
+- mleko 2%
+
+</details>

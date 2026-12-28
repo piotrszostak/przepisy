@@ -87,4 +87,15 @@ Wersja podstawowa (490 kcal/porcję bez ryżu): [Curry z batatów i kalafiora](c
 
 ---
 
-Na podstawie przepisu z [Kwestii Smaku](https://www.kwestiasmaku.com/przepis/curry-warzywne-z-batatami-kalafiorem-i-orzechami-nerkowca).
+Na podstawie przepisu z Kwestii Smaku.
+
+<details>
+<summary>Zmiany względem zwykłej wersji</summary>
+
+- dodana puszka ciecierzycy i 100 g szpinaku
+- mleko kokosowe light zamiast zwykłego
+- 40 g orzechów zamiast 70 g
+- ½ łyżeczki soli zamiast 1 łyżeczki
+- brązowy ryż zamiast białego
+
+</details>

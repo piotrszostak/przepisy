@@ -77,4 +77,16 @@ Wersja podstawowa (350 kcal/szt.): [Jagodzianki z kruszonką](jagodzianki.md).
 
 ---
 
-Na podstawie [Jagodzianek z kruszonką](jagodzianki.md).
+Na podstawie przepisu z wszystkiegoslodkiego.pl.
+
+<details>
+<summary>Zmiany względem zwykłej wersji</summary>
+
+- 100 g mąki razowej zamiast części pszennej
+- 159 g cukru zamiast 280 g
+- 130 g masła zamiast 190 g
+- 150 ml mleka zamiast 120 ml
+- płatki owsiane w kruszonce
+- łyżka soku z cytryny w nadzieniu
+
+</details>

@@ -404,7 +404,8 @@ a {
   margin-block-start: calc(var(--odstep) / 2);
 }
 
-.roznice__naglowek {
+.roznice__naglowek,
+.przepis__zrodlo summary {
   inline-size: fit-content;
   padding-block: calc(var(--odstep) * 0.6);
   color: var(--akcent);

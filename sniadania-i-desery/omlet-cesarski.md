@@ -74,4 +74,16 @@ Zdrowsza wersja (420 kcal/porcję, z prażonymi jabłkami): [Omlet cesarski – 
 
 ---
 
-Na podstawie przepisu z [kwestiasmaku.com](https://www.kwestiasmaku.com/przepis/kaiserschmarrn-omlet-cesarski).
+Na podstawie przepisu z Kwestii Smaku.
+
+<details>
+<summary>Zmiany</summary>
+
+- cukier także w pianie, razem 20 g zamiast ok. 4 g
+- karmel z masła i cukru na koniec smażenia
+- skórka z ½ cytryny
+- rodzynki na wierzch zamiast do masy
+- 10 minut odpoczynku masy
+- omlet rwany, gdy wierzch jest jeszcze lekko wilgotny
+
+</details>

@@ -61,4 +61,14 @@ Zdrowsza wersja (kcal na porcję): [Nazwa – zdrowsza wersja](nazwa-przepisu-zd
 
 ---
 
-Na podstawie przepisu z [nazwa strony](https://adres-przepisu).
+<!-- Jedno zdanie, bez linku: „przepisu z [strony]”, „przepisu [autora]”, „przepisu nieznanego autora” albo „przepisów z sieci”. Link do oryginału zapisz w docs/decyzje.md. -->
+<!-- Lista: 1–6 krótkich punktów. W zdrowszej wersji napis „Zmiany względem zwykłej wersji”. Usuń te komentarze. -->
+
+Na podstawie przepisu z Nazwy Strony.
+
+<details>
+<summary>Zmiany</summary>
+
+- 150 g cukru zamiast 200 g
+
+</details>

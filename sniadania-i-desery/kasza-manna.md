@@ -63,4 +63,15 @@ Zdrowsza wersja (300 kcal/porcję): [Kasza manna na mleku – zdrowsza wersja](k
 
 ---
 
-Na podstawie przepisu z [Allrecipes.pl](https://web.archive.org/web/20160416023010/http://allrecipes.pl/przepis/2910/kasza-manna-na-mleku.aspx) (kopia w archiwum), porównanego z sześcioma przepisami z sieci: trzema polskimi i trzema zagranicznymi.
+Na podstawie przepisu Joli z Allrecipes.pl.
+
+<details>
+<summary>Zmiany</summary>
+
+- 110 g kaszy zamiast 10 czubatych łyżek (ok. 150–200 g)
+- cukier z wanilią zamiast części cukru
+- gotowanie na małym ogniu, z opisem, kiedy kasza jest gotowa
+- podane ilości dodatków
+- talerze płukane zimną wodą tylko przy podaniu na zimno
+
+</details>

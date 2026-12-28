@@ -77,4 +77,15 @@ Zdrowsza wersja (290 kcal/szt.): [Jagodzianki – zdrowsza wersja](jagodzianki-z
 
 ---
 
-Na podstawie przepisu z [wszystkiegoslodkiego.pl](https://wszystkiegoslodkiego.pl/przepisy/ciasta-drozdzowe/jagodzianki).
+Na podstawie przepisu z wszystkiegoslodkiego.pl.
+
+<details>
+<summary>Zmiany</summary>
+
+- kruszonka zamiast lukru cytrynowego
+- więcej soli (1 łyżeczka)
+- mniej mąki ziemniaczanej w nadzieniu, dodana skórka z cytryny
+- miękkie masło wrabiane na końcu zamiast roztopionego
+- pieczenie w 190°C zamiast 200°C
+
+</details>

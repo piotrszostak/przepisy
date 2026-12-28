@@ -78,4 +78,16 @@ W kroku 5 kawałki ustaw w keksówce w dwóch rzędach obok siebie, warstwami w 
 
 ---
 
-Na podstawie przepisu „Chleb z ziołami” z Cookidoo (Thermomix).
+Na podstawie przepisu z Cookidoo.
+
+<details>
+<summary>Zmiany</summary>
+
+- wyrastanie 30–40 minut zamiast 10
+- 3 ząbki czosnku zamiast jednego i więcej ziół
+- 80 g masła zamiast 60 g
+- pieczenie 30–35 minut w 190°C zamiast 25–30 minut w 200°C
+- kroki także bez Thermomixa
+- dodany wariant w keksówce
+
+</details>

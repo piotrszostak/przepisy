@@ -66,4 +66,15 @@ Zdrowsza wersja (410 kcal/porcję bez dodatków): [Pancakes na maślance – zdr
 
 ---
 
-Na podstawie przepisu z [Kwestii Smaku](https://www.kwestiasmaku.com/dania_dla_dwojga/pancakes/pancakes.html).
+Na podstawie przepisu z Kwestii Smaku.
+
+<details>
+<summary>Zmiany</summary>
+
+- ½ łyżeczki sody zamiast 1 łyżeczki
+- 1½ płaskiej łyżeczki proszku do pieczenia zamiast 1 czubatej
+- suche i mokre składniki łączone krótko, bez blendera
+- 10 minut odpoczynku ciasta
+- ekstrakt waniliowy opcjonalnie
+
+</details>

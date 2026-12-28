@@ -85,4 +85,16 @@ Wersja podstawowa, z ciecierzycą (500 kcal/porcję): [Zupa massaman z ciecierzy
 
 ---
 
-Na podstawie przepisu ze zrzutu ekranu (źródło nieznane).
+Na podstawie przepisu Jana, wzorowanego na „Zupie Tajskiej” z Żabki.
+
+<details>
+<summary>Zmiany względem zwykłej wersji</summary>
+
+- tofu zamiast ciecierzycy
+- dodane fasolka szparagowa i szpinak
+- mleko kokosowe light zamiast zwykłego
+- 40 g masła orzechowego zamiast 60 g
+- 5 g cukru zamiast 20 g
+- 1 łyżka sosu sojowego zamiast 2
+
+</details>

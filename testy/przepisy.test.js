@@ -410,6 +410,18 @@ test("prawdziwe przepisy: każdy plik ze spisu istnieje i daje pełny przepis", 
   }
 });
 
+test("prawdziwe przepisy: stopka to jedno zdanie o źródle bez linku i zwinięta krótka lista zmian", () => {
+  const stopka =
+    /^Na podstawie [^\n]+\.\n\n<details>\n<summary>([^<]+)<\/summary>\n\n((?:- [^\n]+\n){1,6})\n<\/details>$/;
+  for (const plik of plikiPrzepisow) {
+    const { md } = czytajPrzepis(czytajPlik(plik), plik).sekcje.at(-1);
+    const [, napis] = md.match(stopka) ?? [];
+    const oczekiwany = plik.endsWith("-zdrowsze.md") ? "Zmiany względem zwykłej wersji" : "Zmiany";
+    assert.equal(napis, oczekiwany, plik);
+    assert.doesNotMatch(md, /\]\(|https?:/, plik);
+  }
+});
+
 test("prawdziwe przepisy: wybrane linie składników", () => {
   const jagodzianki = czytajPrzepis(czytajPlik("wypieki/jagodzianki.md"), "wypieki/jagodzianki.md");
   const maka = jagodzianki.skladniki[0];

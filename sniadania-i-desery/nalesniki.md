@@ -65,3 +65,13 @@ Zdrowsza wersja (440 kcal/porcję bez nadzienia): [Naleśniki – zdrowsza wersj
 ---
 
 Na podstawie przepisu z Kwestii Smaku.
+
+<details>
+<summary>Zmiany</summary>
+
+- podwojona cała porcja
+- ½ łyżeczki soli
+- 5 łyżek oleju kokosowego, wlewanego na końcu na gorąco
+- woda gazowana albo zwykła
+
+</details>

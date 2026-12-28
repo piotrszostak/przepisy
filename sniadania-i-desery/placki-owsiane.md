@@ -86,4 +86,15 @@ Z połowy ciasta wyjdzie jeden omlet na porcję. Wylej ją na natłuszczoną pat
 
 ---
 
-Na podstawie czterech przepisów z sieci: placków owsianych z jabłkiem, placków bananowych i dwóch owsianych omletów.
+Na podstawie przepisów z sieci.
+
+<details>
+<summary>Zmiany</summary>
+
+- cztery przepisy połączone w jeden z wariantami
+- 100 g płatków na 3 jajka
+- dodana szczypta soli
+- proszek do pieczenia opcjonalnie
+- duży omlet obracany za pomocą talerza
+
+</details>

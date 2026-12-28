@@ -70,4 +70,14 @@ Zwykła wersja (460 kcal/porcję, bez dodatków): [Omlet cesarski (Kaiserschmarr
 
 ---
 
-Na podstawie przepisu z [kwestiasmaku.com](https://www.kwestiasmaku.com/przepis/kaiserschmarrn-omlet-cesarski).
+Na podstawie przepisu z Kwestii Smaku.
+
+<details>
+<summary>Zmiany względem zwykłej wersji</summary>
+
+- połowa mąki orkiszowa pełnoziarnista
+- 15 g masła zamiast 35 g
+- bez karmelu i cukru pudru
+- prażone jabłka z cynamonem zamiast powideł
+
+</details>

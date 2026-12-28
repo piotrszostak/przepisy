@@ -82,4 +82,15 @@ W kroku 5 kawałki ustaw w keksówce w dwóch rzędach obok siebie, warstwami w 
 
 ---
 
-Na podstawie przepisu „Chleb z ziołami” z Cookidoo (Thermomix).
+Na podstawie przepisu z Cookidoo.
+
+<details>
+<summary>Zmiany względem zwykłej wersji</summary>
+
+- 200 g mąki razowej zamiast części pszennej
+- 310 g wody zamiast 300 g
+- 60 g masła zamiast 80 g
+- 40 g oleju zamiast 50 g
+- 1¼ łyżeczki soli zamiast 2–2,5 łyżeczki
+
+</details>
