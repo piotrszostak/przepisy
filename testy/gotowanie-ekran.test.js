@@ -128,3 +128,42 @@ test("gotowanie: start zdrowszej wersji zastępuje gotowanie zwykłej", async ()
     await strona.zamknij();
   }
 });
+
+test("pod krokiem: przeliczone składniki, uwaga o porcjach i wariant z odnośnika", async () => {
+  const strona = await otworzPrzepis(CHLEB);
+  const wiersz = (tytul) =>
+    [...strona.dokument.querySelectorAll(".gotowanie details")].find((d) =>
+      d.querySelector("summary").textContent.startsWith(tytul),
+    );
+  try {
+    strona.element(".gotuj").click();
+    await strona.naKrok("Przygotuj składniki");
+    assert.equal(wiersz("Składniki"), undefined, "składniki są już na tym ekranie");
+    strona.przycisk("Krok 3: Forma").click();
+    assert.equal(wiersz("Składniki").open, false);
+    assert.doesNotMatch(strona.tekst(), /Ilości w krokach/);
+
+    const keksowka = wiersz("Wariant w keksówce");
+    assert.equal(keksowka.open, false);
+    const odnosnik = [...strona.dokument.querySelectorAll(".gotowanie a")].find(
+      (a) => a.textContent === "wariant poniżej",
+    );
+    odnosnik.click();
+    assert.equal(keksowka.open, true);
+    assert.equal(strona.okno.location.hash, `#/gotuj/${CHLEB}`);
+
+    strona.przycisk("cały przepis").click();
+    await strona.czekajNa(() => strona.przycisk("Więcej porcji"), "cały przepis");
+    strona.przycisk("Więcej porcji").click();
+    strona.element(".gotuj").click();
+    await strona.naKrok("Forma");
+    assert.match(strona.tekst(), /Ilości w krokach są na 20 kawałków\./);
+    assert.equal(
+      wiersz("Składniki").querySelector("summary").textContent,
+      "Składniki na 21 kawałków",
+    );
+    assert.match(wiersz("Składniki").textContent, /630 g mąki/);
+  } finally {
+    await strona.zamknij();
+  }
+});

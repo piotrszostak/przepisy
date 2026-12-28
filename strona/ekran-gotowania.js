@@ -2,12 +2,12 @@
 
 import { zbudujKoszyk } from "./koszyk.js";
 import { element } from "./element.js";
-import { zbudujListeSkladnikow } from "./lista-skladnikow.js";
+import { zbudujListeSkladnikow, zbudujSpisSkladnikow } from "./lista-skladnikow.js";
 import { wczytajListe } from "./lista.js";
 import { zMarkdownu } from "./markdown.js";
 import { zbudujPrzyciskiNaglowka } from "./naglowek.js";
 import { zbudujPowrot } from "./pasek.js";
-import { opisPorcji, podzielPrzygotowanie, porcjeZMetryczki } from "./przepisy.js";
+import { idNaglowka, opisPorcji, podzielPrzygotowanie, porcjeZMetryczki } from "./przepisy.js";
 
 function przycisk(klasa, tekst, akcja) {
   const nowy = element("button", klasa, tekst);
@@ -31,8 +31,31 @@ function zbudujPostep(kroki, obecny, pokaz) {
   return postep;
 }
 
+function zbudujZwiniete(tytul, tresc) {
+  const wiersz = element("details", "gotowanie__wiersz");
+  wiersz.append(element("summary", "roznice__naglowek", tytul), tresc);
+  return wiersz;
+}
+
+// „wariant poniżej” w kroku otwiera zwinięty wiersz z tą częścią. Adres się nie zmienia, bo „#” należy
+// do przechodzenia między ekranami; odnośniki „#/…” działają zwyczajnie.
+function otwierajCzesciZOdnosnikow(sekcja) {
+  sekcja.addEventListener("click", (zdarzenie) => {
+    const adres = zdarzenie.target.closest("a[href^='#']")?.getAttribute("href");
+    if (!adres || adres.startsWith("#/")) return;
+    zdarzenie.preventDefault();
+    const wiersz = [...sekcja.querySelectorAll(".gotowanie__wiersz")].find(
+      ({ dataset }) => dataset.id && [adres, decodeURI(adres)].includes(`#${dataset.id}`),
+    );
+    if (!wiersz) return;
+    wiersz.open = true;
+    const bezRuchu = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    wiersz.scrollIntoView({ behavior: bezRuchu ? "auto" : "smooth", block: "center" });
+  });
+}
+
 export function pokazGotowanie(kontener, przepis, ekran) {
-  const { kroki } = podzielPrzygotowanie(przepis);
+  const { kroki, czesci } = podzielPrzygotowanie(przepis);
   const porcje = porcjeZMetryczki(przepis.metryczka);
   const wybranePorcje = ekran.porcje ?? porcje?.liczba;
   const mnoznik = porcje ? wybranePorcje / porcje.liczba : 1;
@@ -66,8 +89,27 @@ export function pokazGotowanie(kontener, przepis, ekran) {
       tresc.append(lista, podLista);
     } else {
       tresc.append(zMarkdownu("div", "gotowanie__zdania", kroki[krok - 1].md));
+      if (mnoznik !== 1) {
+        const ile = opisPorcji(porcje.liczba, porcje.slowa);
+        tresc.append(element("p", "przepis__uwaga", `Ilości w krokach są na ${ile}.`));
+      }
     }
+    tresc.append(zbudujWiersze());
     return tresc;
+  }
+
+  function zbudujWiersze() {
+    const wiersze = element("div", "gotowanie__wiersze");
+    if (krok > 0) {
+      const naIle = mnoznik === 1 ? "" : ` na ${opisPorcji(wybranePorcje, porcje.slowa)}`;
+      wiersze.append(zbudujZwiniete(`Składniki${naIle}`, zbudujSpisSkladnikow(przepis, mnoznik)));
+    }
+    for (const { tytul, md } of czesci) {
+      const wiersz = zbudujZwiniete(tytul, zMarkdownu("div", "gotowanie__czesc", md));
+      wiersz.dataset.id = idNaglowka(tytul);
+      wiersze.append(wiersz);
+    }
+    return wiersze;
   }
 
   function zbudujDol() {
@@ -107,6 +149,7 @@ export function pokazGotowanie(kontener, przepis, ekran) {
     sekcja.querySelector(".gotowanie__nazwa").focus({ preventScroll: true });
   }
 
+  otwierajCzesciZOdnosnikow(sekcja);
   kontener.replaceChildren(naglowek, sekcja);
   rysuj();
 }

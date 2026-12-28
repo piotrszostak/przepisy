@@ -2,6 +2,7 @@
 
 import { marked } from "./lib/marked.esm.js";
 import { element } from "./element.js";
+import { zMarkdownu } from "./markdown.js";
 import { wczytajOdhaczone, zapiszOdhaczone, wyczyscOdhaczone } from "./odhaczenia.js";
 import { przeliczSkladnik } from "./przepisy.js";
 
@@ -18,6 +19,15 @@ function zGrupami(przepis, zbudujPozycje) {
     lista.append(pozycja);
   }
   return lista;
+}
+
+// Sam odczyt, pod krokiem gotowania.
+export function zbudujSpisSkladnikow(przepis, mnoznik) {
+  return zGrupami(przepis, ({ tekst }) => {
+    const wiersz = element("span", "skladnik__etykieta skladnik__etykieta--odczyt");
+    wiersz.append(zMarkdownu("span", "skladnik__tekst", przeliczSkladnik(tekst, mnoznik), true));
+    return wiersz;
+  });
 }
 
 export function zbudujListeSkladnikow(przepis, plik) {

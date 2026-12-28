@@ -1550,6 +1550,27 @@ a {
   margin-block-start: var(--odstep);
 }
 
+.gotowanie__tresc .przepis__uwaga {
+  margin-block: var(--odstep) 0;
+}
+
+.gotowanie__wiersze {
+  margin-block-start: var(--odstep);
+}
+
+.gotowanie__wiersz .skladniki__lista {
+  margin-block: 0 calc(var(--odstep) / 2);
+}
+
+.gotowanie__czesc p {
+  margin-block: 0 var(--odstep);
+}
+
+.skladnik__etykieta--odczyt {
+  min-block-size: 44px;
+  cursor: auto;
+}
+
 .gotowanie__dol {
   position: fixed;
   inset-inline: 0;
