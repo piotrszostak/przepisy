@@ -663,3 +663,8 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 - **Gotowanie** (wybór z karty, wzór: aplikacja Cook – strzałka wychodzi, krok zostaje): „← cały przepis” w lewym górnym rogu zamiast „← przepisy”; „zakończ gotowanie” cichym tekstem pod krokiem, nadal z „Cofnij”. Koszt: do listy przepisów dwa dotknięcia. Odrzucone: menu ⋮ przy numerze kroku, dwa linki pod krokiem.
 - **Składniki** (wybór z karty): „odznacz wszystkie” cichym tekstem po prawej, widoczne dopiero po zaznaczeniu; miejsce na tę linię jest zawsze (prośba użytkownika), więc treść nie skacze. Odrzucone: ostatni wiersz listy, brak przycisku.
 - *Założenia Claude:* ✕ na karcie „Gotujesz teraz” czyta się „Zakończ gotowanie”, a pasek z „Cofnij” mówi „Gotowanie zakończone.”.
+
+## 2026-12-28 – napisy z wielkiej litery
+
+- **Przyciski, filtry, powrót i etykiety zaczynają się wielką literą** („Zakończ gotowanie”, „+ Do zakupów”, „✕ Usuń”; prośba użytkownika). Zmienia założenie z 2026-12-13, że przyciski i filtry są małymi.
+- *Założenia Claude:* małą literą zostają dopiski („ok. 45 min · łatwy”, „z 5 min”, „min”). Nazwa minutnika przejmuje wielką literę z nazwy kroku; format zapisu bez zmian, minutniki zapisane wcześniej zachowują swoją nazwę.

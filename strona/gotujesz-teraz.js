@@ -5,11 +5,11 @@ import { podzielPrzygotowanie } from "./przepisy.js";
 
 // Bez przepisu (zdrowsza wersja jeszcze się wczytuje) zostaje sam numer kroku.
 function opisKroku(krok, przepis) {
-  if (krok === 0) return "przygotuj składniki";
-  if (!przepis) return `krok ${krok}`;
+  if (krok === 0) return "Przygotuj składniki";
+  if (!przepis) return `Krok ${krok}`;
   const { kroki } = podzielPrzygotowanie(przepis);
   const numer = Math.min(krok, kroki.length);
-  return `krok ${numer} z ${kroki.length} · ${kroki[numer - 1].nazwa}`;
+  return `Krok ${numer} z ${kroki.length} · ${kroki[numer - 1].nazwa}`;
 }
 
 function zbudujKarte({ tytul, obraz, krok, przepis, adres, otworz, zrezygnuj }) {

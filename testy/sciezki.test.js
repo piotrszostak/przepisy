@@ -41,7 +41,7 @@ test("start: stopka prowadzi do repozytorium i podaje autora", async () => {
       strona.element(".stopka a").getAttribute("href"),
       "https://github.com/piotrszostak/przepisy",
     );
-    assert.equal(strona.element(".stopka a").textContent, "zobacz przepisy w repozytorium");
+    assert.equal(strona.element(".stopka a").textContent, "Zobacz przepisy w repozytorium");
     assert.match(strona.element(".stopka").textContent, /© 2026 Piotr Szostak/);
   } finally {
     await strona.zamknij();
@@ -107,8 +107,8 @@ test("przepis: więcej porcji przelicza składniki, także linię z „+ trochę
 test("lista zakupów: przepis dodany z ekranu przepisu daje składniki do kupienia", async () => {
   const strona = await otworzStrone({ adres: "#/przepis/sniadania-i-desery/placki-owsiane" });
   try {
-    await strona.czekajNa(() => strona.przycisk("+ do zakupów"), "przycisk do zakupów");
-    strona.przycisk("+ do zakupów").click();
+    await strona.czekajNa(() => strona.przycisk("+ Do zakupów"), "przycisk do zakupów");
+    strona.przycisk("+ Do zakupów").click();
     await strona.czekajNa(() => strona.przycisk("✓ Na liście zakupów"), "potwierdzenie");
 
     await strona.przejdz("#/zakupy");
@@ -150,7 +150,7 @@ test("minutnik: po upływie czasu alarm, „ok” go kończy i usuwa minutnik", 
     await strona.przejdz("#/");
     const alarm = await strona.czekajNa(() => strona.element("dialog.alarm[open]"), "alarm");
     assert.match(alarm.textContent, /Pieczenie – czas!/);
-    [...alarm.querySelectorAll("button")].find((b) => b.textContent === "ok").click();
+    [...alarm.querySelectorAll("button")].find((b) => b.textContent === "OK").click();
     assert.equal(strona.element("dialog.alarm").open, false);
     assert.deepEqual(JSON.parse(strona.okno.localStorage.getItem("przepisy:minutniki")), []);
   } finally {
@@ -161,30 +161,30 @@ test("minutnik: po upływie czasu alarm, „ok” go kończy i usuwa minutnik", 
 test("okno minutnika: najbliższy w dużym kółku, „dalej” przenosi do kółka, „+1 min” wydłuża", async () => {
   const strona = await otworzStrone({ adres: "#/przepis/wypieki/chleb-ziolowy" });
   try {
-    const wyrastanie = "Uruchom minutnik 30 min: wyrastanie";
+    const wyrastanie = "Uruchom minutnik 30 min: Wyrastanie";
     await strona.czekajNa(() => strona.przycisk(wyrastanie), "czas w kroku");
     strona.przycisk(wyrastanie).click();
-    strona.przycisk("Uruchom minutnik 15 min: pieczenie").click();
+    strona.przycisk("Uruchom minutnik 15 min: Pieczenie").click();
     strona.przycisk("Minutniki").click();
 
     const okno = strona.element("dialog.okno-minutnika[open]");
     const wKolku = () => okno.querySelector(".okno-minutnika__nazwa").textContent;
-    assert.equal(wKolku(), "pieczenie");
+    assert.equal(wKolku(), "Pieczenie");
     assert.match(okno.querySelector(".okno-minutnika__z").textContent, /z 15 min/);
-    assert.ok(strona.przycisk("Pokaż w kółku: wyrastanie"));
+    assert.ok(strona.przycisk("Pokaż w kółku: Wyrastanie"));
 
-    strona.przycisk("Pokaż w kółku: wyrastanie").click();
-    assert.equal(wKolku(), "wyrastanie");
-    assert.ok(strona.przycisk("Pokaż w kółku: pieczenie"));
+    strona.przycisk("Pokaż w kółku: Wyrastanie").click();
+    assert.equal(wKolku(), "Wyrastanie");
+    assert.ok(strona.przycisk("Pokaż w kółku: Pieczenie"));
 
-    strona.przycisk("Dodaj minutę: wyrastanie").click();
-    assert.equal(wKolku(), "wyrastanie");
+    strona.przycisk("Dodaj minutę: Wyrastanie").click();
+    assert.equal(wKolku(), "Wyrastanie");
     assert.match(okno.querySelector(".okno-minutnika__z").textContent, /z 31 min/);
 
     // Dotknięcie nazwy w kółku: nazwę pisze się w tym samym miejscu, Enter zapisuje nową.
-    strona.przycisk("Zmień nazwę: wyrastanie").click();
+    strona.przycisk("Zmień nazwę: Wyrastanie").click();
     const pole = okno.querySelector(".okno-minutnika__nazwa-pole");
-    assert.equal(pole.textContent, "wyrastanie");
+    assert.equal(pole.textContent, "Wyrastanie");
     pole.textContent = "drugie wyrastanie";
     pole.dispatchEvent(new strona.okno.KeyboardEvent("keydown", { key: "Enter" }));
     assert.equal(wKolku(), "drugie wyrastanie");
@@ -192,7 +192,7 @@ test("okno minutnika: najbliższy w dużym kółku, „dalej” przenosi do kó�
     const etykiety = [...okno.querySelectorAll(".okno-minutnika__etykieta")];
     assert.deepEqual(
       etykiety.map((e) => e.textContent),
-      ["nowy"],
+      ["Nowy"],
     );
   } finally {
     await strona.zamknij();
@@ -213,7 +213,7 @@ test("alarm: na dole minutniki, które liczą dalej", async () => {
     );
     await strona.przejdz("#/");
     const alarm = await strona.czekajNa(() => strona.element("dialog.alarm[open]"), "alarm");
-    assert.match(alarm.textContent, /minęło 15 min/);
+    assert.match(alarm.textContent, /Minęło 15 min/);
     // Po czasie: ile minęło od końca, liczone dalej (po odblokowaniu telefonu widać, kiedy się skończył).
     assert.match(alarm.querySelector(".alarm__po-czasie").textContent, /^\+0:0\d$/);
     const dalej = alarm.querySelector(".alarm__dalej");
@@ -362,7 +362,7 @@ test("zdrowsza wersja: zwinięta linia z listą zmian, w obu wersjach i z porcja
 test("przepis bez zdrowszej wersji nie ma linii zmian", async () => {
   const strona = await otworzStrone({ adres: "#/przepis/sniadania-i-desery/placki-owsiane" });
   try {
-    await strona.czekajNa(() => strona.przycisk("+ do zakupów"), "przepis");
+    await strona.czekajNa(() => strona.przycisk("+ Do zakupów"), "przepis");
     assert.equal(strona.element(".roznice"), null);
   } finally {
     await strona.zamknij();
@@ -407,7 +407,7 @@ test("start: ikonka 🛒 na karcie przepisu z listy zakupów, znika po usunięci
     assert.deepEqual(zeZnaczkiem(), ["Omlet cesarski (Kaiserschmarrn)"]);
     assert.equal(
       strona.element(".karta__na-liscie").getAttribute("aria-label"),
-      "na liście zakupów",
+      "Na liście zakupów",
     );
     await strona.przejdz("#/zakupy");
     await strona.czekajNa(() => strona.element(".pastylka-przepisu__usun"), "lista zakupów");

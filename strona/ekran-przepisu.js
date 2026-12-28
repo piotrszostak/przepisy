@@ -69,7 +69,7 @@ function zbudujDoZakupow(ekran, koszyki) {
     const obecny = stan();
     przycisk.dataset.stan = obecny;
     przycisk.textContent = {
-      nowy: "+ do zakupów",
+      nowy: "+ Do zakupów",
       "na-liscie": "✓ Na liście zakupów",
       inny: "Zmień na liście zakupów",
     }[obecny];

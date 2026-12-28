@@ -135,7 +135,7 @@ export function pokazGotowanie(kontener, przepis, ekran) {
       else if (Date.now() - zmianaKroku > PRZERWA_PRZED_KONCEM_MS) ekran.zakoncz();
     });
     dalej.append(
-      element("small", "", ostatni ? "to był ostatni krok" : "dalej"),
+      element("small", "", ostatni ? "To był ostatni krok" : "Dalej"),
       element("span", "gotowanie__nastepny", ostatni ? "Gotowe, smacznego!" : kroki[krok].nazwa),
     );
     const srodek = element("div", "gotowanie__przyciski");

@@ -35,7 +35,7 @@ test("gotowanie: składniki, kroki, powrót do przepisu i „Gotowe, smacznego!�
     strona.dalej();
     assert.equal(strona.krok(), "Ciasto");
     assert.match(strona.tekst(), /Krok 1 z 7/);
-    assert.match(strona.element(".gotowanie__dalej").textContent, /dalej\s*Masło ziołowe/);
+    assert.match(strona.element(".gotowanie__dalej").textContent, /Dalej\s*Masło ziołowe/);
     strona.dalej();
     strona.element(".gotowanie__wstecz").click();
     assert.equal(strona.krok(), "Ciasto");
@@ -46,7 +46,7 @@ test("gotowanie: składniki, kroki, powrót do przepisu i „Gotowe, smacznego!�
     assert.equal(strona.przycisk("Krok 6: Wyrastanie").getAttribute("aria-current"), "step");
     assert.equal(strona.zapis().krok, 6);
 
-    strona.przycisk("cały przepis").click();
+    strona.przycisk("Cały przepis").click();
     await strona.czekajNa(() => strona.element(".przepis"), "cały przepis");
     assert.equal(strona.element(".gotuj").textContent, "Wróć do kroku 6");
     assert.equal(strona.element(".przepis .skladnik__pole").checked, true, "to samo odhaczenie");
@@ -93,7 +93,7 @@ test("gotowanie: wybrane porcje są w zapisie i wracają po ponownym wejściu", 
     assert.match(strona.element(".gotowanie .skladniki__lista").textContent, /630 g mąki/);
     assert.equal(strona.zapis().porcje, 21);
 
-    strona.przycisk("cały przepis").click();
+    strona.przycisk("Cały przepis").click();
     await strona.czekajNa(() => strona.przycisk("Więcej porcji"), "cały przepis");
     strona.przycisk("Więcej porcji").click();
     assert.equal(strona.zapis().porcje, 22, "zmiana porcji w trakcie gotowania");
@@ -155,7 +155,7 @@ test("pod krokiem: przeliczone składniki, uwaga o porcjach i wariant z odnośni
     assert.equal(keksowka.open, true);
     assert.equal(strona.okno.location.hash, `#/gotuj/${CHLEB}`);
 
-    strona.przycisk("cały przepis").click();
+    strona.przycisk("Cały przepis").click();
     await strona.czekajNa(() => strona.przycisk("Więcej porcji"), "cały przepis");
     strona.przycisk("Więcej porcji").click();
     strona.element(".gotuj").click();
@@ -177,7 +177,7 @@ test("czas w kroku uruchamia minutnik, a przejście dalej go nie zatrzymuje", as
     strona.element(".gotuj").click();
     await strona.naKrok("Przygotuj składniki");
     strona.przycisk("Krok 6: Wyrastanie").click();
-    strona.przycisk("Uruchom minutnik 30 min: wyrastanie").click();
+    strona.przycisk("Uruchom minutnik 30 min: Wyrastanie").click();
     assert.match(
       strona.element(".naglowek-przepisu .pigulka-minutnika").textContent,
       /29:5\d|30:00/,
@@ -220,8 +220,8 @@ test("„Gotujesz teraz”: osobna karta dla każdego dania, ostatnio ruszane pi
     // Zdrowsza wersja doczytuje się osobno: jej kroki mają inne nazwy.
     await strona.czekajNa(() => /Szpinak/.test(gotowane(strona)[0]), "nazwa kroku zdrowszej");
     assert.deepEqual(gotowane(strona), [
-      "Gotujesz terazCurry z batatów i kalafiorakrok 8 z 9 · Szpinak i doprawienie",
-      "Gotujesz terazChleb ziołowy do odrywaniakrok 3 z 7 · Forma",
+      "Gotujesz terazCurry z batatów i kalafioraKrok 8 z 9 · Szpinak i doprawienie",
+      "Gotujesz terazChleb ziołowy do odrywaniaKrok 3 z 7 · Forma",
     ]);
 
     strona.dokument.querySelectorAll(".gotujesz a")[1].click();
@@ -238,7 +238,7 @@ test("„Gotujesz teraz”: ✕ usuwa kartę, „Cofnij” ją oddaje", async ()
   const zmienione = Date.now() - 1000;
   const strona = await otworzStartZGotowaniem([CHLEB, { plik: `${CHLEB}.md`, krok: 0, zmienione }]);
   try {
-    assert.match(gotowane(strona)[0], /przygotuj składniki$/);
+    assert.match(gotowane(strona)[0], /Przygotuj składniki$/);
     strona.przycisk("Zakończ gotowanie: Chleb ziołowy do odrywania").click();
     assert.deepEqual(gotowane(strona), []);
     assert.equal(strona.zapis(), null);

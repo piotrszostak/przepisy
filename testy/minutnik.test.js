@@ -168,10 +168,10 @@ test("czasy: pusty albo brakujący tekst daje pustą listę", () => {
 // --- nazwa minutnika z nazwy kroku ---
 
 test("nazwa z kroku: małe litery, bez kropki i gwiazdek", () => {
-  assert.equal(nazwaZKroku("Pieczenie."), "pieczenie");
-  assert.equal(nazwaZKroku("**Drugie wyrastanie.**"), "drugie wyrastanie");
-  assert.equal(nazwaZKroku(""), "minutnik");
-  assert.equal(nazwaZKroku(undefined), "minutnik");
+  assert.equal(nazwaZKroku("Pieczenie."), "Pieczenie");
+  assert.equal(nazwaZKroku("**Drugie wyrastanie.**"), "Drugie wyrastanie");
+  assert.equal(nazwaZKroku(""), "Minutnik");
+  assert.equal(nazwaZKroku(undefined), "Minutnik");
 });
 
 // --- formatowanie pozostałego czasu ---
@@ -279,8 +279,8 @@ test("minutniki: zła pełna długość w zapisie traktowana jak brak", () => {
 
 test("minutniki: bez nazwy dostaje „minutnik”", () => {
   const minutniki = utworzMinutniki({ magazyn: magazynTestowy(), zegar: zegarTestowy() });
-  assert.equal(minutniki.dodaj("", 5).nazwa, "minutnik");
-  assert.equal(minutniki.dodaj(undefined, 5).nazwa, "minutnik");
+  assert.equal(minutniki.dodaj("", 5).nazwa, "Minutnik");
+  assert.equal(minutniki.dodaj(undefined, 5).nazwa, "Minutnik");
 });
 
 test("minutniki: każdy ma inne id", () => {

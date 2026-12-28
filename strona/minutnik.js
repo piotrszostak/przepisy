@@ -4,7 +4,7 @@
 
 export const KLUCZ_MINUTNIKOW = "przepisy:minutniki";
 const MINUTA = 60_000;
-const DOMYSLNA_NAZWA = "minutnik";
+const DOMYSLNA_NAZWA = "Minutnik";
 
 const LICZBA = String.raw`\d+(?:[.,]\d+)?½?|½|półtorej|półtora|pół`;
 const GODZINY = String.raw`godzin(?:ach|ami|ę|y|a)?|godz\.?|h`;
@@ -42,14 +42,13 @@ export function znajdzCzasy(tekst) {
   return trafienia;
 }
 
-// „**Drugie wyrastanie.**” → „drugie wyrastanie”.
+// „**Drugie wyrastanie.**” → „Drugie wyrastanie”.
 export function nazwaZKroku(tytul) {
   const nazwa = (tytul ?? "")
     .replaceAll("*", "")
     .trim()
     .replace(/[.:]+$/, "")
-    .trim()
-    .toLowerCase();
+    .trim();
   return nazwa || DOMYSLNA_NAZWA;
 }
 

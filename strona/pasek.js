@@ -13,7 +13,7 @@ function wypelnijPowrot(powrot, dokad) {
 export function zbudujPowrot() {
   const link = document.createElement("a");
   link.href = "#/";
-  return wypelnijPowrot(link, "przepisy");
+  return wypelnijPowrot(link, "Przepisy");
 }
 
 // Przycisk, a nie link: cofa historię, żeby „wstecz” telefonu nie wracało potem do gotowania.
@@ -21,7 +21,7 @@ export function zbudujPowrotDoPrzepisu(wroc) {
   const przycisk = document.createElement("button");
   przycisk.type = "button";
   przycisk.addEventListener("click", wroc);
-  return wypelnijPowrot(przycisk, "cały przepis");
+  return wypelnijPowrot(przycisk, "Cały przepis");
 }
 
 const CZAS_COFNIECIA_MS = 6000;

@@ -140,7 +140,7 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
   // Pole z przyciskiem żyje przez całe życie okna, żeby przerysowanie nie gubiło wpisanej liczby.
   const reczny = element("form", "okno-minutnika__reczny");
   {
-    const start = element("button", "do-zakupow", "start");
+    const start = element("button", "do-zakupow", "Start");
     start.type = "submit";
     start.setAttribute("aria-label", "Uruchom minutnik na wpisaną liczbę minut");
     reczny.append(pole, start);
@@ -185,7 +185,7 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
   const alarmPoCzasie = element("p", "alarm__po-czasie");
   const alarmDalej = element("div", "alarm__dalej");
   {
-    const ok = przycisk("alarm__ok", "ok");
+    const ok = przycisk("alarm__ok", "OK");
     const odloz = przycisk("alarm__wiecej", "+5 min");
     ok.addEventListener("click", () => zakonczAlarm((id) => minutniki.usun(id)));
     odloz.addEventListener("click", () => {
@@ -239,7 +239,7 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
     alarmDla = minutnik.id;
     const nazwa = minutnik.nazwa.charAt(0).toUpperCase() + minutnik.nazwa.slice(1);
     alarmTytul.textContent = `${nazwa} – czas!`;
-    alarmOpis.textContent = `minęło ${minutyCalosci(minutnik)} min`;
+    alarmOpis.textContent = `Minęło ${minutyCalosci(minutnik)} min`;
     rysujDalejWAlarmie();
     const odswiezPoCzasie = () => {
       alarmPoCzasie.textContent = formatujPoCzasie(Date.now() - minutnik.koniec);
@@ -396,7 +396,7 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
       minutniki.dodajMinute(minutnik.id);
       odswiez();
     });
-    const usun = przycisk("skladniki__wyczysc", "✕ usuń", `Usuń minutnik: ${minutnik.nazwa}`);
+    const usun = przycisk("skladniki__wyczysc", "✕ Usuń", `Usuń minutnik: ${minutnik.nazwa}`);
     usun.addEventListener("click", () => {
       minutniki.usun(minutnik.id);
       odswiez();
@@ -459,7 +459,7 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
         prawa.append(dalej(pozostale));
       }
       const nowy = element("div", "okno-minutnika__nowy");
-      nowy.append(element("p", "okno-minutnika__etykieta", "nowy"), gotoweCzasy(false), reczny);
+      nowy.append(element("p", "okno-minutnika__etykieta", "Nowy"), gotoweCzasy(false), reczny);
       prawa.append(nowy);
       tresc.classList.add("okno-minutnika__tresc--dwie");
       tresc.replaceChildren(tarcza(bohater), prawa);

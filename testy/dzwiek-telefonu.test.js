@@ -14,7 +14,7 @@ const FIREFOX = {
   maxTouchPoints: 5,
 };
 const PRZEPIS = "#/przepis/wypieki/chleb-ziolowy";
-const START = "Uruchom minutnik 30 min: wyrastanie";
+const START = "Uruchom minutnik 30 min: Wyrastanie";
 
 // Zapisuje każde włączenie dźwięku i wibrację zamiast je wykonywać.
 function podsluchajDzwiek(okno) {
@@ -48,7 +48,7 @@ test("Brave: start minutnika nie włącza elementu dźwięku (Android ściszałb
     assert.deepEqual(dzwiek.odtworzenia, []);
     assert.match(
       strona.element(".dymek").textContent,
-      /^Odliczanie – 30 min – wyrastanie\nAlarm zadzwoni tylko przy otwartej stronie$/,
+      /^Odliczanie – 30 min – Wyrastanie\nAlarm zadzwoni tylko przy otwartej stronie$/,
     );
   } finally {
     await strona.zamknij();
@@ -141,7 +141,7 @@ test("pomoc pod ⏲️ w oknie minutnika: głośność tylko na Androidzie, kró
 test("komputer: przy starcie bez napisu o otwartej stronie", async () => {
   const { strona } = await uruchomMinutnik(undefined);
   try {
-    assert.match(strona.element(".dymek").textContent, /^Odliczanie – 30 min – wyrastanie$/);
+    assert.match(strona.element(".dymek").textContent, /^Odliczanie – 30 min – Wyrastanie$/);
   } finally {
     await strona.zamknij();
   }

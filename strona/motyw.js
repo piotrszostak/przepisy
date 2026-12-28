@@ -40,7 +40,7 @@ function ustawKolorPaska() {
 
 export function odswiezPrzyciskMotywu(przycisk) {
   const ciemny = motywStrony() === "ciemny";
-  przycisk.textContent = ciemny ? "☀️ jasny motyw" : "🌙 ciemny motyw";
+  przycisk.textContent = ciemny ? "☀️ Jasny motyw" : "🌙 Ciemny motyw";
   przycisk.setAttribute("aria-label", ciemny ? "Włącz jasny motyw" : "Włącz ciemny motyw");
 }
 

@@ -749,20 +749,6 @@ button.link-powrotu {
   }
 }
 
-/* Przyciski, filtry i powrót małymi literami; nagłówki, nazwy przepisów, składniki i zdania bez zmian.
-   Skoki w przyklejonym pasku powtarzają nagłówki sekcji, więc zostają z wielkiej litery. */
-.link-powrotu,
-.filtr__pastylka:not(.pasek-przyklejony__skoki > *),
-.wersje__pastylka,
-.skladniki__wyczysc,
-.do-zakupow,
-.dopisz__przycisk,
-.cofnij__przycisk,
-.zakupy__nowa,
-.cichy-przycisk {
-  text-transform: lowercase;
-}
-
 .dymek {
   position: fixed;
   inset-inline: 50% auto;
@@ -1577,11 +1563,6 @@ button.link-powrotu {
   margin-block-start: var(--odstep);
   border-radius: var(--promien);
   font-size: 1.1875rem;
-}
-
-.gotuj,
-.gotowanie__dalej {
-  text-transform: none;
 }
 
 .gotowanie {

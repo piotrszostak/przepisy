@@ -161,7 +161,7 @@ function zbudujEkranStartowy(pozycje) {
   lista.append(...ulozAlfabetycznie(pozycje).map(zbudujKarte));
 
   const stopka = element("div", "stopka");
-  const repozytorium = element("a", "stopka__repozytorium", "zobacz przepisy w repozytorium");
+  const repozytorium = element("a", "stopka__repozytorium", "Zobacz przepisy w repozytorium");
   repozytorium.href = "https://github.com/piotrszostak/przepisy";
   const autor = element("p", "stopka__autor", "© 2026 Piotr Szostak");
   stopka.append(zbudujPrzyciskMotywu(), repozytorium, autor);
@@ -221,7 +221,7 @@ function odswiezZnaczkiListy(naLiscie) {
     if (!naLiscie.some(({ plik }) => plik === pozycja.dataset.plik)) continue;
     const znaczek = element("span", "karta__na-liscie", "🛒");
     znaczek.setAttribute("role", "img");
-    znaczek.setAttribute("aria-label", "na liście zakupów");
+    znaczek.setAttribute("aria-label", "Na liście zakupów");
     pozycja.querySelector(".karta").append(znaczek);
   }
 }

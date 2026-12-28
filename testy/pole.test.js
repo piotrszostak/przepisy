@@ -34,8 +34,8 @@ test("szukanie: ✕ czyści pole i wracają wszystkie przepisy", async () => {
 test("lista zakupów: ✕ czyści „Dopisz” i nic nie dodaje do listy", async () => {
   const strona = await otworzStrone({ adres: "#/przepis/sniadania-i-desery/placki-owsiane" });
   try {
-    await strona.czekajNa(() => strona.przycisk("+ do zakupów"), "przycisk do zakupów");
-    strona.przycisk("+ do zakupów").click();
+    await strona.czekajNa(() => strona.przycisk("+ Do zakupów"), "przycisk do zakupów");
+    strona.przycisk("+ Do zakupów").click();
     await strona.przejdz("#/zakupy");
     const pole = await strona.czekajNa(() => strona.element(".dopisz__pole"), "pole „Dopisz”");
     const wyczysc = strona.przycisk("Wyczyść pole");
