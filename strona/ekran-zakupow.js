@@ -123,6 +123,29 @@ function zbudujDzial(tytul, pozycje, klasa, zmien) {
   return sekcja;
 }
 
+// Przyklejony pasek „W koszyku 7 z 19”: tylko rzeczy do kupienia, bez „Sprawdź w domu”.
+function zbudujWKoszyku() {
+  const pasek = element("div", "w-koszyku");
+  const napis = element("strong");
+  napis.setAttribute("role", "status");
+  const miara = element("progress");
+  miara.setAttribute("aria-label", "Kupione produkty");
+  pasek.append(napis, miara);
+  return {
+    pasek,
+    odswiez({ dzialy }) {
+      const pozycje = dzialy.flatMap((dzial) => dzial.pozycje);
+      const kupione = pozycje.filter(({ odhaczona }) => odhaczona).length;
+      miara.max = pozycje.length;
+      miara.value = kupione;
+      napis.textContent =
+        kupione === pozycje.length
+          ? "Wszystko kupione 🎉"
+          : `W koszyku ${kupione} z ${pozycje.length}`;
+    },
+  };
+}
+
 function zbudujDopisz(zmien) {
   const formularz = element("form", "dopisz");
   const pole = element("input", "dopisz__pole");
@@ -147,11 +170,16 @@ export function pokazListeZakupow(
 ) {
   let lista = wczytajListe(localStorage);
   let cofnij = null;
+  const wKoszyku = zbudujWKoszyku();
+  const zlozona = () => zlozListe(lista, przepisy, dopasuj, slownik.dzialy);
 
   async function zmien(zmiana, { skupNaDopisz = false, przerysuj = true } = {}) {
     lista = zmiana(lista);
     zapiszListe(localStorage, lista);
-    if (!przerysuj) return;
+    if (!przerysuj) {
+      wKoszyku.odswiez(zlozona());
+      return;
+    }
     await doladuj(lista);
     rysujNaEkranie();
     if (skupNaDopisz) kontener.querySelector(".dopisz__pole")?.focus();
@@ -215,13 +243,17 @@ export function pokazListeZakupow(
       );
     }
 
-    const zlozona = zlozListe(lista, przepisy, dopasuj, slownik.dzialy);
-    for (const { nazwa, pozycje } of zlozona.dzialy) {
+    const { dzialy, wDomu } = zlozona();
+    if (dzialy.length) {
+      wKoszyku.odswiez({ dzialy });
+      ekran.append(wKoszyku.pasek);
+    }
+    for (const { nazwa, pozycje } of dzialy) {
       ekran.append(zbudujDzial(nazwa, pozycje, "dzial--sklep", zmien));
     }
     ekran.append(zbudujDopisz(zmien));
-    if (zlozona.wDomu.length) {
-      ekran.append(zbudujDzial("Sprawdź w domu", zlozona.wDomu, "dzial--dom", zmien));
+    if (wDomu.length) {
+      ekran.append(zbudujDzial("Sprawdź w domu", wDomu, "dzial--dom", zmien));
     }
 
     const nowa = przycisk("zakupy__nowa", "Nowa lista");

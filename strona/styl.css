@@ -303,6 +303,23 @@ a {
   text-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
 }
 
+/* Przepis z listy zakupów: ledwo widoczny znaczek w rogu. */
+.karta__na-liscie {
+  position: absolute;
+  inset-block-start: calc(var(--odstep) * 0.75);
+  inset-inline-end: calc(var(--odstep) * 0.75);
+  display: grid;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: 50%;
+  /* Kółko w kolorze tła: na jasnym obrazie sama ikonka znika. */
+  background: var(--tlo);
+  font-size: 1rem;
+  line-height: 1;
+  opacity: 0.6;
+}
+
 .karta--bez-obrazu {
   background: linear-gradient(135deg, light-dark(#ead9bb, #3a2f24), light-dark(#d9bf97, #2e261e));
   color: var(--tekst);
@@ -713,6 +730,23 @@ a {
   margin: 0 0 var(--odstep);
   font-size: 2rem;
   line-height: 1.2;
+}
+
+.w-koszyku {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  display: grid;
+  gap: calc(var(--odstep) / 2);
+  margin-block-end: calc(var(--odstep) / 2);
+  padding-block: calc(var(--odstep) / 2 + env(safe-area-inset-top)) calc(var(--odstep) / 2);
+  background: var(--tlo);
+}
+
+.w-koszyku progress {
+  inline-size: 100%;
+  block-size: 10px;
+  accent-color: var(--akcent);
 }
 
 .zakupy__pusto {

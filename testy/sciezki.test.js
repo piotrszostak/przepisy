@@ -336,3 +336,53 @@ test("przepis bez zdrowszej wersji nie ma linii zmian", async () => {
     await strona.zamknij();
   }
 });
+
+test("lista zakupów: pasek „W koszyku” liczy rzeczy do kupienia, bez „Sprawdź w domu”", async () => {
+  const { strona } = await otworzZakupy([OMLET_CESARSKI]);
+  try {
+    const pasek = () => strona.element(".w-koszyku").textContent;
+    const doKupienia = [...strona.dokument.querySelectorAll(".dzial--sklep .skladnik__pole")];
+    const ile = doKupienia.length;
+    assert.ok(ile > 1);
+    assert.equal(pasek(), `W koszyku 0 z ${ile}`);
+
+    strona.element(".dzial--dom .skladnik__pole").click();
+    assert.equal(pasek(), `W koszyku 0 z ${ile}`);
+    doKupienia[0].click();
+    assert.equal(pasek(), `W koszyku 1 z ${ile}`);
+    assert.equal(strona.element(".w-koszyku progress").value, 1);
+    doKupienia[0].click();
+    assert.equal(pasek(), `W koszyku 0 z ${ile}`);
+    for (const pole of doKupienia) pole.click();
+    assert.equal(pasek(), "Wszystko kupione 🎉");
+
+    strona.przycisk("Nowa lista").click();
+    await strona.czekajNa(() => strona.tekst().includes("Lista jest pusta"), "pusta lista");
+    assert.equal(strona.element(".w-koszyku"), null, "pusta lista bez paska");
+  } finally {
+    await strona.zamknij();
+  }
+});
+
+test("start: ikonka 🛒 na karcie przepisu z listy zakupów, znika po usunięciu z listy", async () => {
+  const { strona } = await otworzZakupy([{ ...OMLET_CESARSKI, zdrowsza: true }]);
+  const zeZnaczkiem = () =>
+    [...strona.dokument.querySelectorAll(".pozycja:has(.karta__na-liscie) h2")].map((h) =>
+      h.textContent.trim(),
+    );
+  try {
+    await strona.przejdz("#/");
+    assert.deepEqual(zeZnaczkiem(), ["Omlet cesarski (Kaiserschmarrn)"]);
+    assert.equal(
+      strona.element(".karta__na-liscie").getAttribute("aria-label"),
+      "na liście zakupów",
+    );
+    await strona.przejdz("#/zakupy");
+    await strona.czekajNa(() => strona.element(".pastylka-przepisu__usun"), "lista zakupów");
+    strona.element(".pastylka-przepisu__usun").click();
+    await strona.przejdz("#/");
+    assert.deepEqual(zeZnaczkiem(), []);
+  } finally {
+    await strona.zamknij();
+  }
+});

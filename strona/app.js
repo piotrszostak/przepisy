@@ -69,6 +69,7 @@ function adresGotowania(plik) {
 function zbudujKarte({ wpis, przepis }, numer) {
   const pozycja = element("li", "pozycja");
   pozycja.dataset.kategoria = wpis.kategoria;
+  pozycja.dataset.plik = wpis.plik;
   pozycja.dataset.szukanie = tekstDoSzukania(wpis.tytul, przepis);
 
   const karta = element("a", "karta");
@@ -211,6 +212,17 @@ function odswiezGotujeszTeraz() {
   ekranStartowy.querySelector(".gotujesz-teraz").replaceWith(zbudujGotujeszTeraz(gotowane));
 }
 
+function odswiezZnaczkiListy(naLiscie) {
+  for (const pozycja of ekranStartowy.querySelectorAll(".pozycja")) {
+    pozycja.querySelector(".karta__na-liscie")?.remove();
+    if (!naLiscie.some(({ plik }) => plik === pozycja.dataset.plik)) continue;
+    const znaczek = element("span", "karta__na-liscie", "🛒");
+    znaczek.setAttribute("role", "img");
+    znaczek.setAttribute("aria-label", "na liście zakupów");
+    pozycja.querySelector(".karta").append(znaczek);
+  }
+}
+
 function przerwijGotowanie(danie, poCofnieciu) {
   const zapis = gotowania.wczytaj(danie);
   gotowania.usun(danie);
@@ -223,7 +235,9 @@ function przerwijGotowanie(danie, poCofnieciu) {
 
 function pokazStart() {
   ekranStartowy ??= zbudujEkranStartowy(kolekcja);
-  odswiezKoszyk(ekranStartowy.querySelector(".koszyk"), wczytajListe(localStorage).przepisy.length);
+  const naLiscie = wczytajListe(localStorage).przepisy;
+  odswiezKoszyk(ekranStartowy.querySelector(".koszyk"), naLiscie.length);
+  odswiezZnaczkiListy(naLiscie);
   odswiezGotujeszTeraz();
   odswiezPrzyciskMotywu(ekranStartowy.querySelector(".motyw"));
   const nieWygaszaj = ekranStartowy.querySelector(".przycisk-blokady");
