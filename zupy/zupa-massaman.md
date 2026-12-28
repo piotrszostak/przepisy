@@ -23,35 +23,35 @@ Zdrowsza wersja, z tofu (430 kcal/porcję): [Zupa massaman z tofu – zdrowsza w
 
 ## Składniki
 
-- [ ] 1 puszka ciecierzycy (ok. 240 g po odsączeniu)
-- [ ] 1 średnia cebula
-- [ ] 3 ząbki czosnku
+- [ ] 1 średnia cebula *(ok. 100 g)*
+- [ ] 3 ząbki czosnku *(ok. 15 g)*
 - [ ] 250 g ziemniaków
 - [ ] 150 g marchewki
-- [ ] 1 łyżka oleju roślinnego *(ok. 13 g)*
+- [ ] 13 g oleju roślinnego *(1 łyżka)*
 - [ ] 50 g pasty curry massaman
-- [ ] 1 puszka mleka kokosowego (400 ml)
+- [ ] 1 puszka mleka kokosowego *(400 ml)*
 - [ ] 200 ml wody
 - [ ] 3 sztuki liści laurowych
 - [ ] 4 ziarna ziela angielskiego
 - [ ] 1 kawałek kory cynamonu *(ok. 5 cm)*
 - [ ] 1 gwiazdka anyżu
+- [ ] 1 puszka ciecierzycy *(ok. 240 g po odsączeniu)*
+- [ ] ½ limonki *(sok, ok. 15 ml)*
 - [ ] 60 g masła orzechowego crunchy *(4 łyżki)*
 - [ ] 20 g cukru *(5 łyżeczek)*
 - [ ] 30 ml sosu sojowego *(2 łyżki)*
-- [ ] ½ limonki (sok)
 - [ ] świeża kolendra
 
 ## Przygotowanie
 
 1. **Przygotowanie warzyw.** Obierz i posiekaj 1 średnią cebulę oraz 3 ząbki czosnku. Obierz 250 g ziemniaków i pokrój w kostkę ok. 2 cm, a 150 g marchewki w plasterki ok. ½ cm.
-2. **Cebula.** Rozgrzej 1 łyżkę oleju w garnku na średnim ogniu i smaż cebulę ok. 4 minuty, aż się zeszkli.
+2. **Cebula.** Rozgrzej 13 g oleju (1 łyżka) w garnku na średnim ogniu i smaż cebulę ok. 4 minuty, aż się zeszkli.
 3. **Pasta curry.** Dodaj 50 g pasty i smaż 1½ minuty, mieszając. Dorzuć czosnek i smaż jeszcze 30 sekund, aż wszystko mocno zapachnie.
 4. **Wywar.** Wlej puszkę mleka kokosowego i 200 ml wody, wymieszaj z pastą. Dodaj 3 liście laurowe, 4 ziarna ziela angielskiego, kawałek kory cynamonu i gwiazdkę anyżu, najlepiej w torebce na przyprawy, i zagotuj. W tym czasie odsącz i przepłucz puszkę ciecierzycy.
 5. **Warzywa.** Wrzuć ziemniaki i marchewkę. Gotuj pod przykryciem na małym ogniu 10 minut. W tym czasie wyciśnij sok z ½ limonki.
 6. **Ciecierzyca.** Dodaj ciecierzycę i gotuj jeszcze 5 minut, aż widelec łatwo wejdzie w największy kawałek ziemniaka.
 7. **Zagęszczanie.** Wyjmij przyprawy. Odlej do kubka trochę gorącego wywaru, rozmieszaj w nim 60 g masła orzechowego, aż zostaną tylko kawałki orzeszków, i wlej z powrotem do garnka.
-8. **Doprawienie.** Dodaj 20 g cukru i 1 łyżkę sosu sojowego, wymieszaj i spróbuj. Drugą łyżkę sosu dolewaj po trochu, do smaku.
+8. **Doprawienie.** Dodaj 20 g cukru i 15 ml sosu sojowego (1 łyżka), wymieszaj i spróbuj. Drugą łyżkę sosu dolewaj po trochu, do smaku.
 9. **Limonka.** Zdejmij garnek z ognia i wlej sok z limonki. Jeśli zupa jest za gęsta, dolej trochę gorącej wody. Podawaj z posiekaną kolendrą.
 
 ## Wartości odżywcze

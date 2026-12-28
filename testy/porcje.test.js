@@ -118,6 +118,21 @@ test("przeliczSkladnik: przymiotnik i rzeczownik odmienione razem", () => {
   assert.equal(przeliczSkladnik("½ cytryny (skórka)", 3), "1½ cytryny (skórka)");
 });
 
+// Sztuki zaokrąglają się do całych, więc waga w nawiasie idzie za nimi, a nie za porcjami.
+test("przeliczSkladnik: waga w nawiasie zgodna z liczbą sztuk", () => {
+  const cebula = "1 średnia cebula *(ok. 100 g)*";
+  assert.equal(przeliczSkladnik(cebula, 0.5), "1 średnia cebula *(ok. 100 g)*");
+  assert.equal(przeliczSkladnik(cebula, 2), "2 średnie cebule *(ok. 200 g)*");
+  assert.equal(
+    przeliczSkladnik("½ limonki *(sok, ok. 15 ml)*", 0.5),
+    "½ limonki *(sok, ok. 15 ml)*",
+  );
+  assert.equal(
+    przeliczSkladnik("3 ząbki czosnku *(ok. 15 g)*", 0.5),
+    "2 ząbki czosnku *(ok. 10 g)*",
+  );
+});
+
 test("przeliczSkladnik: każdy składnik w sztukach z repozytorium ma odmianę w słowniku", () => {
   for (const sciezka of plikiPrzepisow) {
     for (const skladnik of czytajPrzepis(czytajPlik(sciezka), sciezka).skladniki) {

@@ -23,18 +23,18 @@ Wersja podstawowa (360 kcal/porcję): [Omlet jogurtowy z borówkami](omlet-jogur
 
 - [ ] 150 g skyru naturalnego *(1 opakowanie)*
 - [ ] 2 jajka
-- [ ] 1 łyżeczka miodu *(ok. 10 g)*
+- [ ] 10 g miodu *(1 łyżeczka)*
 - [ ] ½ cytryny *(skórka)*
 - [ ] 70 g mąki orkiszowej pełnoziarnistej
-- [ ] 1 łyżeczka proszku do pieczenia *(płaska)*
+- [ ] 1 łyżeczka proszku do pieczenia *(ok. 4 g)*
+- [ ] 5 g masła *(1 łyżeczka, do smażenia)*
 - [ ] szczypta soli
 - [ ] 150 g borówek amerykańskich *(świeże albo mrożone)*
-- [ ] 1 łyżeczka masła *(ok. 5 g, do smażenia)*
 
 ## Przygotowanie
 
 1. **Masa.** Oddziel żółtka od białek, białka przełóż do czystej, suchej miski. Do żółtek dodaj 150 g skyru, 10 g miodu i skórkę otartą z ½ cytryny i wymieszaj trzepaczką na gładko. Wsyp 70 g mąki orkiszowej wymieszanej z płaską łyżeczką proszku do pieczenia i mieszaj tylko do połączenia. Masa jest gęsta jak budyń; mąka pełnoziarnista chłonie więcej, więc gdy jest wyraźnie gęstsza, dodaj łyżkę wody.
-2. **Patelnia.** Postaw patelnię nieprzywierającą o średnicy 24–26 cm na małym ogniu i rozsmaruj na niej łyżeczkę masła. Przygotuj pokrywkę i duży płaski talerz.
+2. **Patelnia.** Postaw patelnię nieprzywierającą o średnicy 24–26 cm na małym ogniu i rozsmaruj na niej 5 g masła (1 łyżeczka). Przygotuj pokrywkę i duży płaski talerz.
 3. **Piana.** Ubij białka ze szczyptą soli na sztywno, aż piana nie zsuwa się z odwróconej miski. Wmieszaj trzepaczką ⅓ piany do masy, żeby ją rozluźnić, a resztę dodaj szpatułką i łącz delikatnie, z dołu do góry, aż znikną białe smugi.
 4. **Smażenie.** Wyłóż ciasto na patelnię i wyrównaj. Wciśnij w wierzch 150 g borówek (mrożone prosto z zamrażarki, bez rozmrażania). Przykryj i smaż na małym ogniu 8–10 minut, aż wierzch zmatowieje i się zetnie, a brzegi odejdą od patelni. Spód ma być złoty, nie ciemny – gdy brązowieje za szybko, zmniejsz ogień.
 5. **Odwracanie.** Zsuń omlet na talerz, przykryj go patelnią i odwróć razem z talerzem. Smaż bez przykrycia jeszcze 2–3 minuty, aż patyczek wbity w środek wyjdzie suchy.

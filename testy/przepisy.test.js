@@ -477,6 +477,55 @@ test("prawdziwe przepisy: ilości tylko w zapisie, który strona przelicza", () 
   );
 });
 
+// Wzór z SZABLON.md: od 5 g najpierw g albo ml, poniżej łyżeczka z gramami w nawiasie.
+const Z_GRAMAMI = /(?<!\p{L})(?:soli|sody|cukru|mąki|oleju|masła|miodu|kakao|proszku)(?!\p{L})/u;
+
+function bladMiary(tekst) {
+  const { jednostka, ilosc, nazwa, dopisek } = czytajSkladnik(tekst);
+  const waga = dopisek?.match(/(\d+(?:,\d+)?) (?:g|ml)(?!\p{L})/u);
+  if (/(?<!\*)\(/.test(tekst)) return "nawias bez kursywy";
+  if (["łyżka", "szklanka", "garść"].includes(jednostka)) return "najpierw g albo ml";
+  if (jednostka === "łyżeczka" && waga && Number(waga[1].replace(",", ".")) >= 5) {
+    return "od 5 g najpierw g albo ml";
+  }
+  if (jednostka === "łyżeczka" && !waga && Z_GRAMAMI.test(nazwa)) return "brak gramów w nawiasie";
+  if (["g", "ml"].includes(jednostka) && ilosc < 5) return "poniżej 5 g najpierw łyżeczka";
+  return null;
+}
+
+test("miary: wzór łapie złą kolejność i przepuszcza dobrą", () => {
+  for (const zly of [
+    "1 łyżeczka soli *(ok. 6 g)*",
+    "1 łyżka oleju roślinnego *(ok. 13 g)*",
+    "2 szklanki mąki",
+    "1 łyżeczka cukru",
+    "3 g sody oczyszczonej *(½ łyżeczki)*",
+    "1 puszka krojonych pomidorów (400 g)",
+  ]) {
+    assert.ok(bladMiary(zly), zly);
+  }
+  for (const dobry of [
+    "6 g soli *(1 łyżeczka)*",
+    "½ łyżeczki sody oczyszczonej *(ok. 3 g)*",
+    "2 łyżeczki kurkumy",
+    "szczypta soli",
+    "1 średnia cebula *(ok. 100 g)*",
+    "1 puszka krojonych pomidorów *(400 g)*",
+  ]) {
+    assert.equal(bladMiary(dobry), null, dobry);
+  }
+});
+
+test("prawdziwe przepisy: miary według wzoru z SZABLON.md", () => {
+  const zle = plikiPrzepisow.flatMap((plik) =>
+    czytajPrzepis(czytajPlik(plik), plik).skladniki.flatMap(({ tekst }) => {
+      const blad = bladMiary(tekst);
+      return blad ? [`${plik}: „${tekst}” – ${blad}`] : [];
+    }),
+  );
+  assert.deepEqual(zle, [], zle.join("\n"));
+});
+
 test("prawdziwe przepisy: nierozpoznane linie (ostrzeżenie)", (t) => {
   for (const plik of plikiPrzepisow) {
     for (const linia of nierozpoznaneSkladniki(czytajPlik(plik))) {

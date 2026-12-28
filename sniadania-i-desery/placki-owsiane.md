@@ -22,8 +22,8 @@ Miękkie placuszki z płatków owsianych zmielonych na mąkę, jajek i dojrzałe
 - [ ] 3 jajka
 - [ ] 1 łyżeczka cynamonu
 - [ ] szczypta soli
-- [ ] ½ łyżeczki proszku do pieczenia *(opcjonalnie, dla puszystości)*
-- [ ] 2 łyżeczki oleju rzepakowego *(ok. 9 g, do smażenia; może być masło klarowane)*
+- [ ] 9 g oleju rzepakowego *(2 łyżeczki, do smażenia; może być masło klarowane)*
+- [ ] ½ łyżeczki proszku do pieczenia *(ok. 2 g; opcjonalnie, dla puszystości)*
 
 ### Wariant bananowy
 
@@ -32,12 +32,12 @@ Miękkie placuszki z płatków owsianych zmielonych na mąkę, jajek i dojrzałe
 ### Wariant jabłkowy
 
 - [ ] 180 g jabłka *(1 duże)*
-- [ ] 1 łyżka mąki orkiszowej *(ok. 10 g)*
+- [ ] 10 g mąki orkiszowej *(1 łyżka)*
 
 ### Wariant kakaowy
 
 - [ ] 120 g bardzo dojrzałego banana bez skórki *(1 duży, z brązowymi plamkami)*
-- [ ] 1 łyżka kakao bez cukru *(ok. 6 g)*
+- [ ] 6 g kakao bez cukru *(1 łyżka)*
 
 ## Przygotowanie
 
@@ -49,11 +49,11 @@ Miękkie placuszki z płatków owsianych zmielonych na mąkę, jajek i dojrzałe
 
 ### Wariant jabłkowy
 
-Zamiast banana zetrzyj na tarce o grubych oczkach 1 duże jabłko (ok. 180 g). W kroku 2 zmiksuj płatki z jajkami, cynamonem, solą i 1 łyżką mąki orkiszowej, a starte jabłko dodaj na końcu i wmieszaj łyżką, żeby zostały w cieście soczyste kawałki. Gdy wolisz słodsze placki, zmiksuj z ciastem pół banana. Smaż minutę dłużej z każdej strony, bo jabłko daje więcej wilgoci. Pasuje do nich łyżka powideł śliwkowych.
+Zamiast banana zetrzyj na tarce o grubych oczkach 1 duże jabłko (ok. 180 g). W kroku 2 zmiksuj płatki z jajkami, cynamonem, solą i 10 g mąki orkiszowej (1 łyżka), a starte jabłko dodaj na końcu i wmieszaj łyżką, żeby zostały w cieście soczyste kawałki. Gdy wolisz słodsze placki, zmiksuj z ciastem pół banana. Smaż minutę dłużej z każdej strony, bo jabłko daje więcej wilgoci. Pasuje do nich łyżka powideł śliwkowych.
 
 ### Wariant kakaowy
 
-W kroku 2 dodaj do ciasta 1 łyżkę kakao bez cukru. Kakao jest gorzkawe, więc weź bardzo dojrzałego banana, z brązowymi plamkami.
+W kroku 2 dodaj do ciasta 6 g kakao bez cukru (1 łyżka). Kakao jest gorzkawe, więc weź bardzo dojrzałego banana, z brązowymi plamkami.
 
 ### Jeden duży omlet
 

@@ -25,20 +25,20 @@ Zdrowsza wersja (290 kcal/szt.): [Jagodzianki – zdrowsza wersja](jagodzianki-z
 
 - [ ] 560 g mąki pszennej typ 450 *(500 g do ciasta + 60 g do kruszonki)*
 - [ ] 280 g cukru *(100 g do ciasta + 140 g do nadzienia + 40 g do kruszonki)*
-- [ ] 16 g cukru z wanilią *(1 opakowanie)*
-- [ ] 1 łyżeczka soli *(ok. 6 g)*
+- [ ] 6 g soli *(1 łyżeczka)*
 - [ ] 14 g drożdży suszonych instant
-- [ ] 190 g masła *(150 g miękkiego do ciasta + 40 g zimnego do kruszonki)*
 - [ ] 3 jajka w temperaturze pokojowej *(2 do ciasta + 1 do smarowania)*
 - [ ] 65 g kwaśnej śmietany 18%
 - [ ] 120 ml mleka + 1 łyżka *(letnie, ok. 37°C, do ciasta + łyżka do smarowania)*
-- [ ] 800 g jagód (mogą być mrożone, bez rozmrażania)
-- [ ] 80 g mąki ziemniaczanej (przy świeżych jagodach 60 g)
-- [ ] ½ cytryny (skórka)
+- [ ] 190 g masła *(150 g miękkiego do ciasta + 40 g zimnego do kruszonki)*
+- [ ] 16 g cukru z wanilią *(1 opakowanie)*
+- [ ] 80 g mąki ziemniaczanej *(przy świeżych jagodach 60 g)*
+- [ ] ½ cytryny *(skórka)*
+- [ ] 800 g jagód *(mogą być mrożone, bez rozmrażania)*
 
 ## Przygotowanie
 
-1. **Ciasto.** W dużej misce wymieszaj 500 g mąki, 100 g cukru, 1 łyżeczkę soli i 14 g drożdży. Dodaj 2 jajka, 65 g śmietany i 120 ml letniego mleka. Wyrabiaj ok. 5 minut, aż składniki się połączą.
+1. **Ciasto.** W dużej misce wymieszaj 500 g mąki, 100 g cukru, 6 g soli (1 łyżeczka) i 14 g drożdży. Dodaj 2 jajka, 65 g śmietany i 120 ml letniego mleka. Wyrabiaj ok. 5 minut, aż składniki się połączą.
 2. **Masło.** Dodawaj 150 g miękkiego masła po kawałku, wyrabiając po każdym, aż się wchłonie. Potem wyrabiaj jeszcze ok. 10 minut. Ciasto jest gotowe, gdy jest gładkie, odchodzi od miski, a mały kawałek rozciągnięty palcami tworzy cienkie, prześwitujące „okienko”, które się nie rwie. Na początku będzie się kleić – nie dosypuj mąki.
 3. **Pierwsze wyrastanie.** Przykryj miskę i odstaw w miejsce o temperaturze 24–28°C (np. wyłączony piekarnik z zapaloną żarówką) na ok. 2 godziny, aż ciasto podwoi objętość.
 4. **Kruszonka i sucha mieszanka.** W tym czasie połącz 60 g mąki z 40 g cukru i dodaj 40 g pokrojonego zimnego masła. Rozcieraj palcami, aż powstaną grudki. Wstaw do lodówki. Potem w osobnej misce wymieszaj 140 g cukru, 16 g cukru z wanilią, 80 g mąki ziemniaczanej (przy świeżych jagodach 60 g) i skórkę z ½ cytryny. To sucha mieszanka do nadzienia – z jagodami połączysz ją dopiero przy nadziewaniu, żeby nie puściły soku.

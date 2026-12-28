@@ -26,15 +26,15 @@ Zdrowsza wersja (330 kcal/porcję): [Omlet jogurtowy z borówkami – zdrowsza w
 - [ ] 20 g miodu *(1 łyżka)*
 - [ ] ½ cytryny *(skórka)*
 - [ ] 70 g mąki pszennej typ 450
-- [ ] 1 łyżeczka proszku do pieczenia *(płaska)*
+- [ ] 1 łyżeczka proszku do pieczenia *(ok. 4 g)*
+- [ ] 12 g masła *(1 łyżka, do smażenia)*
 - [ ] szczypta soli
 - [ ] 100 g borówek amerykańskich *(świeże albo mrożone)*
-- [ ] 1 łyżka masła *(ok. 12 g, do smażenia)*
 
 ## Przygotowanie
 
 1. **Masa.** Oddziel żółtka od białek, białka przełóż do czystej, suchej miski. Do żółtek dodaj 150 g skyru, 20 g miodu i skórkę otartą z ½ cytryny i wymieszaj trzepaczką na gładko. Wsyp 70 g mąki wymieszanej z płaską łyżeczką proszku do pieczenia i mieszaj tylko do połączenia, bez grudek mąki. Masa jest gęsta jak budyń.
-2. **Patelnia.** Postaw patelnię nieprzywierającą o średnicy 24–26 cm na małym ogniu i rozpuść na niej łyżkę masła. Przygotuj pokrywkę i duży płaski talerz.
+2. **Patelnia.** Postaw patelnię nieprzywierającą o średnicy 24–26 cm na małym ogniu i rozpuść na niej 12 g masła (1 łyżka). Przygotuj pokrywkę i duży płaski talerz.
 3. **Piana.** Ubij białka ze szczyptą soli na sztywno, aż piana nie zsuwa się z odwróconej miski. Wmieszaj trzepaczką ⅓ piany do masy, żeby ją rozluźnić, a resztę dodaj szpatułką i łącz delikatnie, z dołu do góry, aż znikną białe smugi.
 4. **Smażenie.** Wyłóż ciasto na patelnię i wyrównaj. Wciśnij w wierzch 100 g borówek (mrożone prosto z zamrażarki, bez rozmrażania). Przykryj i smaż na małym ogniu 7–9 minut, aż wierzch zmatowieje i się zetnie, a brzegi odejdą od patelni. Spód ma być złoty, nie ciemny – gdy brązowieje za szybko, zmniejsz ogień.
 5. **Odwracanie.** Zsuń omlet na talerz, przykryj go patelnią i odwróć razem z talerzem. Smaż bez przykrycia jeszcze 2–3 minuty, aż patyczek wbity w środek wyjdzie suchy.

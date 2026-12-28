@@ -20,12 +20,12 @@ Wersja podstawowa (530 kcal/porcję bez nadzienia): [Naleśniki](nalesniki.md).
 
 ## Składniki
 
+- [ ] 4 jajka
+- [ ] ½ łyżeczki soli *(ok. 3 g)*
+- [ ] 500 ml mleka 2% *(2 szklanki)*
 - [ ] 150 g mąki pszennej typ 450 *(1 szklanka)*
 - [ ] 150 g mąki pszennej razowej typ 2000 *(1 szklanka)*
-- [ ] 4 jajka
-- [ ] 500 ml mleka 2% *(2 szklanki)*
 - [ ] 375 ml wody gazowanej albo zwykłej *(1½ szklanki)*
-- [ ] ½ łyżeczki soli *(ok. 3 g)*
 - [ ] 26 g oleju rzepakowego *(2 łyżki)*
 
 ## Przygotowanie

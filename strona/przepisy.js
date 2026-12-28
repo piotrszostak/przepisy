@@ -274,6 +274,8 @@ const ZAOKRAGLENIE = {
 const ZAOKRAGLENIE_BEZ_JEDNOSTKI = 1;
 // Kupuje się całe puszki, więc dopisek w nawiasie („(400 g)”) liczy się od zaokrąglonej liczby puszek.
 const JEDNOSTKI_CALE = new Set(["puszka"]);
+// Tak samo waga sztuk („1 średnia cebula (ok. 100 g)”), ale nie podział („3 jajka (2 do ciasta + …)”).
+const WAGA_W_DOPISKU = /\d\s(?:g|ml)(?!\p{L})/u;
 // Miarki szklanek nie mają równego kroku: ¼, ⅓, ½, ⅔, ¾ i całe.
 const MIARKI_SZKLANKI = [0, 1 / 4, 1 / 3, 1 / 2, 2 / 3, 3 / 4, 1];
 const JEDNOSTKI_DZIESIETNE = new Set(["kg", "l"]);
@@ -505,9 +507,13 @@ export function przeliczSkladnik(tekstLinii, mnoznik) {
   const [poczatek, ok = ""] = dopasowanie;
   const linia = { jednostka: null, nazwa: skladnik.nazwa };
   const ilosc = przeliczIlosc(mnoznik, linia, [poczatek, ...dopasowanie.slice(2)]);
-  const mnoznikDopiskow = JEDNOSTKI_CALE.has(ilosc.jednostka)
-    ? ilosc.liczba / naLiczbe(dopasowanie[2])
-    : mnoznik;
+  const wagaSztuk =
+    (ilosc.jednostka === null || ilosc.jednostka === "ząbek") &&
+    WAGA_W_DOPISKU.test(skladnik.dopisek ?? "");
+  const mnoznikDopiskow =
+    JEDNOSTKI_CALE.has(ilosc.jednostka) || wagaSztuk
+      ? ilosc.liczba / naLiczbe(dopasowanie[4] ?? dopasowanie[2])
+      : mnoznik;
   const reszta = (skladnik.tekst.slice(poczatek.length) + dodatek).replace(
     DOPISEK_W_NAWIASIE,
     (_, dopisek) =>

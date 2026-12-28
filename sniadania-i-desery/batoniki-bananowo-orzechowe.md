@@ -20,7 +20,6 @@ Miękkie, mocno kakaowe batoniki z banana, daktyli, orzechów i nasion, bez piec
 ## Składniki
 
 - [ ] 80 g suszonych daktyli bez pestek *(ok. 11 sztuk)*
-- [ ] 120 g dojrzałego banana bez skórki *(1 duży)*
 - [ ] 50 g orzechów laskowych *(ok. ⅓ szklanki)*
 - [ ] 40 g łuskanych pestek słonecznika *(4 łyżki)*
 - [ ] 30 g kakao bez cukru *(5 łyżek)*
@@ -28,6 +27,7 @@ Miękkie, mocno kakaowe batoniki z banana, daktyli, orzechów i nasion, bez piec
 - [ ] 20 g łuskanych nasion konopi *(2 łyżki)*
 - [ ] ½ łyżeczki cynamonu
 - [ ] szczypta soli
+- [ ] 120 g dojrzałego banana bez skórki *(1 duży)*
 
 ## Przygotowanie
 

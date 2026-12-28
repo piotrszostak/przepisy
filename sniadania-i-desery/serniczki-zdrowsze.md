@@ -22,17 +22,17 @@ Wersja podstawowa (360 kcal/porcję): [Serniczki](serniczki.md).
 
 - [ ] 250 g twarogu półtłustego w kostce
 - [ ] 1 jajko
-- [ ] ½ łyżki cukru z wanilią *(ok. 8 g)*
+- [ ] 8 g cukru z wanilią *(½ łyżki)*
 - [ ] szczypta soli
 - [ ] 40–50 g mąki owsianej *(30 g do masy + 10 g do obtaczania + do 10 g, gdy masa się klei)*
-- [ ] 1 łyżeczka oleju rzepakowego *(ok. 5 g)*
+- [ ] 5 g oleju rzepakowego *(1 łyżeczka)*
 
 ## Przygotowanie
 
 1. **Twaróg.** Jeśli twaróg jest mokry, zawiń go w czystą ściereczkę i mocno odciśnij. Przetrzyj 250 g twarogu przez sito albo zmiksuj blenderem, aż będzie gładki, bez grudek.
 2. **Masa.** Do twarogu dodaj 1 jajko, 8 g cukru z wanilią i szczyptę soli i wymieszaj. Wsyp 30 g mąki owsianej, wymieszaj i odstaw na 5 minut, żeby mąka wchłonęła wilgoć. Masa jest miękka i lekko klejąca, ale daje się uformować w kulkę. Jeśli lepi się do dłoni i rozpływa, dosyp do 10 g mąki owsianej.
 3. **Formowanie.** Rozsyp 10 g mąki owsianej na talerzu. Nabieraj łyżką porcje masy (wyjdzie 8), obtaczaj w mące, formuj kulki i spłaszczaj je na dłoni na placki o grubości ok. 1,5 cm i średnicy ok. 6 cm. W tym czasie rozgrzewaj patelnię z powłoką nieprzywierającą (najlepiej o średnicy 26–28 cm) na średnio-małym ogniu.
-4. **Smażenie.** Rozprowadź po patelni 1 łyżeczkę oleju rzepakowego papierowym ręcznikiem i ułóż placki. Smaż 3–4 minuty, aż spód będzie złoty, przewróć łopatką i smaż jeszcze 3–4 minuty. Na koniec przykryj patelnię i smaż 2 minuty, żeby środek się dogrzał. Placki są gotowe, gdy oba boki są złote, a placek sprężynuje pod palcem. Jeśli nie mieszczą się naraz, smaż w dwóch turach.
+4. **Smażenie.** Rozprowadź po patelni 5 g oleju rzepakowego (1 łyżeczka) papierowym ręcznikiem i ułóż placki. Smaż 3–4 minuty, aż spód będzie złoty, przewróć łopatką i smaż jeszcze 3–4 minuty. Na koniec przykryj patelnię i smaż 2 minuty, żeby środek się dogrzał. Placki są gotowe, gdy oba boki są złote, a placek sprężynuje pod palcem. Jeśli nie mieszczą się naraz, smaż w dwóch turach.
 5. **Podanie.** Podawaj na ciepło, z jogurtem naturalnym i świeżymi owocami.
 
 ### Wersja z piekarnika, bez tłuszczu

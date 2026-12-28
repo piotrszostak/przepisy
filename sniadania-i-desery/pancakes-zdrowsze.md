@@ -22,7 +22,7 @@ Wersja podstawowa (520 kcal/porcję bez dodatków): [Pancakes na maślance](panc
 
 - [ ] 100 g mąki pszennej typ 450 *(⅔ szklanki)*
 - [ ] 100 g mąki pszennej razowej typ 2000 *(⅔ szklanki)*
-- [ ] 1½ łyżeczki proszku do pieczenia *(ok. 6 g)*
+- [ ] 6 g proszku do pieczenia *(1½ łyżeczki)*
 - [ ] ½ łyżeczki sody oczyszczonej *(ok. 3 g)*
 - [ ] szczypta soli
 - [ ] 15 g cukru pudru *(2 łyżki)*
@@ -33,8 +33,8 @@ Wersja podstawowa (520 kcal/porcję bez dodatków): [Pancakes na maślance](panc
 
 ## Przygotowanie
 
-1. **Suche składniki.** W dużej misce wymieszaj trzepaczką 100 g mąki pszennej (⅔ szklanki), 100 g mąki razowej (⅔ szklanki), 1½ łyżeczki proszku do pieczenia, ½ łyżeczki sody, szczyptę soli i 15 g cukru pudru (2 łyżki).
-2. **Mokre składniki.** W drugiej misce roztrzep 1 jajko z 340 ml maślanki (ok. 1⅓ szklanki), 2 łyżkami oleju i, jeśli chcesz, ½ łyżeczki ekstraktu waniliowego.
+1. **Suche składniki.** W dużej misce wymieszaj trzepaczką 100 g mąki pszennej (⅔ szklanki), 100 g mąki razowej (⅔ szklanki), 6 g proszku do pieczenia (1½ łyżeczki), ½ łyżeczki sody, szczyptę soli i 15 g cukru pudru (2 łyżki).
+2. **Mokre składniki.** W drugiej misce roztrzep 1 jajko z 340 ml maślanki (ok. 1⅓ szklanki), 30 ml oleju (2 łyżki) i, jeśli chcesz, ½ łyżeczki ekstraktu waniliowego.
 3. **Ciasto.** Wlej mokre składniki do suchych i wymieszaj trzepaczką albo łyżką kilkoma ruchami, tylko do połączenia – małe grudki mają zostać. Nie używaj blendera ani miksera: długie mieszanie robi placki gumowe i płaskie.
 4. **Odpoczynek.** Odstaw ciasto na 10 minut, nie mieszając go już; mąka razowa wchłonie w tym czasie część płynu. Ciasto jest gęste jak kwaśna śmietana i powoli spływa z łyżki. W tym czasie nagrzej piekarnik do 80°C, rozgrzej dużą patelnię na średnim ogniu i pokrój owoce.
 5. **Smażenie.** Przetrzyj patelnię papierowym ręcznikiem z odrobiną oleju. Nabieraj po ok. 60 ml ciasta (¼ szklanki) na placek i wylewaj z odstępami, po 2–3 naraz; ciasto samo rozpłynie się na ok. 10 cm. Smaż ok. 2 minut, aż pęcherzyki na wierzchu zaczną pękać, a brzegi zmatowieją, przewróć łopatką i smaż jeszcze ok. 1 minuty, aż spód się zezłoci. Patelnię przecieraj olejem co 2–3 partie.

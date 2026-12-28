@@ -24,36 +24,36 @@ Wersja podstawowa, z ciecierzycą (500 kcal/porcję): [Zupa massaman z ciecierzy
 ## Składniki
 
 - [ ] 400 g tofu naturalnego *(w kostce, nie aksamitne)*
-- [ ] 1 średnia cebula
-- [ ] 3 ząbki czosnku
+- [ ] 1 średnia cebula *(ok. 100 g)*
+- [ ] 3 ząbki czosnku *(ok. 15 g)*
 - [ ] 250 g ziemniaków
 - [ ] 150 g marchewki
-- [ ] 150 g fasolki szparagowej
-- [ ] 100 g świeżego szpinaku (2 garście)
-- [ ] 1 łyżka oleju roślinnego *(ok. 13 g)*
+- [ ] 13 g oleju roślinnego *(1 łyżka)*
 - [ ] 50 g pasty curry massaman
-- [ ] 1 puszka mleka kokosowego light (400 ml)
+- [ ] 1 puszka mleka kokosowego light *(400 ml)*
 - [ ] 100 ml wody
 - [ ] 3 sztuki liści laurowych
 - [ ] 4 ziarna ziela angielskiego
 - [ ] 1 kawałek kory cynamonu *(ok. 5 cm)*
 - [ ] 1 gwiazdka anyżu
+- [ ] 150 g fasolki szparagowej
+- [ ] ½ limonki *(sok, ok. 15 ml)*
 - [ ] 40 g masła orzechowego crunchy *(ok. 2½ łyżki)*
-- [ ] 1 łyżeczka cukru *(ok. 5 g)*
+- [ ] 100 g świeżego szpinaku *(2 garście)*
+- [ ] 5 g cukru *(1 łyżeczka)*
 - [ ] 15 ml sosu sojowego *(1 łyżka)*
-- [ ] ½ limonki (sok)
 - [ ] świeża kolendra
 
 ## Przygotowanie
 
 1. **Przygotowanie warzyw.** Owiń 400 g tofu ręcznikiem papierowym i lekko dociśnij, żeby oddało wodę. Obierz i posiekaj 1 średnią cebulę oraz 3 ząbki czosnku. Obierz 250 g ziemniaków i pokrój w kostkę ok. 2 cm, a 150 g marchewki w plasterki ok. ½ cm.
-2. **Cebula.** Rozgrzej 1 łyżkę oleju w garnku na średnim ogniu i smaż cebulę ok. 4 minuty, aż się zeszkli.
+2. **Cebula.** Rozgrzej 13 g oleju (1 łyżka) w garnku na średnim ogniu i smaż cebulę ok. 4 minuty, aż się zeszkli.
 3. **Pasta curry.** Dodaj 50 g pasty i smaż 1½ minuty, mieszając. Dorzuć czosnek i smaż jeszcze 30 sekund, aż wszystko mocno zapachnie.
 4. **Wywar.** Wlej puszkę mleka kokosowego light i 100 ml wody, wymieszaj z pastą. Dodaj 3 liście laurowe, 4 ziarna ziela angielskiego, kawałek kory cynamonu i gwiazdkę anyżu, najlepiej w torebce na przyprawy, i zagotuj. W tym czasie odetnij końcówki 150 g fasolki i pokrój ją na kawałki ok. 3 cm.
 5. **Warzywa.** Wrzuć ziemniaki, marchewkę i fasolkę. Gotuj pod przykryciem na małym ogniu 10 minut. W tym czasie pokrój tofu w kostkę ok. 2 cm i wyciśnij sok z ½ limonki.
 6. **Tofu.** Dodaj tofu i gotuj jeszcze 5 minut, aż widelec łatwo wejdzie w największy kawałek ziemniaka, a fasolka będzie miękka.
 7. **Zagęszczanie.** Wyjmij przyprawy. Odlej do kubka trochę gorącego wywaru, rozmieszaj w nim 40 g masła orzechowego, aż zostaną tylko kawałki orzeszków, i wlej z powrotem do garnka.
-8. **Szpinak i doprawienie.** Wmieszaj 100 g szpinaku i gotuj 1–2 minuty, aż zwiędnie. Dodaj 1 łyżeczkę cukru, a potem po trochu 1 łyżkę sosu sojowego, próbując po drodze.
+8. **Szpinak i doprawienie.** Wmieszaj 100 g szpinaku i gotuj 1–2 minuty, aż zwiędnie. Dodaj 5 g cukru (1 łyżeczka), a potem po trochu 15 ml sosu sojowego (1 łyżka), próbując po drodze.
 9. **Limonka.** Zdejmij garnek z ognia i wlej sok z limonki. Podawaj z posiekaną kolendrą.
 
 ## Wartości odżywcze

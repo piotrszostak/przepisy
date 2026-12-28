@@ -20,18 +20,18 @@ Zdrowsza wersja (300 kcal/porcję): [Kasza manna na mleku – zdrowsza wersja](k
 ## Składniki
 
 - [ ] 1 l mleka *(750 ml do gotowania + 250 ml do rozrobienia kaszy)*
-- [ ] 110 g kaszy manny *(ok. 10 płaskich łyżek)*
 - [ ] 24 g cukru *(6 łyżeczek: 2 łyżeczki do mleka + 4 łyżeczki na wierzch)*
 - [ ] 1 łyżeczka cukru z wanilią *(ok. 4 g)*
 - [ ] szczypta soli
+- [ ] 110 g kaszy manny *(ok. 10 płaskich łyżek)*
 - [ ] 1 łyżeczka cynamonu *(na wierzch)*
 - [ ] 20 g masła *(1½ łyżki; opcjonalnie)*
 - [ ] 100 ml soku malinowego *(opcjonalnie, zamiast cukru z cynamonem)*
 
 ## Przygotowanie
 
-1. **Mleko.** Wypłucz garnek z grubym dnem zimną wodą i nie wycieraj go – mleko mniej przywrze. Wlej 750 ml mleka, dodaj 2 łyżeczki cukru, łyżeczkę cukru z wanilią i szczyptę soli. Podgrzewaj na średnim ogniu, aż zacznie się gotować. Pilnuj garnka, bo mleko szybko kipi.
-2. **Kasza.** W tym czasie wymieszaj trzepaczką 110 g kaszy manny z 250 ml zimnego mleka, aż nie będzie grudek. Osobno wymieszaj 4 łyżeczki cukru z łyżeczką cynamonu.
+1. **Mleko.** Wypłucz garnek z grubym dnem zimną wodą i nie wycieraj go – mleko mniej przywrze. Wlej 750 ml mleka, dodaj 8 g cukru (2 łyżeczki), łyżeczkę cukru z wanilią i szczyptę soli. Podgrzewaj na średnim ogniu, aż zacznie się gotować. Pilnuj garnka, bo mleko szybko kipi.
+2. **Kasza.** W tym czasie wymieszaj trzepaczką 110 g kaszy manny z 250 ml zimnego mleka, aż nie będzie grudek. Osobno wymieszaj 16 g cukru (4 łyżeczki) z łyżeczką cynamonu.
 3. **Gotowanie.** Zamieszaj kaszę jeszcze raz, bo opada na dno, i wlej ją cienkim strumieniem do gotującego się mleka, cały czas mieszając trzepaczką. Zmniejsz ogień do małego i gotuj 5–7 minut, często mieszając po dnie. Kasza jest gotowa, gdy zgęstnieje, a trzepaczka zostawia na niej wyraźny ślad.
 4. **Masło.** Jeśli chcesz, zdejmij garnek z ognia i wmieszaj 20 g masła, aż się rozpuści.
 5. **Podanie.** Rozłóż kaszę na 4 talerze i podawaj od razu. Każdą porcję posyp czubatą łyżeczką cukru z cynamonem albo polej 1–2 łyżkami soku malinowego.

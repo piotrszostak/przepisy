@@ -23,14 +23,14 @@ Zdrowsza wersja (420 kcal/porcję, z prażonymi jabłkami): [Omlet cesarski – 
 ## Składniki
 
 - [ ] 3 jajka *(rozmiar M)*
+- [ ] ½ cytryny *(skórka)*
 - [ ] 70 g mąki pszennej typ 450 *(½ szklanki)*
 - [ ] 125 ml mleka *(½ szklanki)*
 - [ ] 1 łyżeczka cukru z wanilią *(ok. 4 g)*
-- [ ] 16 g cukru *(4 łyżeczki: 2 do piany + 2 do karmelu)*
-- [ ] ½ cytryny *(skórka)*
 - [ ] mała szczypta soli
+- [ ] 16 g cukru *(4 łyżeczki: 2 do piany + 2 do karmelu)*
 - [ ] 35 g masła *(25 g do smażenia + 10 g do karmelu)*
-- [ ] 1 łyżka cukru pudru *(ok. 10 g, do posypania)*
+- [ ] 10 g cukru pudru *(1 łyżka, do posypania)*
 - [ ] 20 g rodzynek *(2 łyżki; opcjonalnie)*
 - [ ] 30 ml rumu *(2 łyżki; opcjonalnie, do namoczenia rodzynek; może być gorąca woda)*
 - [ ] szczypta cynamonu *(opcjonalnie)*
@@ -38,13 +38,13 @@ Zdrowsza wersja (420 kcal/porcję, z prażonymi jabłkami): [Omlet cesarski – 
 
 ## Przygotowanie
 
-1. **Jajka i rodzynki.** Włóż 3 jajka w skorupkach do miski z ciepłą wodą z kranu na ok. 10 minut – ocieplone białka ubijają się wyżej. Jeśli dodajesz rodzynki, zalej 20 g rodzynek 2 łyżkami rumu albo gorącej wody i odstaw. W tym czasie umyj cytrynę i zetrzyj skórkę z jej połowy.
+1. **Jajka i rodzynki.** Włóż 3 jajka w skorupkach do miski z ciepłą wodą z kranu na ok. 10 minut – ocieplone białka ubijają się wyżej. Jeśli dodajesz rodzynki, zalej 20 g rodzynek rumem albo gorącą wodą (30 ml, czyli 2 łyżki) i odstaw. W tym czasie umyj cytrynę i zetrzyj skórkę z jej połowy.
 2. **Masa.** Oddziel żółtka od białek, białka przełóż do czystej, suchej miski. W drugiej misce wymieszaj trzepaczką 70 g mąki ze 125 ml mleka na gładką masę bez grudek. Dodaj żółtka, łyżeczkę cukru z wanilią i skórkę z cytryny i wymieszaj. Odstaw masę na ok. 10 minut, żeby mąka napęczniała – omlet będzie puszystszy.
-3. **Piana.** W tym czasie ubij białka z małą szczyptą soli. Gdy zaczną bieleć i gęstnieć, dodawaj stopniowo 2 łyżeczki cukru (8 g) i ubijaj na sztywno, aż piana jest błyszcząca i nie zsuwa się z odwróconej miski. Wmieszaj trzepaczką ⅓ piany do masy, żeby ją rozluźnić, a resztę dodaj łyżką i łącz delikatnie, z dołu do góry, aż znikną białe smugi.
+3. **Piana.** W tym czasie ubij białka z małą szczyptą soli. Gdy zaczną bieleć i gęstnieć, dodawaj stopniowo 8 g cukru (2 łyżeczki) i ubijaj na sztywno, aż piana jest błyszcząca i nie zsuwa się z odwróconej miski. Wmieszaj trzepaczką ⅓ piany do masy, żeby ją rozluźnić, a resztę dodaj łyżką i łącz delikatnie, z dołu do góry, aż znikną białe smugi.
 4. **Masło.** Postaw patelnię nieprzywierającą o średnicy 24–26 cm na średnim ogniu i rozpuść na niej 25 g masła. Gdy masło zacznie skwierczeć, zbierz łyżką pianę z wierzchu – sklarowane masło nie przypali się przy dłuższym smażeniu. Rozprowadź je po całej patelni.
 5. **Smażenie.** Zmniejsz ogień do małego. Wlej masę, wyrównaj ją i rozsyp na wierzchu odsączone rodzynki – w masie opadłyby na spód i się przypaliły. Smaż ok. 5 minut, aż spód jest złocisty, brzegi się ścięły, a wierzch jest jeszcze lekko wilgotny.
 6. **Odwracanie i rwanie.** Przewróć omlet szeroką łopatką albo zsuń go na talerz, przykryj patelnią i odwróć razem z talerzem. Nie przejmuj się, jeśli się porwie – i tak zaraz go porwiesz. Smaż ok. 1 minuty, potem porwij go na patelni dwoma widelcami na kawałki wielkości 3–4 cm.
-7. **Karmel.** Dodaj 10 g masła i posyp kawałki 2 łyżeczkami cukru (8 g). Zwiększ ogień do średniego i podrzucaj albo mieszaj 1–2 minuty, aż cukier się rozpuści, a brzegi kawałków się zeszklą i zrobią chrupiące. Środki mają zostać lekko kremowe – nie dosmażaj do suchości.
+7. **Karmel.** Dodaj 10 g masła i posyp kawałki 8 g cukru (2 łyżeczki). Zwiększ ogień do średniego i podrzucaj albo mieszaj 1–2 minuty, aż cukier się rozpuści, a brzegi kawałków się zeszklą i zrobią chrupiące. Środki mają zostać lekko kremowe – nie dosmażaj do suchości.
 8. **Podanie.** Przełóż na talerze, posyp przez sitko 10 g cukru pudru i, jeśli lubisz, szczyptą cynamonu. Podawaj od razu z powidłami śliwkowymi albo musem jabłkowym.
 
 ## Wartości odżywcze

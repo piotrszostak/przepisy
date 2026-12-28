@@ -21,7 +21,7 @@ Zdrowsza wersja (410 kcal/porcję bez dodatków): [Pancakes na maślance – zdr
 ## Składniki
 
 - [ ] 200 g mąki pszennej typ 450 *(1¼ szklanki)*
-- [ ] 1½ łyżeczki proszku do pieczenia *(ok. 6 g)*
+- [ ] 6 g proszku do pieczenia *(1½ łyżeczki)*
 - [ ] ½ łyżeczki sody oczyszczonej *(ok. 3 g)*
 - [ ] szczypta soli
 - [ ] 35 g cukru pudru *(¼ szklanki)*
@@ -32,7 +32,7 @@ Zdrowsza wersja (410 kcal/porcję bez dodatków): [Pancakes na maślance – zdr
 
 ## Przygotowanie
 
-1. **Suche składniki.** W dużej misce wymieszaj trzepaczką 200 g mąki (1¼ szklanki), 1½ łyżeczki proszku do pieczenia, ½ łyżeczki sody, szczyptę soli i 35 g cukru pudru (¼ szklanki).
+1. **Suche składniki.** W dużej misce wymieszaj trzepaczką 200 g mąki (1¼ szklanki), 6 g proszku do pieczenia (1½ łyżeczki), ½ łyżeczki sody, szczyptę soli i 35 g cukru pudru (¼ szklanki).
 2. **Mokre składniki.** W drugiej misce roztrzep 1 jajko z 320 ml maślanki (ok. 1¼ szklanki), 55 ml oleju (ok. ¼ szklanki) i, jeśli chcesz, ½ łyżeczki ekstraktu waniliowego.
 3. **Ciasto.** Wlej mokre składniki do suchych i wymieszaj trzepaczką albo łyżką kilkoma ruchami, tylko do połączenia – małe grudki mają zostać. Nie używaj blendera ani miksera: długie mieszanie robi placki gumowe i płaskie. Ciasto jest gęste jak kwaśna śmietana i powoli spływa z łyżki.
 4. **Odpoczynek.** Odstaw ciasto na 10 minut, nie mieszając go już. W tym czasie nagrzej piekarnik do 80°C, rozgrzej dużą patelnię na średnim ogniu i przygotuj dodatki.

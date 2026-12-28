@@ -20,16 +20,16 @@ Wersja podstawowa (280 kcal/porcję): [Kasza manna na mleku](kasza-manna.md).
 ## Składniki
 
 - [ ] 1 l mleka *(750 ml do gotowania + 250 ml do rozrobienia kaszy)*
-- [ ] 100 g kaszy manny razowej *(ok. 9 płaskich łyżek)*
-- [ ] 2 łyżeczki cukru *(ok. 8 g)*
+- [ ] 8 g cukru *(2 łyżeczki)*
 - [ ] 1 łyżeczka cukru z wanilią *(ok. 4 g)*
 - [ ] szczypta soli
+- [ ] 100 g kaszy manny razowej *(ok. 9 płaskich łyżek)*
 - [ ] 400 g malin *(świeże albo mrożone)*
 - [ ] 1 łyżeczka cynamonu *(na wierzch)*
 
 ## Przygotowanie
 
-1. **Mleko.** Wypłucz garnek z grubym dnem zimną wodą i nie wycieraj go – mleko mniej przywrze. Wlej 750 ml mleka, dodaj 2 łyżeczki cukru, łyżeczkę cukru z wanilią i szczyptę soli. Podgrzewaj na średnim ogniu, aż zacznie się gotować. Pilnuj garnka, bo mleko szybko kipi.
+1. **Mleko.** Wypłucz garnek z grubym dnem zimną wodą i nie wycieraj go – mleko mniej przywrze. Wlej 750 ml mleka, dodaj 8 g cukru (2 łyżeczki), łyżeczkę cukru z wanilią i szczyptę soli. Podgrzewaj na średnim ogniu, aż zacznie się gotować. Pilnuj garnka, bo mleko szybko kipi.
 2. **Kasza.** W tym czasie wymieszaj trzepaczką 100 g razowej kaszy manny z 250 ml zimnego mleka, aż nie będzie grudek.
 3. **Maliny.** Wsyp 400 g malin do małego rondelka i podgrzewaj na małym ogniu, aż puszczą sok i zaczną się rozpadać: świeże ok. 3 minut, mrożone ok. 8 minut.
 4. **Gotowanie.** Zamieszaj kaszę jeszcze raz, bo opada na dno, i wlej ją cienkim strumieniem do gotującego się mleka, cały czas mieszając trzepaczką. Zmniejsz ogień do małego i gotuj 8–10 minut, często mieszając po dnie. Kasza jest gotowa, gdy zgęstnieje, a drobinki otrąb są miękkie.

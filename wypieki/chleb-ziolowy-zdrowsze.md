@@ -25,20 +25,20 @@ Wersja podstawowa (160 kcal/kawałek): [Chleb ziołowy do odrywania](chleb-ziolo
 
 - [ ] 400 g mąki pszennej typ 450–550 + trochę do podsypania blatu
 - [ ] 200 g mąki pszennej razowej typ 2000
-- [ ] 310 g letniej wody (ok. 37°C)
+- [ ] 310 g letniej wody *(ok. 37°C)*
 - [ ] 40 g świeżych drożdży
 - [ ] ½ łyżeczki cukru *(ok. 2 g)*
-- [ ] 1¼ łyżeczki soli + szczypta *(1¼ do ciasta + szczypta do masła)*
+- [ ] 8 g soli + szczypta *(1¼ łyżeczki do ciasta + szczypta do masła)*
 - [ ] 40 g oleju rzepakowego
 - [ ] 60 g miękkiego masła + trochę do natłuszczenia formy
 - [ ] 60–80 g cebuli
-- [ ] 3 ząbki czosnku
-- [ ] 15 g świeżej natki pietruszki (same listki)
-- [ ] 15 g świeżej bazylii (same listki)
+- [ ] 3 ząbki czosnku *(ok. 15 g)*
+- [ ] 15 g świeżej natki pietruszki *(same listki)*
+- [ ] 15 g świeżej bazylii *(same listki)*
 
 ## Przygotowanie
 
-1. **Ciasto.** Najpierw wyjmij masło z lodówki, żeby zmiękło. W dużej misce połącz 400 g mąki pszennej, 200 g mąki razowej, 310 g letniej wody, 40 g pokruszonych drożdży, ½ łyżeczki cukru, 1¼ łyżeczki soli i 40 g oleju. Wyrabiaj naoliwionymi dłońmi lub mikserem z hakiem przez pełne 8–10 minut. Drożdżowe ciasto na początku się klei, więc mąki dosyp najwyżej 2 łyżki. W Thermomixie: tryb ciasta, 2 min. Jeśli ciasto jest potem jeszcze lepkie, zostaw je na 5 minut pod przykryciem, żeby mąka wchłonęła wodę, i włącz tryb ciasta jeszcze na 1–2 minuty. Dopiero potem ewentualnie dosyp te 2 łyżki mąki. Ciasto jest gotowe, gdy jest gładkie i elastyczne; z mąką razową zostaje lekko lepkie i tak ma być. Przykryj miskę i zostaw ciasto na ok. 10 minut, wtedy łatwiej się wałkuje.
+1. **Ciasto.** Najpierw wyjmij masło z lodówki, żeby zmiękło. W dużej misce połącz 400 g mąki pszennej, 200 g mąki razowej, 310 g letniej wody, 40 g pokruszonych drożdży, ½ łyżeczki cukru, 8 g soli (1¼ łyżeczki) i 40 g oleju. Wyrabiaj naoliwionymi dłońmi lub mikserem z hakiem przez pełne 8–10 minut. Drożdżowe ciasto na początku się klei, więc mąki dosyp najwyżej 2 łyżki. W Thermomixie: tryb ciasta, 2 min. Jeśli ciasto jest potem jeszcze lepkie, zostaw je na 5 minut pod przykryciem, żeby mąka wchłonęła wodę, i włącz tryb ciasta jeszcze na 1–2 minuty. Dopiero potem ewentualnie dosyp te 2 łyżki mąki. Ciasto jest gotowe, gdy jest gładkie i elastyczne; z mąką razową zostaje lekko lepkie i tak ma być. Przykryj miskę i zostaw ciasto na ok. 10 minut, wtedy łatwiej się wałkuje.
 2. **Masło ziołowe.** Gdy ciasto odpoczywa, bardzo drobno posiekaj 60–80 g cebuli, 3 ząbki czosnku, 15 g natki i 15 g bazylii (w Thermomixie: najpierw przełóż ciasto do miski, potem 8 s/obr. 5, zgarnij ze ścianek). Utrzyj z 60 g miękkiego masła i szczyptą soli na gładką, zieloną pastę (w Thermomixie: 15 s/obr. 6). Przełóż do miseczki.
 3. **Forma.** Natłuść masłem tortownicę o średnicy 26 cm albo keksówkę ok. 30 × 11 cm ([wariant poniżej](#wariant-w-keksówce)).
 4. **Wałkowanie.** Na oprószonym mąką blacie rozwałkuj ciasto na prostokąt 30 × 40 cm. Rozsmaruj na nim równo całe masło ziołowe.

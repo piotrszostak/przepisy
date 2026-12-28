@@ -25,30 +25,30 @@ Zdrowsza wersja (420 kcal/porcję bez ryżu): [Curry z batatów i kalafiora – 
 
 ## Składniki
 
-- [ ] 1 średnia cebula
-- [ ] 1 łyżka oleju roślinnego *(ok. 13 g)*
-- [ ] 2 ząbki czosnku
-- [ ] 3 cm imbiru
+- [ ] 1 średnia cebula *(ok. 100 g)*
+- [ ] 13 g oleju roślinnego *(1 łyżka)*
+- [ ] 2 ząbki czosnku *(ok. 10 g)*
+- [ ] 3 cm imbiru *(ok. 15 g)*
+- [ ] 500 g batatów
 - [ ] 2 łyżeczki mielonego kminu rzymskiego
 - [ ] 1 łyżeczka ostrej papryki
 - [ ] 2 łyżeczki kurkumy
 - [ ] 1 łyżeczka mielonej kolendry
-- [ ] ¼ łyżeczki garam masali
-- [ ] 1 puszka krojonych pomidorów (400 g)
+- [ ] 1 puszka krojonych pomidorów *(400 g)*
 - [ ] 100 ml wody
-- [ ] 500 g batatów
+- [ ] ok. 6 g soli i pieprz *(ok. 1 łyżeczka)*
 - [ ] 300 g kalafiora
-- [ ] 1 puszka mleka kokosowego (400 ml)
-- [ ] ok. 1 łyżeczka soli i pieprz *(ok. 6 g soli)*
-- [ ] ½ limonki (sok)
+- [ ] 1 puszka mleka kokosowego *(400 ml)*
 - [ ] 70 g orzechów nerkowca
+- [ ] ¼ łyżeczki garam masali
+- [ ] ½ limonki *(sok, ok. 15 ml)*
 - [ ] 250–300 g ryżu
 - [ ] świeża kolendra
 
 ## Przygotowanie
 
 1. **Cebula.** Obierz 1 średnią cebulę, przekrój na pół i pokrój w cienkie półplasterki.
-2. **Smażenie cebuli.** Rozgrzej 1 łyżkę oleju w woku lub garnku, dodaj cebulę i smaż ok. 5–6 minut, od czasu do czasu mieszając, aż się zeszkli. W tym czasie obierz i zetrzyj 2 ząbki czosnku oraz 3 cm imbiru (bez włókien), a potem zacznij obierać 500 g batatów i kroić je w kostkę ok. 2 cm – nie musisz skończyć.
+2. **Smażenie cebuli.** Rozgrzej 13 g oleju (1 łyżka) w woku lub garnku, dodaj cebulę i smaż ok. 5–6 minut, od czasu do czasu mieszając, aż się zeszkli. W tym czasie obierz i zetrzyj 2 ząbki czosnku oraz 3 cm imbiru (bez włókien), a potem zacznij obierać 500 g batatów i kroić je w kostkę ok. 2 cm – nie musisz skończyć.
 3. **Czosnek i przyprawy.** Dodaj czosnek i imbir, smaż 1 minutę, mieszając. Dodaj 2 łyżeczki kminu, 1 łyżeczkę ostrej papryki, 2 łyżeczki kurkumy i 1 łyżeczkę mielonej kolendry i smaż 30–60 sekund, aż zaczną mocno pachnieć. Nie dłużej, bo się przypalą.
 4. **Pomidory.** Dodaj puszkę pomidorów i 100 ml wody, dopraw połową soli (ok. ½ łyżeczki) i pieprzem. Przykryj i zagotuj (ok. 4 minuty). W tym czasie dokończ krojenie batatów.
 5. **Bataty.** Wrzuć bataty i jeszcze raz zagotuj.

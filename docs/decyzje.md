@@ -581,3 +581,11 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
   - jagodzianki: <https://wszystkiegoslodkiego.pl/przepisy/ciasta-drozdzowe/jagodzianki>
   - kasza manna (kopia w archiwum): <https://web.archive.org/web/20160416023010/http://allrecipes.pl/przepis/2910/kasza-manna-na-mleku.aspx>
   - batoniki: <https://fit.poradnikzdrowie.pl/diety-i-zywienie/zdrowe-odzywianie/zdrowe-batony-energetyczne-przepisy-na-batony-domowej-roboty-aa-7p65-SnxG-p3DP.html>
+
+## 2026-12-28 – miary i kolejność składników
+
+- **Miary** (użytkownik; zastępuje próg 15 g z 2026-12-16): od 5 g najpierw g albo ml, łyżki i szklanki w nawiasie. Poniżej 5 g najpierw łyżeczka, bo waga kuchenna słabo mierzy tak małe ilości. Odwrotnie, gdy miara zwyczajowa jest naturalniejsza: średnia cebula, ząbki czosnku, limonka, puszki. Przyprawy i szczypty bez gramów. Odrzucone: gramy zawsze pierwsze.
+- **Kolejność** (użytkownik): według pierwszego użycia w krokach, w jednym kroku najpierw główny składnik; do podania i opcjonalne na końcu. Odrzucone: układ według rodzaju (warzywa, nabiał, przyprawy), bo działy ma już lista zakupów.
+- *Założenia Claude:* szacunki wagi: średnia cebula 100 g, ząbek czosnku 5 g, 3 cm imbiru 15 g, sok z ½ limonki 15 ml. Banan i jabłka zostają w gramach („120 g *(1 duży)*”), bo ich waga decyduje o cieście. Cytryna na skórkę bez gramów. Wszystkie nawiasy przy składnikach kursywą. W krokach gramy też są pierwsze.
+- *Założenie Claude:* przy zmianie porcji waga w nawiasie idzie za zaokrągloną liczbą sztuk, tak jak przy puszkach (połowa porcji: „1 średnia cebula (ok. 100 g)”, a nie „(ok. 50 g)”).
+- Miar pilnuje `testy/przepisy.test.js`; kolejności test nie sprawdza.

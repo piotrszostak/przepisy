@@ -25,22 +25,22 @@ Wersja podstawowa (350 kcal/szt.): [Jagodzianki z kruszonką](jagodzianki.md).
 
 - [ ] 430 g mąki pszennej typ 450 *(400 g do ciasta + 30 g do kruszonki)*
 - [ ] 100 g mąki razowej typ 2000
-- [ ] 30 g płatków owsianych
 - [ ] 159 g cukru *(70 g do ciasta + 64 g do nadzienia + 25 g do kruszonki)*
-- [ ] 16 g cukru z wanilią *(1 opakowanie)*
-- [ ] 1 łyżeczka soli *(ok. 6 g)*
+- [ ] 6 g soli *(1 łyżeczka)*
 - [ ] 14 g drożdży suszonych instant
-- [ ] 130 g masła *(100 g miękkiego do ciasta + 30 g zimnego do kruszonki)*
 - [ ] 3 jajka w temperaturze pokojowej *(2 do ciasta + 1 do smarowania)*
 - [ ] 65 g kwaśnej śmietany 18%
 - [ ] 150 ml mleka + 1 łyżka *(letnie, ok. 37°C, do ciasta + łyżka do smarowania)*
-- [ ] 800 g jagód (mogą być mrożone, bez rozmrażania)
-- [ ] 80 g mąki ziemniaczanej (przy świeżych jagodach 60 g)
-- [ ] ½ cytryny (skórka i 1 łyżka soku)
+- [ ] 130 g masła *(100 g miękkiego do ciasta + 30 g zimnego do kruszonki)*
+- [ ] 30 g płatków owsianych
+- [ ] 16 g cukru z wanilią *(1 opakowanie)*
+- [ ] 80 g mąki ziemniaczanej *(przy świeżych jagodach 60 g)*
+- [ ] ½ cytryny *(skórka i 1 łyżka soku)*
+- [ ] 800 g jagód *(mogą być mrożone, bez rozmrażania)*
 
 ## Przygotowanie
 
-1. **Ciasto.** W dużej misce wymieszaj 400 g mąki typ 450, 100 g mąki razowej, 70 g cukru, 1 łyżeczkę soli i 14 g drożdży. Dodaj 2 jajka, 65 g śmietany i 150 ml letniego mleka. Wyrabiaj ok. 5 minut, aż składniki się połączą.
+1. **Ciasto.** W dużej misce wymieszaj 400 g mąki typ 450, 100 g mąki razowej, 70 g cukru, 6 g soli (1 łyżeczka) i 14 g drożdży. Dodaj 2 jajka, 65 g śmietany i 150 ml letniego mleka. Wyrabiaj ok. 5 minut, aż składniki się połączą.
 2. **Masło.** Dodawaj 100 g miękkiego masła po kawałku, wyrabiając po każdym, aż się wchłonie. Potem wyrabiaj jeszcze ok. 10 minut. Ciasto jest gotowe, gdy jest gładkie, odchodzi od miski, a mały kawałek rozciągnięty palcami tworzy cienkie, prześwitujące „okienko”. Z mąką razową „okienko” może się lekko rwać. Na początku ciasto będzie się kleić – nie dosypuj mąki.
 3. **Pierwsze wyrastanie.** Przykryj miskę i odstaw w miejsce o temperaturze 24–28°C (np. wyłączony piekarnik z zapaloną żarówką) na ok. 2 godziny, aż ciasto podwoi objętość.
 4. **Kruszonka i sucha mieszanka.** W tym czasie połącz 30 g mąki, 30 g płatków owsianych i 25 g cukru, dodaj 30 g pokrojonego zimnego masła. Rozcieraj palcami, aż powstaną grudki. Wstaw do lodówki. Potem w osobnej misce wymieszaj 64 g cukru, 16 g cukru z wanilią, 80 g mąki ziemniaczanej (przy świeżych jagodach 60 g) i skórkę z ½ cytryny. To sucha mieszanka do nadzienia – z jagodami połączysz ją dopiero przy nadziewaniu, żeby nie puściły soku.
