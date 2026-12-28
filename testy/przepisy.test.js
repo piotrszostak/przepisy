@@ -435,7 +435,7 @@ test("prawdziwe przepisy: wybrane linie składników", () => {
     "obiady/curry-bataty-kalafior-zdrowsze.md",
   );
   const szpinak = curry.skladniki.find((skladnik) => skladnik.nazwa === "świeżego szpinaku");
-  assert.deepEqual([szpinak.ilosc, szpinak.jednostka, szpinak.dopisek], [100, "g", "2 garście"]);
+  assert.deepEqual([szpinak.ilosc, szpinak.jednostka, szpinak.dopisek], [100, "g", "4 garście"]);
 });
 
 // Strona rozumie ¼, ⅓, ½, ⅔, ¾ i gramy; „1/2 łyżeczki” czy „pół cytryny” po cichu zostałyby bez przeliczenia.

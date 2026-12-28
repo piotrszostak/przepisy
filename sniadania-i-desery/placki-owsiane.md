@@ -27,7 +27,7 @@ Miękkie placuszki z płatków owsianych zmielonych na mąkę, jajek i dojrzałe
 
 ### Wariant bananowy
 
-- [ ] 120 g dojrzałego banana bez skórki *(1 duży)*
+- [ ] 120 g dojrzałego banana bez skórki *(1 średni)*
 
 ### Wariant jabłkowy
 
@@ -36,7 +36,7 @@ Miękkie placuszki z płatków owsianych zmielonych na mąkę, jajek i dojrzałe
 
 ### Wariant kakaowy
 
-- [ ] 120 g bardzo dojrzałego banana bez skórki *(1 duży, z brązowymi plamkami)*
+- [ ] 120 g bardzo dojrzałego banana bez skórki *(1 średni, z brązowymi plamkami)*
 - [ ] 6 g kakao bez cukru *(1 łyżka)*
 
 ## Przygotowanie

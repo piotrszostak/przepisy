@@ -39,7 +39,7 @@ Wersja podstawowa, z ciecierzycą (500 kcal/porcję): [Zupa massaman z ciecierzy
 - [ ] 150 g fasolki szparagowej
 - [ ] ½ limonki *(sok, ok. 15 ml)*
 - [ ] 40 g masła orzechowego crunchy *(ok. 2½ łyżki)*
-- [ ] 100 g świeżego szpinaku *(2 garście)*
+- [ ] 100 g świeżego szpinaku *(4 garście)*
 - [ ] 5 g cukru *(1 łyżeczka)*
 - [ ] 15 ml sosu sojowego *(1 łyżka)*
 - [ ] świeża kolendra

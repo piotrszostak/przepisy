@@ -24,9 +24,9 @@ Zdrowsza wersja (310 kcal/porcję): [Serniczki – zdrowsza wersja](serniczki-zd
 - [ ] 1 jajko
 - [ ] 15 g cukru z wanilią *(1 łyżka)*
 - [ ] szczypta soli
-- [ ] 40–50 g mąki pszennej typ 450 *(30 g, czyli 2 płaskie łyżki, do masy + 10 g do obtaczania + do 10 g, gdy masa się klei)*
+- [ ] 40–50 g mąki pszennej typ 450 *(30 g, czyli 3 płaskie łyżki, do masy + 10 g do obtaczania + do 10 g, gdy masa się klei)*
 - [ ] 15 g masła klarowanego *(1 łyżka)*
-- [ ] 5 g cukru pudru *(1 łyżeczka)*
+- [ ] 5 g cukru pudru *(2 łyżeczki)*
 
 ## Przygotowanie
 
@@ -34,7 +34,7 @@ Zdrowsza wersja (310 kcal/porcję): [Serniczki – zdrowsza wersja](serniczki-zd
 2. **Masa.** Do twarogu dodaj 1 jajko, 15 g cukru z wanilią i szczyptę soli i wymieszaj. Wsyp 30 g mąki i wymieszaj tylko do połączenia. Masa jest miękka i lekko klejąca, ale daje się uformować w kulkę. Jeśli lepi się do dłoni i rozpływa, dosyp do 10 g mąki – mniej mąki to bardziej serowy smak.
 3. **Formowanie.** Rozsyp 10 g mąki na talerzu. Nabieraj łyżką porcje masy (wyjdzie 8), obtaczaj w mące, formuj kulki i spłaszczaj je na dłoni na placki o grubości ok. 1,5 cm i średnicy ok. 6 cm. W tym czasie rozgrzewaj patelnię (najlepiej o średnicy 26–28 cm) na średnio-małym ogniu.
 4. **Smażenie.** Roztop na patelni 15 g masła klarowanego (1 łyżka) i ułóż placki. Smaż 3–4 minuty, aż spód będzie złoty, przewróć łopatką i smaż jeszcze 3–4 minuty. Na koniec przykryj patelnię i smaż 2 minuty, żeby środek się dogrzał. Placki są gotowe, gdy oba boki są złote, a placek sprężynuje pod palcem. Jeśli nie mieszczą się naraz, smaż w dwóch turach.
-5. **Podanie.** Posyp 5 g cukru pudru (1 łyżeczka) i podawaj na ciepło, z dżemem albo śmietaną.
+5. **Podanie.** Posyp 5 g cukru pudru (2 łyżeczki) i podawaj na ciepło, z dżemem albo śmietaną.
 
 ## Wartości odżywcze
 

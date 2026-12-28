@@ -23,7 +23,7 @@ Wersja podstawowa (360 kcal/porcję): [Omlet jogurtowy z borówkami](omlet-jogur
 
 - [ ] 150 g skyru naturalnego *(1 opakowanie)*
 - [ ] 2 jajka
-- [ ] 10 g miodu *(1 łyżeczka)*
+- [ ] 10 g miodu *(1½ łyżeczki)*
 - [ ] ½ cytryny *(skórka)*
 - [ ] 70 g mąki orkiszowej pełnoziarnistej
 - [ ] 1 łyżeczka proszku do pieczenia *(ok. 4 g)*

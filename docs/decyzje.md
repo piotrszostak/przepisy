@@ -591,3 +591,9 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 - Miar pilnuje `testy/przepisy.test.js`; kolejności test nie sprawdza.
 - **Chleb ziołowy, sól w maśle:** ½ łyżeczki zamiast ½–1 (użytkownik; zastępuje odrzucenie z 2026-12-11). Podział dawał do 3 łyżeczek, a lista 2–2½; teraz suma się zgadza.
 - **Masło zawsze niesolone** (użytkownik: „tylko i zawsze”), w każdym przepisie; cała sól jest w składnikach. Zasada w `SZABLON.md` i skillu `/przepis`. *Założenie Claude:* przy samych składnikach bez dopisku „niesolonego”; ½ łyżeczki soli na 80 g masła ziołowego zostaje, bo to i tak więcej niż w kupnym solonym.
+
+## 2026-12-28 – sprawdzenie miar w źródłach
+
+- **Poprawione nawiasy** (użytkownik: wszystkie znalezione; gramy bez zmian): banan 120 g to 1 średni, nie duży; 10 g miodu to 1½ łyżeczki; 5 g cukru pudru to 2 łyżeczki; 100 g szpinaku to 4 garście; 30 g mąki to 3 płaskie łyżki.
+- **Potwierdzone:** ząbek czosnku 5 g, średnia cebula 100 g, 3 cm imbiru 15 g, sok z ½ limonki 15 ml, daktyl bez pestki 7 g, konopie 10 g na łyżkę, cukier 4–5 g, sól 6 g, proszek 4 g na łyżeczkę, soda 3 g na ½ łyżeczki.
+- **Źródła:** dane USDA przez https://www.nutritionvalue.org, https://www.kingarthurbaking.com/learn/ingredient-weight-chart, https://www.americastestkitchen.com/how-tos/9323-sizing-garlic-cloves, jadłospis Krakowa https://krakow.pl/zalacznik/424787 (banan 120 g, cebula 100 g, czosnek 5 g, szpinak 25 g na garść).

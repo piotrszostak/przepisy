@@ -41,7 +41,7 @@ Wersja podstawowa (490 kcal/porcję bez ryżu): [Curry z batatów i kalafiora](c
 - [ ] 1 puszka ciecierzycy *(ok. 240 g po odsączeniu)*
 - [ ] 1 puszka mleka kokosowego light *(400 ml)*
 - [ ] 40 g orzechów nerkowca
-- [ ] 100 g świeżego szpinaku *(2 garście)*
+- [ ] 100 g świeżego szpinaku *(4 garście)*
 - [ ] ¼ łyżeczki garam masali
 - [ ] ½ limonki *(sok, ok. 15 ml)*
 - [ ] 250–300 g brązowego ryżu
