@@ -301,6 +301,7 @@ async function pokazEkranGotowania(sciezka) {
     location.replace(adresPrzepisu(plik));
     return;
   }
+  blokadaEkranu.ustawWymuszenie("gotowanie", true);
   pokazGotowanie(kontener, przepis, {
     plik,
     tytul: pozycja.wpis.tytul,
@@ -374,6 +375,8 @@ function pokazEkran() {
     trasa = "";
   }
   if (kontener.querySelector(".ekran-startowy")) przewiniecieStartu = window.scrollY;
+  // Przed budową ekranu, żeby ☕ od razu pokazało wybór użytkownika.
+  if (!trasa.startsWith("gotuj/")) blokadaEkranu.ustawWymuszenie("gotowanie", false);
   if (trasa.startsWith("przepis/")) {
     pokazEkranPrzepisu(trasa.slice("przepis/".length));
     return;

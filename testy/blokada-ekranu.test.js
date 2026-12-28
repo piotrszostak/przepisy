@@ -105,12 +105,12 @@ test("nie wygaszaj: wyjście z przepisu, zanim przeglądarka da zgodę, nie zost
 test("nie wygaszaj: gdy liczy minutnik, ekran trzymany sam, a po końcu wraca do wyboru (wyłączony)", async () => {
   const api = wakeLockTestowy();
   const blokada = utworzBlokadeEkranu(api);
-  await blokada.ustawWymuszenie(true);
+  await blokada.ustawWymuszenie("minutnik", true);
   assert.equal(blokada.wlaczona, true);
   assert.equal(blokada.wymuszona, true);
   assert.equal(api.aktywne.length, 1);
 
-  await blokada.ustawWymuszenie(false);
+  await blokada.ustawWymuszenie("minutnik", false);
   assert.equal(blokada.wlaczona, false);
   assert.equal(api.aktywne.length, 0);
 });
@@ -119,9 +119,9 @@ test("nie wygaszaj: włączona ręcznie zostaje włączona po końcu minutnika, 
   const api = wakeLockTestowy();
   const blokada = utworzBlokadeEkranu(api);
   await blokada.wlacz();
-  await blokada.ustawWymuszenie(true);
+  await blokada.ustawWymuszenie("minutnik", true);
   assert.equal(api.prosby, 1);
-  await blokada.ustawWymuszenie(false);
+  await blokada.ustawWymuszenie("minutnik", false);
   assert.equal(blokada.wlaczona, true);
   assert.equal(api.aktywne.length, 1);
 });
@@ -130,18 +130,38 @@ test("nie wygaszaj: wyłączenie w trakcie minutnika nie puszcza ekranu, a po ko
   const api = wakeLockTestowy();
   const blokada = utworzBlokadeEkranu(api);
   await blokada.wlacz();
-  await blokada.ustawWymuszenie(true);
+  await blokada.ustawWymuszenie("minutnik", true);
   await blokada.wylacz();
   assert.equal(api.aktywne.length, 1);
-  await blokada.ustawWymuszenie(false);
+  await blokada.ustawWymuszenie("minutnik", false);
   assert.equal(api.aktywne.length, 0);
 });
 
 test("nie wygaszaj: po powrocie do strony minutnik znowu trzyma ekran", async () => {
   const api = wakeLockTestowy();
   const blokada = utworzBlokadeEkranu(api);
-  await blokada.ustawWymuszenie(true);
+  await blokada.ustawWymuszenie("minutnik", true);
   api.zwolnijJakPrzegladarka();
   await blokada.poPowrocie();
   assert.equal(api.aktywne.length, 1);
+});
+
+test("nie wygaszaj: koniec minutnika nie puszcza ekranu w trakcie gotowania ani odwrotnie", async () => {
+  for (const [konczySie, zostaje] of [
+    ["minutnik", "gotowanie"],
+    ["gotowanie", "minutnik"],
+  ]) {
+    const api = wakeLockTestowy();
+    const blokada = utworzBlokadeEkranu(api);
+    await blokada.ustawWymuszenie("gotowanie", true);
+    await blokada.ustawWymuszenie("minutnik", true);
+    assert.equal(api.aktywne.length, 1);
+    await blokada.ustawWymuszenie(konczySie, false);
+    assert.equal(api.aktywne.length, 1);
+    assert.equal(blokada.wymuszonaPrzez(konczySie), false);
+    assert.equal(blokada.wymuszonaPrzez(zostaje), true);
+    await blokada.ustawWymuszenie(zostaje, false);
+    assert.equal(blokada.wlaczona, false);
+    assert.equal(api.aktywne.length, 0);
+  }
 });

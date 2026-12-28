@@ -10,7 +10,7 @@ import {
   przytnijDoMiejsca,
   znajdzCzasy,
 } from "./minutnik.js";
-import { odswiezPrzyciskBlokady } from "./blokada-ekranu.js";
+import { odswiezPrzyciskiBlokady } from "./blokada-ekranu.js";
 import { pokazDymek } from "./pasek.js";
 import { utworzDzwonek } from "./dzwonek.js";
 import { element } from "./element.js";
@@ -519,12 +519,10 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
     rysujOkno();
     zaplanujDzwonki();
     const liczy = Boolean(najblizszy);
-    if (liczy !== blokadaEkranu.wymuszona) {
-      blokadaEkranu.ustawWymuszenie(liczy).then(() => {
-        for (const kawa of document.querySelectorAll(".naglowek__przyciski .przycisk-blokady")) {
-          odswiezPrzyciskBlokady(kawa, blokadaEkranu);
-        }
-      });
+    if (liczy !== blokadaEkranu.wymuszonaPrzez("minutnik")) {
+      blokadaEkranu
+        .ustawWymuszenie("minutnik", liczy)
+        .then(() => odswiezPrzyciskiBlokady(blokadaEkranu));
     }
     clearInterval(licznik);
     licznik = liczy ? setInterval(tik, 1000) : null;
@@ -561,6 +559,30 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
     wlaczPlynneKola();
   }
 
+  // Czasy w treści kroku („10 minut”) jako przyciski startu minutnika o podanej nazwie.
+  function oznaczCzasy(krok, tytulKroku) {
+    const nazwa = nazwaZKroku(tytulKroku);
+    const spacer = document.createTreeWalker(krok, NodeFilter.SHOW_TEXT);
+    const wezly = [];
+    while (spacer.nextNode()) wezly.push(spacer.currentNode);
+    for (const wezel of wezly) {
+      const czasy = znajdzCzasy(wezel.data);
+      if (!czasy.length || wezel.parentElement.closest("button, a")) continue;
+      const czesci = [];
+      let od = 0;
+      for (const czas of czasy) {
+        czesci.push(wezel.data.slice(od, czas.poczatek));
+        const start = przycisk("czas-kroku", `⏲ ${czas.tekst}`);
+        start.setAttribute("aria-label", `Uruchom minutnik ${czas.minuty} min: ${nazwa}`);
+        start.addEventListener("click", () => uruchom(nazwa, czas.minuty));
+        czesci.push(start);
+        od = czas.koniec;
+      }
+      czesci.push(wezel.data.slice(od));
+      wezel.replaceWith(...czesci);
+    }
+  }
+
   return {
     // Miejsce na lewo od ☕; w przepisie (zegar) bez liczenia pokazuje ⏲️.
     miejsceWPasku({ zegar = false } = {}) {
@@ -569,29 +591,11 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
       rysujMiejsce(miejsce, minutniki.najblizszy());
       return miejsce;
     },
-    // Czasy w krokach przygotowania (lista numerowana) jako przyciski startu.
+    oznaczCzasy,
+    // Wszystkie kroki przygotowania (lista numerowana) w całym przepisie.
     oznaczCzasyWKrokach(tresc) {
       for (const krok of tresc.querySelectorAll("ol > li")) {
-        const nazwa = nazwaZKroku(krok.querySelector("strong")?.textContent);
-        const spacer = document.createTreeWalker(krok, NodeFilter.SHOW_TEXT);
-        const wezly = [];
-        while (spacer.nextNode()) wezly.push(spacer.currentNode);
-        for (const wezel of wezly) {
-          const czasy = znajdzCzasy(wezel.data);
-          if (!czasy.length || wezel.parentElement.closest("button, a")) continue;
-          const czesci = [];
-          let od = 0;
-          for (const czas of czasy) {
-            czesci.push(wezel.data.slice(od, czas.poczatek));
-            const start = przycisk("czas-kroku", `⏲ ${czas.tekst}`);
-            start.setAttribute("aria-label", `Uruchom minutnik ${czas.minuty} min: ${nazwa}`);
-            start.addEventListener("click", () => uruchom(nazwa, czas.minuty));
-            czesci.push(start);
-            od = czas.koniec;
-          }
-          czesci.push(wezel.data.slice(od));
-          wezel.replaceWith(...czesci);
-        }
+        oznaczCzasy(krok, krok.querySelector("strong")?.textContent);
       }
     },
     odswiez,

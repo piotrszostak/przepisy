@@ -167,3 +167,22 @@ test("pod krokiem: przeliczone składniki, uwaga o porcjach i wariant z odnośni
     await strona.zamknij();
   }
 });
+
+test("czas w kroku uruchamia minutnik, a przejście dalej go nie zatrzymuje", async () => {
+  const strona = await otworzPrzepis(CHLEB);
+  try {
+    strona.element(".gotuj").click();
+    await strona.naKrok("Przygotuj składniki");
+    strona.przycisk("Krok 6: Wyrastanie").click();
+    strona.przycisk("Uruchom minutnik 30 min: wyrastanie").click();
+    assert.match(
+      strona.element(".naglowek-przepisu .pigulka-minutnika").textContent,
+      /29:5\d|30:00/,
+    );
+    strona.dalej();
+    assert.equal(strona.krok(), "Pieczenie");
+    assert.ok(strona.element(".naglowek-przepisu .pigulka-minutnika"));
+  } finally {
+    await strona.zamknij();
+  }
+});

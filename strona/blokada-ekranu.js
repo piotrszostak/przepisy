@@ -8,7 +8,8 @@ import { pokazDymek } from "./pasek.js";
 export function utworzBlokadeEkranu(wakeLock) {
   let aktywna = null;
   let chce = false;
-  let wymuszona = false;
+  // Powody trzymania ekranu bez względu na przełącznik: „minutnik”, „gotowanie”.
+  const powody = new Set();
   // Rośnie przy każdej prośbie i wyłączeniu: zgoda, która przyjdzie po wyłączeniu, jest od razu oddawana.
   let proba = 0;
 
@@ -43,29 +44,32 @@ export function utworzBlokadeEkranu(wakeLock) {
 
   return {
     dostepna: Boolean(wakeLock),
-    // Włączona ręcznie albo przez liczący minutnik.
+    // Włączona ręcznie albo przez liczący minutnik czy gotowanie.
     get wlaczona() {
-      return chce || wymuszona;
+      return chce || powody.size > 0;
     },
     get wymuszona() {
-      return wymuszona;
+      return powody.size > 0;
     },
+    wymuszonaPrzez: (powod) => powody.has(powod),
     async wlacz() {
       chce = await trzymaj();
       return chce;
     },
     async wylacz() {
       chce = false;
-      if (!wymuszona) await pusc();
+      if (!powody.size) await pusc();
     },
-    // Minutnik liczy: ekran trzymany bez względu na przełącznik; po końcu wraca do wyboru użytkownika.
-    async ustawWymuszenie(tak) {
-      wymuszona = tak;
+    // Po końcu ostatniego powodu wraca wybór użytkownika.
+    async ustawWymuszenie(powod, tak) {
+      if (powody.has(powod) === tak) return;
+      if (tak) powody.add(powod);
+      else powody.delete(powod);
       if (tak) await trzymaj();
-      else if (!chce) await pusc();
+      else if (!chce && !powody.size) await pusc();
     },
     async poPowrocie() {
-      if (!(chce || wymuszona) || (aktywna && !aktywna.released)) return;
+      if (!(chce || powody.size) || (aktywna && !aktywna.released)) return;
       const udalo = await popros();
       if (chce) chce = udalo;
     },
@@ -74,6 +78,12 @@ export function utworzBlokadeEkranu(wakeLock) {
 
 export function odswiezPrzyciskBlokady(przycisk, blokada) {
   przycisk.setAttribute("aria-pressed", String(blokada.wlaczona));
+}
+
+export function odswiezPrzyciskiBlokady(blokada) {
+  for (const kawa of document.querySelectorAll(".przycisk-blokady")) {
+    odswiezPrzyciskBlokady(kawa, blokada);
+  }
 }
 
 export function zbudujPrzyciskBlokady(blokada) {
@@ -87,15 +97,17 @@ export function zbudujPrzyciskBlokady(blokada) {
   const odswiez = () => odswiezPrzyciskBlokady(przycisk, blokada);
   przycisk.addEventListener("click", async () => {
     if (blokada.wymuszona) {
-      pokazDymek("Ekran nie zgaśnie, dopóki minutnik odlicza");
+      pokazDymek(
+        blokada.wymuszonaPrzez("gotowanie")
+          ? "Ekran nie zgaśnie podczas gotowania"
+          : "Ekran nie zgaśnie, dopóki minutnik odlicza",
+      );
       return;
     }
     const wlaczac = !blokada.wlaczona;
     await (wlaczac ? blokada.wlacz() : blokada.wylacz());
     // Na ekranie przepisu są dwa ☕ (nagłówek i przyklejony pasek) – oba w tym samym stanie.
-    for (const kawa of document.querySelectorAll(".przycisk-blokady")) {
-      odswiezPrzyciskBlokady(kawa, blokada);
-    }
+    odswiezPrzyciskiBlokady(blokada);
     if (!wlaczac) pokazDymek("Ekran może gasnąć");
     else
       pokazDymek(

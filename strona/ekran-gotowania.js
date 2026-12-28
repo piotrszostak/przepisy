@@ -62,7 +62,7 @@ export function pokazGotowanie(kontener, przepis, ekran) {
   // Przepis mógł się skrócić od zapisu.
   let krok = Math.min(ekran.krok, kroki.length);
 
-  const naglowek = element("header", "naglowek-przepisu");
+  const naglowek = element("header", "naglowek-przepisu naglowek-przepisu--przyklejony");
   const koszyk = zbudujKoszyk(wczytajListe(localStorage).przepisy.length);
   naglowek.append(zbudujPowrot(), zbudujPrzyciskiNaglowka(ekran, koszyk));
 
@@ -88,7 +88,10 @@ export function pokazGotowanie(kontener, przepis, ekran) {
       przelicz(mnoznik);
       tresc.append(lista, podLista);
     } else {
-      tresc.append(zMarkdownu("div", "gotowanie__zdania", kroki[krok - 1].md));
+      const { nazwa: nazwaKroku, md } = kroki[krok - 1];
+      const zdania = zMarkdownu("div", "gotowanie__zdania", md);
+      ekran.minutnik.oznaczCzasy(zdania, nazwaKroku);
+      tresc.append(zdania);
       if (mnoznik !== 1) {
         const ile = opisPorcji(porcje.liczba, porcje.slowa);
         tresc.append(element("p", "przepis__uwaga", `Ilości w krokach są na ${ile}.`));

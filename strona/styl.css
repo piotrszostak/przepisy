@@ -1484,6 +1484,22 @@ a {
   padding-block-end: calc(var(--odstep) * 6 + env(safe-area-inset-bottom));
 }
 
+/* Licznik minutnika zostaje widoczny przy długim kroku. */
+.naglowek-przepisu--przyklejony {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 5;
+  margin-block-start: calc(var(--odstep) / -2);
+  margin-block-end: calc(var(--odstep) / 4);
+  padding-block: calc(var(--odstep) / 2);
+  background: var(--tlo);
+}
+
+.gotowanie__zdania .czas-kroku {
+  min-block-size: 44px;
+  padding-inline: calc(var(--odstep) * 0.75);
+}
+
 .gotowanie__gora {
   display: flex;
   align-items: center;
@@ -1617,6 +1633,7 @@ a {
   border: 0;
   background: var(--akcent);
   color: var(--na-akcencie);
+  padding: calc(var(--odstep) / 2);
   line-height: 1.25;
 }
 
