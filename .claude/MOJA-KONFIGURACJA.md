@@ -4,7 +4,7 @@ Założony ze startera, dopasowany do wyborów z formularza 2026-12-07. Następn
 
 | Co | Gdzie leży | Co robi | Jak wyłączyć |
 | -- | ---------- | ------- | ------------ |
-| Zasady pracy z agentem | `CLAUDE.md` | styl rozmowy, karty decyzji, małe kroki z commitem, granice pracy; opis kolekcji i pułapki w „Ten projekt” | usuń linię |
+| Zasady pracy z agentem | `~/.claude/CLAUDE.md` (ogólne, od 2026-12-28 tylko tam) i `CLAUDE.md` (dodatki projektu) | styl rozmowy, karty decyzji, małe kroki z commitem, granice pracy; opis kolekcji i pułapki w „Ten projekt” | usuń linię |
 | Propozycje w porę | `CLAUDE.md`, punkt „Zaproponuj w porę” | kiedy agent proponuje prototyp, słownik, brief do makiet, symulowanych użytkowników, telefon, testy w przeglądarce, kopię w prywatnym repozytorium, tryb nauki, przekazanie, przegląd zasad | usuń pozycję z punktu |
 | Skille tylko na `/nazwa` | `.claude/settings.json`, `skillOverrides` (`prototyp`, `drawing-board`, `user-roleplay`, `na-telefonie`, `przekazanie`, `przeglad-zasad`: `user-invocable-only`); wkleja użytkownik | agent ich sam nie uruchamia, tylko proponuje | usuń wpis albo wpisz `"on"` |
 | Narzędzia strony | `package.json`, `.npmrc`, `.githooks/pre-commit` | Node z systemu, Oxfmt, Oxlint, testy `node --test`; bramka uruchamia `npm run verify` (2026-12-11); od 2026-12-14 testy ścieżek strony na happy-dom (`testy/sciezki.test.js`) | usuń wpisy SPRAWDZANE/SPRAWDZENIE w bramce |
@@ -25,12 +25,12 @@ Założony ze startera, dopasowany do wyborów z formularza 2026-12-07. Następn
 | Propozycje do centrali | `.claude/do-centrali/<nazwa>.md` (zasada w `CLAUDE.md`, „Moje zasady i skille”) | agent zapisuje tam zasadę, skill albo ustawienie przydatne innym projektom; przejmuje je edytor centrali (od 2026-12-12; nazwa „centrala” od 2026-12-13) | usuń zdanie z zasady |
 | Wersja centrali | `.claude/centrala-wersja` | commit centrali, z którego pochodzi wzór; od niego `./aktualizuj-projekt` liczy zmiany wzoru | usuń plik (aktualizacje z centrali przestaną działać) |
 | Bez przypomnień o gotowaniu, zachęta do nowych przepisów | `CLAUDE.md`, „Ten projekt” | agent nie przypomina o niesprawdzonych w kuchni przepisach; gdy strona nie ma otwartej pracy, zachęca do `/przepis` (2026-12-13) | usuń linie |
-| Bez ręcznych kroków użytkownika | `CLAUDE.md`, „Jak ze mną pracować” | agent sam robi komendy, zrzuty, kopiowanie; użytkownikowi zostaje tylko to, czego agentowi nie wolno (2026-12-13) | usuń linię |
+| Bez ręcznych kroków użytkownika | `~/.claude/CLAUDE.md`, „Jak ze mną pracować” (od 2026-12-28) | agent sam robi komendy, zrzuty, kopiowanie; użytkownikowi zostaje tylko to, czego agentowi nie wolno (2026-12-13) | usuń linię |
 | Najpierw własne sprawdzenie, potem telefon; tylko Android | `CLAUDE.md`, „Ten projekt” | agent sprawdza testami z udawanym telefonem i w podglądzie, zanim poprosi o prawdziwy telefon (2026-12-15) | usuń linię |
 | Dziennik decyzji | `docs/decyzje.md` | decyzje o kolekcji z powodem i odrzuconymi opcjami | — |
-| Podagenci na Sonnecie | `CLAUDE.md`, „Jak ze mną pracować” | od 2026-12-16 podagent tylko do dużego, osobnego problemu, domyślnie Sonnet; Opus do trudnego błędu albo projektowania (wzór centrali) | przywróć linię „każdy zlecaj osobnemu subagentowi (Opus…)” |
-| Przekazanie także bez commita, `HANDOVER.md` poza commitem | `CLAUDE.md`, „Jak ze mną pracować”, punkt „Zadanie skończone…” | od 2026-12-22 agent sam pisze przekazanie także po sesji z decyzjami, planem albo testami bez commita i nie dodaje `HANDOVER.md` do `git add` (jest w `.gitignore`); z post-mortemu 2026-12-22 | usuń dopiski z punktu |
-| Elementy się nie stykają | `CLAUDE.md`, „Praca z kodem”, punkt „Zmiana widoczna na ekranie…” | od 2026-12-22 żadne elementy (także ramki, linie, podkreślenia) nie mogą się stykać, odstęp zawsze ze zmiennej; z post-mortemu 2026-12-22 | usuń zdanie z punktu |
+| Podagenci na Sonnecie | `~/.claude/CLAUDE.md`, „Jak ze mną pracować” (od 2026-12-28) | od 2026-12-16 podagent tylko do dużego, osobnego problemu, domyślnie Sonnet; Opus do trudnego błędu albo projektowania (wzór centrali) | przywróć linię „każdy zlecaj osobnemu subagentowi (Opus…)” |
+| Przekazanie także bez commita, `HANDOVER.md` poza commitem | `CLAUDE.md`, „Jak ze mną pracować”, punkt „`HANDOVER.md` jest…” | od 2026-12-22 agent sam pisze przekazanie także po sesji z decyzjami, planem albo testami bez commita i nie dodaje `HANDOVER.md` do `git add` (jest w `.gitignore`); z post-mortemu 2026-12-22 | usuń dopiski z punktu |
+| Elementy się nie stykają | `CLAUDE.md`, „Praca z kodem”, punkt „Żadne elementy…” | od 2026-12-22 żadne elementy (także ramki, linie, podkreślenia) nie mogą się stykać, odstęp zawsze ze zmiennej; z post-mortemu 2026-12-22 | usuń zdanie z punktu |
 
 ## Zmiany z edytora
 
