@@ -161,9 +161,10 @@ function zbudujEkranStartowy(pozycje) {
   lista.append(...ulozAlfabetycznie(pozycje).map(zbudujKarte));
 
   const stopka = element("div", "stopka");
-  const repozytorium = element("a", "stopka__repozytorium", "repozytorium na GitHubie");
+  const repozytorium = element("a", "stopka__repozytorium", "zobacz przepisy w repozytorium");
   repozytorium.href = "https://github.com/piotrszostak/przepisy";
-  stopka.append(zbudujPrzyciskMotywu(), repozytorium);
+  const autor = element("p", "stopka__autor", "© 2026 Piotr Szostak");
+  stopka.append(zbudujPrzyciskMotywu(), repozytorium, autor);
 
   const poleSzukania = zCzyszczeniem(szukaj, "Wyczyść szukanie");
   ekran.append(naglowek, zbudujGotujeszTeraz([]), poleSzukania, filtr, brak, lista, stopka);

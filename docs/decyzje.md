@@ -650,3 +650,9 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 - **Przepis** (użytkownik): rozwijane „Zmiany” zaczynają się w tej samej linii co zdanie o źródle, bo osobna linia zajmowała dużo miejsca. Lista otwiera się pod spodem.
 - **Strona główna** (użytkownik): w stopce link do repozytorium.
 - *Założenia Claude:* napis „repozytorium na GitHubie”, obok przycisku motywu (na telefonie pod nim), otwiera się w tej samej karcie. Na telefonie długi napis „Zmiany względem zwykłej wersji” zawija się do drugiej linii.
+
+## 2026-12-28 – stopka strony głównej: napis i autor
+
+- **Link:** „zobacz przepisy w repozytorium” zamiast „repozytorium na GitHubie” (użytkownik).
+- **Autor:** „© 2026 Piotr Szostak”, jak w stopce <https://piotrszostak.github.io/> (użytkownik).
+- *Założenie Claude:* autor w osobnej linii pod linkiem, cichym kolorem; rok wpisany na stałe, jak w portfolio.

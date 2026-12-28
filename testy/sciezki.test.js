@@ -34,13 +34,15 @@ test("start: przepisy od A do Z, kategorie w kolejności ze spisu", async () => 
   }
 });
 
-test("start: stopka prowadzi do repozytorium na GitHubie", async () => {
+test("start: stopka prowadzi do repozytorium i podaje autora", async () => {
   const strona = await otworzStrone();
   try {
     assert.equal(
       strona.element(".stopka a").getAttribute("href"),
       "https://github.com/piotrszostak/przepisy",
     );
+    assert.equal(strona.element(".stopka a").textContent, "zobacz przepisy w repozytorium");
+    assert.match(strona.element(".stopka").textContent, /© 2026 Piotr Szostak/);
   } finally {
     await strona.zamknij();
   }
