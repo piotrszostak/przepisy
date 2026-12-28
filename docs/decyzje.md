@@ -611,3 +611,10 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 
 - **Ekran główny, przepis i lista zakupów zostają, jak są** (użytkownik po obejrzeniu klikalnych makiet: „nic nie wybieram z tego - zostaje jak jest”). Powodu nie podał.
 - Odrzucone w całości: A „Galeria” (obrazy w ramach, dwie kolumny na telefonie), B „Spis treści” (gęsty indeks według kategorii, zakładki w przepisie), C „Talerze” (kolor kategorii, okrągłe obrazy). Makiety usunięte; spis funkcji i pomiary zostają w `docs/design/BRIEF-TRZY-EKRANY.md`.
+
+## 2026-12-28 – kierunek „Prowadzenie” (`/prototyp`)
+
+- **Wybór użytkownika: wariant 3 „Prowadzenie”** z klikalnego prototypu na pytanie „czego brakuje tej stronie?”. Strona towarzyszy przy gotowaniu: przycisk „Zacznij gotować” i jeden krok na ekranie (duże litery, minutnik w kroku, składniki pod ręką, „dalej” na dole), karta „Gotujesz teraz: krok 3 z 9” na ekranie głównym, znaczek „na liście” na kartach przepisów, pasek „W koszyku 1 z 19” na liście zakupów. Ogólny kształt ekranów i kolory zostają.
+- To nowy powód wobec wpisu wyżej: brakowało działania, nie innego układu.
+- Odrzucone: 1 „Podpowiedź” („Co na obiad?”, losowanie, „Jem o” z planem na prawdziwe godziny), 2 „Nastrój” (plakaty przewijane w bok, obraz na całą szerokość, pismo szeryfowe).
+- **Szczegóły do ustalenia w `/wypytaj`** przed kodem; prototyp pokazuje kierunek, a nie gotowe ustalenia.

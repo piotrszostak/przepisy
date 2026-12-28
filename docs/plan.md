@@ -12,10 +12,11 @@ Kierunek projektu. Decyzje: `docs/decyzje.md`, bieżący stan: `HANDOVER.md`.
 - **Zrobione** – ✕ w polach i bip przy starcie minutnika (2026-12-26).
 - **Zrobione** – alarm minutnika w tle: próby na telefonie i napis „Alarm zadzwoni tylko przy otwartej stronie” na Androidzie (2026-12-27, commit 09b49a0).
 - **Zrobione** – ekran startowy: od A do Z, na komputerze dwie kolumny (2026-12-27).
-- **Teraz** – kolejne przepisy przez `/przepis`.
+- **Teraz** – „Prowadzenie”: gotowanie krok po kroku, „Gotujesz teraz”, postęp zakupów (kierunek wybrany 2026-12-28; najpierw `/wypytaj`, potem małe kroki).
+- **Stale** – kolejne przepisy przez `/przepis`.
 - **Później** – kalorie sprawdzane sumą składników (osobne zadanie). „Co ugotuję z tego, co mam” – wrócić przy ok. 25–30 przepisach (dziś 11). „Ugotowałem” (historia gotowania) – czeka.
 
-## Teraz: kolejne przepisy
+## Stale: kolejne przepisy
 
 Gotowanie i sprawdzanie w kuchni to stały etap, bez przypominania.
 
