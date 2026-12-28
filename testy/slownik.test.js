@@ -121,6 +121,7 @@ const ZWYKLE_OKRESLENIA = [
   "albo zwykłej",
   "bardzo dojrzałego",
   "bez cukru",
+  "bez pestek",
   "bez skórki",
   "dojrzałego",
   "instant",

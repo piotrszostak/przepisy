@@ -114,6 +114,11 @@ Jak dopisać składnik:
 | ---------------- | ----- | ---------------------------- | ------ |
 | Orzechy nerkowca | 🥜    | orzechów nerkowca, nerkowców |        |
 | Rodzynki | 🍇 | rodzynek, rodzynki | |
+| Orzechy laskowe | 🌰 | orzechów laskowych | |
+| Daktyle suszone | 🌴 | suszonych daktyli, daktyli | |
+| Pestki słonecznika | 🌻 | łuskanych pestek słonecznika, pestek słonecznika | |
+| Siemię lniane mielone | 🥄 | mielonego siemienia lnianego | |
+| Nasiona konopi łuskane | 🌿 | łuskanych nasion konopi, nasion konopi | |
 
 ## Przyprawy i oleje
 

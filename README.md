@@ -26,6 +26,7 @@ Moja kolekcja sprawdzonych przepisów. Każdy przepis to osobny plik Markdown, p
 - [Pancakes na maślance](sniadania-i-desery/pancakes.md) · [zdrowsza wersja](sniadania-i-desery/pancakes-zdrowsze.md)
 - [Serniczki](sniadania-i-desery/serniczki.md) · [zdrowsza wersja](sniadania-i-desery/serniczki-zdrowsze.md)
 - [Kasza manna na mleku](sniadania-i-desery/kasza-manna.md) · [zdrowsza wersja](sniadania-i-desery/kasza-manna-zdrowsze.md)
+- [Batoniki bananowo-orzechowe](sniadania-i-desery/batoniki-bananowo-orzechowe.md)
 
 ## Jak dodać nowy przepis
 

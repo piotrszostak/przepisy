@@ -557,3 +557,12 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 - **Napis po starcie w dwóch rzędach** (użytkownik): „Odliczanie – 5 min – minutnik”, pod nim „Alarm zadzwoni tylko przy otwartej stronie” (drugi rząd tylko na Androidzie).
 - **Pomoc o dźwięku alarmu pod ⏲️ w tytule okna minutnika** (wybór użytkownika) zamiast stałego napisu „Alarm gra głośnością multimediów”. Mówi też o krótkim dźwięku przy włączeniu; na komputerze tylko o nim. Odrzucone: osobny znak „?” (dodatkowy przycisk), ikonka w napisie po starcie (znika po 5 s).
 - *Założenia Claude:* pomoc rozsuwa się pod tytułem, niczego nie zasłania, a po zamknięciu okna sama się chowa.
+
+## 2026-12-28 – batoniki bananowo-orzechowe
+
+- **Źródło:** Poradnik Zdrowie, z książki Iwony Bates „Sportowe kalorie” (link w przepisie). Podane tam 102,5 kcal na batonik to błąd: z gramatur wychodzi ok. 240 kcal, a prawie te same liczby stoją przy „kulkach mocy” na tej samej stronie.
+- **Zmiany przyjęte przez użytkownika:** kakao 30 g (było 40 g; propozycja 25 g), daktyle 80 g (było 50 g), banan zostaje 120 g; woda z daktyli odlana; prażone orzechy laskowe i przy okazji inne składniki; część orzechów i słonecznika grubo posiekana; sól i cynamon; najpierw mielenie suchych; 8 batoników zamiast 5; masa z foremki krojona po 2 h; przechowywanie.
+- **Bez zdrowszej wersji** (użytkownik): różnica to tylko ok. 2 g cukru na batonik.
+- *Założenia Claude:* „banan ma być” znaczy, że banan zostaje obok większej ilości daktyli; prażony jest też słonecznik, a len i konopie nie (tłuszcze omega-3 źle znoszą prażenie).
+- **Obraz** (wybór użytkownika z czterech): Albert Eckhout, „Banany, gujawy i inne owoce” (XVII w., domena publiczna), kadr poziomy: <https://commons.wikimedia.org/wiki/File:Albert_Eckhout_-_Bananas,_goiaba_e_outras_frutas.jpg>. Odrzucone: Bouguereau (Orzechy laskowe), Dunstall (Studia orzechów).
+- **Obraz na później** (użytkownik): Pedro Alexandrino, „Banany i metal” (1900, domena publiczna), do przyszłego przepisu z bananami w roli głównej: <https://commons.wikimedia.org/wiki/File:Pedro_Alexandrino_-_Bananas_e_metal.jpg>.
