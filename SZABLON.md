@@ -27,6 +27,7 @@ Zdrowsza wersja (kcal na porcję): [Nazwa – zdrowsza wersja](nazwa-przepisu-zd
 <!-- Suma na cały przepis; w nawiasie podział, gdy składnik idzie do kilku etapów. -->
 <!-- Miary: od 5 g najpierw g albo ml, łyżki i szklanki w nawiasie („13 g oleju *(1 łyżka)*”); poniżej 5 g najpierw łyżeczka („½ łyżeczki sody *(ok. 3 g)*”); przyprawy same łyżeczki, szczypta bez gramów. -->
 <!-- Odwrotnie, gdy naturalne są sztuki, ząbki albo puszki: „1 średnia cebula *(ok. 100 g)*”, „1 puszka pomidorów *(400 g)*”. Gdy waga decyduje o cieście, zostają gramy: „120 g banana *(1 duży)*”. W krokach ta sama kolejność miar, nawias bez kursywy. -->
+<!-- „Masło” to zawsze masło niesolone: całą sól podajesz osobno. -->
 <!-- Kolejność: według pierwszego użycia w krokach (także obierania i krojenia); w jednym kroku najpierw główny składnik, potem dodatki. Na końcu składniki do podania i opcjonalne. -->
 
 - [ ] 500 g składnika *(400 g do ciasta + 100 g do posypki)*

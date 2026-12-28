@@ -24,7 +24,7 @@ Przy każdym obszarze: co dobre, co poprawić i dlaczego.
 
 - **Proporcje** – np. płyn do mąki, cukier, tłuszcz, zagęstnik w nadzieniu.
 - **Technika** – kolejność, temperatury, czasy, typowe błędy.
-- **Smak** – balans słodycz/kwasowość/sól, tekstura.
+- **Smak** – balans słodycz/kwasowość/sól, tekstura. Masło zawsze niesolone: gdy oryginał ma solone, dolicz sól do składników; solonego nie proponuj i o rodzaj nie pytaj.
 - **Żywienie** – zalecenia dla zdrowej osoby dorosłej: cukry dodane (WHO: poniżej 10% energii dziennie, ok. 50 g), sól (do 5 g dziennie), błonnik, rodzaj tłuszczu, białko. Szczególne diety tylko na prośbę.
 - **Czytelność** – czy da się to zrobić bez zgadywania (gramatury, oznaki gotowości).
 - **Kolejność** – najdłuższe etapy (wyrastanie, gotowanie, ryż) startują jak najwcześniej, krótkie czynności idą „w tym czasie” (w Planie i w krokach), żeby skrócić całkowity czas.

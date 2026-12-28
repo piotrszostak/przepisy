@@ -589,4 +589,5 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 - *Założenia Claude:* szacunki wagi: średnia cebula 100 g, ząbek czosnku 5 g, 3 cm imbiru 15 g, sok z ½ limonki 15 ml. Banan i jabłka zostają w gramach („120 g *(1 duży)*”), bo ich waga decyduje o cieście. Cytryna na skórkę bez gramów. Wszystkie nawiasy przy składnikach kursywą. W krokach gramy też są pierwsze.
 - *Założenie Claude:* przy zmianie porcji waga w nawiasie idzie za zaokrągloną liczbą sztuk, tak jak przy puszkach (połowa porcji: „1 średnia cebula (ok. 100 g)”, a nie „(ok. 50 g)”).
 - Miar pilnuje `testy/przepisy.test.js`; kolejności test nie sprawdza.
-- **Chleb ziołowy, sól w maśle:** ½ łyżeczki zamiast ½–1 (użytkownik; zastępuje odrzucenie z 2026-12-11). Podział dawał do 3 łyżeczek, a lista 2–2½; teraz suma się zgadza. Masło nadal niesolone.
+- **Chleb ziołowy, sól w maśle:** ½ łyżeczki zamiast ½–1 (użytkownik; zastępuje odrzucenie z 2026-12-11). Podział dawał do 3 łyżeczek, a lista 2–2½; teraz suma się zgadza.
+- **Masło zawsze niesolone** (użytkownik: „tylko i zawsze”), w każdym przepisie; cała sól jest w składnikach. Zasada w `SZABLON.md` i skillu `/przepis`. *Założenie Claude:* przy samych składnikach bez dopisku „niesolonego”; ½ łyżeczki soli na 80 g masła ziołowego zostaje, bo to i tak więcej niż w kupnym solonym.
