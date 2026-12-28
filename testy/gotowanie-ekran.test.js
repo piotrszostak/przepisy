@@ -186,3 +186,90 @@ test("czas w kroku uruchamia minutnik, a przejście dalej go nie zatrzymuje", as
     await strona.zamknij();
   }
 });
+
+const gotowane = (strona) =>
+  [...strona.dokument.querySelectorAll(".gotujesz")].map((karta) =>
+    karta.querySelector(".gotujesz__opis").textContent.replaceAll("\u00a0", " "),
+  );
+
+async function otworzStartZGotowaniem(...zapisy) {
+  const strona = pomocnik(await otworzStrone({ adres: "#/zakupy" }));
+  for (const [danie, zapis] of zapisy) {
+    strona.okno.localStorage.setItem(
+      `przepisy:gotowanie:${danie}.md`,
+      JSON.stringify({ wersja: 1, porcje: null, ...zapis }),
+    );
+  }
+  await strona.przejdz("#/");
+  await strona.czekajNa(() => strona.element(".ekran-startowy"), "ekran główny");
+  return strona;
+}
+
+test("„Gotujesz teraz”: osobna karta dla każdego dania, ostatnio ruszane pierwsze", async () => {
+  const teraz = Date.now();
+  const curry = "obiady/curry-bataty-kalafior";
+  const strona = await otworzStartZGotowaniem(
+    [CHLEB, { plik: `${CHLEB}.md`, krok: 3, zmienione: teraz - 60_000 }],
+    [curry, { plik: `${curry}-zdrowsze.md`, krok: 8, zmienione: teraz }],
+    ["zupy/zupa-massaman", { plik: "zupy/zupa-massaman.md", krok: 1, zmienione: 0 }],
+  );
+  try {
+    // Zdrowsza wersja doczytuje się osobno: jej kroki mają inne nazwy.
+    await strona.czekajNa(() => /Szpinak/.test(gotowane(strona)[0]), "nazwa kroku zdrowszej");
+    assert.deepEqual(gotowane(strona), [
+      "Gotujesz terazCurry z batatów i kalafiorakrok 8 z 9 · Szpinak i doprawienie",
+      "Gotujesz terazChleb ziołowy do odrywaniakrok 3 z 7 · Forma",
+    ]);
+
+    strona.dokument.querySelectorAll(".gotujesz a")[1].click();
+    await strona.naKrok("Forma");
+    strona.okno.history.back();
+    await strona.czekajNa(() => strona.element(".przepis"), "„wstecz” do całego przepisu");
+    assert.equal(strona.element(".gotuj").textContent, "Wróć do kroku 3");
+  } finally {
+    await strona.zamknij();
+  }
+});
+
+test("„Gotujesz teraz”: ✕ usuwa kartę, „Cofnij” ją oddaje", async () => {
+  const zmienione = Date.now() - 1000;
+  const strona = await otworzStartZGotowaniem([CHLEB, { plik: `${CHLEB}.md`, krok: 0, zmienione }]);
+  try {
+    assert.match(gotowane(strona)[0], /przygotuj składniki$/);
+    strona.przycisk("Zrezygnuj z gotowania: Chleb ziołowy do odrywania").click();
+    assert.deepEqual(gotowane(strona), []);
+    assert.equal(strona.zapis(), null);
+    strona.przycisk("Cofnij").click();
+    assert.equal(gotowane(strona).length, 1);
+    assert.equal(strona.zapis().zmienione, zmienione);
+    assert.equal(strona.przycisk("Cofnij"), undefined);
+  } finally {
+    await strona.zamknij();
+  }
+});
+
+test("„Zrezygnuj z gotowania” wraca do przepisu, „Cofnij” z powrotem do kroku", async () => {
+  const strona = await otworzPrzepis(CHLEB);
+  try {
+    strona.element(".gotuj").click();
+    await strona.naKrok("Przygotuj składniki");
+    strona.przycisk("Krok 4: Wałkowanie").click();
+    strona.przycisk("Zrezygnuj z gotowania").click();
+    await strona.czekajNa(() => strona.element(".przepis"), "cały przepis");
+    assert.equal(strona.element(".gotuj").textContent, "▶ Zacznij gotować");
+    assert.equal(strona.zapis(), null);
+
+    strona.przycisk("Cofnij").click();
+    await strona.naKrok("Wałkowanie");
+    assert.equal(strona.zapis().krok, 4);
+
+    // Nowe gotowanie zaczęte po rezygnacji: „Cofnij” znika, żeby go nie nadpisać.
+    strona.przycisk("Zrezygnuj z gotowania").click();
+    await strona.czekajNa(() => strona.element(".przepis"), "cały przepis");
+    strona.element(".gotuj").click();
+    await strona.naKrok("Przygotuj składniki");
+    assert.equal(strona.przycisk("Cofnij"), undefined);
+  } finally {
+    await strona.zamknij();
+  }
+});

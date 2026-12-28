@@ -2,6 +2,7 @@ import { czytajSpis, czytajPrzepis, krotkaMetryczka, ulozAlfabetycznie } from ".
 import { pokazPrzepis } from "./ekran-przepisu.js";
 import { pokazGotowanie } from "./ekran-gotowania.js";
 import { utworzGotowania } from "./gotowanie.js";
+import { zbudujGotujeszTeraz } from "./gotujesz-teraz.js";
 import { pokazListeZakupow } from "./ekran-zakupow.js";
 import { ADRES_ZAKUPOW, adresPowrotuZListy, odswiezKoszyk, zbudujKoszyk } from "./koszyk.js";
 import { czytajSlownik, dopasujSkladnik } from "./slownik.js";
@@ -12,7 +13,7 @@ import {
   utworzBlokadeEkranu,
   zbudujPrzyciskBlokady,
 } from "./blokada-ekranu.js";
-import { zbudujPowrot } from "./pasek.js";
+import { pokazCofnij, schowajCofnij, zbudujPowrot } from "./pasek.js";
 import { element } from "./element.js";
 import { zCzyszczeniem } from "./pole.js";
 import { pasuje, tekstDoSzukania } from "./szukanie.js";
@@ -162,7 +163,7 @@ function zbudujEkranStartowy(pozycje) {
   stopka.append(zbudujPrzyciskMotywu());
 
   const poleSzukania = zCzyszczeniem(szukaj, "Wyczyść szukanie");
-  ekran.append(naglowek, poleSzukania, filtr, brak, lista, stopka);
+  ekran.append(naglowek, zbudujGotujeszTeraz([]), poleSzukania, filtr, brak, lista, stopka);
   zastosujFiltr(ekran, wybrana, szukaj.value);
   return ekran;
 }
@@ -179,9 +180,51 @@ function pokazBlad(tresc, { zPobierania = true } = {}) {
   kontener.replaceChildren(blad);
 }
 
+function odswiezGotujeszTeraz() {
+  const gotowane = [];
+  for (const pozycja of kolekcja) {
+    const { plik: danie, plikZdrowszy, tytul } = pozycja.wpis;
+    const zapis = gotowania.wczytaj(danie);
+    if (!zapis || ![danie, plikZdrowszy].includes(zapis.plik)) continue;
+    const zdrowsza = zapis.plik === plikZdrowszy;
+    if (zdrowsza && !pozycja.przepisZdrowszy) {
+      wczytajZdrowsza(pozycja).then(({ przepis }) => przepis && odswiezGotujeszTeraz());
+    }
+    gotowane.push({
+      tytul,
+      obraz: pozycja.przepis?.obraz,
+      krok: zapis.krok,
+      zmienione: zapis.zmienione,
+      przepis: zdrowsza ? pozycja.przepisZdrowszy : pozycja.przepis,
+      adres: adresGotowania(zapis.plik),
+      otworz() {
+        history.pushState(null, "", adresPrzepisu(zapis.plik));
+        otworzGotowanie(zapis.plik);
+      },
+      zrezygnuj() {
+        przerwijGotowanie(danie, pokazEkran);
+        odswiezGotujeszTeraz();
+      },
+    });
+  }
+  gotowane.sort((a, b) => b.zmienione - a.zmienione);
+  ekranStartowy.querySelector(".gotujesz-teraz").replaceWith(zbudujGotujeszTeraz(gotowane));
+}
+
+function przerwijGotowanie(danie, poCofnieciu) {
+  const zapis = gotowania.wczytaj(danie);
+  gotowania.usun(danie);
+  if (!zapis) return;
+  pokazCofnij("Gotowanie przerwane.", () => {
+    gotowania.przywroc(danie, zapis);
+    poCofnieciu();
+  });
+}
+
 function pokazStart() {
   ekranStartowy ??= zbudujEkranStartowy(kolekcja);
   odswiezKoszyk(ekranStartowy.querySelector(".koszyk"), wczytajListe(localStorage).przepisy.length);
+  odswiezGotujeszTeraz();
   odswiezPrzyciskMotywu(ekranStartowy.querySelector(".motyw"));
   const nieWygaszaj = ekranStartowy.querySelector(".przycisk-blokady");
   if (nieWygaszaj) odswiezPrzyciskBlokady(nieWygaszaj, blokadaEkranu);
@@ -196,7 +239,8 @@ async function wczytajZdrowsza(pozycja) {
     czytajPrzepis(md, pozycja.wpis.plikZdrowszy),
   );
   try {
-    return { przepis: await pozycja.zdrowsza, blad: null };
+    pozycja.przepisZdrowszy = await pozycja.zdrowsza;
+    return { przepis: pozycja.przepisZdrowszy, blad: null };
   } catch (blad) {
     pozycja.zdrowsza = null;
     return { przepis: null, blad };
@@ -280,6 +324,8 @@ async function pokazEkranPrzepisu(sciezka) {
 
 // Pod gotowaniem w historii zawsze leży cały przepis, żeby „wstecz” telefonu do niego wracało.
 function otworzGotowanie(plik) {
+  // „Cofnij” po rezygnacji nadpisałoby gotowanie zaczęte od nowa.
+  schowajCofnij();
   history.pushState({ poPrzepisie: true }, "", adresGotowania(plik));
   pokazEkran();
 }
@@ -311,6 +357,13 @@ async function pokazEkranGotowania(sciezka) {
     minutnik,
     zmienKrok: (krok) => gotowania.ustaw(danie, { plik, krok, porcje: zapis.porcje }),
     calyPrzepis: () => wrocDoPrzepisu(plik),
+    zrezygnuj() {
+      przerwijGotowanie(danie, () => {
+        if (location.hash === adresPrzepisu(plik)) otworzGotowanie(plik);
+        else pokazEkran();
+      });
+      wrocDoPrzepisu(plik);
+    },
     zakoncz() {
       gotowania.usun(danie);
       wrocDoPrzepisu(plik);

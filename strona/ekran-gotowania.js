@@ -97,7 +97,10 @@ export function pokazGotowanie(kontener, przepis, ekran) {
         tresc.append(element("p", "przepis__uwaga", `Ilości w krokach są na ${ile}.`));
       }
     }
-    tresc.append(zbudujWiersze());
+    tresc.append(
+      zbudujWiersze(),
+      przycisk("zakupy__nowa", "Zrezygnuj z gotowania", ekran.zrezygnuj),
+    );
     return tresc;
   }
 
