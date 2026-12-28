@@ -668,3 +668,7 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 
 - **Przyciski, filtry, powrót i etykiety zaczynają się wielką literą** („Zakończ gotowanie”, „+ Do zakupów”, „✕ Usuń”; prośba użytkownika). Zmienia założenie z 2026-12-13, że przyciski i filtry są małymi.
 - *Założenia Claude:* małą literą zostają dopiski („ok. 45 min · łatwy”, „z 5 min”, „min”). Nazwa minutnika przejmuje wielką literę z nazwy kroku; format zapisu bez zmian, minutniki zapisane wcześniej zachowują swoją nazwę.
+
+## 2026-12-28 – aktualizacja z centrali a2b7100 → c64e53e
+
+- Naniesiona z sesji centrali, na prośbę użytkownika. Zasada „Duże zadanie … najpierw `/wypytaj`” zastąpiła zdanie o większej funkcji: obejmuje też przeprojektowanie, makiety i pracę kilku podagentów. Przejęta propozycja usunięta z `.claude/do-centrali/`.
