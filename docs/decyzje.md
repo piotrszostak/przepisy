@@ -606,3 +606,8 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 
 - **🥘 potrawa w garnku** (wybór użytkownika z makiety w rozmiarze karty). Odrzucone: 🍳 patelnia (ginie na ciemnej karcie), 🥣 miska, 📖 książka.
 - *Założenie Claude:* emoji w pliku `strona/ikona.svg`, bez pobranej grafiki, jak reszta ikonek strony; rysunek zależy od systemu.
+
+## 2026-12-28 – wygląd ekranów zostaje bez zmian
+
+- **Ekran główny, przepis i lista zakupów zostają, jak są** (użytkownik po obejrzeniu klikalnych makiet: „nic nie wybieram z tego - zostaje jak jest”). Powodu nie podał.
+- Odrzucone w całości: A „Galeria” (obrazy w ramach, dwie kolumny na telefonie), B „Spis treści” (gęsty indeks według kategorii, zakładki w przepisie), C „Talerze” (kolor kategorii, okrągłe obrazy). Makiety usunięte; spis funkcji i pomiary zostają w `docs/design/BRIEF-TRZY-EKRANY.md`.
