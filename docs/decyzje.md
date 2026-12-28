@@ -634,3 +634,13 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 - **Zakupy:** pasek „W koszyku 7 z 19” liczy tylko rzeczy do kupienia, bez „Sprawdź w domu”, i zostaje u góry przy przewijaniu.
 - **Nowy zapis w przeglądarce** (zgoda użytkownika): przepis, krok, liczba porcji i czas ostatniej zmiany kroku. Odrzucone: zapis bez porcji. Pozostałe zapisy bez zmian.
 - *Założenie Claude* (pokazane w streszczeniu, przyjęte): start zdrowszej wersji zastępuje gotowanie zwykłej i odwrotnie; ✕ na karcie też ma „Cofnij”.
+
+## 2026-12-28 – „Prowadzenie”: wdrożenie, założenia Claude
+
+- „Przygotuj składniki” liczy się jako krok 0: przycisk w przepisie brzmi wtedy „Wróć do gotowania”, a karta „przygotuj składniki”.
+- Dodatkowe części przygotowania są zwinięte także na ekranie „Przygotuj składniki” (np. piekarnik trzeba nagrzać na początku).
+- Górny pasek z licznikiem jest przyklejony, żeby minutnik było widać przy długim kroku.
+- Zmiana porcji w trakcie gotowania zmienia zapis, ale nie odnawia 12 godzin.
+- Znaczek 🛒 ma delikatne kółko w kolorze tła: sama ikonka znikała na jasnym obrazie.
+- „Gotowe, smacznego!” nie reaguje przez pół sekundy po pokazaniu ostatniego kroku: podwójne dotknięcie „dalej” kasowałoby gotowanie bez „Cofnij”.
+- Po kupieniu wszystkiego pasek zakupów pokazuje „Wszystko kupione 🎉” (z prototypu).
