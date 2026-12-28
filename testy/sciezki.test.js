@@ -255,6 +255,32 @@ test("lista zakupów: składniki opcjonalne są oznaczone przy ilości", async (
   }
 });
 
+test("lista zakupów: odhaczony produkt zostaje na miejscu, także po ponownym wejściu", async () => {
+  const { strona, wiersz } = await otworzZakupy([OMLET_CESARSKI]);
+  try {
+    const kolejnosc = () =>
+      [...strona.dokument.querySelectorAll(".zakup__nazwa")].map((nazwa) => nazwa.textContent);
+    const pole = (nazwa) => wiersz(nazwa).querySelector("input");
+    const przed = kolejnosc();
+    const pierwszy = strona.element(".dzial__lista:has(.zakup + .zakup) .zakup__nazwa").textContent;
+
+    const klikniete = pole(pierwszy);
+    klikniete.click();
+    assert.equal(pole(pierwszy), klikniete, "to samo pole, więc fokus nie ginie");
+    assert.equal(klikniete.checked, true);
+    assert.deepEqual(kolejnosc(), przed);
+
+    await strona.przejdz("#/");
+    await strona.czekajNa(() => !strona.element(".zakup"), "ekran startowy");
+    await strona.przejdz("#/zakupy");
+    await strona.czekajNa(() => strona.element(".zakup"), "składniki na liście");
+    assert.equal(pole(pierwszy).checked, true);
+    assert.deepEqual(kolejnosc(), przed);
+  } finally {
+    await strona.zamknij();
+  }
+});
+
 test("lista zakupów: przy dwóch przepisach dopisek, z którego jest składnik", async () => {
   const { strona, wiersz } = await otworzZakupy([
     OMLET_CESARSKI,

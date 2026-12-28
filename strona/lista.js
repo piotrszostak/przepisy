@@ -166,9 +166,6 @@ function naPozycje({ nazwa, emoji, opcjonalna, zPrzepisow, sumy }, odhaczone) {
   };
 }
 
-const odhaczoneNaDol = (pozycje) =>
-  pozycje.toSorted((a, b) => Number(a.odhaczona) - Number(b.odhaczona));
-
 export function zlozListe(lista, przepisy, dopasuj, kolejnoscDzialow = []) {
   const odhaczone = new Set(lista.odhaczone);
   const zebrane = zbierzPozycje(lista, przepisy, dopasuj);
@@ -193,9 +190,7 @@ export function zlozListe(lista, przepisy, dopasuj, kolejnoscDzialow = []) {
   const nazwyDzialow = [...dzialy.keys()].toSorted((a, b) => pozycjaDzialu(a) - pozycjaDzialu(b));
 
   return {
-    dzialy: nazwyDzialow.map((nazwa) => ({ nazwa, pozycje: odhaczoneNaDol(dzialy.get(nazwa)) })),
-    wDomu: odhaczoneNaDol(
-      zebrane.filter(({ wDomu }) => wDomu).map((pozycja) => naPozycje(pozycja, odhaczone)),
-    ),
+    dzialy: nazwyDzialow.map((nazwa) => ({ nazwa, pozycje: dzialy.get(nazwa) })),
+    wDomu: zebrane.filter(({ wDomu }) => wDomu).map((pozycja) => naPozycje(pozycja, odhaczone)),
   };
 }

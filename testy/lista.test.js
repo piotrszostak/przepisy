@@ -332,7 +332,7 @@ test("zlozListe: przepis spoza spisu pominięty", () => {
   assert.deepEqual(zlozListe(lista, PRZEPISY, dopasuj).dzialy, []);
 });
 
-test("zlozListe: odhaczone na dół działu, dopisane do Inne", () => {
+test("zlozListe: odhaczone zostaje na miejscu, dopisane do Inne", () => {
   let lista = ustawPrzepis(pustaLista(), "ciasto.md", 4);
   lista = dopisz(lista, "  papier do pieczenia ");
   lista = dopisz(lista, "");
@@ -348,8 +348,8 @@ test("zlozListe: odhaczone na dół działu, dopisane do Inne", () => {
   assert.deepEqual(
     nabialPo.map(({ nazwa, odhaczona }) => [nazwa, odhaczona]),
     [
-      ["Jajka", false],
       ["Mleko", true],
+      ["Jajka", false],
     ],
   );
   const inne = po.dzialy.find(({ nazwa }) => nazwa === "Inne").pozycje;

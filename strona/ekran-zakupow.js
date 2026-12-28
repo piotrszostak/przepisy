@@ -113,7 +113,7 @@ function zbudujDzial(tytul, pozycje, klasa, zmien) {
       [[ilosc, pozycja.nazwa].filter(Boolean).join(" "), zPrzepisow].filter(Boolean).join(", "),
     );
     pole.addEventListener("change", () =>
-      zmien((stara) => przelaczOdhaczenie(stara, pozycja.klucz)),
+      zmien((stara) => przelaczOdhaczenie(stara, pozycja.klucz), { przerysuj: false }),
     );
     etykieta.append(element("span", "zakup__emoji", pozycja.emoji), tekst, pole);
     wiersz.append(etykieta);
@@ -148,9 +148,10 @@ export function pokazListeZakupow(
   let lista = wczytajListe(localStorage);
   let cofnij = null;
 
-  async function zmien(zmiana, { skupNaDopisz = false } = {}) {
+  async function zmien(zmiana, { skupNaDopisz = false, przerysuj = true } = {}) {
     lista = zmiana(lista);
     zapiszListe(localStorage, lista);
+    if (!przerysuj) return;
     await doladuj(lista);
     rysujNaEkranie();
     if (skupNaDopisz) kontener.querySelector(".dopisz__pole")?.focus();
