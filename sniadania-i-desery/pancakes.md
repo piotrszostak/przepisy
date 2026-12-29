@@ -45,7 +45,7 @@ Zdrowsza wersja (410 kcal/porcję bez dodatków): [Pancakes na maślance – zdr
 |---|---|---|
 | Energia | 260 kcal | 520 kcal |
 | Białko | 6 g | 12 g |
-| Tłuszcz | 12 g | 24 g |
+| Tłuszcz | 11 g | 21 g |
 | Węglowodany | 32 g | 64 g |
 | w tym cukry | 9 g | 17 g |
 | Błonnik | 1 g | 2 g |

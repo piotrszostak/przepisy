@@ -706,3 +706,8 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 - **Każdy wariant osobno** (użytkownik): pierwszy to tabela, dalsze mają pod nią „Wariant …: ok. N kcal”.
 - *Założenie Claude:* metryczka, tabela i link z drugiej wersji muszą podawać te same kcal.
 - **Poprawione liczby** (na porcję): węglowodany w curry 45 → 38 g i w zdrowszym 53 → 43 g (był doliczony błonnik), serniczki: tłuszcz 13 → 15 g i białko 29 → 26 g, zdrowsze: białko 30 → 27 g.
+- **Kolejność źródeł** (użytkownik, tego samego dnia): Ciqual, potem Frida, na końcu USDA. Zastępuje etykiety i szacunki: skyr, maślanka i drożdże są teraz z Fridy. Twarogu półtłustego, lekkiego mleka kokosowego i pasty massaman nie ma w żadnej z trzech baz (tylko inne produkty, np. serek wiejski), więc zostają etykiety z Open Food Facts. Po zmianie poprawiony tłuszcz w pancakes: 24 → 21 g na porcję.
+
+## 2026-12-29 – najpierw strona, potem przepisy
+
+- **Na razie bez nowych przepisów** (użytkownik): obecnych wystarczy, żeby dopracować stronę do końca. Przepisy wracają, gdy skończą się pomysły na rozwój strony.

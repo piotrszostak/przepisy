@@ -11,7 +11,7 @@ Jak dopisać składnik:
    - **W przepisach** – frazy tak, jak stoją w przepisach (zwykle w dopełniaczu), rozdzielone przecinkiem, np. „mąki pszennej typ 450, mąki pszennej typ 450–550”. Fraza pasuje, gdy nazwa składnika ją zawiera (od początku słowa, bez względu na wielkość liter); przy kilku pasujących wygrywa najdłuższa, więc „mleka kokosowego” wygrywa z „mleka”. To, co stoi po „bez”, nie wskazuje składnika („kakao bez cukru” to Kakao).
    - **W domu** – „tak”, gdy zwykle jest w domu (sól, przyprawy, olej); inaczej puste.
 3. Słowo obok frazy, którego strona nie zna, zatrzymuje commit. Inny produkt („mleka migdałowego”) dostaje własny wiersz; zwykłe określenie („letniej”, „miękkiego”) dopisz do `ZWYKLE_OKRESLENIA` w `testy/slownik.test.js`.
-4. Dopisz wartości odżywcze na 100 g w `testy/wartosci-odzywcze.js` pod tą samą nazwą co „Na liście” (źródło: tabela Ciqual, a gdy czegoś w niej nie ma – etykiety z Open Food Facts). Bez nich test kalorii zatrzyma commit.
+4. Dopisz wartości odżywcze na 100 g w `testy/wartosci-odzywcze.js` pod tą samą nazwą co „Na liście” (źródła po kolei: Ciqual, Frida, USDA; dopiero gdy żadne nie ma produktu – etykiety z Open Food Facts). Bez nich test kalorii zatrzyma commit.
 5. Jedna pozycja może łączyć warianty tego samego produktu (np. jagody świeże i mrożone).
 
 ## Warzywa i owoce

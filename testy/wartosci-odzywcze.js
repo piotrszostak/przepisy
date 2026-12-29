@@ -2,7 +2,8 @@
 // Klucz to nazwa „Na liście” ze SKLADNIKI.md.
 // Źródło: Anses 2025, Table de composition nutritionnelle des aliments Ciqual (CC BY 4.0),
 // https://zenodo.org/records/17550133; „Ciqual 1234” to kod produktu. „< 0,5” zapisane jako połowa.
-// Czego Ciqual nie ma: „etykiety” (Open Food Facts, ODbL) albo „szacunek”.
+// Czego Ciqual nie ma, bierzemy z Fridy (DTU, Dania, CC BY 4.0, https://doi.org/10.11583/DTU.32312844),
+// potem z USDA FoodData Central (domena publiczna), a na końcu z etykiet (Open Food Facts, ODbL).
 // waga: gramy jednej sztuki albo łyżeczki, gdy przepis nie podaje gramów (cytryna: sama skórka i trochę soku).
 // gestosc: gramy na 1 ml, gdy inna niż 1. odmiany: inne wartości dla dokładniejszej nazwy.
 export const WARTOSCI = {
@@ -188,11 +189,11 @@ export const WARTOSCI = {
     },
   },
   Maślanka: {
-    kcal: 42,
+    kcal: 35.5,
     bialko: 3.4,
-    tluszcz: 1,
-    weglowodany: 4.9,
-    zrodlo: "etykiety, Open Food Facts",
+    tluszcz: 0.5,
+    weglowodany: 3.71,
+    zrodlo: "Frida 32: Milk, buttermilk",
     gestosc: 1.03,
   },
   "Śmietana 18%": {
@@ -213,18 +214,18 @@ export const WARTOSCI = {
     },
   },
   "Skyr naturalny": {
-    kcal: 64,
-    bialko: 12,
-    tluszcz: 0,
+    kcal: 60.9,
+    bialko: 11,
+    tluszcz: 0.2,
     weglowodany: 4,
-    zrodlo: "etykiety, Open Food Facts",
+    zrodlo: "Frida 1693: Skyr, 0.2 % fat",
   },
   "Drożdże świeże": {
-    kcal: 105,
+    kcal: 63.1,
     bialko: 8.4,
     tluszcz: 1.9,
-    weglowodany: 10,
-    zrodlo: "szacunek, brak w Ciqual",
+    weglowodany: 0,
+    zrodlo: "Frida 319: Yeast, baker's, compressed",
   },
   "Pierś z kurczaka": {
     kcal: 110,
@@ -332,11 +333,11 @@ export const WARTOSCI = {
     zrodlo: "Ciqual 18100: Cocoa powder, no added sugars, powder, instant",
   },
   "Drożdże suszone instant": {
-    kcal: 325,
-    bialko: 40,
-    tluszcz: 7.6,
-    weglowodany: 14,
-    zrodlo: "szacunek, brak w Ciqual",
+    kcal: 252.5,
+    bialko: 35.6,
+    tluszcz: 1.5,
+    weglowodany: 14.3,
+    zrodlo: "Frida 1199: Yeast, dried",
   },
   "Proszek do pieczenia": {
     kcal: 108,

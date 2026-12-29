@@ -15,10 +15,11 @@ Kierunek projektu. Decyzje: `docs/decyzje.md`, bieżący stan: `HANDOVER.md`.
 - **Zrobione** – „Prowadzenie”: gotowanie krok po kroku, „Gotujesz teraz”, postęp zakupów (2026-12-28, ustalenia w `docs/decyzje.md`).
 - **Zrobione** – próba „Prowadzenia” na telefonie: systemowe „wstecz” i blokada wygaszania ekranu (2026-12-28).
 - **Zrobione** – kalorie, białko, tłuszcz i węglowodany sprawdzane sumą składników (2026-12-29, ustalenia w `docs/decyzje.md`).
-- **Stale** – kolejne przepisy przez `/przepis`.
+- **Teraz** – dopracowanie strony, aż skończą się pomysły na rozwój (użytkownik, 2026-12-29).
+- **Potem** – kolejne przepisy przez `/przepis`.
 - **Później** – „Co ugotuję z tego, co mam” – wrócić przy ok. 25–30 przepisach (dziś 12). „Ugotowałem” (historia gotowania) – czeka.
 
-## Stale: kolejne przepisy
+## Potem: kolejne przepisy
 
 Gotowanie i sprawdzanie w kuchni to stały etap, bez przypominania.
 
