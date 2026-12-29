@@ -726,3 +726,5 @@ Powód zmian: przeszkody z symulacji (9 zadań, 3 osoby grane przez podagentów)
 - **Placki owsiane:** proszek do pieczenia jako osobny krok po odpoczynku.
 - **„Zakończ gotowanie” bez zmian.** Odrzucone: ramka, jaśniejszy napis.
 - *Założenia Claude:* ilości i nazwy przepisów na liście zakupów 15 px zamiast 13 px; zdrowsze wersje wczytują się dopiero przy wejściu w pole szukania, nie na starcie; tytuł zwiniętego przepisu rozwija go, a do przepisu prowadzi „Otwórz przepis” w środku.
+- *Założenia Claude przy wykonaniu:* w gotowaniu na górze pokazują się wszystkie dymki, nie tylko ten o alarmie; dymek ☕ pojawia się tylko, gdy telefon zgodził się nie wygaszać ekranu; bez sieci „Nic nie pasuje…” mówi, że nie sprawdzono zdrowszych wersji; linia zwiniętego przepisu podaje też wariant („bananowy”); proszek w wariancie jabłkowym miesza się łyżką, żeby nie rozbić kawałków jabłka.
+- Limonka czeka na sprawdzenie 🍋‍🟩 na telefonie użytkownika; do tego czasu 🍋.

@@ -110,17 +110,16 @@ function wybranaKategoria(kategorie) {
 
 // Zdrowsze wersje do szukania: wczytują się dopiero, gdy ktoś szuka.
 let wczytywanieZdrowszych = false;
-let brakujeZdrowszych = false;
+
+const bezZdrowszej = () =>
+  kolekcja.filter(({ wpis, przepisZdrowszy }) => wpis.plikZdrowszy && !przepisZdrowszy);
 
 async function wczytajZdrowszeDoSzukania(poWczytaniu) {
-  const brakujace = kolekcja.filter(
-    ({ wpis, przepisZdrowszy }) => wpis.plikZdrowszy && !przepisZdrowszy,
-  );
+  const brakujace = bezZdrowszej();
   if (wczytywanieZdrowszych || !brakujace.length) return;
   wczytywanieZdrowszych = true;
-  const wyniki = await Promise.all(brakujace.map(wczytajZdrowsza));
+  await Promise.all(brakujace.map(wczytajZdrowsza));
   wczytywanieZdrowszych = false;
-  brakujeZdrowszych = wyniki.some(({ blad }) => blad);
   poWczytaniu();
 }
 
@@ -136,7 +135,7 @@ function wyczyscSzukanie() {
 function opisBrakuWynikow(zapytanie) {
   if (wczytywanieZdrowszych) return "Szukam też w zdrowszych wersjach…";
   const brak = `Nic nie pasuje do „${zapytanie.trim()}”.`;
-  if (!brakujeZdrowszych) return brak;
+  if (!bezZdrowszej().length) return brak;
   return `${brak} Nie udało się sprawdzić zdrowszych wersji – sprawdź połączenie z internetem.`;
 }
 
