@@ -46,6 +46,7 @@ Ogólne zasady są w osobistym `~/.claude/CLAUDE.md`; tu tylko dodatki projektu 
 - W planie przed zmianą jest też punkt „Podagenci: które kroki równolegle”.
 - Moje „ok” na plan to wyraźna prośba o podagentów z punktu „Podagenci”. Po „ok” kroki idą jeden po drugim bez stawania. Przerwa tylko na kartę decyzji, sprawdzenie na telefonie albo błąd.
 - Pod koniec kroku usuwasz własne pliki robocze (szkice, makiety po wyborze, stare kopie i wersje) i wymieniasz je w raporcie.
+- Gdy odkładam coś na później albo na następną sesję („w następnej sesji”, „to następne”, „zapisz ustalenie”): zapisujesz ustalenie i `HANDOVER.md`, kończysz i nie zaczynasz tego zadania.
 - `HANDOVER.md` jest w `.gitignore`: nie dodajesz go do commita.
 - Moje zasady i skille (wygrywa z zasadą ogólną o `~/.claude/`): trafiają do tego projektu (`CLAUDE.md`, `.claude/skills/`), nigdy do `~/.claude/`. Przydatne też innym albo przyszłym projektom zapisujesz jako propozycję do centrali; przy zasadzie nagłówek może mieć `sekcja:` (nagłówek z `CLAUDE.md`), przy skillu `skill:` (jego nazwa). Cel „ogólne” to każda praca z Claude'em, „wzór” – projekty z centrali.
 - Zaproponuj w porę także: `/symulacja-uzytkownikow`, gdy działa pierwsza ścieżka strony i warto ją przejść oczami użytkowników; `/na-telefonie` po zmianach dotyku, animacji albo przy błędzie tylko na telefonie; testy głównych ścieżek w przeglądarce (3–5 scenariuszy, przed wydaniem), gdy strona działa od początku do końca; kopię w prywatnym repozytorium (karta z porównaniem serwisów, konto zakładam sam), gdy nie ma jeszcze zdalnej kopii.

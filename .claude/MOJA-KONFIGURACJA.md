@@ -31,6 +31,7 @@ Założony ze startera, dopasowany do wyborów z formularza 2026-12-07. Następn
 | Podagenci na Sonnecie | `~/.claude/CLAUDE.md`, „Jak ze mną pracować” (od 2026-12-28) | od 2026-12-16 podagent tylko do dużego, osobnego problemu, domyślnie Sonnet; Opus do trudnego błędu albo projektowania (wzór centrali) | przywróć linię „każdy zlecaj osobnemu subagentowi (Opus…)” |
 | Przekazanie także bez commita, `HANDOVER.md` poza commitem | `CLAUDE.md`, „Jak ze mną pracować”, punkt „`HANDOVER.md` jest…” | od 2026-12-22 agent sam pisze przekazanie także po sesji z decyzjami, planem albo testami bez commita i nie dodaje `HANDOVER.md` do `git add` (jest w `.gitignore`); z post-mortemu 2026-12-22 | usuń dopiski z punktu |
 | Elementy się nie stykają | `CLAUDE.md`, „Praca z kodem”, punkt „Żadne elementy…” | od 2026-12-22 żadne elementy (także ramki, linie, podkreślenia) nie mogą się stykać, odstęp zawsze ze zmiennej; z post-mortemu 2026-12-22 | usuń zdanie z punktu |
+| Odłożone zadanie kończy sesję przekazaniem | `CLAUDE.md`, „Jak ze mną pracować”, punkt „Gdy odkładam coś na później…” | od 2026-12-29 po odłożeniu czegoś na później albo na następną sesję agent zapisuje ustalenie i `HANDOVER.md`, kończy i nie zaczyna tego zadania; z post-mortemu 2026-12-29 | usuń punkt |
 
 ## Zmiany z edytora
 
