@@ -60,8 +60,6 @@ strona/styl.css: gap: 8px
 strona/styl.css: padding: 10px 10px 10px 16px
 strona/styl.css: gap: 8px
 strona/styl.css: gap: 8px
-strona/styl.css: margin-block-start: 4px
-strona/styl.css: padding-inline: 14px
 strona/styl.css: padding: 14px 16px 6px
 strona/styl.css: gap: 12px
 strona/styl.css: padding: 8px 16px
