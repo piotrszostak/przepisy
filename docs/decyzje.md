@@ -711,3 +711,18 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 ## 2026-12-29 – najpierw strona, potem przepisy
 
 - **Na razie bez nowych przepisów** (użytkownik): obecnych wystarczy, żeby dopracować stronę do końca. Przepisy wracają, gdy skończą się pomysły na rozwój strony.
+
+## 2026-12-29 – poprawki po symulacji użytkowników (`/wypytaj`)
+
+Powód zmian: przeszkody z symulacji (9 zadań, 3 osoby grane przez podagentów). Wszystkie wybory użytkownika.
+
+- **Słowo w szukaniu znika po dodaniu przepisu do zakupów albo rozpoczęciu gotowania**; po samym zajrzeniu do przepisu zostaje. Zmienia założenie Claude z 2026-12-13. Odrzucone: czyszczenie zawsze po powrocie, zaznaczanie słowa przy dotknięciu pola.
+- **Szukanie obejmuje też zdrowsze wersje.** Gdy pasuje tylko zdrowsza, karta ma dopisek „w zdrowszej wersji” i ją otwiera. Zmienia założenie Claude z 2026-12-13. Odrzucone: dopisek z otwieraniem zwykłej, brak dopisku.
+- **☕ przy gotowaniu:** dymek „Ekran nie zgaśnie podczas gotowania” przy każdym rozpoczęciu, bez dymka przy powrocie do zaczętego. Odrzucone: tylko za pierwszym razem, stały napis w „Przygotuj składniki”.
+- **Dymek o alarmie w gotowaniu na górze, pod zegarem.** Odrzucone: na dole ze znikaniem po „Dalej”.
+- **Lista zakupów: przepis zwinięty do nazwy, porcji i wersji**, sterowanie po dotknięciu, ✕ zawsze widoczny. Nowy powód wobec „zostaje, jak jest” z 2026-12-28: karty spychały produkty z pierwszego ekranu. Odrzucone: jedna linia na wszystkie przepisy, karty pod produktami, ✕ dopiero po rozwinięciu.
+- **Przycisk w przepisie: „✓ Na liście · otwórz →”.** Odrzucone: osobny napis i przycisk, dymek po dodaniu.
+- **Obrazki:** limonka 🍋‍🟩 (jeśli telefon ją pokazuje), kalafior 🥗, bo emoji kalafiora nie ma.
+- **Placki owsiane:** proszek do pieczenia jako osobny krok po odpoczynku.
+- **„Zakończ gotowanie” bez zmian.** Odrzucone: ramka, jaśniejszy napis.
+- *Założenia Claude:* ilości i nazwy przepisów na liście zakupów 15 px zamiast 13 px; zdrowsze wersje wczytują się dopiero przy wejściu w pole szukania, nie na starcie; tytuł zwiniętego przepisu rozwija go, a do przepisu prowadzi „Otwórz przepis” w środku.
