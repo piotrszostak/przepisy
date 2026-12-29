@@ -106,7 +106,7 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
   let klatka = null;
   // Minutnik wybrany z „dalej” do dużego kółka; po zamknięciu okna wraca najbliższy.
   let bohaterId = null;
-  const dzwiek = new Audio(DZWIEK);
+  const dzwiek = new Audio();
   dzwiek.preload = "none";
   // Jedno odtwarzanie w pętli (plik ma 2 s: bip i cisza): Android ścisza muzykę raz na cały
   // alarm, a nie przy każdym bipie.
@@ -253,7 +253,7 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
     rysujMiejsca(minutniki.najblizszy());
     // Strona znów działa: bipy z planu dla tego minutnika ustępują dźwiękowi okienka.
     zaplanujDzwonki();
-    dzwiek.currentTime = 0;
+    dzwiek.src = DZWIEK;
     dzwiek.play().catch(() => {});
     zawibruj();
     powtarzanie = setInterval(zawibruj, CO_ILE_ALARM);
@@ -263,6 +263,9 @@ export function utworzMinutnikEkran({ minutniki, blokadaEkranu }) {
     clearInterval(powtarzanie);
     clearInterval(poCzasie);
     dzwiek.pause();
+    // Po samej pauzie Brave dalej każe Androidowi ściszać muzykę; oddaje dźwięk bez pliku.
+    dzwiek.removeAttribute("src");
+    dzwiek.load();
     navigator.vibrate?.(0);
     akcja(alarmDla);
     alarmDla = null;

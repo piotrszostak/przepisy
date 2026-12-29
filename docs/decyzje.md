@@ -727,4 +727,9 @@ Powód zmian: przeszkody z symulacji (9 zadań, 3 osoby grane przez podagentów)
 - **„Zakończ gotowanie” bez zmian.** Odrzucone: ramka, jaśniejszy napis.
 - *Założenia Claude:* ilości i nazwy przepisów na liście zakupów 15 px zamiast 13 px; zdrowsze wersje wczytują się dopiero przy wejściu w pole szukania, nie na starcie; tytuł zwiniętego przepisu rozwija go, a do przepisu prowadzi „Otwórz przepis” w środku.
 - *Założenia Claude przy wykonaniu:* w gotowaniu na górze pokazują się wszystkie dymki, nie tylko ten o alarmie; dymek ☕ pojawia się tylko, gdy telefon zgodził się nie wygaszać ekranu; bez sieci „Nic nie pasuje…” mówi, że nie sprawdzono zdrowszych wersji; linia zwiniętego przepisu podaje też wariant („bananowy”); proszek w wariancie jabłkowym miesza się łyżką, żeby nie rozbić kawałków jabłka.
-- Limonka czeka na sprawdzenie 🍋‍🟩 na telefonie użytkownika; do tego czasu 🍋.
+- Limonka 🍋‍🟩 sprawdzona na telefonie użytkownika (Android 17, Brave): jeden obrazek, więc zastępuje 🍋.
+
+## 2026-12-29 – alarm oddaje dźwięk po „OK”
+
+- **Z telefonu (Brave, `dumpsys audio`):** po „OK” alarm milkł, ale Brave dalej prosił Androida o ściszenie innych aplikacji (co najmniej minutę po „OK”, prośba nie znikła). Sama pauza elementu dźwięku nie wystarcza; prośba znika od razu po odłączeniu pliku (`removeAttribute("src")` i `load()`).
+- *Założenie Claude (poprawka błędu):* plik alarmu jest podłączany przy każdym alarmie i odłączany po „OK” oraz „+5 min”. Sprawdzone na telefonie: oddanie dźwięku od razu po „OK”, następny alarm gra.

@@ -20,7 +20,9 @@ const START = "Uruchom minutnik 30 min: Wyrastanie";
 function podsluchajDzwiek(okno) {
   const odtworzenia = [];
   const wibracje = [];
+  const zapis = { odtworzenia, wibracje, element: null };
   okno.HTMLMediaElement.prototype.play = function () {
+    zapis.element = this;
     odtworzenia.push({ wyciszony: this.muted, petla: this.loop });
     return Promise.resolve();
   };
@@ -29,7 +31,7 @@ function podsluchajDzwiek(okno) {
     configurable: true,
     value: (wzor) => wibracje.push(wzor),
   });
-  return { odtworzenia, wibracje };
+  return zapis;
 }
 
 async function uruchomMinutnik(telefon) {
@@ -69,6 +71,34 @@ test("Brave: alarm włącza dźwięk raz, w pętli; co 2 s tylko wibracja", asyn
     await new Promise((gotowe) => setTimeout(gotowe, 2300));
     assert.deepEqual(dzwiek.odtworzenia, [{ wyciszony: false, petla: true }]);
     assert.equal(dzwiek.wibracje.length, 2);
+  } finally {
+    await strona.zamknij();
+  }
+});
+
+// Po samej pauzie Brave dalej każe Androidowi ściszać muzykę (sprawdzone na telefonie przez
+// `dumpsys audio`); oddaje dźwięk dopiero, gdy element nie ma pliku.
+test("Brave: „OK” odłącza plik alarmu, a następny alarm znów go ma", async () => {
+  const strona = await otworzStrone({ telefon: BRAVE });
+  const dzwiek = podsluchajDzwiek(strona.okno);
+  const plik = () => dzwiek.element?.getAttribute("src") ?? null;
+  try {
+    const koniec = Date.now() - 1000;
+    strona.okno.localStorage.setItem(
+      "przepisy:minutniki",
+      JSON.stringify([
+        { id: 1, nazwa: "pieczenie", koniec, calosc: 60_000 },
+        { id: 2, nazwa: "studzenie", koniec, calosc: 60_000 },
+      ]),
+    );
+    await strona.przejdz("#/");
+    await strona.czekajNa(() => dzwiek.odtworzenia.length === 1, "pierwszy alarm");
+    assert.match(plik(), /alarm\.mp3$/);
+    strona.przycisk("OK").click();
+    await strona.czekajNa(() => dzwiek.odtworzenia.length === 2, "drugi alarm");
+    assert.match(plik(), /alarm\.mp3$/);
+    strona.przycisk("OK").click();
+    assert.equal(plik(), null);
   } finally {
     await strona.zamknij();
   }

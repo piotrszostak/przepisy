@@ -31,7 +31,7 @@ Jak dopisać składnik:
 | Bazylia          | 🌿    | świeżej bazylii, bazylii           |        |
 | Świeża kolendra  | 🌿    | świeża kolendra, świeżej kolendry  |        |
 | Cytryna          | 🍋    | cytryny, cytryna, cytryn           |        |
-| Limonka          | 🍋    | limonki, limonka, limonek          |        |
+| Limonka          | 🍋‍🟩    | limonki, limonka, limonek          |        |
 | Jagody           | 🫐    | jagód, jagody, mrożonych jagód     |        |
 | Borówki amerykańskie | 🫐 | borówek amerykańskich, borówek | |
 | Maliny           | 🍓    | malin, maliny                      |        |
