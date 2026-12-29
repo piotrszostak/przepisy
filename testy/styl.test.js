@@ -9,3 +9,11 @@ test("styl: miejsce na pasek przewijania zawsze zarezerwowane", () => {
   const regulaKorzenia = styl.match(/^html\s*\{[^}]*\}/m)?.[0] ?? "";
   assert.match(regulaKorzenia, /scrollbar-gutter:\s*stable/);
 });
+
+// Brave na Androidzie sam przyciemnia jasne strony; samo „light” tego nie zatrzymuje
+// (sprawdzone na telefonie), więc przełącznik motywu nic by nie zmieniał.
+test("styl: jasny motyw nie pozwala przeglądarce przyciemnić strony", () => {
+  const styl = readFileSync("strona/styl.css", "utf8");
+  const jasny = styl.match(/^:root\[data-motyw="jasny"\]\s*\{[^}]*\}/m)?.[0] ?? "";
+  assert.match(jasny, /color-scheme:\s*only light/);
+});

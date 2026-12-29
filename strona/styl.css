@@ -16,7 +16,8 @@
 }
 
 :root[data-motyw="jasny"] {
-  color-scheme: light;
+  /* „only”: Brave na Androidzie nie przyciemni wtedy jasnej strony. */
+  color-scheme: only light;
 }
 
 :root[data-motyw="ciemny"] {
