@@ -696,3 +696,13 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 
 - Użytkownik sprawdził na telefonie przy muzyce z innej aplikacji: krótki dźwięk słychać. Zostaje bez zmian.
 - **Następne zadanie** (użytkownik): kalorie sprawdzane sumą składników.
+
+## 2026-12-29 – kalorie sprawdzane sumą składników
+
+- **Tylko kontrola w tle** (użytkownik): test liczy wartości ze składników i zatrzymuje commit, strona bez zmian. Odrzucone: kcal każdego składnika na ekranie przepisu; kcal liczone przez stronę zamiast wpisanych w plik.
+- **Kcal, białko, tłuszcz i węglowodany na porcję, różnica do 10%** (użytkownik). Odrzucone: same kcal; także cukry i błonnik (najbardziej różnią się między produktami); progi 5% i 20%. *Założenie Claude:* przy małych liczbach wolno pomylić się o 2 g. Mały składnik (np. łyżka oleju w zupie, ok. 30 kcal na porcję) mieści się w progu i test go nie wyłapie.
+- **Źródło: Ciqual 2025** (użytkownik; ANSES, Francja, CC BY 4.0, <https://zenodo.org/records/17550133>). Odrzucone: Frida (Dania, mniejsza), USDA (produkty amerykańskie). *Założenia Claude:* twarogu, skyru, maślanki, lekkiego mleka kokosowego i pasty massaman w Ciqual nie ma, więc są z etykiet w Open Food Facts; drożdże to szacunek; mąka typ 2000 i razowa kasza manna liczone jak francuska mąka typ 150.
+- **Nie liczą się** (użytkownik) składniki „opcjonalnie” i to, co metryczka wyklucza („bez ryżu”). *Założenia Claude:* także przyprawy wyjmowane z garnka i składniki bez ilości; z zakresu („40–50 g”) bierzemy środek.
+- **Każdy wariant osobno** (użytkownik): pierwszy to tabela, dalsze mają pod nią „Wariant …: ok. N kcal”.
+- *Założenie Claude:* metryczka, tabela i link z drugiej wersji muszą podawać te same kcal.
+- **Poprawione liczby** (na porcję): węglowodany w curry 45 → 38 g i w zdrowszym 53 → 43 g (był doliczony błonnik), serniczki: tłuszcz 13 → 15 g i białko 29 → 26 g, zdrowsze: białko 30 → 27 g.

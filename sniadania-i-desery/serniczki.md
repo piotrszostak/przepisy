@@ -41,8 +41,8 @@ Zdrowsza wersja (310 kcal/porcję): [Serniczki – zdrowsza wersja](serniczki-zd
 | | Na 100 g | Na porcję |
 |---|---|---|
 | Energia | 220 kcal | 360 kcal |
-| Białko | 17 g | 29 g |
-| Tłuszcz | 8 g | 13 g |
+| Białko | 16 g | 26 g |
+| Tłuszcz | 9 g | 15 g |
 | Węglowodany | 18 g | 29 g |
 | w tym cukry | 9 g | 15 g |
 | Błonnik | 0 g | 1 g |

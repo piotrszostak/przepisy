@@ -33,7 +33,9 @@ Przy każdym obszarze: co dobre, co poprawić i dlaczego.
 
 ## 4. Wartości odżywcze
 
-Policz z gramatur przybliżone wartości na 100 g i na porcję: kcal, białko, tłuszcz, węglowodany, w tym cukry, błonnik. Wagę po upieczeniu/ugotowaniu szacuj z ubytkiem (wypieki drożdżowe ok. 10%) i podaj wagę porcji. Policz dla wersji podstawowej i dla zdrowszej wersji. Zaokrąglaj (kcal do 10, gramy do 1) i zaznacz, że to szacunek.
+Policz z gramatur przybliżone wartości na 100 g i na porcję: kcal, białko, tłuszcz, węglowodany, w tym cukry, błonnik. Wagę po upieczeniu/ugotowaniu szacuj z ubytkiem (wypieki drożdżowe ok. 10%) i podaj wagę porcji. Policz dla wersji podstawowej i dla zdrowszej wersji. Zaokrąglaj (kcal do 10, gramy do 1) i zaznacz, że to szacunek. Węglowodany podawaj bez błonnika.
+
+Wartości składników bierz z `testy/wartosci-odzywcze.js` (nowy składnik dopisz tam ze źródłem). Po zapisie pliku uruchom `node --test testy/kalorie.test.js`: porównuje tabelę z sumą składników (do 10%). Dalsze warianty przepisu potrzebują pod tabelą zdania „Wariant …: ok. N kcal”.
 
 ## 5. Raport, potem plik
 

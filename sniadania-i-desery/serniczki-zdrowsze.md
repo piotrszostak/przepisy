@@ -44,7 +44,7 @@ Na początku nagrzej piekarnik do 180 °C (góra–dół). Uformowane placki uł
 | | Na 100 g | Na porcję |
 |---|---|---|
 | Energia | 200 kcal | 310 kcal |
-| Białko | 19 g | 30 g |
+| Białko | 17 g | 27 g |
 | Tłuszcz | 8 g | 12 g |
 | Węglowodany | 13 g | 21 g |
 | w tym cukry | 5 g | 9 g |

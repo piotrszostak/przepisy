@@ -64,7 +64,7 @@ Zdrowsza wersja (420 kcal/porcję bez ryżu): [Curry z batatów i kalafiora – 
 | Energia | 120 kcal | 490 kcal |
 | Białko | 3 g | 11 g |
 | Tłuszcz | 7 g | 31 g |
-| Węglowodany | 11 g | 45 g |
+| Węglowodany | 9 g | 38 g |
 | w tym cukry | 3 g | 13 g |
 | Błonnik | 2 g | 8 g |
 

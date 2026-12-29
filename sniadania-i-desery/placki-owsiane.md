@@ -70,7 +70,7 @@ Z połowy ciasta wyjdzie jeden omlet na porcję. Wylej ją na natłuszczoną pat
 | w tym cukry | 5 g | 8 g |
 | Błonnik | 4 g | 7 g |
 
-*Wartości to szacunek, bez dodatków; cukry pochodzą tylko z banana. Jedna porcja (5 placków) waży ok. 170 g. Wariant jabłkowy ma podobnie: ok. 390 kcal i 10 g cukrów w porcji ok. 195 g.*
+*Wartości to szacunek, bez dodatków; cukry pochodzą tylko z banana. Jedna porcja (5 placków) waży ok. 170 g. Wariant jabłkowy ma podobnie: ok. 390 kcal i 10 g cukrów w porcji ok. 195 g. Wariant kakaowy też podobnie: ok. 400 kcal w porcji ok. 175 g.*
 
 ## Wskazówki
 

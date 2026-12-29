@@ -14,14 +14,9 @@ Kierunek projektu. Decyzje: `docs/decyzje.md`, bieżący stan: `HANDOVER.md`.
 - **Zrobione** – ekran startowy: od A do Z, na komputerze dwie kolumny (2026-12-27).
 - **Zrobione** – „Prowadzenie”: gotowanie krok po kroku, „Gotujesz teraz”, postęp zakupów (2026-12-28, ustalenia w `docs/decyzje.md`).
 - **Zrobione** – próba „Prowadzenia” na telefonie: systemowe „wstecz” i blokada wygaszania ekranu (2026-12-28).
-- **Teraz** – kalorie sprawdzane sumą składników (wybór użytkownika, 2026-12-29).
+- **Zrobione** – kalorie, białko, tłuszcz i węglowodany sprawdzane sumą składników (2026-12-29, ustalenia w `docs/decyzje.md`).
 - **Stale** – kolejne przepisy przez `/przepis`.
 - **Później** – „Co ugotuję z tego, co mam” – wrócić przy ok. 25–30 przepisach (dziś 12). „Ugotowałem” (historia gotowania) – czeka.
-
-## Teraz: kalorie z sumy składników
-
-1. Ustalenia (`/wypytaj`) – **czeka na użytkownika**.
-2. Dalsze kroki po ustaleniach. Potrzebne będą wartości odżywcze pozycji słownika oraz wagi sztuk i łyżek (`docs/decyzje.md`, 2026-12-21).
 
 ## Stale: kolejne przepisy
 
