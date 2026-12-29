@@ -1,5 +1,5 @@
 // Jasny albo ciemny motyw. Bez wyboru strona idzie za ustawieniem telefonu (CSS: color-scheme),
-// wybór z przycisku na dole ekranu głównego zostaje w przeglądarce i wygrywa z telefonem.
+// wybór z przełącznika na dole ekranu głównego zostaje w przeglądarce i wygrywa z telefonem.
 
 const KLUCZ = "przepisy:motyw";
 const MOTYWY = ["jasny", "ciemny"];
@@ -38,23 +38,32 @@ function ustawKolorPaska() {
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", tlo);
 }
 
-export function odswiezPrzyciskMotywu(przycisk) {
-  const ciemny = motywStrony() === "ciemny";
-  przycisk.textContent = ciemny ? "☀️ Jasny motyw" : "🌙 Ciemny motyw";
-  przycisk.setAttribute("aria-label", ciemny ? "Włącz jasny motyw" : "Włącz ciemny motyw");
+export function odswiezPrzelacznikMotywu(przelacznik) {
+  przelacznik.setAttribute("aria-checked", String(motywStrony() === "ciemny"));
 }
 
-export function zbudujPrzyciskMotywu() {
-  const przycisk = document.createElement("button");
-  przycisk.type = "button";
-  przycisk.className = "motyw";
-  przycisk.addEventListener("click", () => {
+function zbudujIkone(emoji) {
+  const ikona = document.createElement("span");
+  ikona.className = "motyw__ikona";
+  ikona.setAttribute("aria-hidden", "true");
+  ikona.textContent = emoji;
+  return ikona;
+}
+
+export function zbudujPrzelacznikMotywu() {
+  const przelacznik = document.createElement("button");
+  przelacznik.type = "button";
+  przelacznik.className = "motyw";
+  przelacznik.setAttribute("role", "switch");
+  przelacznik.setAttribute("aria-label", "Ciemny motyw");
+  przelacznik.append(zbudujIkone("☀️"), zbudujIkone("🌙"));
+  przelacznik.addEventListener("click", () => {
     document.documentElement.dataset.motyw = przelaczMotyw(localStorage, motywStrony());
     ustawKolorPaska();
-    odswiezPrzyciskMotywu(przycisk);
+    odswiezPrzelacznikMotywu(przelacznik);
   });
-  odswiezPrzyciskMotywu(przycisk);
-  return przycisk;
+  odswiezPrzelacznikMotywu(przelacznik);
+  return przelacznik;
 }
 
 export function ustawMotywNaStart() {

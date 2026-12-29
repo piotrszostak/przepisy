@@ -19,7 +19,7 @@ import { zCzyszczeniem } from "./pole.js";
 import { pasuje, tekstDoSzukania } from "./szukanie.js";
 import { utworzMinutniki } from "./minutnik.js";
 import { utworzMinutnikEkran } from "./minutnik-ekran.js";
-import { odswiezPrzyciskMotywu, ustawMotywNaStart, zbudujPrzyciskMotywu } from "./motyw.js";
+import { odswiezPrzelacznikMotywu, ustawMotywNaStart, zbudujPrzelacznikMotywu } from "./motyw.js";
 
 const WSZYSTKIE = "Wszystkie";
 const KLUCZ_KATEGORII = "przepisy.kategoria";
@@ -164,7 +164,7 @@ function zbudujEkranStartowy(pozycje) {
   const repozytorium = element("a", "stopka__repozytorium", "Zobacz przepisy w repozytorium");
   repozytorium.href = "https://github.com/piotrszostak/przepisy";
   const autor = element("p", "stopka__autor", "© 2026 Piotr Szostak");
-  stopka.append(zbudujPrzyciskMotywu(), repozytorium, autor);
+  stopka.append(zbudujPrzelacznikMotywu(), repozytorium, autor);
 
   const poleSzukania = zCzyszczeniem(szukaj, "Wyczyść szukanie");
   ekran.append(naglowek, zbudujGotujeszTeraz([]), poleSzukania, filtr, brak, lista, stopka);
@@ -242,7 +242,7 @@ function pokazStart() {
   odswiezKoszyk(ekranStartowy.querySelector(".koszyk"), naLiscie.length);
   odswiezZnaczkiListy(naLiscie);
   odswiezGotujeszTeraz();
-  odswiezPrzyciskMotywu(ekranStartowy.querySelector(".motyw"));
+  odswiezPrzelacznikMotywu(ekranStartowy.querySelector(".motyw"));
   const nieWygaszaj = ekranStartowy.querySelector(".przycisk-blokady");
   if (nieWygaszaj) odswiezPrzyciskBlokady(nieWygaszaj, blokadaEkranu);
   kontener.replaceChildren(ekranStartowy);

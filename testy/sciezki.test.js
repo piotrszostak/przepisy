@@ -34,6 +34,26 @@ test("start: przepisy od A do Z, kategorie w kolejności ze spisu", async () => 
   }
 });
 
+test("start: przełącznik w stopce zmienia motyw i zapamiętuje wybór", async () => {
+  const strona = await otworzStrone();
+  try {
+    const przelacznik = strona.element('.stopka [role="switch"]');
+    assert.equal(przelacznik.getAttribute("aria-label"), "Ciemny motyw");
+    assert.equal(przelacznik.getAttribute("aria-checked"), "false");
+    for (const [ciemny, motyw] of [
+      ["true", "ciemny"],
+      ["false", "jasny"],
+    ]) {
+      przelacznik.click();
+      assert.equal(przelacznik.getAttribute("aria-checked"), ciemny);
+      assert.equal(strona.dokument.documentElement.dataset.motyw, motyw);
+      assert.equal(strona.okno.localStorage.getItem("przepisy:motyw"), motyw);
+    }
+  } finally {
+    await strona.zamknij();
+  }
+});
+
 test("start: stopka prowadzi do repozytorium i podaje autora", async () => {
   const strona = await otworzStrone();
   try {

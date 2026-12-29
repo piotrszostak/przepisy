@@ -32,5 +32,5 @@ Drobne sprawy obok:
 6. Które składniki mają być w „Sprawdź w domu” – na razie bez zmian (użytkownik, 2026-12-27).
 7. Napis o alarmie przy starcie minutnika na telefonie – **zrobione** (2026-12-27; był schowany za oknem minutnika).
 8. Alarm: obrzeże z zaokrąglonymi rogami – **zrobione** (2026-12-29).
-9. Stopka strony głównej: przełącznik motywu zamiast przycisku – **w toku**.
+9. Stopka strony głównej: przełącznik motywu zamiast przycisku – **zrobione** (2026-12-29).
 10. Stopka strony głównej: spójny układ (przełącznik, link, autor) – **czeka na użytkownika** (wybór układu).

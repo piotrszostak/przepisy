@@ -162,6 +162,31 @@ a {
   margin-block-start: calc(var(--odstep) * 2);
 }
 
+/* Przełącznik motywu: słońce i księżyc w pigułce jak „Zwykła / Zdrowsza”, wybrany na ciemnym tle. */
+.motyw {
+  display: flex;
+  padding: calc(var(--odstep) / 4);
+  border: 1px solid var(--obramowanie);
+  border-radius: var(--promien-pigulki);
+  background: var(--pastylka);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.motyw__ikona {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 36px;
+  border-radius: var(--promien-pigulki);
+}
+
+.motyw[aria-checked="false"] .motyw__ikona:first-child,
+.motyw[aria-checked="true"] .motyw__ikona:last-child {
+  background: var(--tekst);
+}
+
 .stopka__repozytorium {
   padding-block: calc(var(--odstep) * 0.75);
 }
@@ -982,8 +1007,7 @@ button.link-powrotu {
 
 .dopisz__przycisk,
 .zakupy__nowa,
-.cofnij__przycisk,
-.motyw {
+.cofnij__przycisk {
   min-block-size: 48px;
   padding-inline: 18px;
   border: 1px solid var(--obramowanie);

@@ -685,3 +685,9 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 
 - **Pulsujące obrzeże alarmu ma zaokrąglone rogi** (użytkownik: „jak reszta aplikacji”), od środka takie samo zaokrąglenie jak przyciski i karty.
 - *Założenia Claude:* alarm nadal zajmuje cały ekran, a rogi za zaokrągleniem są w kolorze alarmu, żeby nie prześwitywała w nich strona. Przyciski i kafelki stoją 12 px od obrzeża (było 6 px z boków i 2 px na dole). Odrzucone: obrzeże odsunięte od krawędzi (zabierałoby miejsce na telefonie).
+
+## 2026-12-29 – stopka strony głównej: przełącznik motywu
+
+- **Przełącznik ☀️/🌙 zamiast przycisku „Jasny motyw”** (prośba użytkownika), działa jak na <https://piotrszostak.github.io/>. Zapis wyboru bez zmian.
+- *Założenia Claude:* wygląd z pigułki „Zwykła / Zdrowsza”, ikonki zostają emoji jak reszta strony; czytnik ekranu mówi „Ciemny motyw, włączony/wyłączony”.
+- **Otwarte:** układ całej stopki (przełącznik, link, autor) – wybiera użytkownik.
