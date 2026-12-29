@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { otworzStrone } from "./strona-w-tescie.js";
+import { otworzStrone, zaczekajNaZdrowsze } from "./strona-w-tescie.js";
 
 // ✕ w polach tekstowych: widać go tylko przy wpisanym tekście, czyści pole i zostawia w nim kursor.
 function wpisz(strona, pole, tekst) {
@@ -16,6 +16,7 @@ test("szukanie: ✕ czyści pole i wracają wszystkie przepisy", async () => {
     const pole = strona.element('input[type="search"]');
     const wyczysc = strona.przycisk("Wyczyść szukanie");
     assert.equal(wyczysc.hidden, true, "puste pole bez ✕");
+    await zaczekajNaZdrowsze(strona);
 
     wpisz(strona, pole, "twaróg");
     assert.equal(widoczne(), 1);

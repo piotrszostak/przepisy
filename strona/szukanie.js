@@ -1,4 +1,4 @@
-// Szukanie na ekranie startowym: w nazwie przepisu i w składnikach (wersji podstawowej).
+// Szukanie na ekranie startowym: w nazwie przepisu i w składnikach.
 // Bez znaczenia wielkość liter i polskie znaki; dłuższe słowo pasuje też bez końcówki
 // („bataty” znajdzie „batatów”).
 

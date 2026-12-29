@@ -73,7 +73,6 @@ function zbudujKarte({ wpis, przepis }, numer) {
   pozycja.dataset.szukanie = tekstDoSzukania(wpis.tytul, przepis);
 
   const karta = element("a", "karta");
-  karta.href = adresPrzepisu(wpis.plik);
 
   if (przepis?.obraz) {
     const obraz = element("img", "karta__obraz");
@@ -87,22 +86,57 @@ function zbudujKarte({ wpis, przepis }, numer) {
   }
 
   const podpis = element("div", "karta__podpis");
-  podpis.append(element("h2", "karta__tytul", wpis.tytul));
-  const metryczka = krotkaMetryczka(przepis?.metryczka);
-  if (metryczka) {
-    podpis.append(element("p", "karta__metryczka", metryczka));
-  } else if (!przepis) {
-    podpis.append(element("p", "karta__metryczka", "Nie udało się wczytać przepisu"));
-  }
+  podpis.append(element("h2", "karta__tytul", wpis.tytul), element("p", "karta__metryczka"));
   karta.append(podpis);
 
   pozycja.append(karta);
+  ustawWersjeKarty(pozycja, wpis.plik, przepis);
   return pozycja;
+}
+
+function ustawWersjeKarty(karta, plik, przepis, dopisek) {
+  karta.querySelector(".karta").href = adresPrzepisu(plik);
+  const opis = przepis ? krotkaMetryczka(przepis.metryczka) : "Nie udało się wczytać przepisu";
+  const metryczka = karta.querySelector(".karta__metryczka");
+  metryczka.textContent = [opis, dopisek].filter(Boolean).join(" · ");
+  metryczka.hidden = !metryczka.textContent;
 }
 
 function wybranaKategoria(kategorie) {
   const zapisana = sessionStorage.getItem(KLUCZ_KATEGORII);
   return kategorie.includes(zapisana) ? zapisana : WSZYSTKIE;
+}
+
+// Zdrowsze wersje do szukania: wczytują się dopiero, gdy ktoś szuka.
+let wczytywanieZdrowszych = false;
+let brakujeZdrowszych = false;
+
+async function wczytajZdrowszeDoSzukania(poWczytaniu) {
+  const brakujace = kolekcja.filter(
+    ({ wpis, przepisZdrowszy }) => wpis.plikZdrowszy && !przepisZdrowszy,
+  );
+  if (wczytywanieZdrowszych || !brakujace.length) return;
+  wczytywanieZdrowszych = true;
+  const wyniki = await Promise.all(brakujace.map(wczytajZdrowsza));
+  wczytywanieZdrowszych = false;
+  brakujeZdrowszych = wyniki.some(({ blad }) => blad);
+  poWczytaniu();
+}
+
+function wyczyscSzukanie() {
+  const pole = ekranStartowy?.querySelector(".szukaj");
+  if (!pole?.value) return;
+  pole.value = "";
+  pole.dispatchEvent(new Event("input", { bubbles: true }));
+  // Zapamiętane przewinięcie dotyczyło krótszej listy wyników.
+  przewiniecieStartu = 0;
+}
+
+function opisBrakuWynikow(zapytanie) {
+  if (wczytywanieZdrowszych) return "Szukam też w zdrowszych wersjach…";
+  const brak = `Nic nie pasuje do „${zapytanie.trim()}”.`;
+  if (!brakujeZdrowszych) return brak;
+  return `${brak} Nie udało się sprawdzić zdrowszych wersji – sprawdź połączenie z internetem.`;
 }
 
 function zastosujFiltr(ekran, kategoria, zapytanie) {
@@ -112,12 +146,25 @@ function zastosujFiltr(ekran, kategoria, zapytanie) {
   let widoczne = 0;
   for (const pozycja of ekran.querySelectorAll(".pozycja")) {
     const wKategorii = kategoria === WSZYSTKIE || pozycja.dataset.kategoria === kategoria;
-    pozycja.hidden = !wKategorii || !pasuje(pozycja.dataset.szukanie, zapytanie);
+    const { wpis, przepis, przepisZdrowszy } = kolekcja.find(
+      (jedna) => jedna.wpis.plik === pozycja.dataset.plik,
+    );
+    const zwykla = pasuje(pozycja.dataset.szukanie, zapytanie);
+    const zdrowsza =
+      !zwykla &&
+      Boolean(przepisZdrowszy) &&
+      pasuje(tekstDoSzukania(wpis.tytul, przepisZdrowszy), zapytanie);
+    if (zdrowsza) {
+      ustawWersjeKarty(pozycja, wpis.plikZdrowszy, przepisZdrowszy, "w zdrowszej wersji");
+    } else {
+      ustawWersjeKarty(pozycja, wpis.plik, przepis);
+    }
+    pozycja.hidden = !wKategorii || !(zwykla || zdrowsza);
     if (!pozycja.hidden) widoczne++;
   }
   const brak = ekran.querySelector(".szukaj__brak");
   brak.hidden = widoczne > 0 || !zapytanie.trim();
-  brak.textContent = `Nic nie pasuje do „${zapytanie.trim()}”.`;
+  brak.textContent = opisBrakuWynikow(zapytanie);
 }
 
 function zbudujEkranStartowy(pozycje) {
@@ -141,7 +188,12 @@ function zbudujEkranStartowy(pozycje) {
 
   const kategorie = [WSZYSTKIE, ...new Set(pozycje.map(({ wpis }) => wpis.kategoria))];
   let wybrana = wybranaKategoria(kategorie);
-  szukaj.addEventListener("input", () => zastosujFiltr(ekran, wybrana, szukaj.value));
+  const odswiezWyniki = () => zastosujFiltr(ekran, wybrana, szukaj.value);
+  szukaj.addEventListener("focus", () => wczytajZdrowszeDoSzukania(odswiezWyniki));
+  szukaj.addEventListener("input", () => {
+    if (szukaj.value.trim()) wczytajZdrowszeDoSzukania(odswiezWyniki);
+    odswiezWyniki();
+  });
   const filtr = element("nav", "filtr");
   filtr.setAttribute("aria-label", "Kategorie");
   for (const kategoria of kategorie) {
@@ -151,7 +203,7 @@ function zbudujEkranStartowy(pozycje) {
     przycisk.addEventListener("click", () => {
       sessionStorage.setItem(KLUCZ_KATEGORII, kategoria);
       wybrana = kategoria;
-      zastosujFiltr(ekran, wybrana, szukaj.value);
+      odswiezWyniki();
     });
     filtr.append(przycisk);
   }
@@ -170,7 +222,7 @@ function zbudujEkranStartowy(pozycje) {
 
   const poleSzukania = zCzyszczeniem(szukaj, "Wyczyść szukanie");
   ekran.append(naglowek, zbudujGotujeszTeraz([]), poleSzukania, filtr, brak, lista, stopka);
-  zastosujFiltr(ekran, wybrana, szukaj.value);
+  odswiezWyniki();
   return ekran;
 }
 
@@ -326,13 +378,17 @@ async function pokazEkranPrzepisu(sciezka) {
     roznice: pozycja.wpis.plikZdrowszy ? wczytajRoznice(pozycja) : null,
     blokadaEkranu,
     minutnik,
+    poDodaniuDoZakupow: wyczyscSzukanie,
     gotowanie: {
       wczytaj: () => gotowanieWersji(danie, plik),
       zmienPorcje(porcje) {
         if (gotowanieWersji(danie, plik)) gotowania.zmienPorcje(danie, porcje);
       },
       otworz(porcje) {
-        if (!gotowanieWersji(danie, plik)) gotowania.ustaw(danie, { plik, krok: 0, porcje });
+        if (!gotowanieWersji(danie, plik)) {
+          gotowania.ustaw(danie, { plik, krok: 0, porcje });
+          wyczyscSzukanie();
+        }
         otworzGotowanie(plik);
       },
     },

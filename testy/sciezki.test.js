@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { otworzStrone } from "./strona-w-tescie.js";
+import { otworzStrone, wpiszWSzukanie, zaczekajNaZdrowsze } from "./strona-w-tescie.js";
 
 // Główne ścieżki użytkownika na prawdziwej stronie i prawdziwych przepisach (udawana przeglądarka).
 
@@ -80,10 +80,8 @@ test("start: spis z README, filtr kategorii i szukanie po składniku", async () 
     assert.deepEqual(tytulyNaStarcie(strona), ["Curry z batatów i kalafiora"]);
 
     strona.przycisk("Wszystkie").click();
-    const szukaj = strona.element('input[type="search"]');
-    szukaj.value = "twaróg";
-    szukaj.dispatchEvent(new strona.okno.Event("input", { bubbles: true }));
-    await strona.czekajNa(() => tytulyNaStarcie(strona).length < wszystkie.length, "szukanie");
+    await zaczekajNaZdrowsze(strona);
+    wpiszWSzukanie(strona, "twaróg");
     assert.deepEqual(tytulyNaStarcie(strona), ["Serniczki"]);
   } finally {
     await strona.zamknij();
@@ -434,6 +432,90 @@ test("start: ikonka 🛒 na karcie przepisu z listy zakupów, znika po usunięci
     strona.element(".pastylka-przepisu__usun").click();
     await strona.przejdz("#/");
     assert.deepEqual(zeZnaczkiem(), []);
+  } finally {
+    await strona.zamknij();
+  }
+});
+
+const kartaPrzepisu = (strona, tytul) =>
+  [...strona.dokument.querySelectorAll(".pozycja:not([hidden])")].find(
+    (pozycja) => pozycja.querySelector("h2").textContent === tytul,
+  );
+
+test("szukanie: składnik tylko ze zdrowszej wersji daje kartę z dopiskiem, która ją otwiera", async () => {
+  const strona = await otworzStrone();
+  const curry = () => kartaPrzepisu(strona, "Curry z batatów i kalafiora");
+  const adres = () => curry().querySelector("a").getAttribute("href");
+  try {
+    wpiszWSzukanie(strona, "ciecierzyca");
+    await strona.czekajNa(curry, "curry w wynikach");
+    assert.match(curry().textContent, /w zdrowszej wersji/);
+    assert.equal(adres(), "#/przepis/obiady/curry-bataty-kalafior-zdrowsze");
+    // Zupa ma ciecierzycę w zwykłej wersji, więc jej karta się nie zmienia.
+    const zupa = kartaPrzepisu(strona, "Zupa massaman z ciecierzycą");
+    assert.doesNotMatch(zupa.textContent, /w zdrowszej wersji/);
+    assert.equal(zupa.querySelector("a").getAttribute("href"), "#/przepis/zupy/zupa-massaman");
+
+    wpiszWSzukanie(strona, "kalafior");
+    assert.doesNotMatch(curry().textContent, /w zdrowszej wersji/);
+    assert.equal(adres(), "#/przepis/obiady/curry-bataty-kalafior");
+  } finally {
+    await strona.zamknij();
+  }
+});
+
+test("szukanie: słowo zostaje po zajrzeniu do przepisu, znika po dodaniu do zakupów i rozpoczęciu gotowania", async () => {
+  const strona = await otworzStrone();
+  const pole = () => strona.element('input[type="search"]');
+  const otworzNalesniki = async () => {
+    await strona.przejdz("#/przepis/sniadania-i-desery/nalesniki");
+    await strona.czekajNa(() => strona.element(".przepis"), "przepis");
+  };
+  const wrocNaStart = async () => {
+    await strona.przejdz("#/");
+    await strona.czekajNa(pole, "ekran startowy");
+  };
+  try {
+    const wszystkie = tytulyNaStarcie(strona).length;
+    await zaczekajNaZdrowsze(strona);
+    wpiszWSzukanie(strona, "naleśniki");
+    await otworzNalesniki();
+    await wrocNaStart();
+    assert.equal(pole().value, "naleśniki");
+    assert.ok(tytulyNaStarcie(strona).length < wszystkie);
+
+    await otworzNalesniki();
+    strona.element(".skladniki .do-zakupow").click();
+    await wrocNaStart();
+    assert.equal(pole().value, "");
+    assert.equal(tytulyNaStarcie(strona).length, wszystkie);
+
+    wpiszWSzukanie(strona, "naleśniki");
+    await otworzNalesniki();
+    strona.element(".gotuj").click();
+    await strona.czekajNa(() => strona.element(".gotowanie"), "gotowanie");
+    await wrocNaStart();
+    assert.equal(pole().value, "");
+    assert.equal(tytulyNaStarcie(strona).length, wszystkie);
+  } finally {
+    await strona.zamknij();
+  }
+});
+
+test("szukanie: bez zdrowszych wersji (brak sieci) „Nic nie pasuje” mówi, czego nie sprawdzono", async () => {
+  const strona = await otworzStrone();
+  const brak = () => strona.element(".szukaj__brak").textContent;
+  try {
+    const pobierz = strona.okno.fetch;
+    strona.okno.fetch = () => Promise.reject(new TypeError("Failed to fetch"));
+    wpiszWSzukanie(strona, "xyzxyz");
+    await strona.czekajNa(() => /Nic nie pasuje do „xyzxyz”/.test(brak()), "brak wyników");
+    assert.match(brak(), /Nie udało się sprawdzić zdrowszych wersji/);
+
+    // Sieć wróciła: następna litera próbuje jeszcze raz.
+    strona.okno.fetch = pobierz;
+    wpiszWSzukanie(strona, "xyzxyzx");
+    await strona.czekajNa(() => brak() === "Nic nie pasuje do „xyzxyzx”.", "ponowne pobranie");
   } finally {
     await strona.zamknij();
   }

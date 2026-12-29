@@ -52,3 +52,16 @@ export async function otworzStrone({ adres = "", telefon } = {}) {
   await strona.czekajNa(() => !strona.tekst().includes("Wczytuję przepisy"), "wczytanie strony");
   return strona;
 }
+
+export function wpiszWSzukanie(strona, slowo) {
+  const pole = strona.element('input[type="search"]');
+  pole.value = slowo;
+  pole.dispatchEvent(new strona.okno.Event("input", { bubbles: true }));
+}
+
+// „Nic nie pasuje” pojawia się dopiero po wczytaniu zdrowszych wersji.
+export async function zaczekajNaZdrowsze(strona) {
+  wpiszWSzukanie(strona, "xyzxyz");
+  const brak = () => strona.element(".szukaj__brak").textContent;
+  await strona.czekajNa(() => brak().startsWith("Nic nie pasuje"), "zdrowsze wersje");
+}

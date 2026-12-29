@@ -83,6 +83,7 @@ function zbudujDoZakupow(ekran, koszyki) {
     const lista = ustawPrzepis(wczytajListe(localStorage), ekran.plikGlowny, porcje, zdrowsza);
     zapiszListe(localStorage, lista);
     for (const koszyk of koszyki) odswiezKoszyk(koszyk, lista.przepisy.length);
+    ekran.poDodaniuDoZakupow();
     odswiez();
   });
 
