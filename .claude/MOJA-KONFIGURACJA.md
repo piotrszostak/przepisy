@@ -33,6 +33,7 @@ Założony ze startera, dopasowany do wyborów z formularza 2026-12-07. Następn
 | Elementy się nie stykają | `CLAUDE.md`, „Praca z kodem”, punkt „Żadne elementy…” | od 2026-12-22 żadne elementy (także ramki, linie, podkreślenia) nie mogą się stykać, odstęp zawsze ze zmiennej; z post-mortemu 2026-12-22 | usuń zdanie z punktu |
 | Odłożone zadanie kończy sesję przekazaniem | `CLAUDE.md`, „Jak ze mną pracować”, punkt „Gdy odkładam coś na później…” | od 2026-12-29 po odłożeniu czegoś na później albo na następną sesję agent zapisuje ustalenie i `HANDOVER.md`, kończy i nie zaczyna tego zadania; z post-mortemu 2026-12-29 | usuń punkt |
 | Napisy dosłownie w planie | `CLAUDE.md`, „Jak ze mną pracować”, punkt „Plan zmiany widocznej na ekranie…” | od 2026-12-29 plan zmiany widocznej na ekranie podaje dosłownie każdy nowy albo zmieniony napis; z post-mortemu 2026-12-29 | usuń punkt |
+| Podgląd strony najpierw przez `navigate` | `CLAUDE.md`, „Pułapki”, punkt „Podgląd strony” | od 2026-12-29 agent najpierw otwiera `http://localhost:8123/`, a `preview_start` uruchamia dopiero, gdy strona nie odpowiada; z post-mortemu 2026-12-29 | przywróć poprzedni początek punktu (`preview_start` jako pierwszy krok) |
 
 ## Zmiany z edytora
 
