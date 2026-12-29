@@ -144,6 +144,7 @@ test("lista zakupów: przepis dodany z ekranu przepisu daje składniki do kupien
     assert.match(tekst, /Banany/);
     assert.doesNotMatch(tekst, /Jabłka/);
 
+    strona.element(".pastylka-przepisu__tytul").click();
     strona.przycisk("Jabłkowy").click();
     await strona.czekajNa(() => strona.tekst().includes("Jabłka"), "jabłka na liście");
     assert.doesNotMatch(strona.tekst(), /Banany/);
@@ -516,6 +517,37 @@ test("szukanie: bez zdrowszych wersji (brak sieci) „Nic nie pasuje” mówi, c
     strona.okno.fetch = pobierz;
     wpiszWSzukanie(strona, "xyzxyzx");
     await strona.czekajNa(() => brak() === "Nic nie pasuje do „xyzxyzx”.", "ponowne pobranie");
+  } finally {
+    await strona.zamknij();
+  }
+});
+
+test("lista zakupów: przepis zwinięty do nazwy, porcji i wersji, rozwinięcie zostaje po zmianie", async () => {
+  const { strona } = await otworzZakupy([OMLET_CESARSKI]);
+  const naglowek = () => strona.element(".pastylka-przepisu__tytul");
+  const sterowanie = () => strona.element(".pastylka-przepisu__dol");
+  try {
+    assert.match(naglowek().textContent, /Omlet cesarski.*2 porcje · zwykła/);
+    assert.equal(naglowek().getAttribute("aria-expanded"), "false");
+    assert.equal(sterowanie().hidden, true);
+    assert.ok(strona.element(".pastylka-przepisu__usun"), "✕ widać bez rozwijania");
+
+    naglowek().click();
+    assert.equal(naglowek().getAttribute("aria-expanded"), "true");
+    assert.equal(sterowanie().hidden, false);
+    strona.przycisk("Więcej porcji").click();
+    await strona.czekajNa(() => /3 porcje · zwykła/.test(naglowek().textContent), "3 porcje");
+    assert.equal(sterowanie().hidden, false, "zmiana porcji nie zwija przepisu");
+
+    strona.przycisk("Zdrowsza").click();
+    await strona.czekajNa(() => /3 porcje · zdrowsza/.test(naglowek().textContent), "zdrowsza");
+    assert.equal(
+      strona.przycisk("Otwórz przepis").getAttribute("href"),
+      "#/przepis/sniadania-i-desery/omlet-cesarski-zdrowsze",
+    );
+
+    naglowek().click();
+    assert.equal(sterowanie().hidden, true);
   } finally {
     await strona.zamknij();
   }

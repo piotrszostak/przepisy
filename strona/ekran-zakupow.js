@@ -26,20 +26,43 @@ function przycisk(klasa, tekst, etykieta) {
   return wezel;
 }
 
-function zbudujPastylke(wpisListy, pozycja, zmien) {
+const krotkiWariant = (nazwa) => nazwa.replace(/^Wariant /, "");
+
+// Zwinięty przepis: nazwa, porcje i wersja; dotknięcie pokazuje sterowanie. „rozwiniete” (pliki)
+// pamięta otwarte przepisy, bo każda zmiana rysuje listę od nowa.
+function zbudujPastylke(wpisListy, pozycja, zmien, rozwiniete) {
   const { plik, porcje, zdrowsza, wariant } = wpisListy;
   const przepis = zdrowsza && pozycja.zdrowszy ? pozycja.zdrowszy : pozycja.przepis;
   const slowa = porcjeZMetryczki(przepis.metryczka)?.slowa ?? ["porcja", "porcje", "porcji"];
+  const wariantyPrzepisu = warianty(przepis);
+  const wybranyWariant = wariantyPrzepisu.includes(wariant) ? wariant : wariantyPrzepisu[0];
   const karta = element("li", "pastylka-przepisu");
 
   const gora = element("div", "pastylka-przepisu__gora");
-  const tytul = element("a", "pastylka-przepisu__tytul", pozycja.tytul);
-  tytul.href = `#/przepis/${(zdrowsza && pozycja.plikZdrowszy ? pozycja.plikZdrowszy : plik).replace(/\.md$/, "")}`;
+  const tytul = przycisk("pastylka-przepisu__tytul");
+  const opis = [
+    opisPorcji(porcje, slowa),
+    pozycja.plikZdrowszy && (zdrowsza ? "zdrowsza" : "zwykła"),
+    wariantyPrzepisu.length > 1 && krotkiWariant(wybranyWariant),
+  ];
+  tytul.append(
+    element("span", "pastylka-przepisu__nazwa", pozycja.tytul),
+    element("span", "pastylka-przepisu__opis", opis.filter(Boolean).join(" · ")),
+  );
   const usun = przycisk("pastylka-przepisu__usun", "✕", `Usuń z listy: ${pozycja.tytul}`);
   usun.addEventListener("click", () => zmien((lista) => usunPrzepis(lista, plik)));
   gora.append(tytul, usun);
 
   const dol = element("div", "pastylka-przepisu__dol");
+  const pokazStan = () => {
+    tytul.setAttribute("aria-expanded", String(rozwiniete.has(plik)));
+    dol.hidden = !rozwiniete.has(plik);
+  };
+  tytul.addEventListener("click", () => {
+    if (!rozwiniete.delete(plik)) rozwiniete.add(plik);
+    pokazStan();
+  });
+  pokazStan();
   const ilosc = element("div", "porcje porcje--male");
   const mniej = przycisk("porcje__przycisk", "−", "Mniej porcji");
   const wiecej = przycisk("porcje__przycisk", "+", "Więcej porcji");
@@ -67,23 +90,25 @@ function zbudujPastylke(wpisListy, pozycja, zmien) {
     dol.append(wersje);
   }
 
-  const wariantyPrzepisu = warianty(przepis);
   if (wariantyPrzepisu.length > 1) {
-    const wybrany = wariantyPrzepisu.includes(wariant) ? wariant : wariantyPrzepisu[0];
     const wybor = element("div", "wersje wersje--male");
     wybor.setAttribute("role", "group");
     wybor.setAttribute("aria-label", "Wariant przepisu");
     for (const nazwa of wariantyPrzepisu) {
-      const krotka = nazwa.replace(/^Wariant /, "");
+      const krotka = krotkiWariant(nazwa);
       const pigulka = przycisk("wersje__pastylka", krotka[0].toUpperCase() + krotka.slice(1));
-      pigulka.setAttribute("aria-pressed", String(nazwa === wybrany));
+      pigulka.setAttribute("aria-pressed", String(nazwa === wybranyWariant));
       pigulka.addEventListener("click", () => {
-        if (nazwa !== wybrany) zmien((lista) => zmienWariant(lista, plik, nazwa));
+        if (nazwa !== wybranyWariant) zmien((lista) => zmienWariant(lista, plik, nazwa));
       });
       wybor.append(pigulka);
     }
     dol.append(wybor);
   }
+
+  const otworz = element("a", "pastylka-przepisu__otworz", "Otwórz przepis");
+  otworz.href = `#/przepis/${(zdrowsza && pozycja.plikZdrowszy ? pozycja.plikZdrowszy : plik).replace(/\.md$/, "")}`;
+  dol.append(otworz);
 
   karta.append(gora, dol);
   return karta;
@@ -170,6 +195,7 @@ export function pokazListeZakupow(
 ) {
   let lista = wczytajListe(localStorage);
   let cofnij = null;
+  const rozwiniete = new Set();
   const wKoszyku = zbudujWKoszyku();
   const zlozona = () => zlozListe(lista, przepisy, dopasuj, slownik.dzialy);
 
@@ -230,7 +256,7 @@ export function pokazListeZakupow(
       const pastylki = element("ul", "pastylki-przepisow");
       pastylki.setAttribute("aria-label", "Przepisy na liście");
       for (const wpis of naLiscie) {
-        pastylki.append(zbudujPastylke(wpis, przepisy.get(wpis.plik), zmien));
+        pastylki.append(zbudujPastylke(wpis, przepisy.get(wpis.plik), zmien, rozwiniete));
       }
       ekran.append(pastylki);
     } else {

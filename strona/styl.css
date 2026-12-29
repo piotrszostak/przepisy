@@ -834,6 +834,7 @@ button.link-powrotu {
 
 .pastylki-przepisow {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   margin: 0 0 var(--odstep);
   padding: 0;
@@ -855,9 +856,38 @@ button.link-powrotu {
 }
 
 .pastylka-przepisu__tytul {
-  font-weight: 700;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  flex: 1;
+  align-items: center;
+  column-gap: calc(var(--odstep) / 2);
+  min-block-size: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--tekst);
-  text-decoration: none;
+  font: inherit;
+  line-height: 1.3;
+  text-align: start;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pastylka-przepisu__tytul::before {
+  content: "▸" / "";
+  color: var(--akcent);
+}
+
+.pastylka-przepisu__tytul[aria-expanded="true"]::before {
+  rotate: 90deg;
+}
+
+.pastylka-przepisu__nazwa {
+  font-weight: 700;
+}
+
+.pastylka-przepisu__opis {
+  grid-column: 2;
 }
 
 .pastylka-przepisu__usun,
@@ -878,7 +908,16 @@ button.link-powrotu {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin-block-start: 4px;
+  margin-block-start: calc(var(--odstep) / 2);
+}
+
+.pastylka-przepisu__dol[hidden] {
+  display: none;
+}
+
+.pastylka-przepisu__otworz {
+  align-content: center;
+  min-block-size: 44px;
 }
 
 .porcje--male {
@@ -899,9 +938,10 @@ button.link-powrotu {
   background: var(--powierzchnia);
 }
 
+/* Trzy warianty („Bananowy / Jabłkowy / Kakaowy”) mieszczą się obok siebie na telefonie. */
 .wersje--male .wersje__pastylka {
   min-block-size: 44px;
-  padding-inline: 14px;
+  padding-inline: calc(var(--odstep) * 0.625);
   border: 0;
   background: transparent;
   font: inherit;
@@ -963,9 +1003,10 @@ button.link-powrotu {
   line-height: 1.3;
 }
 
+.pastylka-przepisu__opis,
 .zakup__ilosc,
 .zakup__przepisy {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: var(--tekst-cichy);
 }
 
