@@ -690,4 +690,9 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 
 - **Przełącznik ☀️/🌙 zamiast przycisku „Jasny motyw”** (prośba użytkownika), działa jak na <https://piotrszostak.github.io/>. Zapis wyboru bez zmian.
 - *Założenia Claude:* wygląd z pigułki „Zwykła / Zdrowsza”, ikonki zostają emoji jak reszta strony; czytnik ekranu mówi „Ciemny motyw, włączony/wyłączony”.
-- **Otwarte:** układ całej stopki (przełącznik, link, autor) – wybiera użytkownik.
+- **Układ stopki** (wybór użytkownika): cienka linia jak w stopce przepisu, po lewej autor i pod nim link małym pismem, po prawej przełącznik. Odrzucone: wszystko na środku małym pismem, bez zmian.
+
+## 2026-12-29 – bip przy starcie minutnika słychać
+
+- Użytkownik sprawdził na telefonie przy muzyce z innej aplikacji: krótki dźwięk słychać. Zostaje bez zmian.
+- **Następne zadanie** (użytkownik): kalorie sprawdzane sumą składników.

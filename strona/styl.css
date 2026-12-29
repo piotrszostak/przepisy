@@ -155,16 +155,15 @@ a {
 
 .stopka {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   gap: var(--odstep);
-  margin-block-start: calc(var(--odstep) * 2);
 }
 
 /* Przełącznik motywu: słońce i księżyc w pigułce jak „Zwykła / Zdrowsza”, wybrany na ciemnym tle. */
 .motyw {
   display: flex;
+  flex: none;
   padding: calc(var(--odstep) / 4);
   border: 1px solid var(--obramowanie);
   border-radius: var(--promien-pigulki);
@@ -188,14 +187,12 @@ a {
 }
 
 .stopka__repozytorium {
+  display: inline-block;
   padding-block: calc(var(--odstep) * 0.75);
 }
 
 .stopka__autor {
-  flex-basis: 100%;
   margin: 0;
-  color: var(--tekst-cichy);
-  text-align: center;
 }
 
 .naglowek__tytul {
@@ -546,6 +543,7 @@ a {
   white-space: nowrap;
 }
 
+.stopka,
 .przepis__zrodlo {
   margin-block-start: 2rem;
   padding-block-start: var(--odstep);

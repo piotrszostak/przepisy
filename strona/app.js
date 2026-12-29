@@ -164,7 +164,9 @@ function zbudujEkranStartowy(pozycje) {
   const repozytorium = element("a", "stopka__repozytorium", "Zobacz przepisy w repozytorium");
   repozytorium.href = "https://github.com/piotrszostak/przepisy";
   const autor = element("p", "stopka__autor", "© 2026 Piotr Szostak");
-  stopka.append(zbudujPrzelacznikMotywu(), repozytorium, autor);
+  const opis = element("div", "stopka__opis");
+  opis.append(autor, repozytorium);
+  stopka.append(opis, zbudujPrzelacznikMotywu());
 
   const poleSzukania = zCzyszczeniem(szukaj, "Wyczyść szukanie");
   ekran.append(naglowek, zbudujGotujeszTeraz([]), poleSzukania, filtr, brak, lista, stopka);
