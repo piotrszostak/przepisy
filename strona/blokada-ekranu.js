@@ -5,6 +5,8 @@
 
 import { pokazDymek } from "./pasek.js";
 
+export const DYMEK_GOTOWANIA = "Ekran nie zgaśnie podczas gotowania";
+
 export function utworzBlokadeEkranu(wakeLock) {
   let aktywna = null;
   let chce = false;
@@ -60,13 +62,14 @@ export function utworzBlokadeEkranu(wakeLock) {
       chce = false;
       if (!powody.size) await pusc();
     },
-    // Po końcu ostatniego powodu wraca wybór użytkownika.
+    // Po końcu ostatniego powodu wraca wybór użytkownika. Zwraca, czy ekran jest teraz trzymany.
     async ustawWymuszenie(powod, tak) {
-      if (powody.has(powod) === tak) return;
+      if (powody.has(powod) === tak) return Boolean(aktywna);
       if (tak) powody.add(powod);
       else powody.delete(powod);
-      if (tak) await trzymaj();
-      else if (!chce && !powody.size) await pusc();
+      if (tak) return trzymaj();
+      if (!chce && !powody.size) await pusc();
+      return Boolean(aktywna);
     },
     async poPowrocie() {
       if (!(chce || powody.size) || (aktywna && !aktywna.released)) return;
@@ -99,7 +102,7 @@ export function zbudujPrzyciskBlokady(blokada) {
     if (blokada.wymuszona) {
       pokazDymek(
         blokada.wymuszonaPrzez("gotowanie")
-          ? "Ekran nie zgaśnie podczas gotowania"
+          ? DYMEK_GOTOWANIA
           : "Ekran nie zgaśnie, dopóki minutnik odlicza",
       );
       return;

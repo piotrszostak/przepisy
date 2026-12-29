@@ -9,11 +9,12 @@ import { czytajSlownik, dopasujSkladnik } from "./slownik.js";
 import { wczytajListe } from "./lista.js";
 import { policzRoznice } from "./roznice.js";
 import {
+  DYMEK_GOTOWANIA,
   odswiezPrzyciskBlokady,
   utworzBlokadeEkranu,
   zbudujPrzyciskBlokady,
 } from "./blokada-ekranu.js";
-import { pokazCofnij, schowajCofnij, zbudujPowrot } from "./pasek.js";
+import { pokazCofnij, pokazDymek, schowajCofnij, zbudujPowrot } from "./pasek.js";
 import { element } from "./element.js";
 import { zCzyszczeniem } from "./pole.js";
 import { pasuje, tekstDoSzukania } from "./szukanie.js";
@@ -385,16 +386,24 @@ async function pokazEkranPrzepisu(sciezka) {
         if (gotowanieWersji(danie, plik)) gotowania.zmienPorcje(danie, porcje);
       },
       otworz(porcje) {
-        if (!gotowanieWersji(danie, plik)) {
+        const nowe = !gotowanieWersji(danie, plik);
+        if (nowe) {
           gotowania.ustaw(danie, { plik, krok: 0, porcje });
           wyczyscSzukanie();
         }
         otworzGotowanie(plik);
+        if (nowe) zapowiedzNiegasnacyEkran();
       },
     },
   });
   document.title = `${pozycja.wpis.tytul} – Przepisy`;
   window.scrollTo(0, przewiniecie);
+}
+
+// Bez zgody telefonu na blokadę nie ma dymka, żeby nie obiecywał na wyrost.
+async function zapowiedzNiegasnacyEkran() {
+  if (!blokadaEkranu.dostepna) return;
+  if (await blokadaEkranu.ustawWymuszenie("gotowanie", true)) pokazDymek(DYMEK_GOTOWANIA);
 }
 
 // Pod gotowaniem w historii zawsze leży cały przepis, żeby „wstecz” telefonu do niego wracało.

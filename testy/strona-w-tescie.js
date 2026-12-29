@@ -4,8 +4,9 @@ import { Browser } from "happy-dom";
 // podawane pod adresem jak z serwera podglądu. Bez sieci i bez okna, więc działa w sandboxie i bramce.
 const ADRES = "http://localhost:8123/";
 
+// wakeLock: udawana blokada ekranu (happy-dom jej nie ma).
 // telefon: udawana przeglądarka telefonu (userAgent, maxTouchPoints), np. Brave na Androidzie.
-export async function otworzStrone({ adres = "", telefon } = {}) {
+export async function otworzStrone({ adres = "", telefon, wakeLock } = {}) {
   const przegladarka = new Browser({
     settings: {
       // Wykonujemy tylko własne skrypty strony z folderu projektu, nie obcy kod.
@@ -18,7 +19,11 @@ export async function otworzStrone({ adres = "", telefon } = {}) {
     },
   });
   const karta = przegladarka.newPage();
-  await karta.goto(ADRES + adres);
+  await karta.goto(ADRES + adres, {
+    beforeContentCallback(okno) {
+      if (wakeLock) Object.defineProperty(okno.navigator, "wakeLock", { value: wakeLock });
+    },
+  });
   const okno = karta.mainFrame.window;
   const strona = {
     okno,

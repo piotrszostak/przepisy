@@ -1810,7 +1810,7 @@ button.link-powrotu {
   font-weight: 700;
 }
 
-/* Napisy na dole ekranu nad przyklejonymi przyciskami, żeby nie zasłaniały „dalej”. */
+/* W gotowaniu dymek pod górnym paskiem z zegarem: na dole zasłaniałby treść kroku i „Dalej”. */
 body:has(.gotowanie__dol) .dymek {
-  inset-block-end: calc(var(--odstep) * 6.5 + env(safe-area-inset-bottom));
+  inset-block: calc(var(--odstep) * 5 + env(safe-area-inset-top)) auto;
 }

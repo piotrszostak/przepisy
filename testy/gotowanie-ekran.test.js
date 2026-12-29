@@ -316,3 +316,50 @@ test("gotowanie: podwójne dotknięcie „Gotowe, smacznego!” wraca tylko do p
     await strona.zamknij();
   }
 });
+
+test("gotowanie: dymek o niegasnącym ekranie przy każdym rozpoczęciu, bez dymka po powrocie", async () => {
+  const blokada = () => ({ released: false, release: async () => {} });
+  const strona = pomocnik(
+    await otworzStrone({
+      adres: `#/przepis/${CHLEB}`,
+      wakeLock: { request: async () => blokada() },
+    }),
+  );
+  const dymek = () => strona.element(".dymek")?.textContent;
+  const zacznij = async () => {
+    await strona.czekajNa(() => strona.element(".gotuj"), "przycisk gotowania");
+    strona.element(".gotuj").click();
+    await strona.naKrok("Przygotuj składniki");
+  };
+  try {
+    await zacznij();
+    await strona.czekajNa(dymek, "dymek");
+    assert.equal(dymek(), "Ekran nie zgaśnie podczas gotowania");
+
+    strona.element(".dymek").remove();
+    strona.przycisk("Cały przepis").click();
+    await zacznij();
+    await new Promise((minelo) => setTimeout(minelo, 50));
+    assert.equal(dymek(), undefined, "powrót do zaczętego");
+
+    strona.przycisk("Zakończ gotowanie").click();
+    await zacznij();
+    await strona.czekajNa(dymek, "dymek przy nowym gotowaniu");
+  } finally {
+    await strona.zamknij();
+  }
+});
+
+test("gotowanie: telefon odmówił blokady ekranu, więc nie ma dymka z obietnicą", async () => {
+  const wakeLock = { request: () => Promise.reject(new Error("NotAllowedError")) };
+  const strona = pomocnik(await otworzStrone({ adres: `#/przepis/${CHLEB}`, wakeLock }));
+  try {
+    await strona.czekajNa(() => strona.element(".gotuj"), "przycisk gotowania");
+    strona.element(".gotuj").click();
+    await strona.naKrok("Przygotuj składniki");
+    await new Promise((minelo) => setTimeout(minelo, 50));
+    assert.equal(strona.element(".dymek"), null);
+  } finally {
+    await strona.zamknij();
+  }
+});
