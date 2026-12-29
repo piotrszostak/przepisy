@@ -127,7 +127,7 @@ test("lista zakupów: przepis dodany z ekranu przepisu daje składniki do kupien
   try {
     await strona.czekajNa(() => strona.przycisk("+ Do zakupów"), "przycisk do zakupów");
     strona.przycisk("+ Do zakupów").click();
-    await strona.czekajNa(() => strona.przycisk("✓ Na liście zakupów"), "potwierdzenie");
+    await strona.czekajNa(() => strona.przycisk("✓ Na liście · otwórz →"), "potwierdzenie");
 
     await strona.przejdz("#/zakupy");
     await strona.czekajNa(() => strona.tekst().includes("Lista zakupów"), "lista zakupów");

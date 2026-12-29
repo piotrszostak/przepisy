@@ -70,7 +70,7 @@ function zbudujDoZakupow(ekran, koszyki) {
     przycisk.dataset.stan = obecny;
     przycisk.textContent = {
       nowy: "+ Do zakupów",
-      "na-liscie": "✓ Na liście zakupów",
+      "na-liscie": "✓ Na liście · otwórz →",
       inny: "Zmień na liście zakupów",
     }[obecny];
   }
