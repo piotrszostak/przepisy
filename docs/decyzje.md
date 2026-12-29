@@ -745,3 +745,7 @@ Powód zmian: przeszkody z symulacji (9 zadań, 3 osoby grane przez podagentów)
 - **`narzedzia/telefon.py`** (wybór użytkownika po post-mortemie): `strona`, `ekran` i `dzwiek` zamiast ręcznie składanych komend adb, które połączone z inną komendą trafiały do piaskownicy i nie widziały telefonu. Odrzucone: odłożenie (rekomendacja Claude), sama pułapka w zasadach.
 - **Wyjątek od piaskownicy** z pełną ścieżką skryptu: względna mogłaby trafić na podłożony skrypt w innym folderze. Wgrywa go użytkownik z edytora centrali.
 - *Założenia Claude:* żadnych dowolnych argumentów do adb; zrzut tekstów z ekranu jest kasowany z telefonu po odczycie, a skrypt nie zapisuje przez dowiązania.
+
+## 2026-12-29 – aktualizacja z centrali cac44d5 → 6483352
+
+- Naniesiona z sesji centrali, za zgodą użytkownika. Hook `.claude/hooks/adb-poza-sandboksem.js` odmawia komendom adb, które trafiłyby do sandboksa i nie widzą telefonu; test 31 w `/sprawdz-izolacje`.
