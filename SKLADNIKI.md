@@ -22,7 +22,7 @@ Jak dopisać składnik:
 | Czosnek          | 🧄    | czosnku, czosnek                   |        |
 | Imbir            | 🫚    | imbiru, imbir                      |        |
 | Bataty           | 🍠    | batatów, batata, bataty            |        |
-| Kalafior         | 🥦    | kalafiora, kalafior                |        |
+| Kalafior         | 🥗    | kalafiora, kalafior                |        |
 | Ziemniaki        | 🥔    | ziemniaków, ziemniaki              |        |
 | Marchewka        | 🥕    | marchewki, marchewek               |        |
 | Fasolka szparagowa | 🫛  | fasolki szparagowej                |        |

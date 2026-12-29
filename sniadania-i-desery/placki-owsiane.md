@@ -43,9 +43,10 @@ Miękkie placuszki z płatków owsianych zmielonych na mąkę, jajek i dojrzałe
 
 1. **Mielenie.** Zmiel 100 g płatków owsianych w blenderze kielichowym albo w malakserze na drobną mąkę, ok. 30 sekund. Blenderem ręcznym zmielisz je w wysokim naczyniu.
 2. **Ciasto.** Do zmielonych płatków dodaj 3 jajka, 120 g banana pokrojonego w plastry, 1 łyżeczkę cynamonu i szczyptę soli. Miksuj ok. 30 sekund, aż masa będzie gładka, bez kawałków banana.
-3. **Odpoczynek.** Odstaw ciasto na 10 minut, żeby płatki wchłonęły płyn. W tym czasie przygotuj dodatki. Potem dodaj ½ łyżeczki proszku do pieczenia (jeśli go używasz) i zmiksuj jeszcze kilka sekund. Ciasto ma gęstość gęstej śmietany: powoli spływa z łyżki i samo nie rozlewa się po patelni. Gdy jest za gęste, dolej 1–2 łyżki wody albo mleka, gdy za rzadkie, dosyp łyżkę płatków.
-4. **Smażenie.** Rozgrzej patelnię na średnio-małym ogniu i posmaruj ją cienko olejem, ok. ½ łyżeczki na partię. Nakładaj po ok. 2 łyżki ciasta i rozsmaruj je na placki o średnicy ok. 8 cm. Smaż 2–3 minuty, aż na wierzchu pojawią się bąbelki, brzegi zmatowieją, a spód będzie złoty. Obróć łopatką i smaż jeszcze 1–2 minuty.
-5. **Podanie.** Podawaj od razu, z owocami i skyrem albo jogurtem naturalnym.
+3. **Odpoczynek.** Odstaw ciasto na 10 minut, żeby płatki wchłonęły płyn. W tym czasie przygotuj dodatki. Ciasto ma gęstość gęstej śmietany: powoli spływa z łyżki i samo nie rozlewa się po patelni. Gdy jest za gęste, dolej 1–2 łyżki wody albo mleka, gdy za rzadkie, dosyp łyżkę płatków.
+4. **Proszek do pieczenia.** Jeśli go używasz, dodaj ½ łyżeczki dopiero teraz, tuż przed smażeniem, i zmiksuj ciasto jeszcze kilka sekund (z jabłkiem: wymieszaj łyżką). Bez proszku od razu przejdź dalej.
+5. **Smażenie.** Rozgrzej patelnię na średnio-małym ogniu i posmaruj ją cienko olejem, ok. ½ łyżeczki na partię. Nakładaj po ok. 2 łyżki ciasta i rozsmaruj je na placki o średnicy ok. 8 cm. Smaż 2–3 minuty, aż na wierzchu pojawią się bąbelki, brzegi zmatowieją, a spód będzie złoty. Obróć łopatką i smaż jeszcze 1–2 minuty.
+6. **Podanie.** Podawaj od razu, z owocami i skyrem albo jogurtem naturalnym.
 
 ### Wariant jabłkowy
 
