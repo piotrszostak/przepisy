@@ -733,3 +733,4 @@ Powód zmian: przeszkody z symulacji (9 zadań, 3 osoby grane przez podagentów)
 
 - **Z telefonu (Brave, `dumpsys audio`):** po „OK” alarm milkł, ale Brave dalej prosił Androida o ściszenie innych aplikacji (co najmniej minutę po „OK”, prośba nie znikła). Sama pauza elementu dźwięku nie wystarcza; prośba znika od razu po odłączeniu pliku (`removeAttribute("src")` i `load()`).
 - *Założenie Claude (poprawka błędu):* plik alarmu jest podłączany przy każdym alarmie i odłączany po „OK” oraz „+5 min”. Sprawdzone na telefonie: oddanie dźwięku od razu po „OK”, następny alarm gra.
+- **Bez wycinków w rogach alarmu** (użytkownik): pulsujące obrzeże wypełnia rogi ekranu, zaokrąglone jest tylko od środka. Zmienia założenie Claude z wpisu o obrzeżu alarmu (rogi w kolorze alarmu). *Założenie Claude:* obrzeże pojawia się i znika, zamiast rosnąć od krawędzi.

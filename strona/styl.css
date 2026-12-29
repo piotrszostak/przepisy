@@ -1446,16 +1446,22 @@ button.link-powrotu {
   padding: calc(var(--odstep) * 2) calc(var(--obrzeze) + var(--odstep) * 0.75)
     calc(var(--obrzeze) + var(--odstep) * 0.75 + env(safe-area-inset-bottom));
   border: 0;
-  /* Obrzeże ma od środka takie zaokrąglenie jak przyciski i karty. */
-  border-radius: calc(var(--promien) + var(--obrzeze));
+  border-radius: 0;
   background: var(--akcent);
   color: var(--na-akcencie);
   text-align: center;
 }
 
-/* Rogi za zaokrągleniem w kolorze alarmu, żeby nie prześwitywała w nich strona. */
-.alarm::backdrop {
-  background: var(--akcent);
+/* Pulsujące obrzeże: od środka zaokrąglone jak przyciski i karty, na zewnątrz wypełnia rogi
+   ekranu. Cień jest szerszy niż obrzeże, bo sam też ma zaokrąglone rogi. */
+.alarm::before {
+  content: "";
+  position: fixed;
+  inset: var(--obrzeze);
+  z-index: -1;
+  border-radius: var(--promien);
+  box-shadow: 0 0 0 calc(var(--obrzeze) * 4) var(--na-akcencie);
+  opacity: 0;
 }
 
 .alarm[open] {
@@ -1562,14 +1568,14 @@ button.link-powrotu {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .alarm[open] {
+  .alarm[open]::before {
     animation: alarm-puls 1s infinite;
   }
 }
 
 @keyframes alarm-puls {
   50% {
-    box-shadow: inset 0 0 0 var(--obrzeze) var(--na-akcencie);
+    opacity: 1;
   }
 }
 
