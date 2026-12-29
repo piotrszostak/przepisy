@@ -68,7 +68,8 @@
       "git worktree remove *",
       "git worktree prune",
       "git config --remove-section *",
-      "adb *"
+      "adb *",
+      "python3 -I /home/ps/sandbox/przepisy/narzedzia/telefon.py *"
     ],
     "credentials": {
       "envVars": [
