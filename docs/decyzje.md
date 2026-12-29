@@ -739,3 +739,9 @@ Powód zmian: przeszkody z symulacji (9 zadań, 3 osoby grane przez podagentów)
 
 - **Z telefonu:** Brave sam przyciemnia jasne strony, gdy telefon jest w ciemnym trybie, więc po przełączeniu na ☀️ strona zostawała ciemna. `color-scheme: only light` tego zabrania, samo `light` nie. Pilnuje tego test.
 - *Założenie Claude:* dotyczy tylko motywu wybranego przełącznikiem; bez wyboru strona dalej idzie za telefonem.
+
+## 2026-12-29 – skrypt do prób na telefonie
+
+- **`narzedzia/telefon.py`** (wybór użytkownika po post-mortemie): `strona`, `ekran` i `dzwiek` zamiast ręcznie składanych komend adb, które połączone z inną komendą trafiały do piaskownicy i nie widziały telefonu. Odrzucone: odłożenie (rekomendacja Claude), sama pułapka w zasadach.
+- **Wyjątek od piaskownicy** z pełną ścieżką skryptu: względna mogłaby trafić na podłożony skrypt w innym folderze. Wgrywa go użytkownik z edytora centrali.
+- *Założenia Claude:* żadnych dowolnych argumentów do adb; zrzut tekstów z ekranu jest kasowany z telefonu po odczycie, a skrypt nie zapisuje przez dowiązania.
