@@ -1077,8 +1077,7 @@ button.link-powrotu {
   color: var(--tekst);
 }
 
-.okno-minutnika::backdrop,
-.alarm::backdrop {
+.okno-minutnika::backdrop {
   background: var(--przyciemnienie);
 }
 
@@ -1374,18 +1373,26 @@ button.link-powrotu {
 
 /* Alarm na cały ekran w kolorze akcentu, z pulsującym obrzeżem; na dole minutniki, które liczą dalej. */
 .alarm {
+  --obrzeze: 14px;
   inset: 0;
   inline-size: 100%;
   max-inline-size: none;
   block-size: 100%;
   max-block-size: none;
   margin: 0;
-  padding: calc(var(--odstep) * 2) calc(var(--odstep) * 1.25)
-    calc(var(--odstep) + env(safe-area-inset-bottom));
+  padding: calc(var(--odstep) * 2) calc(var(--obrzeze) + var(--odstep) * 0.75)
+    calc(var(--obrzeze) + var(--odstep) * 0.75 + env(safe-area-inset-bottom));
   border: 0;
+  /* Obrzeże ma od środka takie zaokrąglenie jak przyciski i karty. */
+  border-radius: calc(var(--promien) + var(--obrzeze));
   background: var(--akcent);
   color: var(--na-akcencie);
   text-align: center;
+}
+
+/* Rogi za zaokrągleniem w kolorze alarmu, żeby nie prześwitywała w nich strona. */
+.alarm::backdrop {
+  background: var(--akcent);
 }
 
 .alarm[open] {
@@ -1499,7 +1506,7 @@ button.link-powrotu {
 
 @keyframes alarm-puls {
   50% {
-    box-shadow: inset 0 0 0 14px var(--na-akcencie);
+    box-shadow: inset 0 0 0 var(--obrzeze) var(--na-akcencie);
   }
 }
 

@@ -680,3 +680,8 @@ Wszystkie rekomendacje przyjęte przez użytkownika („wszystko ok”).
 ## 2026-12-28 – aktualizacja z centrali c64e53e → cac44d5
 
 - Naniesiona z sesji centrali, za zgodą użytkownika. Skill `aktualizuj-projekt` usuwa teraz `.centrala-aktualizacja/` przed sprawdzeniem projektu, a nie po nim, żeby narzędzia nie zgłaszały błędów z tego folderu.
+
+## 2026-12-29 – alarm: zaokrąglone obrzeże
+
+- **Pulsujące obrzeże alarmu ma zaokrąglone rogi** (użytkownik: „jak reszta aplikacji”), od środka takie samo zaokrąglenie jak przyciski i karty.
+- *Założenia Claude:* alarm nadal zajmuje cały ekran, a rogi za zaokrągleniem są w kolorze alarmu, żeby nie prześwitywała w nich strona. Przyciski i kafelki stoją 12 px od obrzeża (było 6 px z boków i 2 px na dole). Odrzucone: obrzeże odsunięte od krawędzi (zabierałoby miejsce na telefonie).
