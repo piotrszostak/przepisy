@@ -44,6 +44,7 @@ Kolekcja przepisów w Markdown; szablon w `SZABLON.md`, spis w `README.md`.
 Ogólne zasady są w osobistym `~/.claude/CLAUDE.md`; tu tylko dodatki projektu i rozstrzygnięcia.
 
 - W planie przed zmianą jest też punkt „Podagenci: które kroki równolegle”.
+- Plan zmiany widocznej na ekranie podaje dosłownie każdy nowy albo zmieniony napis (przycisk, dymek, etykieta, komunikat), w brzmieniu zgodnym z resztą aplikacji.
 - Moje „ok” na plan to wyraźna prośba o podagentów z punktu „Podagenci”. Po „ok” kroki idą jeden po drugim bez stawania. Przerwa tylko na kartę decyzji, sprawdzenie na telefonie albo błąd.
 - Pod koniec kroku usuwasz własne pliki robocze (szkice, makiety po wyborze, stare kopie i wersje) i wymieniasz je w raporcie.
 - Gdy odkładam coś na później albo na następną sesję („w następnej sesji”, „to następne”, „zapisz ustalenie”): zapisujesz ustalenie i `HANDOVER.md`, kończysz i nie zaczynasz tego zadania.
