@@ -749,3 +749,7 @@ Powód zmian: przeszkody z symulacji (9 zadań, 3 osoby grane przez podagentów)
 ## 2026-12-29 – aktualizacja z centrali cac44d5 → 6483352
 
 - Naniesiona z sesji centrali, za zgodą użytkownika. Hook `.claude/hooks/adb-poza-sandboksem.js` odmawia komendom adb, które trafiłyby do sandboksa i nie widzą telefonu; test 31 w `/sprawdz-izolacje`.
+
+## 2026-12-30 – aktualizacja z centrali 42cba5d → bdd6b39
+
+- Naniesiona z sesji centrali, za zgodą użytkownika. Zmienia się tylko numer wersji: zmieniona zasada wzoru (model i wysiłek podagentów) jest w zasadach ogólnych (`~/.claude/CLAUDE.md`), a projekt nie ma jej u siebie.
