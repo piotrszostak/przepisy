@@ -120,7 +120,8 @@
         "api.github.com",
         "codeload.github.com",
         "*.githubusercontent.com",
-        "commons.wikimedia.org"
+        "commons.wikimedia.org",
+        "thumb.wikimedia.org"
       ]
     }
   },

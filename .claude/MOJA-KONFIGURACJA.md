@@ -39,6 +39,8 @@ Założony ze startera, dopasowany do wyborów z formularza 2026-12-07. Następn
 
 ## Zmiany z edytora
 
+- 2026-12-30: uprawnienia: dodane do sandbox.network.allowedDomains: thumb.wikimedia.org
+
 - 2026-12-29: uprawnienia: propozycja Claude'a – Skrypt do prób na telefonie ma widzieć telefon, a w piaskownicy adb go nie widzi.
 
 - 2026-12-26: aktualizacja z centrali 6a03f32 → 805c8bf, naniesione proste zmiany: 1
