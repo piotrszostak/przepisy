@@ -760,4 +760,4 @@ Powód zmian: przeszkody z symulacji (9 zadań, 3 osoby grane przez podagentów)
 
 ## 2026-12-30 – aktualizacja z centrali db35cbf → c6a5453
 
-- Naniesiona z sesji centrali, za zgodą użytkownika: nowy numer wersji. Zmiana okien zgody (karta następnej sesji bez okna, start poza projektem dalej z oknem) czeka na użytkownika: propozycja `.claude/do-projektu/okna-zgody-sesji.md`, a po niej usunięcie dwóch starych wpisów z listy `ask`. Z sesji centrali automat uprawnień jej nie przepuścił.
+- Naniesiona z sesji centrali, za zgodą użytkownika: nowy numer wersji. Okna zgody w `.claude/settings.json` (zgoda użytkownika na osobnej karcie): zwykła karta następnej sesji i odczyt danych sesji bez okna; start sesji w innym folderze, repozytorium, chmurze, zapisanym środowisku albo na innym komputerze dalej pyta.
