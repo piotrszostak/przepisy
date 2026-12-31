@@ -5,6 +5,7 @@ Założony ze startera, dopasowany do wyborów z formularza 2026-12-07. Następn
 | Co | Gdzie leży | Co robi | Jak wyłączyć |
 | -- | ---------- | ------- | ------------ |
 | Zasady pracy z agentem | `~/.claude/CLAUDE.md` (ogólne, od 2026-12-28 tylko tam) i `CLAUDE.md` (dodatki projektu) | styl rozmowy, karty decyzji, małe kroki z commitem, granice pracy; opis kolekcji i pułapki w „Ten projekt” | usuń linię |
+| Zasady z centrali o zmianach wyglądu i skryptach | `CLAUDE.md` (od 2026-12-31) | plan mówi, gdzie widać zmianę; przy trzeciej zmianie tego samego elementu karta z ustawieniem całości; własne skrypty poza `narzedzia/` | usuń linię |
 | Propozycje w porę | `CLAUDE.md`, punkt „Zaproponuj w porę” | kiedy agent proponuje prototyp, słownik, brief do makiet, symulowanych użytkowników, telefon, testy w przeglądarce, kopię w prywatnym repozytorium, tryb nauki, przekazanie, przegląd zasad | usuń pozycję z punktu |
 | Skille tylko na `/nazwa` | `.claude/settings.json`, `skillOverrides` (`prototyp`, `drawing-board`, `user-roleplay`, `na-telefonie`, `przekazanie`, `przeglad-zasad`: `user-invocable-only`); wkleja użytkownik | agent ich sam nie uruchamia, tylko proponuje | usuń wpis albo wpisz `"on"` |
 | Narzędzia strony | `package.json`, `.npmrc`, `.githooks/pre-commit` | Node z systemu, Oxfmt, Oxlint, testy `node --test`; bramka uruchamia `npm run verify` (2026-12-11); od 2026-12-14 testy ścieżek strony na happy-dom (`testy/sciezki.test.js`) | usuń wpisy SPRAWDZANE/SPRAWDZENIE w bramce |

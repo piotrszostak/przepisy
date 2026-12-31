@@ -761,3 +761,7 @@ Powód zmian: przeszkody z symulacji (9 zadań, 3 osoby grane przez podagentów)
 ## 2026-12-30 – aktualizacja z centrali db35cbf → c6a5453
 
 - Naniesiona z sesji centrali, za zgodą użytkownika: nowy numer wersji. Okna zgody w `.claude/settings.json` (zgoda użytkownika na osobnej karcie): zwykła karta następnej sesji i odczyt danych sesji bez okna; start sesji w innym folderze, repozytorium, chmurze, zapisanym środowisku albo na innym komputerze dalej pyta.
+
+## 2026-12-31 – aktualizacja z centrali c6a5453 → 0effd72
+
+- Naniesiona z sesji centrali, na prośbę użytkownika. Trzy nowe zasady w `CLAUDE.md`: wiersz „Gdzie” w planie zmiany wyglądu, karta z ustawieniem całości przy trzeciej zmianie tego samego elementu, własne skrypty poza `narzedzia/`. (założenie) Skrypty, które już są w `narzedzia/`, zostają, bo wskazują na nie komendy, bramka albo ustawienia.

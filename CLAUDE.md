@@ -45,6 +45,8 @@ Ogólne zasady są w osobistym `~/.claude/CLAUDE.md`; tu tylko dodatki projektu 
 
 - W planie przed zmianą jest też punkt „Podagenci: które kroki równolegle”.
 - Plan zmiany widocznej na ekranie podaje dosłownie każdy nowy albo zmieniony napis (przycisk, dymek, etykieta, komunikat), w brzmieniu zgodnym z resztą aplikacji.
+- Plan zmiany wyglądu albo ruchu ma wiersz „Gdzie”: telefon, komputer i każde inne miejsce z tym samym elementem (np. druga wersja strony, karta, okno), z tym, co się tam zmieni. Domyślnie wszędzie to samo; wyjątek nazywasz i podajesz powód.
+- Przy trzeciej prośbie o zmianę tego samego elementu proponujesz kartą ustawienie całości naraz: wartości (tempo, gęstość, jasność, rozmiar) – strona próbna z suwakami w `_prototyp/`, z której bierzesz moje ustawienia; układ (co gdzie stoi) – `/szkic` całego elementu w 2–3 wariantach.
 - Moje „ok” na plan to wyraźna prośba o podagentów z punktu „Podagenci”. Po „ok” kroki idą jeden po drugim bez stawania. Przerwa tylko na kartę decyzji, sprawdzenie na telefonie albo błąd.
 - Pod koniec kroku usuwasz własne pliki robocze (szkice, makiety po wyborze, stare kopie i wersje) i wymieniasz je w raporcie.
 - Gdy odkładam coś na później albo na następną sesję („w następnej sesji”, „to następne”, „zapisz ustalenie”): zapisujesz ustalenie i `HANDOVER.md`, kończysz i nie zaczynasz tego zadania.
@@ -57,6 +59,7 @@ Ogólne zasady są w osobistym `~/.claude/CLAUDE.md`; tu tylko dodatki projektu 
 - Commit to samo `git commit -m "…"` (kilka `-m` na akapity), bez `cd`, `&&`, potoków i heredoca: w projekcie z kontenerem tylko taka komenda działa poza sandboxem, gdzie bramka może uruchomić kontener. Do commita dodajesz konkretne pliki (`git add <pliki>`), nigdy `git add -A` ani `git add .`: w sandboxie `git status` pokazuje puste pliki-zaślepki (`.bashrc`, `.gitconfig`, `.mcp.json`…), które nie są częścią projektu.
 - Przed commitem uruchamiasz formatowanie projektu (komenda w „Ten projekt”; z kontenerem `./zbuduj formatuj`).
 - Żadne elementy nie mogą się stykać (także ramki, linie i podkreślenia): między nimi zawsze odstęp ze zmiennej.
+- Własne skrypty projektu (grafiki, dane, import) trzymasz w osobnym folderze poza `narzedzia/`; w `narzedzia/` zostaje tylko to, co uruchamia bramka i kontener, bo każda zmiana tam pyta mnie o zgodę. Skrypty, które już są w `narzedzia/`, zostają na miejscu.
 
 # Granice pracy
 
