@@ -4,9 +4,9 @@
   "type": "module",
   "scripts": {
     "test": "node --test testy/",
-    "lint": "oxlint --deny-warnings --ignore-pattern 'strona/lib/**' strona testy",
-    "format": "oxfmt 'strona/**' 'testy/**' '!strona/lib/**' package.json",
-    "format:check": "oxfmt --check 'strona/**' 'testy/**' '!strona/lib/**' package.json",
+    "lint": "oxlint --deny-warnings --ignore-pattern 'strona/lib/**' strona testy skrypty",
+    "format": "oxfmt 'strona/**' 'testy/**' 'skrypty/**' '!strona/lib/**' package.json",
+    "format:check": "oxfmt --check 'strona/**' 'testy/**' 'skrypty/**' '!strona/lib/**' package.json",
     "verify": "npm run format:check && npm run lint && npm test"
   },
   "dependencies": {

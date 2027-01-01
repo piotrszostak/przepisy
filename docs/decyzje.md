@@ -765,3 +765,12 @@ Powód zmian: przeszkody z symulacji (9 zadań, 3 osoby grane przez podagentów)
 ## 2026-12-31 – aktualizacja z centrali c6a5453 → 0effd72
 
 - Naniesiona z sesji centrali, na prośbę użytkownika. Trzy nowe zasady w `CLAUDE.md`: wiersz „Gdzie” w planie zmiany wyglądu, karta z ustawieniem całości przy trzeciej zmianie tego samego elementu, własne skrypty poza `narzedzia/`. (założenie) Skrypty, które już są w `narzedzia/`, zostają, bo wskazują na nie komendy, bramka albo ustawienia.
+
+## 2027-01-01 – nowe README (`/wypytaj`)
+
+- **Czytelnik: gość, który chce coś ugotować** (wybór użytkownika), bo link w stopce strony prowadzi do README. Odrzucone: wizytówka dla programisty, ściąga dla siebie.
+- **Na górze powitanie, link do strony, trzy zrzuty z telefonu i krótka lista, co strona potrafi**; potem spis bez zmian (czyta go strona) i krótka stopka. Powitanie według słów użytkownika: kolekcja sprawdzona, ale wciąż się zmienia, z różnymi wersjami potraw.
+- **Zrzuty: ekran startowy, przepis, gotowanie krok po kroku**, w wersji jasnej i ciemnej, dobieranej do motywu GitHuba. Wybór użytkownika. Odrzucone: jeden obraz z kolekcji (polecany, nie starzeje się), pasek trzech obrazów, zrzut z komputera.
+- **Instrukcja dodawania przepisu w osobnym pliku** `docs/jak-dodac-przepis.md`, z aktualnym punktem o obrazach (użytkownik: stary wpis nieaktualny). *Założenie Claude:* doszedł punkt o nowym składniku, bo pilnują go testy. W `SZABLON.md` znika wzmianka o własnym zdjęciu (zgodnie z 2026-12-15 „Bez własnych zdjęć”).
+- **Bez licencji na kod**, stopka „© 2026 Piotr Szostak” jak na stronie; rok zostaje 2026 w obu miejscach (użytkownik).
+- *Założenie Claude:* zrzuty robi skrypt `skrypty/zrzuty-readme.js` uruchamiany przez użytkownika, bo przeglądarka bez okna nie działa w sandboxie. Po zmianie wyglądu strony trzeba go uruchomić ponownie.

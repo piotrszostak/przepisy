@@ -4,7 +4,7 @@
 
 ## Ten projekt
 
-Kolekcja przepisów w Markdown; szablon w `SZABLON.md`, spis w `README.md`.
+Kolekcja przepisów w Markdown; szablon w `SZABLON.md`, spis w `README.md`, instrukcja dodawania w `docs/jak-dodac-przepis.md`.
 
 - Ocena, porównanie i dopracowanie przepisu albo pomysłu: skill `/przepis`.
 - Decyzje o kolekcji: `docs/decyzje.md`.
@@ -24,7 +24,7 @@ Kolekcja przepisów w Markdown; szablon w `SZABLON.md`, spis w `README.md`.
 - Wikimedia Commons przez `curl`: bez nagłówka `User-Agent` (`-A "…"`) API szybko odpowiada 429 „too many requests”, a skrypt widzi wtedy pusty wynik zamiast błędu. Dawaj `-A` i krótkie przerwy między zapytaniami.
 - Bramka przed commitem sprawdza cały folder: zmienione albo nowe pliki strony, testów, przepisów, `README.md` i `SKLADNIKI.md` spoza commita go blokują („te zmiany nie są w commicie”). Przy pracy równoległej (podagenci) commituj dopiero, gdy wszystkie części są gotowe, albo razem. Lepiej: podagent pracuje w `_prototyp/<temat>/` (poza bramką), a gotowe pliki przenosisz do `strona/` i `testy/` osobnym commitem.
 - Bramka stylów liczy wystąpienia `właściwość: wartość`: nowe `border-radius: 999px` czy `padding-inline: 18px` ją zatrzymają, choć takie już są. Dołącz element do istniejącej reguły albo użyj zmiennej z `:root` (np. `--promien-pigulki`).
-- Zrzuty ekranu Chromium bez okna nie działają w sandboxie („socket() failed: Operation not permitted”). Oglądaj w panelu podglądu.
+- Zrzuty ekranu Chromium bez okna nie działają w sandboxie („socket() failed: Operation not permitted”). Oglądaj w panelu podglądu. Zrzuty do README (`docs/zrzuty/`) robi użytkownik w swoim terminalu: `node skrypty/zrzuty-readme.js`; po zmianie wyglądu startu, przepisu albo gotowania poproś o ponowne uruchomienie.
 - Wikimedia Commons, szukanie dźwięków: `filemime:audio` pomija pliki OGG (Commons opisuje je jako `application/ogg`) – używaj `filetype:audio`.
 - „Nie wygaszaj” (☕) w podglądzie: panel odmawia blokady ekranu („Wake Lock permission request denied”). Do sprawdzenia działania podmień w podglądzie `navigator.wakeLock.request` na udawaną zgodę; prawdziwe działanie tylko na telefonie.
 - Zapis pliku `.html` (Write/Edit, także przez podagentów) sam otwiera w panelu kartę ze statyczną kopią (`file://…`): style ze ścieżki `/strona/…` się nie wczytują i strona wygląda na zepsutą. Po zapisie zamknij takie karty (`tabs_context`, `tabs_close`) i pokazuj makiety tylko z `http://localhost:8123/…`; strony makiet linkuj między sobą, bo panel nie ma przycisku „wstecz”.

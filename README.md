@@ -1,6 +1,16 @@
 # Przepisy
 
-Moja kolekcja sprawdzonych przepisów. Każdy przepis to osobny plik Markdown, pogrupowany według kategorii.
+Moja sprawdzona, ale wciąż zmieniająca się kolekcja przepisów. Wiele potraw ma kilka wersji, na przykład zdrowszą.
+
+**[Otwórz stronę z przepisami](https://piotrszostak.github.io/przepisy/)** – najwygodniej na telefonie, bez instalowania i bez konta.
+
+Na stronie:
+
+- znajdziesz przepis po nazwie albo składniku,
+- zmienisz liczbę porcji, a ilości przeliczą się same,
+- złożysz jedną listę zakupów z kilku przepisów,
+- ugotujesz krok po kroku, z minutnikami,
+- przełączysz przepis na zdrowszą wersję i zobaczysz, co się zmienia.
 
 ## Spis przepisów
 
@@ -28,10 +38,10 @@ Moja kolekcja sprawdzonych przepisów. Każdy przepis to osobny plik Markdown, p
 - [Kasza manna na mleku](sniadania-i-desery/kasza-manna.md) · [zdrowsza wersja](sniadania-i-desery/kasza-manna-zdrowsze.md)
 - [Batoniki bananowo-orzechowe](sniadania-i-desery/batoniki-bananowo-orzechowe.md)
 
-## Jak dodać nowy przepis
+---
 
-1. Skopiuj [`SZABLON.md`](SZABLON.md) do folderu odpowiedniej kategorii (np. `wypieki/`, `obiady/`, `zupy/`). Jeśli takiego folderu jeszcze nie ma, utwórz go.
-2. Nazwij plik małymi literami, bez polskich znaków i spacji, np. `pierogi-ruskie.md`.
-3. Uzupełnij wszystkie sekcje. Sekcje Plan, Składniki, Przygotowanie, Moje notatki i Źródło są obowiązkowe (Źródło na końcu), podobnie zdjęcie z podpisem, opis i linijka z kaloriami – bez nich strona i testy odrzucą przepis. Źródło to jedno zdanie bez linku i zwinięta lista 1–6 zmian, dokładnie jak w szablonie. Pozostałe możesz usunąć.
-4. Zdjęcia wrzucaj do folderu [`zdjecia/`](zdjecia/), nazywając je tak samo jak przepis (np. `pierogi-ruskie.jpg`).
-5. Dopisz link do przepisu w spisie powyżej, w odpowiedniej kategorii.
+Obrazy przy przepisach to dawne malarstwo z domeny publicznej. Autor i tytuł są pod każdym obrazem.
+
+[Jak dodać nowy przepis](docs/jak-dodac-przepis.md)
+
+© 2026 Piotr Szostak
