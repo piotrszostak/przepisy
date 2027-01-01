@@ -1,6 +1,6 @@
 # Przepisy
 
-Moja sprawdzona, ale wciąż zmieniająca się kolekcja przepisów. Wiele potraw ma kilka wersji, na przykład zdrowszą.
+Moja kolekcja sprawdzonych przepisów. Wiele potraw ma kilka wersji, na przykład zdrowszą.
 
 **[Otwórz stronę z przepisami](https://piotrszostak.github.io/przepisy/)** – najwygodniej na telefonie, bez instalowania i bez konta.
 
