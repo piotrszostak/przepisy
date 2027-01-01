@@ -224,7 +224,7 @@ async function otworzKarte(polaczenie) {
       }
     },
     async zrzut() {
-      const { data } = await wyslij("Page.captureScreenshot", { format: "png" });
+      const { data } = await wyslij("Page.captureScreenshot", { format: "webp", quality: 85 });
       return Buffer.from(data, "base64");
     },
   };
@@ -276,7 +276,7 @@ async function zrzutyMotywu(karta, strona, motyw) {
   const gotowanie = await zrobZrzut(karta);
 
   return Object.entries({ start, przepis, gotowanie }).map(([ekran, obraz]) => ({
-    plik: `${ZRZUTY}/${ekran}-${motyw}.png`,
+    plik: `${ZRZUTY}/${ekran}-${motyw}.webp`,
     obraz,
   }));
 }

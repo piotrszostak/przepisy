@@ -4,6 +4,14 @@ Moja sprawdzona, ale wciąż zmieniająca się kolekcja przepisów. Wiele potraw
 
 **[Otwórz stronę z przepisami](https://piotrszostak.github.io/przepisy/)** – najwygodniej na telefonie, bez instalowania i bez konta.
 
+<p align="center">
+  <a href="https://piotrszostak.github.io/przepisy/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/zrzuty/start-ciemny.webp"><img src="docs/zrzuty/start-jasny.webp" width="30%" alt="Ekran startowy: szukanie, kategorie i przepisy z obrazami"></picture></a>
+  &nbsp;
+  <a href="https://piotrszostak.github.io/przepisy/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/zrzuty/przepis-ciemny.webp"><img src="docs/zrzuty/przepis-jasny.webp" width="30%" alt="Przepis na chleb ziołowy: obraz, czas, przycisk „Zacznij gotować” i wybór wersji"></picture></a>
+  &nbsp;
+  <a href="https://piotrszostak.github.io/przepisy/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/zrzuty/gotowanie-ciemny.webp"><img src="docs/zrzuty/gotowanie-jasny.webp" width="30%" alt="Gotowanie krok po kroku: krok „Wyrastanie” z minutnikiem"></picture></a>
+</p>
+
 Na stronie:
 
 - znajdziesz przepis po nazwie albo składniku,
